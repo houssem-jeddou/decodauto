@@ -1,9 +1,16 @@
 # Paquet de validation du lot loi montagne (audit n° 2, P3 et P3b)
 
-> **Brouillon, jamais validé.** À valider par Houssem : (1) les 48 lignes du tableau et leurs sources ; (2) la légende du
-> panneau B26 ; (3) les reprises des lignes 151, 153 et 177 du texte ; (4) la nouvelle ligne 4 de l'encadré (empreinte
-> posée après sa validation seulement). Branche `etape-12/loi-montagne`. Relevé : `releve.md`, `releve-lignes.json`,
-> `passage2-pistes.md` ; conception : `conception.md`.
+> **Validé par Houssem le 30/11/2026 à 18 h 57, sur le texte exact de ce paquet** (transmis par le chat de pilotage) :
+> - **A** : « Valider les 48 lignes », avec une réserve : le chat de pilotage rouvre les deux liens de la Corse
+>   (`2A-ap.pdf`, `2B-ap.pdf`) avant la fusion ;
+> - **B** : légende du B26 « telle quelle », sans « sans remorque » (pièce : article D. 314-8 publié au Journal officiel du
+>   18/10/2020, voir B) ;
+> - **C** : « Valider les 4 reprises » (lignes 151, 153, 177 et étape 1), la ligne 151 dans sa version longue ;
+> - **D** : « Valider la ligne 4 », texte YAML de 2.4 tel quel : posé dans `src/content/pneus/loi-montagne.md`, empreinte
+>   recalculée et posée ensuite (`e15ff775…c1b2`), contrôles verts.
+>
+> Rien n'est fusionné : Houssem décide de la fusion de la PR #122 après la vérification des liens de la Corse.
+> Relevé : `releve.md`, `releve-lignes.json`, `passage2-pistes.md` ; conception : `conception.md`.
 
 ## A. Les 48 lignes du tableau, avec leurs sources (à valider)
 
@@ -130,11 +137,16 @@ qui renvoyait à la carte et aux arrêtés de la Sécurité routière passe sous
 les arrêtés des préfets et … une carte des zones »). Pourquoi : la ligne 153 appuyait le « sauf panonceau » sur l'article
 4 (qui ne le dit pas) et sur l'arrêté de 2021 (état actuel non établi) ; la Sécurité routière le dit (relevé du 03/11).
 
-## D. Ligne 4 de l'encadré (à valider ; empreinte posée après)
+## D. Ligne 4 de l'encadré (validée le 30/11 à 18 h 57 ; empreinte posée)
 
-Voir 2.4 ci-dessous (texte YAML exact). **Elle n'est pas dans la page** : l'encadré publié est inchangé et son empreinte
-aussi ; après la validation de Houssem, la ligne entre dans `src/content/pneus/loi-montagne.md` et l'empreinte est
-recalculée (`npm run empreinte -- src/content/pneus/loi-montagne.md`).
+Texte YAML exact : 2.4 ci-dessous. Validé par Houssem le 30/11 à 18 h 57, puis posé dans
+`src/content/pneus/loi-montagne.md` ; empreinte recalculée par `npm run empreinte -- src/content/pneus/loi-montagne.md`
+(`e15ff775c530a2fdaccca227cbcfb050175b32c2c855f5be78b4f68fabb0c1b2`, à la place de `0c0f6573…b159`) et posée ; contrôles
+verts (schemas, 948 tests, build sans erreur, R4 compris, liens, indexation durable). Effet sur la page
+(`mesures/avant-ligne-4.json`, `mesures/apres-ligne-4.json`) : encadré plus long de 82 px au téléphone (fin à 1 430 px) ;
+première situation inchangée, finie à 597 px (règle 2a : 640 px) ; haut du visuel de 1 624 à 1 726 px au téléphone, soit
+2,6 écrans (règle 2i : trois écrans au plus), et de 1 068 px sur ordinateur ; captures de l'encadré entier
+`captures/integration/encadre-ligne-4-*.png` et du premier écran `apres-premier-ecran-*.png`.
 
 ## E. Preuves
 
@@ -181,7 +193,8 @@ Corrections faites après la revue, non relues (une seule revue par livrable).
 
 ## F. Points ouverts
 
-- Idée reportée à proposer pour `docs/04` : « Loi montagne : dire ce que demande le panneau B26 à une voiture sans pneus
+- Liens de la Corse (`2A-ap.pdf`, `2B-ap.pdf`) à rouvrir par le chat de pilotage avant la fusion (réserve de la validation A).
+- **Idée reportée** (choix de Houssem « Non, idée reportée », 30/11), notée au journal par la branche de la copie `docs/` : « Loi montagne : dire ce que demande le panneau B26 à une voiture sans pneus
   hiver ni chaînes hors d'une commune soumise à l'obligation ; source à chercher : Sécurité routière, code de la route. »
 - `docs/11` (variantes « tableau compact » et « panneau dans le texte », validées le 30/11) : mise à jour par la pull
   request de la copie `docs/`, après la note au journal.

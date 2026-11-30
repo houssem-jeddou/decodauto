@@ -55,11 +55,16 @@ situations:
         extrait: "En cas d'absence de neige ou de verglas, les dispositifs amovibles – chaînes ou chaussettes à neige – sont conservés à bord du véhicule."
         verdict: oui avec précautions
         urgence: aucune
-  - situation: "Sur route enneigée, devant le panneau qui rend les chaînes obligatoires (B26), avec des chaînes ou chaussettes à neige à bord"
+  - situation: "Sur route enneigée, devant le panneau B26 (chaînes à neige obligatoires), sans pneus hiver, avec des chaînes ou chaussettes à neige à bord"
     verdict: oui avec précautions
     urgence: immédiate
-    action: "Montez les chaînes ou chaussettes au premier endroit sûr, avant de continuer."
+    action: "Montez les chaînes ou chaussettes sur au moins deux roues motrices au premier endroit sûr, avant de continuer. Une voiture ou un utilitaire léger en pneus hiver conformes au code de la route respecte aussi ce panneau."
     citations:
+      - source: arrete-1967-11-24-signalisation
+        emplacement: "article 4, B (version en vigueur depuis le 24/03/2024)"
+        extrait: "Panneau B 26 Chaînes à neige obligatoires sur au moins deux roues motrices. Pour les véhicules de catégories M1 et N1, M2 et M3, et N2 et N3 sans remorque ni semi-remorque, le port de pneumatiques hiver selon les conditions de l'article D. 314-8 du code de la route est admis pour le respect de cette prescription."
+        verdict: oui avec précautions
+        urgence: immédiate
       - source: securite-routiere-equipements-hivernaux
         emplacement: rubrique « Le panneau de signalisation B26 »
         extrait: "sur des routes enneigées, y compris hors période hivernale, le port – et non la simple détention – de chaînes est obligatoire."
@@ -154,8 +159,10 @@ date_revue: 2026-11-10
 prochaine_revue: 2027-05-10
 # Encadré de décision (question, quatre lignes et leurs citations, coût probable et pièces) validé par Houssem le
 # 03/11/2026 (21 h 44), avec les sources, la fiche, le tableau, les faits du texte et les sept décisions du paquet
-# (travaux/etape-6/paquet-6.6c-loi-montagne.md), demande de changement n° 10 comprise.
-validation: 0c0f6573e5eb247a260ca97df2d67687bd552873503a5c6abed865d2cb518159
+# (travaux/etape-6/paquet-6.6c-loi-montagne.md), demande de changement n° 10 comprise. Ligne 4 précisée d'après l'article 4
+# de l'arrêté du 24/11/1967 et validée par Houssem le 30/11/2026 (18 h 57) sur le texte exact du paquet du lot loi
+# montagne de l'audit n° 2 (travaux/etape-12/loi-montagne/paquet-loi-montagne.md, 2.4) ; empreinte recalculée ensuite.
+validation: e15ff775c530a2fdaccca227cbcfb050175b32c2c855f5be78b4f68fabb0c1b2
 format: 2
 illustration:
   fichier: loi-montagne-flanc-du-pneu
