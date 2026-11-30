@@ -143,9 +143,9 @@ seul, ou une source hors des sites des préfectures, la laisse en « liste en co
 ## Méthode retenue par Houssem le 30/11/2026 (réponses aux points du lot 1)
 
 Arrêté lu en entier sur le site de la préfecture ou dans la copie publiée par la Sécurité routière ; un arrêté plus récent
-est écarté par la page de la préfecture datée et par la liste de la Sécurité routière
-(https://www.securite-routiere.gouv.fr/equipements-hivernaux-departements-et-communes, qui publie l'arrêté de chaque
-département et ses mises à jour de 2022 et 2026) ; **les recueils des actes administratifs ne sont pas consultés** ;
+est écarté par la page de la préfecture datée, vérification principale ; la liste de la Sécurité routière
+(https://www.securite-routiere.gouv.fr/equipements-hivernaux-departements-et-communes) n'est qu'un indice, pas toujours à
+jour (Pyrénées-Atlantiques : arrêté de 2021, abrogé en 2023, encore publié ; correction de Houssem du 30/11) ; **les recueils des actes administratifs ne sont pas consultés** ;
 nombre de communes seulement s'il est écrit dans l'arrêté ; dates imprimées ou tamponnées, jamais celles des noms de
 fichiers ; sans page de la préfecture (« page à trouver »), le département reste en « liste en cours ». Lignes reçues :
 `releve-lignes.json` ; état et points ouverts : `paquet-loi-montagne.md`, section 1.

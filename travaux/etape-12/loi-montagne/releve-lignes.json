@@ -117,7 +117,7 @@
       ],
       "en_cours": [],
       "reponses_30_11": {
-        "verification": "Accepté par Houssem : la page de la préfecture datée et la liste de la Sécurité routière (https://www.securite-routiere.gouv.fr/equipements-hivernaux-departements-et-communes, qui publie l'arrêté de chaque département et ses mises à jour de 2022 et 2026) suffisent pour écarter un arrêté plus récent ; recueils non consultés, écrit dans la méthode.",
+        "verification": "Corrigé par Houssem le 30/11 : la vérification principale est la page de la préfecture datée ; la liste de la Sécurité routière n'est qu'un indice (elle n'est pas toujours à jour : Pyrénées-Atlantiques, arrêté de 2021 abrogé en 2023 encore publié). Recueils non consultés, écrit dans la méthode. Sans page de la préfecture, le département reste en « liste en cours ».",
         "drome": "Règle gardée : pas de nombre si l'arrêté ne l'écrit pas.",
         "isere": "Cellule « Communes listées, en entier ou sur certains axes » confirmée."
       }
@@ -235,6 +235,147 @@
           "pdf_note": "copie publiée par la Sécurité routière",
           "extrait": "Les neuf communes suivantes du massif alpin relèvent de l'application du décret n°2020-1264",
           "lu_le": "2026-11-30T17:40",
+          "lu_en_entier": true
+        }
+      ]
+    },
+    {
+      "lot": 3,
+      "recu_le": "2026-11-30",
+      "massif": "Pyrénées",
+      "lignes": [
+        {
+          "departement": "Ariège",
+          "numero": "09",
+          "arrete": {
+            "numero": "09-2021-10-04-00002",
+            "numero_note": "non imprimé sur la copie ; selon le recueil 09-2021-149 (relevé du 10/11), à confirmer",
+            "date": "2021-10-04",
+            "intitule": "fixant la liste des communes sur lesquelles [s'appliquent les obligations]",
+            "duree": "permanent ; à compter du 1er novembre 2021 ; signé à Foix (tampon)"
+          },
+          "modifications": "Page mise à jour le 29/01/2026 qui publie l'AP du 04/10/2021 ; liste SR : même arrêté.",
+          "perimetre": "communes",
+          "perimetre_precision": "46 communes, nombre écrit (art. 1) ; exclusions à l'art. 3 (sections de la RN 20 à Albiès, Unac et Verdun, et d'autres voies)",
+          "page": "https://www.ariege.gouv.fr/Publications/Espace-presse/Communiques-de-presse/Tournee-de-prevention-Bon-ete-bons-reflexes-sante/Conduite-hivernale-s-equiper-pour-rouler-en-toute-securite",
+          "pdf": [
+            "https://www.ariege.gouv.fr/contenu/telechargement/26330/158395/file/AP_%C3%A9quipements%20sp%C3%A9ciaux_09-041021.pdf",
+            "https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/09-ap.pdf"
+          ],
+          "pdf_note": "le premier publié par la préfecture ; copie lue : celle de la Sécurité routière (8 p., scanné)",
+          "extrait": "Cette obligation s'applique sur les 46 communes du massif des Pyrénées dont la liste et la carte sont annexées au présent arrêté.",
+          "lu_le": "2026-11-30T18:15",
+          "lu_en_entier": true
+        },
+        {
+          "departement": "Aude",
+          "numero": "11",
+          "arrete": {
+            "numero": "DDTM/SPRISR/USR/2021-051",
+            "date": "2021-10-01",
+            "intitule": "portant obligation d'équipement de certains véhicules en période hivernale",
+            "duree": "permanent ; signé à Carcassonne"
+          },
+          "modifications": "Page mise à jour le 13/11/2026 qui publie « Arrêté préfectoral du 1er octobre 2021 » ; liste SR : même arrêté.",
+          "perimetre": "communes",
+          "perimetre_precision": "communes listées (art. 1), nombre non écrit",
+          "page": "https://www.aude.gouv.fr/Actions-de-l-Etat/Transport-deplacement-et-securite-routiere/Securite-routiere/Actualites/Rappel-obligation-d-equipements-en-periode-hivernale-du-1er-novembre-au-31-mars",
+          "pdf": [
+            "https://www.aude.gouv.fr/contenu/telechargement/26906/185793/file/AP2021-051_equipements-hivernaux.pdf",
+            "https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/11-ap-massif1-massif2.pdf"
+          ],
+          "pdf_note": "copie lue : celle de la Sécurité routière",
+          "extrait": "L'équipement de certains véhicules en période hivernale est obligatoire pour les communes suivantes",
+          "lu_le": "2026-11-30T18:15",
+          "lu_en_entier": true
+        },
+        {
+          "departement": "Haute-Garonne",
+          "numero": "31",
+          "arrete": {
+            "numero": "2021-067",
+            "acte": "31-2021-10-11-00001",
+            "date": "2021-10-11",
+            "intitule": "relatif à l'obligation d'équipement de certains véhicules en période hivernale",
+            "duree": "permanent ; recueil spécial n° 31-2021-381 du 12/10/2021"
+          },
+          "modifications": "Liste SR : même arrêté ; site de la préfecture sans réponse à la recherche.",
+          "perimetre": "communes",
+          "perimetre_precision": "communes listées, nombre non écrit",
+          "page": null,
+          "page_note": "page à trouver",
+          "pdf": [
+            "https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/31-ap.pdf"
+          ],
+          "pdf_note": "recueil, scanné, copie de la Sécurité routière",
+          "extrait": "L'obligation d'équipement de certains véhicules en période hivernale, du 1er novembre au 31 mars, s'applique sur toutes les voies des communes suivantes",
+          "lu_le": "2026-11-30T18:20",
+          "lu_en_entier": true
+        },
+        {
+          "departement": "Pyrénées-Atlantiques",
+          "numero": "64",
+          "arrete": {
+            "numero": "64-2023-10-26-00031",
+            "date": "2023-10-26",
+            "intitule": "relatif à l'obligation d'équipement de certains véhicules",
+            "duree": "permanent ; signé à Pau"
+          },
+          "modifications": "Abroge l'AP n° 64-2021-10-18-00004 du 18/10/2021 (art. 4), celui que publie encore la Sécurité routière ; page mise à jour le 20/11/2026 qui renvoie à l'arrêté du 26/10/2023.",
+          "perimetre": "communes",
+          "perimetre_precision": "communes et voies listées dans un tableau (art. 1), avec des axes exclus ; nombre non écrit dans l'arrêté (la page dit 29 communes)",
+          "page": "https://www.pyrenees-atlantiques.gouv.fr/Actions-de-l-Etat/Securite-routiere/Equipements-hivernaux-les-obligations-du-1er-novembre-au-31-mars",
+          "pdf": [
+            "https://www.pyrenees-atlantiques.gouv.fr/contenu/telechargement/50556/373366/file/Arr%C3%AAt%C3%A9%20equipements%20hivernaux%2026%2010%202023.pdf"
+          ],
+          "pdf_note": "4 p., scanné",
+          "extrait": "(...) s'appliquent sur les communes et les voies listées dans le tableau ci-après",
+          "lu_le": "2026-11-30T18:10",
+          "lu_en_entier": true
+        },
+        {
+          "departement": "Hautes-Pyrénées",
+          "numero": "65",
+          "arrete": {
+            "numero": "65-2021-09-28-0000?",
+            "numero_note": "dernier chiffre mal lu ; 00004 selon le recueil 65-2021-223 (relevé du 10/11)",
+            "date": "2021-09-28",
+            "intitule": "fixant la liste des communes et des voies concernées",
+            "duree": "permanent ; signé à Tarbes"
+          },
+          "modifications": "Page mise à jour le 07/01/2026, sans lien vers un arrêté (elle dit « 55 communes ») ; liste SR : cet arrêté.",
+          "perimetre": "communes",
+          "perimetre_precision": "communes et voies listées (art. 1er), nombre non écrit",
+          "page": "https://www.hautes-pyrenees.gouv.fr/Actions-de-l-Etat/Securite-et-protection-de-la-population/Securite-routiere/Les-equipements-hivernaux-dans-les-Hautes-Pyrenees/Les-equipements-hivernaux",
+          "pdf": [
+            "https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/65-ap.pdf"
+          ],
+          "pdf_note": "scanné, copie de la Sécurité routière",
+          "extrait": "L'obligation de port des équipements hivernaux (...) est applicable aux véhicules à quatre roues et plus circulant sur les communes et les voies listées",
+          "lu_le": "2026-11-30T18:20",
+          "lu_en_entier": true
+        },
+        {
+          "departement": "Pyrénées-Orientales",
+          "numero": "66",
+          "arrete": {
+            "numero": "DDTM/SER/2021278-0001",
+            "date": "2021-10-05",
+            "intitule": "portant obligation d'équipement de certains véhicules en période hivernale",
+            "duree": "valable chaque année à partir de 2021 ; signé à Perpignan"
+          },
+          "modifications": "Modifié par l'AP n° DDTM/SER/2021291-0001 du 18/10/2021 (remplace l'art. 3 : voies communales d'Olette exclues, zone à partir du croisement RN 116 et RD 4, RD 68 entre Llivia et Puigcerda exclue), recueil spécial du 20/10/2021. Piste « 2026-273-0001 » introuvable sur le site de la préfecture : à vérifier.",
+          "perimetre": "communes",
+          "perimetre_precision": "communes listées en annexe 1, plus les routes qui y donnent accès, nombre non écrit",
+          "page": null,
+          "page_note": "page à trouver",
+          "pdf": [
+            "https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/66-ap.pdf",
+            "https://www.pyrenees-orientales.gouv.fr/contenu/telechargement/33824/240671/file/RS+20211020-01.pdf"
+          ],
+          "pdf_note": "scannés",
+          "extrait": "L'équipement de certains véhicules en période hivernale est obligatoire pour les communes listées en annexe 1 du présent arrêté, ainsi que toutes les routes (...)",
+          "lu_le": "2026-11-30T18:25",
           "lu_en_entier": true
         }
       ]

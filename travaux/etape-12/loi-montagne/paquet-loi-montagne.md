@@ -25,9 +25,10 @@ Adresses (page de la préfecture et PDF lus) : `releve-lignes.json`. Extraits : 
 
 - **Arrêté en vigueur** : lu en entier, sur le site de la préfecture ou dans la copie publiée par la Sécurité routière
   (site national officiel), dans le Chrome du PC de Houssem.
-- **Aucun arrêté plus récent** : écarté par la page de la préfecture datée et par la liste de la Sécurité routière
-  (https://www.securite-routiere.gouv.fr/equipements-hivernaux-departements-et-communes, qui publie l'arrêté de chaque
-  département et ses mises à jour de 2022 et 2026). **Les recueils des actes administratifs n'ont pas été consultés.**
+- **Aucun arrêté plus récent** : écarté par **la page de la préfecture datée**, vérification principale. La liste de la
+  Sécurité routière (https://www.securite-routiere.gouv.fr/equipements-hivernaux-departements-et-communes) n'est qu'un
+  indice : elle n'est pas toujours à jour (Pyrénées-Atlantiques : elle publie encore l'arrêté de 2021, abrogé en 2023 ;
+  correction de Houssem du 30/11). **Les recueils des actes administratifs n'ont pas été consultés.**
 - **Nombre de communes** : seulement s'il est écrit dans l'arrêté (la Drôme garde « Communes listées »).
 - **Dates** : celles imprimées ou tamponnées sur l'arrêté ; les noms des fichiers ne comptent pas (Ain : 5 juillet,
   20 septembre et 18 octobre 2021, confirmées ; Alpes-Maritimes : n° 59/2022 du 10/10/2022, tampon lu sur l'image).
@@ -46,42 +47,65 @@ Adresses (page de la préfecture et PDF lus) : `releve-lignes.json`. Extraits : 
 
 Adresses des PDF lus (préfecture ou copie de la Sécurité routière) : `releve-lignes.json`.
 
-### 1.4 Comment elles s'afficheraient (à valider)
+### 1.4 Lot 3, Pyrénées (reçu le 30/11/2026) : 6 départements lus en entier
 
-Lignes publiables (arrêté lu en entier et page de la préfecture) :
+| Dép. | Arrêté en vigueur | Modifications, vérification | Périmètre | Extrait | Page de la préfecture | Lu le |
+|---|---|---|---|---|---|---|
+| Ariège (09) | AP du 04/10/2021 (tampon, Foix) ; n° non imprimé sur la copie, 09-2021-10-04-00002 selon le recueil 09-2021-149 (**à confirmer**) ; à compter du 01/11/2021, permanent | page mise à jour le 29/01/2026, qui publie cet arrêté ; liste SR : même arrêté | 46 communes (nombre écrit, art. 1) ; voies exclues à l'art. 3 (sections de la RN 20 à Albiès, Unac et Verdun, et d'autres) | « Cette obligation s'applique sur les 46 communes du massif des Pyrénées dont la liste et la carte sont annexées au présent arrêté. » | communiqué « Conduite hivernale : s'équiper pour rouler en toute sécurité » | 30/11, 18 h 15 |
+| Aude (11) | AP n° DDTM/SPRISR/USR/2021-051 du 01/10/2021, permanent | page mise à jour le 13/11/2026, qui publie « Arrêté préfectoral du 1er octobre 2021 » ; liste SR : même arrêté | communes listées (art. 1), nombre non écrit | « L'équipement de certains véhicules en période hivernale est obligatoire pour les communes suivantes » | « Rappel : obligation d'équipements en période hivernale » | 30/11, 18 h 15 |
+| Haute-Garonne (31) | AP n° 2021-067 (acte 31-2021-10-11-00001) du 11/10/2021, recueil spécial 31-2021-381, permanent | liste SR : même arrêté ; recherche du site de la préfecture sans réponse | communes listées, nombre non écrit | « L'obligation d'équipement de certains véhicules en période hivernale, du 1er novembre au 31 mars, s'applique sur toutes les voies des communes suivantes » | **à trouver** | 30/11, 18 h 20 |
+| Pyrénées-Atlantiques (64) | AP n° 64-2023-10-26-00031 du 26/10/2023, permanent | abroge l'AP n° 64-2021-10-18-00004 du 18/10/2021 (art. 4), encore publié par la SR ; page mise à jour le 20/11/2026, qui renvoie à l'arrêté de 2023 | communes et voies listées en tableau (art. 1), axes exclus ; nombre non écrit (la page dit 29) | « (...) s'appliquent sur les communes et les voies listées dans le tableau ci-après » | « Équipements hivernaux : les obligations du 1er novembre au 31 mars » | 30/11, 18 h 10 |
+| Hautes-Pyrénées (65) | AP n° 65-2021-09-28-0000? (dernier chiffre mal lu ; 00004 selon le recueil 65-2021-223) du 28/09/2021, permanent | page mise à jour le 07/01/2026, **sans lien vers un arrêté** (« 55 communes ») ; liste SR : cet arrêté | communes et voies listées (art. 1er), nombre non écrit | « L'obligation de port des équipements hivernaux (...) est applicable aux véhicules à quatre roues et plus circulant sur les communes et les voies listées » | « Les équipements hivernaux » | 30/11, 18 h 20 |
+| Pyrénées-Orientales (66) | AP n° DDTM/SER/2021278-0001 du 05/10/2021, valable chaque année à partir de 2021 | modifié par l'AP n° DDTM/SER/2021291-0001 du 18/10/2021 (art. 3 : voies d'Olette exclues, zone à partir du croisement RN 116 et RD 4, RD 68 entre Llivia et Puigcerda exclue) ; piste « 2026-273-0001 » introuvable : **à vérifier** | communes listées en annexe 1, plus les routes qui y donnent accès, nombre non écrit | « L'équipement de certains véhicules en période hivernale est obligatoire pour les communes listées en annexe 1 du présent arrêté, ainsi que toutes les routes (...) » | **à trouver** | 30/11, 18 h 25 |
+
+### 1.5 Comment elles s'afficheraient (à valider)
+
+Lignes publiables (arrêté lu en entier, page de la préfecture datée qui le confirme) :
 
 | Département | Obligation | Arrêté en vigueur | Préfecture |
 |---|---|---|---|
 | Ain (01) | Communes listées | Arrêté du 05/07/2021, modifié le 20/09/2021 et rectifié le 18/10/2021 | ain.gouv.fr |
-| Hautes-Alpes (05) | Tout le département | Arrêté d'octobre 2021 (jour à confirmer) | hautes-alpes.gouv.fr |
 | Alpes-Maritimes (06) | Communes listées | Arrêté du 04/10/2021, modifié le 10/10/2022 | alpes-maritimes.gouv.fr |
+| Ariège (09) | 46 communes listées, sauf certaines voies | Arrêté du 04/10/2021 | ariege.gouv.fr |
+| Aude (11) | Communes listées | Arrêté du 01/10/2021 | aude.gouv.fr |
 | Drôme (26) | Communes listées | Arrêté du 27/09/2021 | drome.gouv.fr |
 | Isère (38) | Communes listées, en entier ou sur certains axes | Arrêté du 12/01/2026 | isere.gouv.fr |
+| Pyrénées-Atlantiques (64) | Communes et voies listées | Arrêté du 26/10/2023 | pyrenees-atlantiques.gouv.fr |
 | Savoie (73) | Tout le département | Arrêté du 27/09/2021 | savoie.gouv.fr |
 | Haute-Savoie (74) | Tout le département | Arrêté du 30/09/2021 | haute-savoie.gouv.fr |
 
-En « liste en cours », arrêté lu mais page de la préfecture à trouver : Alpes-de-Haute-Provence (182 communes listées,
-arrêté du 27/09/2021), Var (communes listées, arrêté du 23/09/2021), Vaucluse (« 9 communes listées, en entier ou sur
-certains axes », arrêté du 17/10/2022). Si Houssem admet la copie de la Sécurité routière comme lien, elles entrent
-avec la cellule « Préfecture » remplacée par « securite-routiere.gouv.fr » (source `securite-routiere` au registre).
+À trancher avant d'entrer (voir 1.6) : Hautes-Alpes (05 : tout le département ; arrêté d'octobre 2021) et
+Hautes-Pyrénées (65 : communes et voies listées ; arrêté du 28/09/2021).
+
+En « liste en cours », arrêté lu mais **page de la préfecture à trouver** : Alpes-de-Haute-Provence (182 communes,
+27/09/2021), Haute-Garonne (11/10/2021), Pyrénées-Orientales (05/10/2021, modifié le 18/10/2021 ; piste 2026 à
+vérifier), Var (23/09/2021), Vaucluse (9 communes, 17/10/2022). Sans page de la préfecture, ils restent en « liste en
+cours » (Houssem, 30/11).
 
 Le lien « Préfecture » mène à la page de la préfecture lue (champ 5), inscrite au registre comme source
 `arrete-prefectoral` (une par département, titre avec le numéro et la date de l'arrêté, `date_consultation` 2026-11-30)
-et citée dans « Sources » (R7-LIEN-EXTERNE). La phrase de date du tableau dit la méthode en une ligne : « Arrêtés lus le
-30/11/2026 sur les sites des préfectures et de la Sécurité routière ; un arrêté peut changer : la page de la préfecture
+et citée dans « Sources » (R7-LIEN-EXTERNE). Phrase de date du tableau : « Arrêtés lus le 30/11/2026, sur les sites des
+préfectures ou dans leurs copies publiées par la Sécurité routière. Un arrêté peut changer : la page de la préfecture
 fait foi. »
 
-### 1.5 Points à trancher par Houssem
+### 1.6 Points à trancher par Houssem
 
-1. **Hautes-Alpes** : jour de signature (tampon mal lu ; 7 octobre selon le numéro d'acte 05-2021-10-07-00004). La
-   cellule dit « Arrêté d'octobre 2021 » tant qu'il n'est pas lu sur l'image ; la page liée est une actualité de 2021
-   (pas de page dédiée) : à admettre comme page de la préfecture.
-2. **Copie de la Sécurité routière** comme lien pour les départements sans page de la préfecture (04, 83, 84 à ce jour).
+1. **Hautes-Alpes** : jour de signature à lire sur le tampon (7 octobre selon le numéro d'acte) ; la cellule dit
+   « Arrêté d'octobre 2021 » d'ici là. Pas de page dédiée : la page liée serait l'actualité du 15/11/2021 ; seule
+   l'actualité du 13/11/2025 est récente, et la liste SR n'est qu'un indice : la page datée qui confirme l'arrêté est
+   faible. Proposition : publier si l'actualité du 13/11/2025 renvoie à l'arrêté de 2021 ; sinon, liste en cours.
+2. **Hautes-Pyrénées** : la page de la préfecture (mise à jour le 07/01/2026) ne renvoie à aucun arrêté ; seule la liste
+   SR, un indice, désigne celui de 2021. Proposition : liste en cours tant qu'une page de la préfecture ne le confirme
+   pas ; le dernier chiffre du numéro reste aussi à lire.
+3. **Ariège** : numéro de l'arrêté non imprimé sur la copie (09-2021-10-04-00002 selon le recueil) : il n'est pas
+   affiché dans la cellule, mais il entre dans le titre de la source au registre ; à confirmer, ou titre sans numéro.
+4. **Pyrénées-Orientales** : la piste « 2026-273-0001 » (un arrêté de 2026 ?) reste à vérifier quand la page de la
+   préfecture sera trouvée.
 
-### 1.6 Liste en cours
+### 1.7 Liste en cours
 
-10 départements relevés sur 48 (7 publiables, 3 sans page de la préfecture). En « liste en cours » : les 38 non relevés
-et les 3 sans page, soit 41. Prochain lot annoncé : Pyrénées.
+16 départements relevés sur 48 : 9 publiables, 2 à trancher, 5 sans page de la préfecture. En « liste en cours » : les
+32 non relevés, les 5 sans page et, d'ici la décision, les 2 à trancher. Prochain lot annoncé : Massif central.
 
 ## 2. Panneau B26 (P3b)
 
