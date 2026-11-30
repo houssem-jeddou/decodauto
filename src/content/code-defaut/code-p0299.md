@@ -2,6 +2,9 @@
 # Page « code P0299 » de la vague A (étape 8, lot 4a), rédigée le 14/11/2026 et validée par Houssem le 14/11/2026.
 # Passée de exemples/ à src/content par la pull request du lot 4a (règle de passage, travaux/etape-8/regle-de-passage.md).
 # La ligne de l'encadré vient de la base voyants validée (voyant moteur orange fixe, cité avec le code par les bulletins).
+# Lot P4 de l'audit n° 2 (30/11/2026) : cas Opel Insignia (deux fiches Hella), lus le 30/11/2026 (cas Ford retiré à la
+# validation de Houssem du 30/11, 16 h 10 : modèles non vendus en France) ;
+# encadré inchangé ; faits nouveaux à valider par Houssem (paquet travaux/etape-12/lot-p4-p5/paquet-p4-p5.md).
 id: code-p0299
 title: "Code P0299 : pression de turbo trop faible, peut-on rouler ?"
 h1: "Code défaut P0299 : pression de suralimentation du turbo trop faible"
@@ -41,6 +44,14 @@ precisions_par_marque:
     precision: "Buick Encore GX (2020-2023) et Chevrolet Trailblazer (à partir de 2021) à moteur 1.2 (LIH), vendus en Amérique du Nord : voyant moteur allumé, bruit de ferraille au démarrage à froid, code P0299 possible. Le bulletin de General Motors d'août 2023 l'explique par une usure possible de la tringlerie de la soupape de décharge : il fait vérifier la dépression qui commande la soupape et son électrovanne, et remplacer le turbo si la tringlerie est usée."
     sources:
       - bulletin-gm-23-na-058-p0299
+  - marque: Opel
+    precision: "Insignia 2.0 CDTI, à partir de 2008 : message « Service Vehicle Soon » (en anglais dans la fiche ; dans la langue de la voiture à l'écran), généralement avec une perte de puissance soudaine, parfois le voyant moteur, code P0299 (pression d'admission trop basse) ou P2282, ou les deux. La fiche Hella, en anglais (traduction decodauto), cite une fissure de la durite d'admission du turbo ; l'atelier contrôle le circuit d'air et remplace la pièce défectueuse."
+    sources:
+      - hella-opel-insignia-2-0-cdti-p0299
+  - marque: Opel
+    precision: "Insignia 1.6 (LLU, A16LET) de 2012-2013 : perte de puissance, voyant moteur allumé, codes P0234 et P0299 possibles. Selon la fiche Hella, en anglais (traduction decodauto), une électrovanne de la soupape de décharge du turbo peut être en cause : un résidu collant dans sa buse peut gêner son fonctionnement, et la fiche fait remplacer l'électrovanne."
+    sources:
+      - hella-opel-insignia-1-6-p0299
 cout_probable:
   base_de_calcul: "Chaque cause est classée d'après la pièce la plus lourde qu'elle peut toucher (liste des pièces du site). Les causes viennent des documents techniques cités : aucun des passages lus des notices d'utilisation ne parle de ce code."
   sources:
@@ -62,9 +73,11 @@ sources:
   - bulletin-vw-2026771-p0299
   - bulletin-vw-2036110-p0299
   - bulletin-gm-23-na-058-p0299
+  - hella-opel-insignia-2-0-cdti-p0299
+  - hella-opel-insignia-1-6-p0299
 auteur: houssem-jeddou
 date_publication: 2026-11-15
-date_modification: 2026-11-21
+date_modification: 2026-11-30
 date_revue: 2026-11-14
 prochaine_revue: 2027-11-14
 # Encadré de décision (question, lignes, coût probable et pièces des causes) validé par Houssem le 14/11/2026 (22 h 45),
@@ -142,4 +155,6 @@ Selon Hella, une panne de l'actionneur électrique du turbo peut se traduire par
 
 Le code garde la même signification sur toutes les marques : c'est un code générique (voir la fiche du code).
 
-Mais les documents lus ne décrivent aucun cas sur les Peugeot, Citroën, Renault, Ford, Opel, Mercedes, Hyundai ou Mazda, ni sur les moteurs 1.6 HDi et 1.5 dCi. Les cas décrits par marque ci-dessus viennent de bulletins de voitures vendues aux États-Unis ou en Amérique du Nord : ils montrent que le code peut venir d'une fuite, de la commande du turbo comme du turbo lui-même, mais ne valent que pour les modèles nommés. Sur votre voiture, seul le diagnostic dit d'où vient le défaut ; la marche à suivre reste la même.
+Pour Opel, deux fiches Hella décrivent l'Insignia : en 2.0 CDTI, une durite d'admission du turbo fissurée ; en 1.6 A16LET, l'électrovanne de la soupape de décharge du turbo ({{cite:hella-opel-insignia-2-0-cdti-p0299|fiche entière}} ; {{cite:hella-opel-insignia-1-6-p0299|fiche entière}}). Ces cas ne valent que pour les modèles et moteurs nommés.
+
+Pour les Peugeot (dont le 1.6 HDi), les Citroën, les Renault (dont le 1.5 dCi), les Ford, les Mercedes, les Hyundai et les Mazda, aucun document lu ne décrit de cas. Sur votre voiture, seul le diagnostic dit d'où vient le défaut ; la marche à suivre reste la même.
