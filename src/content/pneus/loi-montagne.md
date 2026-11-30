@@ -199,8 +199,8 @@ Arrêtés lus en entier le 30/11/2026, sur les sites des préfectures ou dans le
 | Aveyron (12) | Communes listées | Arrêté du 06/10/2021 | [Sécurité routière](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/12-ap.pdf) |
 | Cantal (15) | Tout le département | Arrêté du 09/09/2021 | [Sécurité routière](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/15-ap.pdf) |
 | Corrèze (19) | Aucune commune | Arrêté du 06/10/2021 | [Sécurité routière](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/19-ap.pdf) |
-| Corse-du-Sud (2A) | Aucune commune | Arrêté du 29/10/2021 | [Sécurité routière](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/2A-ap.pdf) |
-| Haute-Corse (2B) | Aucune commune | Arrêté du 23/11/2021 | [Sécurité routière](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/2B-ap.pdf) |
+| Corse-du-Sud (2A) | Aucune commune | Arrêté du 29/10/2021 | [Sécurité routière](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/2a-ap.pdf) |
+| Haute-Corse (2B) | Aucune commune | Arrêté du 23/11/2021 | [Sécurité routière](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/2b-ap.pdf) |
 | Côte-d'Or (21) | Aucune commune | Arrêté du 04/10/2021 | [Sécurité routière](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/21-ap.pdf) |
 | Creuse (23) | Aucune commune | Arrêté du 20/09/2021 | [Sécurité routière](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/23-ap.pdf) |
 | Doubs (25) | Communes listées | Arrêté du 29/07/2021 | [Sécurité routière](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/25-ap.pdf) |

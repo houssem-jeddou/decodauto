@@ -1120,13 +1120,13 @@
           "page": null,
           "page_note": "page à trouver",
           "pdf": [
-            "https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/2A-ap.pdf"
+            "https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/2a-ap.pdf"
           ],
           "pdf_note": "copie publiée par la Sécurité routière, lue en entier",
           "extrait": "Aucune commune du département de Corse-du-Sud n'est soumise à l'obligation d'équipement de certains véhicules en période hivernale (...)",
           "lu_le": "2026-11-30, entre 16 h 45 et 17 h 20 (copies de la Sécurité routière)",
           "lu_en_entier": true,
-          "lien_prefecture_note": "Le recueil 2a-2021-176 (publié le 23/11/2021) ne contient PAS l'arrêté (vérifié le 30/11) : lien = copie de la Sécurité routière (…/2021-12/2A-ap.pdf : adresse écrite d'après la règle « NN-ap.pdf », casse à confirmer). 30/11, 18 h 58 : textes lus en entier à 16 h 46 (copies de la Sécurité routière) ; le site de la Sécurité routière affiche une page d'erreur dans le Chrome de Houssem (18 h 50 et 18 h 58) : adresse exacte (casse 2A ou 2a) à rouvrir plus tard."
+          "lien_prefecture_note": "Le recueil 2a-2021-176 (publié le 23/11/2021) ne contient PAS l'arrêté (vérifié le 30/11) : lien = copie de la Sécurité routière (…/2021-12/2A-ap.pdf : adresse écrite d'après la règle « NN-ap.pdf », casse à confirmer). 30/11, 18 h 58 : textes lus en entier à 16 h 46 (copies de la Sécurité routière) ; le site de la Sécurité routière affiche une page d'erreur dans le Chrome de Houssem (18 h 50 et 18 h 58) : adresse exacte (casse 2A ou 2a) à rouvrir plus tard. Vérifié le 30/11 à 19 h 42 par le chat de pilotage : l'adresse en majuscules (2A-ap.pdf) renvoie une erreur ; en minuscules (2a-ap.pdf), elle renvoie le PDF scanné lu en entier à 16 h 46 : lien corrigé."
         },
         {
           "departement": "Haute-Corse",
@@ -1144,13 +1144,13 @@
           "page": null,
           "page_note": "page à trouver",
           "pdf": [
-            "https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/2B-ap.pdf"
+            "https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/2b-ap.pdf"
           ],
           "pdf_note": "copie publiée par la Sécurité routière, lue en entier",
           "extrait": "Aucune commune du département de la Haute-Corse n'est soumise à l'obligation d'équipement de certains véhicules en période hivernale (...)",
           "lu_le": "2026-11-30, entre 16 h 45 et 17 h 20 (copies de la Sécurité routière)",
           "lu_en_entier": true,
-          "lien_prefecture_note": "Lien = copie de la Sécurité routière (…/2021-12/2B-ap.pdf : adresse écrite d'après la règle « NN-ap.pdf », casse à confirmer). 30/11, 18 h 58 : textes lus en entier à 16 h 46 (copies de la Sécurité routière) ; le site de la Sécurité routière affiche une page d'erreur dans le Chrome de Houssem (18 h 50 et 18 h 58) : adresse exacte (casse 2A ou 2a) à rouvrir plus tard."
+          "lien_prefecture_note": "Lien = copie de la Sécurité routière (…/2021-12/2B-ap.pdf : adresse écrite d'après la règle « NN-ap.pdf », casse à confirmer). 30/11, 18 h 58 : textes lus en entier à 16 h 46 (copies de la Sécurité routière) ; le site de la Sécurité routière affiche une page d'erreur dans le Chrome de Houssem (18 h 50 et 18 h 58) : adresse exacte (casse 2A ou 2a) à rouvrir plus tard. Vérifié le 30/11 à 19 h 42 par le chat de pilotage : l'adresse en majuscules (2B-ap.pdf) renvoie une erreur ; en minuscules (2b-ap.pdf), elle renvoie le PDF scanné lu en entier à 16 h 46 : lien corrigé."
         }
       ]
     }
@@ -1174,7 +1174,7 @@
   "revue_30_11_18h58": {
     "C4_pyrenees_orientales": "Lien = recueil spécial du 20/10/2021 (décidé).",
     "C4_tarn": "Tranché par Houssem à 17 h 50 (« Arrêté de 2021 », page du 08/01/2026) : point clos.",
-    "C3_corse": "Textes lus à 16 h 46 ; adresse exacte à confirmer (site de la Sécurité routière en erreur à 18 h 50 et 18 h 58).",
+    "C3_corse": "Réglé le 30/11 à 19 h 42 : adresses en minuscules (2a-ap.pdf, 2b-ap.pdf), vérifiées par le chat de pilotage ; liens corrigés.",
     "R1_remorque": "Pièce pour Houssem : article D. 314-8 publié au JO du 18/10/2020 (décret n° 2020-1264, copie PDF sur le site de la préfecture de l'Ariège) : 1° M1 et N1 ; 2° M2 et M3 ; 3° N2 et N3, sans remorque ni semi-remorque ; 4° N2 et N3, avec remorque ou semi-remorque (chaînes seulement). La réserve sur la remorque ne vise que N2 et N3 ; l'article 4 de 1967 reprend ce découpage. Version d'origine, version en vigueur non relue."
   }
 }
