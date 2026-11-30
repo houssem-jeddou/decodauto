@@ -5,7 +5,7 @@
 (() => {
   const fond = window.__B26_FOND || 'sombre';
   const svg = window.__B26_SVG.replace('<svg ', '<svg role="img" aria-label="Panneau B26 : disque bleu, une roue équipée de chaînes à neige dessinée en blanc" focusable="false" ');
-  const figure = `<figure class="panneau-texte panneau-texte-${fond}" data-panneau="b26">${svg}<figcaption><strong>Panneau B26</strong> : chaînes à neige obligatoires sur au moins deux roues motrices, sur route enneigée. Dessin d’après le modèle officiel. <span class="credit">Illustration decodauto.</span></figcaption></figure>`;
+  const figure = `<figure class="panneau-texte panneau-texte-${fond}" data-panneau="b26">${svg}<figcaption><strong>Panneau B26</strong>, « Chaînes à neige obligatoires ». Une voiture équipée de pneus hiver le respecte, sauf si un panonceau exige les chaînes. Dessin d’après le modèle officiel. <span class="credit">Illustration decodauto.</span></figcaption></figure>`;
   const p = [...document.querySelectorAll('[data-corps] p')].find((e) => /\(B26\)/.test(e.textContent));
   p.insertAdjacentHTML('afterend', figure);
   const css = document.createElement('style');
