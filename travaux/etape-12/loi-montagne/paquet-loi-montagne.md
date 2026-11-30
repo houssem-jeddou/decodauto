@@ -52,7 +52,7 @@ Ordre du tableau publié : numéro du département (Corse entre 19 et 21). Colon
 | Puy-de-Dôme (63) | Communes listées | Arrêté du 11/10/2022 | [préfecture](https://www.puy-de-dome.gouv.fr/contenu/telechargement/24128/201139/file/63_ap_HIVER.pdf) (`prefecture-puy-de-dome-equipements-hivernaux`) | liste de la Sécurité routière consultée le 30/11/2026 ; aucun arrêté plus récent trouvé (recherche web et pistes vérifiées le 30/11/2026) | « (...) s'applique sur l'ensemble des axes routiers et autoroutiers des communes du département du Puy-de-Dôme listées en annexe 2 » | 2026-11-30, entre 16 h 45 et 17 h 20 (copies de la Sécurité routière) |
 | Pyrénées-Atlantiques (64) | Communes et voies listées | Arrêté du 26/10/2023 | [préfecture](https://www.pyrenees-atlantiques.gouv.fr/Actions-de-l-Etat/Securite-routiere/Equipements-hivernaux-les-obligations-du-1er-novembre-au-31-mars) (`prefecture-pyrenees-atlantiques-equipements-hivernaux`) | page de la préfecture : Abroge l'AP n° 64-2021-10-18-00004 du 18/10/2021 (art. 4), celui que publie encore la Sécurité routière ; page mise à jour le 20/11/2026 qui renvoie à l'arrêté du 26/10/2023. | « (...) s'appliquent sur les communes et les voies listées dans le tableau ci-après » | 2026-11-30T17:06 |
 | Hautes-Pyrénées (65) | Communes et voies listées | Arrêté du 28/09/2021 | [préfecture](https://www.hautes-pyrenees.gouv.fr/contenu/telechargement/11533/83704/file/recueil-65-2021-223-recueil-des-actes-administratifs.pdf) (`prefecture-hautes-pyrenees-equipements-hivernaux`) | liste de la Sécurité routière consultée le 30/11/2026 ; aucun arrêté plus récent trouvé (recherche web et pistes vérifiées le 30/11/2026) ; indice : page de la préfecture du 07/01/2026 (« 55 communes ») | « L'obligation de port des équipements hivernaux (...) est applicable aux véhicules à quatre roues et plus circulant sur les communes et les voies listées » | 2026-11-30, entre 16 h 45 et 17 h 20 (copies de la Sécurité routière) |
-| Pyrénées-Orientales (66) | Communes listées et routes qui y mènent | Arrêté du 05/10/2021, modifié le 18/10/2021 | [préfecture](https://www.pyrenees-orientales.gouv.fr/Actions-de-l-Etat/Transports-deplacements-securite-routiere/Viabilite-hivernale/Des-equipements-obligatoires-dans-48-communes-de-la-zone-montagne-du-1er-novembre-au-31-mars) (`prefecture-pyrenees-orientales-equipements-hivernaux`) | page de la préfecture mise à jour le 25/10/2022 (« Depuis le 1er novembre 2021, les équipements spéciaux sont obligatoires sur 48 communes ») ; modifié le 18/10/2021 ; piste 2026-273-0001 introuvable ; liste de la Sécurité routière consultée le 30/11/2026 ; aucun arrêté plus récent trouvé (recherche web et pistes vérifiées le 30/11/2026) | « L'équipement de certains véhicules en période hivernale est obligatoire pour les communes listées en annexe 1 du présent arrêté, ainsi que toutes les routes (...) » | 2026-11-30T17:06 |
+| Pyrénées-Orientales (66) | Communes listées et routes qui y mènent | Arrêté du 05/10/2021, modifié le 18/10/2021 | [préfecture](https://www.pyrenees-orientales.gouv.fr/contenu/telechargement/33824/240671/file/RS+20211020-01.pdf) (`prefecture-pyrenees-orientales-equipements-hivernaux`) | lien : recueil spécial de la préfecture du 20/10/2021 (décision du 30/11, 18 h 58) ; page de la préfecture mise à jour le 25/10/2022 (« Depuis le 1er novembre 2021, les équipements spéciaux sont obligatoires sur 48 communes ») ; modifié le 18/10/2021 ; piste 2026-273-0001 introuvable ; liste de la Sécurité routière consultée le 30/11/2026 ; aucun arrêté plus récent trouvé (recherche web et pistes vérifiées le 30/11/2026) | « L'équipement de certains véhicules en période hivernale est obligatoire pour les communes listées en annexe 1 du présent arrêté, ainsi que toutes les routes (...) » | 2026-11-30T17:06 |
 | Bas-Rhin (67) | Communes listées | Arrêté du 11/10/2021 | [Sécurité routière](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/67-ap.pdf) (`securite-routiere-arrete-bas-rhin-equipements-hivernaux`) | liste de la Sécurité routière consultée le 30/11/2026 ; aucun arrêté plus récent trouvé (recherche web et pistes vérifiées le 30/11/2026) | « (...) sur l'ensemble des voies ouvertes à la circulation du territoire des communes du département du Bas-Rhin dont la liste suit » | 2026-11-30, entre 16 h 45 et 17 h 20 (copies de la Sécurité routière) |
 | Haut-Rhin (68) | Communes listées | Arrêté du 29/10/2021 | [Sécurité routière](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/68-ap.pdf) (`securite-routiere-arrete-haut-rhin-equipements-hivernaux`) | liste de la Sécurité routière consultée le 30/11/2026 ; aucun arrêté plus récent trouvé (recherche web et pistes vérifiées le 30/11/2026) | « (...) sur l'ensemble des voies ouvertes à la circulation du territoire des communes du département du Haut-Rhin dont la liste suit » | 2026-11-30, entre 16 h 45 et 17 h 20 (copies de la Sécurité routière) |
 | Rhône (69) | Communes listées | Arrêté du 05/10/2021 | [Sécurité routière](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/69-ap.pdf) (`securite-routiere-arrete-rhone-equipements-hivernaux`) | liste de la Sécurité routière consultée le 30/11/2026 ; aucun arrêté plus récent trouvé (recherche web et pistes vérifiées le 30/11/2026) | « L'équipement des véhicules de catégories M1 à M3 et N1 à N3 est obligatoire en période hivernale pour les communes incluses dans le Massif central » | 2026-11-30, entre 16 h 45 et 17 h 20 (copies de la Sécurité routière) |
@@ -73,19 +73,20 @@ Ordre du tableau publié : numéro du département (Corse entre 19 et 21). Colon
 1. **Aveyron** et **Saône-et-Loire** : copies de la préfecture vérifiées (recueil 12-2021-150 ; page mise à jour le
    27/01/2022), mais leur adresse n'a pas été transmise : la ligne garde la copie de la Sécurité routière ; avec l'adresse,
    le lien passe à « préfecture ».
-2. **Corse-du-Sud** et **Haute-Corse** : adresses des copies écrites `…/2021-12/2A-ap.pdf` et `…/2021-12/2B-ap.pdf`
-   d'après la règle « NN = numéro du département » ; la casse (2A ou 2a) est **à confirmer** en ouvrant le lien.
+2. **Corse-du-Sud** et **Haute-Corse** : textes lus en entier le 30/11 à 16 h 46 (copies de la Sécurité routière) ;
+   adresses écrites `…/2021-12/2A-ap.pdf` et `…/2021-12/2B-ap.pdf` d'après la règle « NN = numéro du département » ; la
+   casse (2A ou 2a) est **à confirmer** : le site de la Sécurité routière affichait une page d'erreur dans le Chrome de
+   Houssem à 18 h 50 et 18 h 58 ; à rouvrir plus tard.
 3. **Alpes-de-Haute-Provence** : la cellule dit « 182 communes listées » : le nombre est écrit à l'article 1 de l'arrêté
    (« s'appliquera sur les 182 communes suivantes ») ; le décompte fait par le chat de pilotage n'est qu'un contrôle.
 4. **Gard** et **Hérault** : « Aucune commune (mesures locales possibles) » et « (mesures temporaires possibles) » d'après
    l'article 2 de chaque arrêté ; **Tarn** : « Arrêté de 2021 » (choix de Houssem).
-5. **Pyrénées-Orientales** : la page de la préfecture (25/10/2022) dit 48 communes sans citer l'arrêté ; la cellule ne
-   donne pas de nombre (l'arrêté n'en écrit pas). Elle est liée par choix du chat de pilotage (passage 2), alors que la
-   règle des liens vise une page « qui publie l'arrêté lu » ; le recueil de la préfecture RS+20211020-01 ne publie que le
-   modificatif. **À confirmer par Houssem** : garder cette page, ou lier la copie de la Sécurité routière (66-ap.pdf).
-6. **Tarn** : la page liée (08/01/2026, choix de Houssem) nomme les 18 communes mais ne donne pas l'année de l'arrêté ;
-   « Arrêté de 2021 » vient de la page de la préfecture du 22/10/2021 (« la préfète du Tarn, a fixé par arrêté la liste
-   des communes »), qui n'est pas liée. **À confirmer par Houssem.**
+5. **Pyrénées-Orientales** : **décidé le 30/11 à 18 h 58** (point C4 de la revue) : le lien du tableau est le recueil
+   spécial de la préfecture du 20/10/2021, lu en entier, dont le sommaire cite l'AP DDTM/SER/2021278-0001 du 05/10/2021
+   et sa modification DDTM/SER/2021291-0001 du 18/10/2021 ; la page de la préfecture du 25/10/2022 (« 48 communes ») passe
+   à la vérification (champ 3). La cellule ne donne pas de nombre (l'arrêté n'en écrit pas).
+6. **Tarn** : tranché par Houssem à 17 h 50 (« Arrêté de 2021 », lien vers la page du 08/01/2026) ; l'année vient de la
+   page de la préfecture du 22/10/2021. Point clos.
 7. **Liens « préfecture » vérifiés le 30/11 entre 18 h 08 et 18 h 14** (le fichier s'ouvre, le sommaire ou le texte cite
    l'arrêté connu) : Haute-Loire (adresse avec « www. »), Lozère, Nièvre (sommaire, p. 88 : n° 58-2021-09-28-00003),
    Puy-de-Dôme, Hautes-Pyrénées (p. 100 ; numéro de l'arrêté non confirmé : titre du registre sans numéro). Corse-du-Sud :
@@ -106,6 +107,11 @@ sans remorque ni semi-remorque ». La légende et les lignes 151, 153 et 177 dis
 sans parler de remorque. Si « sans remorque ni semi-remorque » vaut aussi pour M1 et N1, une voiture qui tire une remorque
 ou une caravane ne pourrait pas remplacer les chaînes par des pneus hiver devant un B26 : il faudrait alors écrire « une
 voiture ou un utilitaire léger sans remorque ». À trancher sur le texte de Légifrance (ponctuation de l'article 4).
+**Pièce versée par le chat de pilotage (30/11, 18 h 58)** : l'article D. 314-8 publié au Journal officiel du 18/10/2020
+(décret n° 2020-1264, copie PDF sur le site de la préfecture de l'Ariège) range les véhicules en 1° « catégorie M1 et
+N1 », 2° « M2 et M3 », 3° « N2 et N3, sans remorque ni semi-remorque », 4° « N2 et N3, avec remorque ou semi-remorque »
+(chaînes seulement) : la réserve sur la remorque ne vise que N2 et N3, et l'article 4 de 1967 reprend ce découpage ; la
+légende et les reprises seraient donc justes telles quelles. Version d'origine ; version en vigueur non relue.
 Remarque de la revue (R3) : la même règle est dite à la ligne 151, dans la légende et à la ligne 153 ; la ligne 151 peut
 s'en tenir à « le panneau B26 impose des chaînes » si Houssem préfère. Dessin : `src/illustrations/panneau-b26.svg`, refait pour le site d'après la forme du panneau (repère :
 Wikimedia Commons, non copié) ; bleu `#1d47a1` approché ; symbole normalisé, hors licence CC BY 4.0 des dessins du site.
@@ -157,11 +163,11 @@ encadré identique à `main`, empreinte inchangée ; construction, 946 tests, li
 | C1 : cinq liens « préfecture » (43, 48, 58, 63, 65) sans confirmation notée dans le relevé | **Corrigé** : la vérification du chat de pilotage (30/11, 18 h 08 à 18 h 14) est notée dans `releve-lignes.json` (`lien_prefecture`, `lien_prefecture_note`) et ci-dessus (A, point 7) |
 | C2 : numéros de la Nièvre et des Hautes-Pyrénées pris hors du relevé | **Corrigé** : Nièvre, numéro du sommaire du recueil (p. 88) noté au relevé ; Hautes-Pyrénées, titre du registre sans numéro |
 | C3 : adresses Corse `2A-ap.pdf` et `2B-ap.pdf` jamais ouvertes | **Ouvert** : à ouvrir dans le navigateur de Houssem avant la validation (A, point 2) |
-| C4 : Pyrénées-Orientales (page qui ne cite pas l'arrêté) et Tarn (année venue d'une autre page) | **Ouvert, à confirmer par Houssem** (A, points 5 et 6) ; titres du registre précisés |
+| C4 : Pyrénées-Orientales (page qui ne cite pas l'arrêté) et Tarn (année venue d'une autre page) | **Réglé** : Pyrénées-Orientales, lien = recueil spécial du 20/10/2021 (décision du 30/11, 18 h 58) ; Tarn, choix de Houssem du 17 h 50 (A, points 5 et 6) |
 | C5 : texte alternatif du panneau échappé deux fois | **Corrigé** (`decoderEntites` avant l'échappement) ; test ajouté |
 | C6 : variante compacte appliquée à un tableau qui n'est pas en cartes | **Corrigé** : règles limitées à `.tableau-compact.tableau-cartes` ; test ajouté |
 | C7 : mesures du tableau réel vides | **Corrigé** : sélecteur du script ; mesures refaites (E) |
-| R1 : « sans remorque ni semi-remorque » | **Ouvert, à confirmer par Houssem** (B) |
+| R1 : « sans remorque ni semi-remorque » | **À confirmer par Houssem**, avec la pièce du 30/11 à 18 h 58 (B) |
 | R2 : « pour une voiture » à la ligne 177 | **Corrigé** : « pour une voiture ou un utilitaire léger » |
 | R3 : même règle dite trois fois | Laissé à Houssem (B) |
 | R4 : article 2 du Gard absent du relevé | **Corrigé** dans `releve-lignes.json` |

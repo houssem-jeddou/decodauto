@@ -213,7 +213,7 @@ Arrêtés lus en entier le 30/11/2026, sur les sites des préfectures ou dans le
 | Puy-de-Dôme (63) | Communes listées | Arrêté du 11/10/2022 | [préfecture](https://www.puy-de-dome.gouv.fr/contenu/telechargement/24128/201139/file/63_ap_HIVER.pdf) |
 | Pyrénées-Atlantiques (64) | Communes et voies listées | Arrêté du 26/10/2023 | [préfecture](https://www.pyrenees-atlantiques.gouv.fr/Actions-de-l-Etat/Securite-routiere/Equipements-hivernaux-les-obligations-du-1er-novembre-au-31-mars) |
 | Hautes-Pyrénées (65) | Communes et voies listées | Arrêté du 28/09/2021 | [préfecture](https://www.hautes-pyrenees.gouv.fr/contenu/telechargement/11533/83704/file/recueil-65-2021-223-recueil-des-actes-administratifs.pdf) |
-| Pyrénées-Orientales (66) | Communes listées et routes qui y mènent | Arrêté du 05/10/2021, modifié le 18/10/2021 | [préfecture](https://www.pyrenees-orientales.gouv.fr/Actions-de-l-Etat/Transports-deplacements-securite-routiere/Viabilite-hivernale/Des-equipements-obligatoires-dans-48-communes-de-la-zone-montagne-du-1er-novembre-au-31-mars) |
+| Pyrénées-Orientales (66) | Communes listées et routes qui y mènent | Arrêté du 05/10/2021, modifié le 18/10/2021 | [préfecture](https://www.pyrenees-orientales.gouv.fr/contenu/telechargement/33824/240671/file/RS+20211020-01.pdf) |
 | Bas-Rhin (67) | Communes listées | Arrêté du 11/10/2021 | [Sécurité routière](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/67-ap.pdf) |
 | Haut-Rhin (68) | Communes listées | Arrêté du 29/10/2021 | [Sécurité routière](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/68-ap.pdf) |
 | Rhône (69) | Communes listées | Arrêté du 05/10/2021 | [Sécurité routière](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/69-ap.pdf) |

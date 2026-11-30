@@ -367,7 +367,7 @@
             "intitule": "portant obligation d'équipement de certains véhicules en période hivernale",
             "duree": "valable chaque année à partir de 2021 ; signé à Perpignan"
           },
-          "modifications": "Modifié par l'AP n° DDTM/SER/2021291-0001 du 18/10/2021 (remplace l'art. 3 : voies communales d'Olette exclues, zone à partir du croisement RN 116 et RD 4, RD 68 entre Llivia et Puigcerda exclue), recueil spécial du 20/10/2021. Piste « 2026-273-0001 » introuvable sur le site de la préfecture : à vérifier. Passage 2 (30/11, 17 h 45 à 18 h 05) : piste 2026-273-0001 introuvable (recherche du site de la préfecture et du web), classée non confirmée.",
+          "modifications": "Modifié par l'AP n° DDTM/SER/2021291-0001 du 18/10/2021 (remplace l'art. 3 : voies communales d'Olette exclues, zone à partir du croisement RN 116 et RD 4, RD 68 entre Llivia et Puigcerda exclue), recueil spécial du 20/10/2021. Piste « 2026-273-0001 » introuvable sur le site de la préfecture : à vérifier. Passage 2 (30/11, 17 h 45 à 18 h 05) : piste 2026-273-0001 introuvable (recherche du site de la préfecture et du web), classée non confirmée. Champ 3 : page de la préfecture « Des équipements obligatoires dans 48 communes de la zone montagne du 1er novembre au 31 mars », mise à jour le 25/10/2022 (https://www.pyrenees-orientales.gouv.fr/Actions-de-l-Etat/Transports-deplacements-securite-routiere/Viabilite-hivernale/Des-equipements-obligatoires-dans-48-communes-de-la-zone-montagne-du-1er-novembre-au-31-mars).",
           "perimetre": "communes",
           "perimetre_precision": "communes listées en annexe 1, plus les routes qui y donnent accès, nombre non écrit",
           "page": "https://www.pyrenees-orientales.gouv.fr/Actions-de-l-Etat/Transports-deplacements-securite-routiere/Viabilite-hivernale/Des-equipements-obligatoires-dans-48-communes-de-la-zone-montagne-du-1er-novembre-au-31-mars",
@@ -380,7 +380,8 @@
           "extrait": "L'équipement de certains véhicules en période hivernale est obligatoire pour les communes listées en annexe 1 du présent arrêté, ainsi que toutes les routes (...)",
           "lu_le": "2026-11-30T17:06",
           "lu_en_entier": true,
-          "lien_prefecture_note": "Lien du tableau : la page de la préfecture du 25/10/2022 (« 48 communes »), qui ne cite pas l'arrêté (choix du chat de pilotage, passage 2) ; le recueil spécial RS+20211020-01 ne publie que le modificatif."
+          "lien_prefecture_note": "Décision du chat de pilotage, 30/11/2026, 18 h 58 (point C4 de la revue) : lien du tableau = le recueil spécial de la préfecture du 20/10/2021, lu en entier ; son sommaire cite l'AP DDTM/SER/2021278-0001 du 05/10/2021 et sa modification DDTM/SER/2021291-0001 du 18/10/2021. La page de la préfecture du 25/10/2022 (« 48 communes ») passe au champ 3.",
+          "lien_prefecture": "https://www.pyrenees-orientales.gouv.fr/contenu/telechargement/33824/240671/file/RS+20211020-01.pdf"
         }
       ]
     },
@@ -1125,7 +1126,7 @@
           "extrait": "Aucune commune du département de Corse-du-Sud n'est soumise à l'obligation d'équipement de certains véhicules en période hivernale (...)",
           "lu_le": "2026-11-30, entre 16 h 45 et 17 h 20 (copies de la Sécurité routière)",
           "lu_en_entier": true,
-          "lien_prefecture_note": "Le recueil 2a-2021-176 (publié le 23/11/2021) ne contient PAS l'arrêté (vérifié le 30/11) : lien = copie de la Sécurité routière (…/2021-12/2A-ap.pdf : adresse écrite d'après la règle « NN-ap.pdf », casse à confirmer)."
+          "lien_prefecture_note": "Le recueil 2a-2021-176 (publié le 23/11/2021) ne contient PAS l'arrêté (vérifié le 30/11) : lien = copie de la Sécurité routière (…/2021-12/2A-ap.pdf : adresse écrite d'après la règle « NN-ap.pdf », casse à confirmer). 30/11, 18 h 58 : textes lus en entier à 16 h 46 (copies de la Sécurité routière) ; le site de la Sécurité routière affiche une page d'erreur dans le Chrome de Houssem (18 h 50 et 18 h 58) : adresse exacte (casse 2A ou 2a) à rouvrir plus tard."
         },
         {
           "departement": "Haute-Corse",
@@ -1149,7 +1150,7 @@
           "extrait": "Aucune commune du département de la Haute-Corse n'est soumise à l'obligation d'équipement de certains véhicules en période hivernale (...)",
           "lu_le": "2026-11-30, entre 16 h 45 et 17 h 20 (copies de la Sécurité routière)",
           "lu_en_entier": true,
-          "lien_prefecture_note": "Lien = copie de la Sécurité routière (…/2021-12/2B-ap.pdf : adresse écrite d'après la règle « NN-ap.pdf », casse à confirmer)."
+          "lien_prefecture_note": "Lien = copie de la Sécurité routière (…/2021-12/2B-ap.pdf : adresse écrite d'après la règle « NN-ap.pdf », casse à confirmer). 30/11, 18 h 58 : textes lus en entier à 16 h 46 (copies de la Sécurité routière) ; le site de la Sécurité routière affiche une page d'erreur dans le Chrome de Houssem (18 h 50 et 18 h 58) : adresse exacte (casse 2A ou 2a) à rouvrir plus tard."
         }
       ]
     }
@@ -1169,5 +1170,11 @@
     "controle_ensemble": "Plusieurs médias citent la fiche Service-public du 20/10/2026 et la Sécurité routière : obligation dans 34 départements ; 48 moins nos 14 « aucune commune » = 34 : relevé cohérent. Ne pas le citer avant la lecture de la source officielle.",
     "recherche_arrete_plus_recent": "Faite par Claude avec l'outil de recherche web (moteur seulement, aucune page ouverte, aucune requête aux sites de l'État), deux recherches par département ; pistes transmises au chat de pilotage pour vérification. Sans piste, champ 3 : « liste de la Sécurité routière consultée le 30/11/2026 ; aucun arrêté plus récent trouvé (recherche web du 30/11/2026) ».",
     "verification_pistes": "Pistes vérifiées par le chat de pilotage le 30/11/2026 entre 18 h 08 et 18 h 14 (horloge lue) ; résultats précédents du passage 2 : entre 17 h 35 et 17 h 50 (heure corrigée). Aucune des 8 pistes n'est un arrêté plus récent."
+  },
+  "revue_30_11_18h58": {
+    "C4_pyrenees_orientales": "Lien = recueil spécial du 20/10/2021 (décidé).",
+    "C4_tarn": "Tranché par Houssem à 17 h 50 (« Arrêté de 2021 », page du 08/01/2026) : point clos.",
+    "C3_corse": "Textes lus à 16 h 46 ; adresse exacte à confirmer (site de la Sécurité routière en erreur à 18 h 50 et 18 h 58).",
+    "R1_remorque": "Pièce pour Houssem : article D. 314-8 publié au JO du 18/10/2020 (décret n° 2020-1264, copie PDF sur le site de la préfecture de l'Ariège) : 1° M1 et N1 ; 2° M2 et M3 ; 3° N2 et N3, sans remorque ni semi-remorque ; 4° N2 et N3, avec remorque ou semi-remorque (chaînes seulement). La réserve sur la remorque ne vise que N2 et N3 ; l'article 4 de 1967 reprend ce découpage. Version d'origine, version en vigueur non relue."
   }
 }
