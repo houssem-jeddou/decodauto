@@ -38,7 +38,7 @@ Dessin, place, composant, captures : `conception.md`, partie 2 ; dessin `dessins
 - **Légende du dessin : corrigée le 30/11.** La première maquette disait « chaînes à neige obligatoires sur au moins deux
   roues motrices, sur route enneigée », sans la réserve des pneus hiver. Elle dit maintenant : « Panneau B26,
   « Chaînes à neige obligatoires ». Une voiture équipée de pneus hiver le respecte, sauf si un panonceau exige les
-  chaînes. Dessin d'après le modèle officiel. Illustration decodauto. » (captures `maquettes/b26-*/`).
+  chaînes. Illustration decodauto. » (« Dessin d'après le modèle officiel » retiré le 30/11 à la demande de Houssem, en attendant Légifrance ; légende en attente).
 - **Texte de la page, d'accord avec le point 3** : `src/content/pneus/loi-montagne.md`, ligne 153 (« le port de pneus
   hiver est admis pour respecter ce panneau, sauf si un panonceau « Chaînes à neige obligatoires » limite le passage aux
   véhicules équipés de chaînes ») ; ligne 193 (« Avec des pneus hiver, elles ne sont obligatoires que si un panonceau

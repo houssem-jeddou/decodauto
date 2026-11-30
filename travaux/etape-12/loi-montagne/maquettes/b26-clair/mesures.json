@@ -1,27 +1,27 @@
 {
  "court-B-375": {
   "hautSection": 6450,
-  "basSection": 7287,
-  "hauteurSection": 837,
+  "basSection": 7266,
+  "hauteurSection": 816,
   "hauteurTableau": 610,
   "rangees": 5,
   "rangeeMoyenne": 122,
   "hautB26": 6820,
   "police": "true/Outfit",
   "debordement": false,
-  "hauteurPage": 10392
+  "hauteurPage": 10371
  },
  "court-B-375-secours": {
   "hautSection": 6450,
-  "basSection": 7312,
-  "hauteurSection": 862,
+  "basSection": 7292,
+  "hauteurSection": 842,
   "hauteurTableau": 610,
   "rangees": 5,
   "rangeeMoyenne": 122,
   "hautB26": 6846,
   "police": "true/",
   "debordement": false,
-  "hauteurPage": 10493
+  "hauteurPage": 10473
  },
  "court-B-1366": {
   "hautSection": 3610,

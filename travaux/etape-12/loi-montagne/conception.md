@@ -1,5 +1,9 @@
 # Lot loi montagne : conception du tableau des départements et du panneau B26 (règle 15)
 
+> **Validé par Houssem le 30/11/2026 (16 h 10), choix « Les deux, légende B26 revue »** : le tableau compact (variante B)
+> et la carte sombre du panneau B26 sont validés comme formes de la charte ; la légende du B26 reste en attente de la
+> lecture de Légifrance. `docs/11` sera mis à jour par la pull request de la copie `docs/`, après la note au journal.
+
 Maquettes appliquées à la construction réelle de `main` (c8c35c3, 30/11/2026) par injection dans la page construite
 `/loi-montagne/` : `outils/maquette-tableau.js`, `outils/maquette-b26.js`, captures par `outils/capturer-maquettes.cjs`
 (375 × 667 et 1366 × 800 ; police chargée, `font-display` forcé à `block` pour l'attendre ; police de secours, police du
@@ -101,9 +105,10 @@ tableau sont en police du système.
 
 - Carte en ligne : dessin à gauche (88 px au téléphone, 104 px sur ordinateur), légende à droite : « **Panneau B26**,
   « Chaînes à neige obligatoires ». Une voiture équipée de pneus hiver le respecte, sauf si un panonceau exige les
-  chaînes. Dessin d'après le modèle officiel. **Illustration decodauto.** » (crédit habituel des dessins, inchangé).
+  chaînes. **Illustration decodauto.** » (crédit habituel des dessins, inchangé).
   Légende corrigée le 30/11 : la première disait les chaînes obligatoires sans la réserve des pneus hiver, que donne le
-  texte de la page (voir `paquet-loi-montagne.md`, 2.2). Largeur de 34 rem au plus. Nom du dessin pour les
+  texte de la page (voir `paquet-loi-montagne.md`, 2.2). **Légende en attente** (Houssem, 30/11, 16 h 10) : elle sera
+  revue après la lecture de Légifrance ; d'ici là, elle ne dit pas « d'après le modèle officiel ». Largeur de 34 rem au plus. Nom du dessin pour les
   lecteurs d'écran : « Panneau B26 : disque bleu, une roue équipée de chaînes à neige dessinée en blanc ».
 - Deux fonds essayés : **sombre** (carte de l'illustration : fond `--panneau`, angles de 20 px, légende en texte doux sur
   nuit) et **clair** (carte du corps : blanche, bordée, angles de 16 px). **Sombre retenu** : c'est le composant de
