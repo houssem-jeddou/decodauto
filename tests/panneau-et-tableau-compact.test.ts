@@ -28,6 +28,17 @@ describe('panneau dans le texte (« {{panneau:…}} », lot loi montagne)', () =
     assert.throws(() => panneauxDuTexte('<p>Texte {{panneau:panneau-essai|Alt}} légende.</p>', dessins, 'essai'), /en tête d'un paragraphe/);
   });
 
+  test('texte alternatif : entités du Markdown décodées puis échappées une seule fois (revue du 30/11)', () => {
+    const html = panneauxDuTexte('<p>{{panneau:panneau-essai|Panneau d&#39;obligation &amp; chaînes}} Légende.</p>', dessins, 'essai');
+    assert.match(html, /aria-label="Panneau d&#39;obligation &amp; chaînes"/);
+  });
+
+  test('sur une page au format 1, le marqueur est refusé avec un message dédié', () => {
+    const page = { id: 'essai', sources: [], situations: [], cout_probable: { pieces: [], base_de_calcul: '', sources: [] }, element_unique: 'tableau' } as unknown as Parameters<typeof texteRedige>[1];
+    const site = { sources: new Map(), voyants: new Map(), couts: { montants: new Map() } } as unknown as Parameters<typeof texteRedige>[2];
+    assert.throws(() => texteRedige('<p>{{panneau:panneau-essai|Alt}} Légende.</p>', page, site), /n'existe qu'au format 2/);
+  });
+
   test('un dessin avec script ou ressource est refusé, comme une illustration', () => {
     const malsain = new Map([['panneau-essai', '<svg viewBox="0 0 1 1"><script>x</script></svg>']]);
     assert.throws(() => panneauxDuTexte('<p>{{panneau:panneau-essai|Alt}} Légende.</p>', malsain, 'essai'), /interdit/);
@@ -59,6 +70,8 @@ describe('tableau compact (« {{tableau:compact}} », lot loi montagne)', () => 
 
   test('la charte porte la variante (une seule carte sur téléphone, libellé sur la ligne de la valeur)', async () => {
     const css = await readFile(join(racine, 'src', 'styles', 'charte-b.css'), 'utf8');
-    assert.match(css, /:root \.tableau-compact td::before\{display:inline;content:attr\(data-libelle\) " : "/);
+    assert.match(css, /:root \.tableau-compact\.tableau-cartes td::before\{display:inline;content:attr\(data-libelle\) " : "/);
+    // Revue du 30/11 : aucune règle de la variante hors des cartes (un tableau de deux colonnes n'a pas de libellés).
+    assert.ok(!/:root \.tableau-compact (?:table|tr|td)\b(?![^{]*\ba\{)/.test(css.replace(/\.tableau-compact\.tableau-cartes/g, '')), 'règle de la variante compacte hors des cartes');
   });
 });

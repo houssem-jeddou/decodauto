@@ -42,8 +42,7 @@ const AUJOURDHUI = await dateDesDonnees(racine, ['data/sources.json', 'data/cout
 const erreurs = (constats: readonly Constat[]): string[] => constats.filter((c) => c.gravite === 'erreur').map((c) => c.regle).sort();
 
 /**
- * Conversion minimale du corps Markdown des exemples : titres « ## », paragraphes (y compris ceux qui commencent par du
- * gras), listes à puces « - » et numérotées
+ * Conversion minimale du corps Markdown des exemples : titres « ## », paragraphes, listes à puces « - » et numérotées
  * « 1. », tableaux « | … | » avec leur ligne d'en-tête (le vrai rendu est celui d'Astro).
  */
 function corpsMinimal(markdown: string): string {
@@ -61,8 +60,7 @@ function corpsMinimal(markdown: string): string {
         const [entete, , ...rangees] = texte.split('\n');
         return `<table><thead><tr>${cellules(entete ?? '').map((c) => `<th>${c}</th>`).join('')}</tr></thead><tbody>${rangees.map((r) => `<tr>${cellules(r).map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
       }
-      // Un paragraphe peut commencer par du gras (« **Liste en cours** : … ») ; une puce « * », un chiffre, un titre ou une citation, non.
-      assert.ok(!/^(?!\*\*\S)[*\d#>]/.test(texte), `bloc non pris en charge par la conversion minimale : ${texte.slice(0, 40)}`);
+      assert.ok(!/^[*\d#>]/.test(texte), `bloc non pris en charge par la conversion minimale : ${texte.slice(0, 40)}`);
       return `<p>${texte.replace(/\s*\n\s*/g, ' ')}</p>`;
     })
     .join('');

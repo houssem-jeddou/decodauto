@@ -520,7 +520,7 @@ export function panneauxDuTexte(html: string, illustrations: ReadonlyMap<string,
     if (dessin === undefined) throw new Error(`page « ${pageId} » : panneau « ${fichier} » introuvable (${DOSSIER_ILLUSTRATIONS}/${fichier}.svg)`);
     if (alt.trim() === '') throw new Error(`page « ${pageId} » : panneau « ${fichier} » sans texte alternatif ({{panneau:<fichier>|<texte alternatif>}})`);
     if (legende.replace(/<[^>]+>/g, '').trim() === '') throw new Error(`page « ${pageId} » : panneau « ${fichier} » sans légende (le reste du paragraphe)`);
-    return `<figure class="panneau-texte" data-panneau="${attributHtml(fichier)}">${illustrationEnLigne(dessin, alt.trim(), fichier)}<figcaption>${legende.trim()} <span class="credit">${texteHtml(FORMAT2.credit)}</span></figcaption></figure>`;
+    return `<figure class="panneau-texte" data-panneau="${attributHtml(fichier)}">${illustrationEnLigne(dessin, decoderEntites(alt.trim()), fichier)}<figcaption>${legende.trim()} <span class="credit">${texteHtml(FORMAT2.credit)}</span></figcaption></figure>`;
   });
   if (avecFigures.includes('{{panneau:')) throw new Error(`page « ${pageId} » : « {{panneau:<fichier>|<texte alternatif>}} » ne s'écrit qu'en tête d'un paragraphe, suivi de la légende`);
   return avecFigures;

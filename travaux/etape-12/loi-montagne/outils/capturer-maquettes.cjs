@@ -29,8 +29,8 @@ const pageEntiere = process.env.PAGE_ENTIERE === '1';
       let fin = h2; while (fin.nextElementSibling && fin.nextElementSibling.tagName !== 'H2') fin = fin.nextElementSibling;
       const haut = h2.getBoundingClientRect().top + scrollY;
       const bas = fin.getBoundingClientRect().bottom + scrollY;
-      const t = document.querySelector('[data-departements]');
-      const rangees = [...document.querySelectorAll('[data-departements] tbody tr')].map((r) => Math.round(r.getBoundingClientRect().height));
+      const t = document.querySelector('[data-departements]') ?? document.querySelector('.tableau-compact[data-element-unique="tableau"]');
+      const rangees = [...(t ? t.querySelectorAll('tbody tr') : [])].map((r) => Math.round(r.getBoundingClientRect().height));
       const b26 = document.querySelector('[data-panneau]');
       return { hautSection: Math.round(haut), basSection: Math.round(bas), hauteurSection: Math.round(bas - haut),
         hauteurTableau: t ? Math.round(t.getBoundingClientRect().height) : 0, rangees: rangees.length,

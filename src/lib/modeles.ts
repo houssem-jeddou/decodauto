@@ -188,6 +188,7 @@ export function texteRedige(
   }
   // Repère du verdict sous un H2 (demande de changement n° 30, règle 2d) : format 2 seulement (format2.ts, reperesDuTexte).
   if (/\{\{repere:/.test(html)) echec('« {{repere:…}} » : le repère de section n\'existe qu\'au format 2 (champ format: 2)');
+  if (/\{\{panneau:/.test(html)) echec('« {{panneau:…}} » : le panneau dans le texte n\'existe qu\'au format 2 (champ format: 2)');
   const avecArbre = arbreDuTexte(html, page, options.arbreDuTexte === true, echec);
   const avecEtapes = etapesDuTexte(avecArbre, page.tutoriel !== undefined, options.etapesDuTexte === true, echec);
   const avecTableau = tableauDuTexte(avecEtapes, page, options.tableauDuTexte === true, echec);

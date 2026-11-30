@@ -348,12 +348,15 @@
           "perimetre_precision": "communes et voies listées (art. 1er), nombre non écrit",
           "page": "https://www.hautes-pyrenees.gouv.fr/Actions-de-l-Etat/Securite-et-protection-de-la-population/Securite-routiere/Les-equipements-hivernaux-dans-les-Hautes-Pyrenees/Les-equipements-hivernaux",
           "pdf": [
+            "https://www.hautes-pyrenees.gouv.fr/contenu/telechargement/11533/83704/file/recueil-65-2021-223-recueil-des-actes-administratifs.pdf",
             "https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/65-ap.pdf"
           ],
           "pdf_note": "scanné, copie de la Sécurité routière",
           "extrait": "L'obligation de port des équipements hivernaux (...) est applicable aux véhicules à quatre roues et plus circulant sur les communes et les voies listées",
           "lu_le": "2026-11-30, entre 16 h 45 et 17 h 20 (copies de la Sécurité routière)",
-          "lu_en_entier": true
+          "lu_en_entier": true,
+          "lien_prefecture": "https://www.hautes-pyrenees.gouv.fr/contenu/telechargement/11533/83704/file/recueil-65-2021-223-recueil-des-actes-administratifs.pdf",
+          "lien_prefecture_note": "Copie de la préfecture vérifiée par le chat de pilotage le 30/11/2026 entre 18 h 08 et 18 h 14 (navigateur de Houssem) : le fichier s'ouvre, et son sommaire ou son texte cite l'arrêté connu ; lien du tableau. Recueil, p. 100."
         },
         {
           "departement": "Pyrénées-Orientales",
@@ -376,7 +379,8 @@
           "pdf_note": "scannés",
           "extrait": "L'équipement de certains véhicules en période hivernale est obligatoire pour les communes listées en annexe 1 du présent arrêté, ainsi que toutes les routes (...)",
           "lu_le": "2026-11-30T17:06",
-          "lu_en_entier": true
+          "lu_en_entier": true,
+          "lien_prefecture_note": "Lien du tableau : la page de la préfecture du 25/10/2022 (« 48 communes »), qui ne cite pas l'arrêté (choix du chat de pilotage, passage 2) ; le recueil spécial RS+20211020-01 ne publie que le modificatif."
         }
       ]
     },
@@ -462,7 +466,7 @@
           },
           "modifications": "liste SR seulement (indice) ; page de la préfecture pas encore relevée",
           "perimetre": "aucune",
-          "perimetre_precision": "aucune commune (art. 1)",
+          "perimetre_precision": "aucune commune (art. 1) ; l'art. 2 prévoit des mesures selon les circonstances locales (relevé du lot 4)",
           "page": null,
           "page_note": "page à trouver",
           "pdf": [
@@ -500,10 +504,11 @@
           "departement": "Nièvre",
           "numero": "58",
           "arrete": {
-            "numero": null,
+            "numero": "58-2021-09-28-00003",
             "date": "2021-09-28",
             "intitule": "portant sur l'obligation d'équipement de certains véhicules en période hivernale",
-            "duree": "permanent ; sans numéro imprimé ; signé à Nevers (tampon lu sur l'image)"
+            "duree": "permanent ; sans numéro imprimé ; signé à Nevers (tampon lu sur l'image)",
+            "numero_note": "non imprimé sur la copie de la Sécurité routière ; donné par le sommaire du recueil 58-2021-165 (p. 88), vérifié le 30/11"
           },
           "modifications": "liste SR seulement (indice) ; page de la préfecture pas encore relevée",
           "perimetre": "aucune",
@@ -511,12 +516,15 @@
           "page": null,
           "page_note": "page à trouver",
           "pdf": [
+            "https://www.nievre.gouv.fr/contenu/telechargement/10616/93004/file/recueil-58-2021-165_du_30_septembre_2021.pdf",
             "https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/58-ap.pdf"
           ],
           "pdf_note": "copie publiée par la Sécurité routière, scannée",
           "extrait": "Aucune commune du département de la Nièvre n'est soumise à l'obligation d'équipement des véhicules en période hivernale (...)",
           "lu_le": "2026-11-30, entre 16 h 45 et 17 h 20 (copies de la Sécurité routière)",
-          "lu_en_entier": true
+          "lu_en_entier": true,
+          "lien_prefecture": "https://www.nievre.gouv.fr/contenu/telechargement/10616/93004/file/recueil-58-2021-165_du_30_septembre_2021.pdf",
+          "lien_prefecture_note": "Copie de la préfecture vérifiée par le chat de pilotage le 30/11/2026 entre 18 h 08 et 18 h 14 (navigateur de Houssem) : le fichier s'ouvre, et son sommaire ou son texte cite l'arrêté connu ; lien du tableau. Sommaire du recueil, p. 88 : « 58-2021-09-28-00003 - Arrêté portant sur l'obligation d'équipement de certains véhicules en période hivernale »."
         },
         {
           "departement": "Saône-et-Loire",
@@ -538,7 +546,8 @@
           "pdf_note": "copie publiée par la Sécurité routière, scannée",
           "extrait": "Aucune commune du département de Saône-et-Loire n'est soumise à l'obligation d'équipement des véhicules en période hivernale (...)",
           "lu_le": "2026-11-30, entre 16 h 45 et 17 h 20 (copies de la Sécurité routière)",
-          "lu_en_entier": true
+          "lu_en_entier": true,
+          "lien_prefecture_note": "Page de la préfecture « Obligation d'équipement de certains véhicules en période hivernale », mise à jour le 27/01/2022, qui propose l'arrêté n° 71-2021-09-13-00005, vérifiée le 30/11 ; adresse non transmise : lien = copie de la Sécurité routière en attendant."
         },
         {
           "departement": "Tarn-et-Garonne",
@@ -657,7 +666,8 @@
           "pdf_note": "copie publiée par la Sécurité routière, lue en entier",
           "extrait": "L'équipement des véhicules de catégories M1, M2, M3, N1, N2 et N3 (...) est obligatoire pour les communes dont la liste est mentionnée à l'article 3",
           "lu_le": "2026-11-30, entre 16 h 45 et 17 h 20 (copies de la Sécurité routière)",
-          "lu_en_entier": true
+          "lu_en_entier": true,
+          "lien_prefecture_note": "Recueil spécial 12-2021-150 vérifié le 30/11 (AP n° 12-2021-10-06-00002), adresse non transmise : lien = copie de la Sécurité routière en attendant."
         },
         {
           "departement": "Cantal",
@@ -746,12 +756,15 @@
           "page": null,
           "page_note": "page à trouver",
           "pdf": [
+            "https://www.haute-loire.gouv.fr/contenu/telechargement/6035/47765/file/recueil-43-2021-139-recueil-des-actes-administratifs-special.pdf",
             "https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/43-ap.pdf"
           ],
           "pdf_note": "copie publiée par la Sécurité routière, lue en entier",
           "extrait": "(...) sur l'ensemble des axes routiers et autoroutiers de toutes les communes du département de la Haute-Loire",
           "lu_le": "2026-11-30, entre 16 h 45 et 17 h 20 (copies de la Sécurité routière)",
-          "lu_en_entier": true
+          "lu_en_entier": true,
+          "lien_prefecture": "https://www.haute-loire.gouv.fr/contenu/telechargement/6035/47765/file/recueil-43-2021-139-recueil-des-actes-administratifs-special.pdf",
+          "lien_prefecture_note": "Copie de la préfecture vérifiée par le chat de pilotage le 30/11/2026 entre 18 h 08 et 18 h 14 (navigateur de Houssem) : le fichier s'ouvre, et son sommaire ou son texte cite l'arrêté connu ; lien du tableau. Adresse écrite avec « www. » (redirection, consigne du chat de pilotage)."
         },
         {
           "departement": "Lozère",
@@ -768,12 +781,15 @@
           "page": null,
           "page_note": "page à trouver",
           "pdf": [
+            "https://www.lozere.gouv.fr/contenu/telechargement/27189/194894/file/arret%C3%A9-pneus-hiverv-Sign%C3%A9.pdf",
             "https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/48-ap.pdf"
           ],
           "pdf_note": "copie publiée par la Sécurité routière, lue en entier",
           "extrait": "(...) est obligatoire sur l'ensemble des communes du département de la Lozère.",
           "lu_le": "2026-11-30, entre 16 h 45 et 17 h 20 (copies de la Sécurité routière)",
-          "lu_en_entier": true
+          "lu_en_entier": true,
+          "lien_prefecture": "https://www.lozere.gouv.fr/contenu/telechargement/27189/194894/file/arret%C3%A9-pneus-hiverv-Sign%C3%A9.pdf",
+          "lien_prefecture_note": "Copie de la préfecture vérifiée par le chat de pilotage le 30/11/2026 entre 18 h 08 et 18 h 14 (navigateur de Houssem) : le fichier s'ouvre, et son sommaire ou son texte cite l'arrêté connu ; lien du tableau."
         },
         {
           "departement": "Puy-de-Dôme",
@@ -791,12 +807,15 @@
           "page": null,
           "page_note": "page à trouver",
           "pdf": [
+            "https://www.puy-de-dome.gouv.fr/contenu/telechargement/24128/201139/file/63_ap_HIVER.pdf",
             "https://www.securite-routiere.gouv.fr/sites/default/files/2022-10/63_ap.pdf"
           ],
           "pdf_note": "copie publiée par la Sécurité routière, lue en entier",
           "extrait": "(...) s'applique sur l'ensemble des axes routiers et autoroutiers des communes du département du Puy-de-Dôme listées en annexe 2",
           "lu_le": "2026-11-30, entre 16 h 45 et 17 h 20 (copies de la Sécurité routière)",
-          "lu_en_entier": true
+          "lu_en_entier": true,
+          "lien_prefecture": "https://www.puy-de-dome.gouv.fr/contenu/telechargement/24128/201139/file/63_ap_HIVER.pdf",
+          "lien_prefecture_note": "Copie de la préfecture vérifiée par le chat de pilotage le 30/11/2026 entre 18 h 08 et 18 h 14 (navigateur de Houssem) : le fichier s'ouvre, et son sommaire ou son texte cite l'arrêté connu ; lien du tableau."
         },
         {
           "departement": "Rhône",
@@ -842,7 +861,8 @@
           "pdf_note": "copie publiée par la Sécurité routière, lue en entier",
           "extrait": "(...) s'applique sur l'ensemble des axes routiers des 18 communes suivantes du département",
           "lu_le": "2026-11-30, entre 16 h 45 et 17 h 20 (copies de la Sécurité routière)",
-          "lu_en_entier": true
+          "lu_en_entier": true,
+          "lien_prefecture_note": "Lien du tableau : la page de la préfecture du 08/01/2026 (18 communes), choix de Houssem ; l'année 2021 vient de la page du 22/10/2021 (« la préfète du Tarn, a fixé par arrêté la liste des communes »)."
         },
         {
           "departement": "Yonne",
@@ -966,7 +986,8 @@
           "pdf_note": "copie publiée par la Sécurité routière, lue en entier",
           "extrait": "La liste des communes du Territoire de Belfort incluses dans le périmètre du massif du Jura (...) est la suivante",
           "lu_le": "2026-11-30, entre 16 h 45 et 17 h 20 (copies de la Sécurité routière)",
-          "lu_en_entier": true
+          "lu_en_entier": true,
+          "lien_prefecture_note": "Recueil 90-2021-076 non vérifié : liens = copies de la Sécurité routière 90-ap-massif1.pdf et 90-ap-massif2.pdf."
         },
         {
           "departement": "Vosges",
@@ -1103,7 +1124,8 @@
           "pdf_note": "copie publiée par la Sécurité routière, lue en entier",
           "extrait": "Aucune commune du département de Corse-du-Sud n'est soumise à l'obligation d'équipement de certains véhicules en période hivernale (...)",
           "lu_le": "2026-11-30, entre 16 h 45 et 17 h 20 (copies de la Sécurité routière)",
-          "lu_en_entier": true
+          "lu_en_entier": true,
+          "lien_prefecture_note": "Le recueil 2a-2021-176 (publié le 23/11/2021) ne contient PAS l'arrêté (vérifié le 30/11) : lien = copie de la Sécurité routière (…/2021-12/2A-ap.pdf : adresse écrite d'après la règle « NN-ap.pdf », casse à confirmer)."
         },
         {
           "departement": "Haute-Corse",
@@ -1126,7 +1148,8 @@
           "pdf_note": "copie publiée par la Sécurité routière, lue en entier",
           "extrait": "Aucune commune du département de la Haute-Corse n'est soumise à l'obligation d'équipement de certains véhicules en période hivernale (...)",
           "lu_le": "2026-11-30, entre 16 h 45 et 17 h 20 (copies de la Sécurité routière)",
-          "lu_en_entier": true
+          "lu_en_entier": true,
+          "lien_prefecture_note": "Lien = copie de la Sécurité routière (…/2021-12/2B-ap.pdf : adresse écrite d'après la règle « NN-ap.pdf », casse à confirmer)."
         }
       ]
     }
@@ -1141,9 +1164,10 @@
     "heures": "Heures du champ 8 corrigées d'après les fichiers (heure de Paris)."
   },
   "passage_2": {
-    "date": "2026-11-30, entre 17 h 45 et 18 h 05",
+    "date": "2026-11-30, entre 17 h 35 et 17 h 50 (heure corrigée par le chat de pilotage)",
     "pistes_prefecture_non_ouvertes": "Aveyron : recueil spécial 12-2021-150 (AP n° 12-2021-10-06-00002 du 06/10/2021) ; Saône-et-Loire : page « Obligation d'équipement de certains véhicules en période hivernale » avec l'arrêté n° 71-2021-09-13-00005 ; Lozère : PDF de l'AP 2021-288-001 ; Puy-de-Dôme : PDF de l'AP n° 2022149 et communiqué du 12/10/2022 ; Haute-Loire : recueil 43-2021-139 ; Haute-Garonne : la copie SR est le recueil spécial 31-2021-381 (AP n° 2021-067, acte 31-2021-10-11-00001). À ne pas utiliser avant confirmation.",
     "controle_ensemble": "Plusieurs médias citent la fiche Service-public du 20/10/2026 et la Sécurité routière : obligation dans 34 départements ; 48 moins nos 14 « aucune commune » = 34 : relevé cohérent. Ne pas le citer avant la lecture de la source officielle.",
-    "recherche_arrete_plus_recent": "Faite par Claude avec l'outil de recherche web (moteur seulement, aucune page ouverte, aucune requête aux sites de l'État), deux recherches par département ; pistes transmises au chat de pilotage pour vérification. Sans piste, champ 3 : « liste de la Sécurité routière consultée le 30/11/2026 ; aucun arrêté plus récent trouvé (recherche web du 30/11/2026) »."
+    "recherche_arrete_plus_recent": "Faite par Claude avec l'outil de recherche web (moteur seulement, aucune page ouverte, aucune requête aux sites de l'État), deux recherches par département ; pistes transmises au chat de pilotage pour vérification. Sans piste, champ 3 : « liste de la Sécurité routière consultée le 30/11/2026 ; aucun arrêté plus récent trouvé (recherche web du 30/11/2026) ».",
+    "verification_pistes": "Pistes vérifiées par le chat de pilotage le 30/11/2026 entre 18 h 08 et 18 h 14 (horloge lue) ; résultats précédents du passage 2 : entre 17 h 35 et 17 h 50 (heure corrigée). Aucune des 8 pistes n'est un arrêté plus récent."
   }
 }

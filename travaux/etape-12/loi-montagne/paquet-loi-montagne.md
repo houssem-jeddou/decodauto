@@ -80,7 +80,18 @@ Ordre du tableau publié : numéro du département (Corse entre 19 et 21). Colon
 4. **Gard** et **Hérault** : « Aucune commune (mesures locales possibles) » et « (mesures temporaires possibles) » d'après
    l'article 2 de chaque arrêté ; **Tarn** : « Arrêté de 2021 » (choix de Houssem).
 5. **Pyrénées-Orientales** : la page de la préfecture (25/10/2022) dit 48 communes sans citer l'arrêté ; la cellule ne
-   donne pas de nombre (l'arrêté n'en écrit pas).
+   donne pas de nombre (l'arrêté n'en écrit pas). Elle est liée par choix du chat de pilotage (passage 2), alors que la
+   règle des liens vise une page « qui publie l'arrêté lu » ; le recueil de la préfecture RS+20211020-01 ne publie que le
+   modificatif. **À confirmer par Houssem** : garder cette page, ou lier la copie de la Sécurité routière (66-ap.pdf).
+6. **Tarn** : la page liée (08/01/2026, choix de Houssem) nomme les 18 communes mais ne donne pas l'année de l'arrêté ;
+   « Arrêté de 2021 » vient de la page de la préfecture du 22/10/2021 (« la préfète du Tarn, a fixé par arrêté la liste
+   des communes »), qui n'est pas liée. **À confirmer par Houssem.**
+7. **Liens « préfecture » vérifiés le 30/11 entre 18 h 08 et 18 h 14** (le fichier s'ouvre, le sommaire ou le texte cite
+   l'arrêté connu) : Haute-Loire (adresse avec « www. »), Lozère, Nièvre (sommaire, p. 88 : n° 58-2021-09-28-00003),
+   Puy-de-Dôme, Hautes-Pyrénées (p. 100 ; numéro de l'arrêté non confirmé : titre du registre sans numéro). Corse-du-Sud :
+   le recueil 2a-2021-176 ne contient pas l'arrêté (copie de la Sécurité routière gardée) ; Territoire de Belfort :
+   recueil non vérifié (copies de la Sécurité routière gardées). Détail : `releve-lignes.json`, champ
+   `lien_prefecture_note`.
 
 ## B. Légende du panneau B26 (à valider)
 
@@ -88,7 +99,15 @@ Ordre du tableau publié : numéro du département (Corse entre 19 et 21). Colon
 équipé de pneus hiver conformes au code de la route le respecte aussi. **Illustration decodauto.** » Texte recommandé par
 Houssem le 30/11 (16 h 25), d'après l'article 4 de l'arrêté du 24 novembre 1967 (version en vigueur depuis le 24/03/2024,
 lu sur Légifrance) ; ni « d'après le modèle officiel » (Légifrance n'affiche pas de modèle), ni « sauf panonceau » (pas
-dans l'article 4). Dessin : `src/illustrations/panneau-b26.svg`, refait pour le site d'après la forme du panneau (repère :
+dans l'article 4).
+
+**À confirmer par Houssem (revue, R1)** : l'article 4 vise « les véhicules de catégories M1 et N1, M2 et M3, et N2 et N3
+sans remorque ni semi-remorque ». La légende et les lignes 151, 153 et 177 disent « une voiture ou un utilitaire léger »
+sans parler de remorque. Si « sans remorque ni semi-remorque » vaut aussi pour M1 et N1, une voiture qui tire une remorque
+ou une caravane ne pourrait pas remplacer les chaînes par des pneus hiver devant un B26 : il faudrait alors écrire « une
+voiture ou un utilitaire léger sans remorque ». À trancher sur le texte de Légifrance (ponctuation de l'article 4).
+Remarque de la revue (R3) : la même règle est dite à la ligne 151, dans la légende et à la ligne 153 ; la ligne 151 peut
+s'en tenir à « le panneau B26 impose des chaînes » si Houssem préfère. Dessin : `src/illustrations/panneau-b26.svg`, refait pour le site d'après la forme du panneau (repère :
 Wikimedia Commons, non copié) ; bleu `#1d47a1` approché ; symbole normalisé, hors licence CC BY 4.0 des dessins du site.
 
 ## C. Reprises du texte (à valider)
@@ -97,7 +116,7 @@ Wikimedia Commons, non copié) ; bleu `#1d47a1` approché ; symbole normalisé, 
 |---|---|---|
 | 151 | « Mais sur une route enneigée, le panneau qui rend les chaînes obligatoires (B26) les impose, y compris hors de la période d'hiver. » | « Mais sur une route enneigée, le panneau B26 impose des chaînes, ou des pneus hiver pour une voiture ou un utilitaire léger, y compris hors de la période d'hiver. » |
 | 153 | « Pour une voiture ou un utilitaire léger, le port de pneus hiver est admis pour respecter ce panneau, sauf si un panonceau « Chaînes à neige obligatoires » limite le passage aux véhicules équipés de chaînes (arrêté de 1967, article 4 ; arrêté du 23/06/2021, article 7). La Sécurité routière dit la même chose. » | « Pour une voiture ou un utilitaire léger, le port de pneus hiver est admis pour respecter ce panneau (arrêté de 1967, article 4, version en vigueur depuis le 24/03/2024). Selon la Sécurité routière, ce n'est plus le cas quand un panonceau précise que seules les chaînes sont admises (rubrique « Le panneau de signalisation B26 »). » |
-| 177 | « Le panneau B26, qui impose les chaînes sur route enneigée, relève d'une autre règle » | « Le panneau B26, qui impose des chaînes ou, pour une voiture, des pneus hiver sur route enneigée, relève d'une autre règle » |
+| 177 | « Le panneau B26, qui impose les chaînes sur route enneigée, relève d'une autre règle » | « Le panneau B26, qui impose des chaînes ou, pour une voiture ou un utilitaire léger, des pneus hiver sur route enneigée, relève d'une autre règle » |
 | Étape 1 de « Que faire avant de partir » | « … : arrêtés des préfets publiés par la Sécurité routière (lien), ou panneau à l'entrée de la zone. » | « … : tableau des départements, plus haut, arrêté de votre département, ou panneau à l'entrée de la zone. » |
 
 Au format 2, les références entre parenthèses passent dans « Sources » (règle 2d). Le paragraphe de la première section
@@ -113,7 +132,7 @@ recalculée (`npm run empreinte -- src/content/pneus/loi-montagne.md`).
 
 ## E. Preuves
 
-- Contrôles du 30/11 sur la branche : `npm run schemas` 0 erreur ; `npm test` 946 sur 946 ; `npm run build` 0 erreur
+- Contrôles du 30/11 sur la branche (après les corrections de la revue) : `npm run schemas` 0 erreur ; `npm test` 948 sur 948 ; `npm run build` 0 erreur
   bloquante (5 alertes, les mêmes que sur `main`) ; `npm run liens` 0 problème (646 liens externes non vérifiés par l'outil) ;
   `SITE_INDEXABLE=true node scripts/verifier-indexation-durable.ts --base origin/main` 0 erreur (40 pages publiées
   inchangées ; title et H1 inchangés ; « Mis à jour le » au 30/11/2026, vraie modification).
@@ -122,9 +141,37 @@ recalculée (`npm run empreinte -- src/content/pneus/loi-montagne.md`).
   construction locale en noindex.
 - Captures (`captures/integration/`), 375 × 667 et 1366 × 800, police chargée et police de secours : tableau des 48 lignes
   (`tableau/`), panneau (`b26/`), premier écran (`apres-premier-ecran-*`) ; mesures (`mesures/integration-*.json`) : section
-  du tableau à 3 514 px au téléphone, 6 228 px de haut (2 138 et 2 865 px sur ordinateur) ; haut du panneau à 11 746 px au
-  téléphone (11 771 px avec la police de secours), 6 005 px sur ordinateur ; aucun défilement horizontal ; premier écran
+  du tableau à 3 514 px au téléphone, 6 228 px de haut (tableau 5 761 px, 120 px par département en moyenne) ; sur
+  ordinateur, à 2 138 px, 2 692 px de haut (50 px par rangée) ; haut du panneau à 11 746 px au téléphone (11 771 px avec la
+  police de secours), 5 831 px sur ordinateur ; aucun défilement horizontal ; premier écran
   et haut du visuel inchangés.
+
+## G. Revue indépendante (une seule, 30/11/2026) et suites
+
+Relecteur sans contexte de la rédaction, qui a reçu le code, les règles et le relevé, sans conclusion ; aucune requête
+aux sites de l'État. **Verdict : « à corriger », aucun point bloquant** (aucune régression, aucun contrôle contourné ;
+encadré identique à `main`, empreinte inchangée ; construction, 946 tests, liens et indexation durable verts).
+
+| Constat | Suite |
+|---|---|
+| C1 : cinq liens « préfecture » (43, 48, 58, 63, 65) sans confirmation notée dans le relevé | **Corrigé** : la vérification du chat de pilotage (30/11, 18 h 08 à 18 h 14) est notée dans `releve-lignes.json` (`lien_prefecture`, `lien_prefecture_note`) et ci-dessus (A, point 7) |
+| C2 : numéros de la Nièvre et des Hautes-Pyrénées pris hors du relevé | **Corrigé** : Nièvre, numéro du sommaire du recueil (p. 88) noté au relevé ; Hautes-Pyrénées, titre du registre sans numéro |
+| C3 : adresses Corse `2A-ap.pdf` et `2B-ap.pdf` jamais ouvertes | **Ouvert** : à ouvrir dans le navigateur de Houssem avant la validation (A, point 2) |
+| C4 : Pyrénées-Orientales (page qui ne cite pas l'arrêté) et Tarn (année venue d'une autre page) | **Ouvert, à confirmer par Houssem** (A, points 5 et 6) ; titres du registre précisés |
+| C5 : texte alternatif du panneau échappé deux fois | **Corrigé** (`decoderEntites` avant l'échappement) ; test ajouté |
+| C6 : variante compacte appliquée à un tableau qui n'est pas en cartes | **Corrigé** : règles limitées à `.tableau-compact.tableau-cartes` ; test ajouté |
+| C7 : mesures du tableau réel vides | **Corrigé** : sélecteur du script ; mesures refaites (E) |
+| R1 : « sans remorque ni semi-remorque » | **Ouvert, à confirmer par Houssem** (B) |
+| R2 : « pour une voiture » à la ligne 177 | **Corrigé** : « pour une voiture ou un utilitaire léger » |
+| R3 : même règle dite trois fois | Laissé à Houssem (B) |
+| R4 : article 2 du Gard absent du relevé | **Corrigé** dans `releve-lignes.json` |
+| R5 : ligne 4 de l'encadré sans les pneus hiver | C'est l'objet de D |
+| R6 : lien insécable sur ordinateur (colonne « Source » élargie) | **Corrigé** : `nowrap` au téléphone seulement ; « Alpes-de-Haute-Provence (04) » passe de trois à deux lignes |
+| R7 : longueur au téléphone (section de 6 228 px, panneau à 11 746 px) | Forme validée ; montré dans les captures |
+| R8 : `docs/11` à mettre à jour ; classe réelle `tableau-compact` | À faire avec la pull request de la copie `docs/` (F) |
+| R9 : message dédié pour `{{panneau:}}` au format 1 ; assouplissement de test devenu inutile | **Corrigé** : message dédié et test ; assouplissement retiré |
+
+Corrections faites après la revue, non relues (une seule revue par livrable).
 
 ## F. Points ouverts
 
