@@ -1,0 +1,65 @@
+{
+ "date": "2026-11-30",
+ "outil": "lhci autorun, configuration de lighthouserc.json (mobile, 3 passages, médiane), adresses limitées à /loi-montagne/ et à l'accueil",
+ "note": "SEO à 66-69 : construction locale en noindex (non indexable), comme toute construction hors production ; non affirmé par lighthouserc.json",
+ "resultats": {
+  "index.html": [
+   {
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66,
+    "cls": 0,
+    "lcp_ms": 752,
+    "poids_octets": 35028
+   },
+   {
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66,
+    "cls": 0,
+    "lcp_ms": 753,
+    "poids_octets": 35028
+   },
+   {
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 66,
+    "cls": 0,
+    "lcp_ms": 757,
+    "poids_octets": 35028
+   }
+  ],
+  "loi-montagne/index.html": [
+   {
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 69,
+    "cls": 0,
+    "lcp_ms": 953,
+    "poids_octets": 119432
+   },
+   {
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 69,
+    "cls": 0,
+    "lcp_ms": 910,
+    "poids_octets": 119432
+   },
+   {
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 69,
+    "cls": 0,
+    "lcp_ms": 1058,
+    "poids_octets": 119432
+   }
+  ]
+ }
+}

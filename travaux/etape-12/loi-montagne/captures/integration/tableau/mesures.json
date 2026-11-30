@@ -1,50 +1,50 @@
 {
- "reel-integre-375": {
+ "reel-48-375": {
   "hautSection": 3514,
-  "basSection": 5658,
-  "hauteurSection": 2144,
+  "basSection": 9742,
+  "hauteurSection": 6228,
   "hauteurTableau": 0,
   "rangees": 0,
   "rangeeMoyenne": 0,
-  "hautB26": 7662,
+  "hautB26": 11746,
   "police": "true/Outfit",
   "debordement": false,
-  "hauteurPage": 11256
+  "hauteurPage": 15340
  },
- "reel-integre-375-secours": {
+ "reel-48-375-secours": {
   "hautSection": 3514,
-  "basSection": 5658,
-  "hauteurSection": 2144,
+  "basSection": 9742,
+  "hauteurSection": 6228,
   "hauteurTableau": 0,
   "rangees": 0,
   "rangeeMoyenne": 0,
-  "hautB26": 7688,
+  "hautB26": 11771,
   "police": "true/",
   "debordement": false,
-  "hauteurPage": 11358
+  "hauteurPage": 15441
  },
- "reel-integre-1366": {
+ "reel-48-1366": {
   "hautSection": 2138,
-  "basSection": 3130,
-  "hauteurSection": 992,
+  "basSection": 5003,
+  "hauteurSection": 2865,
   "hauteurTableau": 0,
   "rangees": 0,
   "rangeeMoyenne": 0,
-  "hautB26": 4132,
+  "hautB26": 6005,
   "police": "true/Outfit",
   "debordement": false,
-  "hauteurPage": 6409
+  "hauteurPage": 8257
  },
- "reel-integre-1366-secours": {
+ "reel-48-1366-secours": {
   "hautSection": 2138,
-  "basSection": 3130,
-  "hauteurSection": 992,
+  "basSection": 5003,
+  "hauteurSection": 2865,
   "hauteurTableau": 0,
   "rangees": 0,
   "rangeeMoyenne": 0,
-  "hautB26": 4132,
+  "hautB26": 6005,
   "police": "true/",
   "debordement": false,
-  "hauteurPage": 6409
+  "hauteurPage": 8257
  }
 }

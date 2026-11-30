@@ -109,6 +109,44 @@ sources:
   - prefecture-pyrenees-atlantiques-equipements-hivernaux
   - prefecture-savoie-equipements-hivernaux
   - prefecture-haute-savoie-equipements-hivernaux
+  - securite-routiere-arrete-allier-equipements-hivernaux
+  - securite-routiere-arrete-alpes-de-haute-provence-equipements-hivernaux
+  - securite-routiere-arrete-hautes-alpes-equipements-hivernaux
+  - securite-routiere-arrete-aveyron-equipements-hivernaux
+  - securite-routiere-arrete-cantal-equipements-hivernaux
+  - securite-routiere-arrete-correze-equipements-hivernaux
+  - securite-routiere-arrete-corse-du-sud-equipements-hivernaux
+  - securite-routiere-arrete-haute-corse-equipements-hivernaux
+  - securite-routiere-arrete-cote-dor-equipements-hivernaux
+  - securite-routiere-arrete-creuse-equipements-hivernaux
+  - securite-routiere-arrete-doubs-equipements-hivernaux
+  - securite-routiere-arrete-gard-equipements-hivernaux
+  - securite-routiere-arrete-haute-garonne-equipements-hivernaux
+  - securite-routiere-arrete-herault-equipements-hivernaux
+  - securite-routiere-arrete-jura-equipements-hivernaux
+  - prefecture-haute-loire-equipements-hivernaux
+  - securite-routiere-arrete-lot-equipements-hivernaux
+  - prefecture-lozere-equipements-hivernaux
+  - securite-routiere-arrete-meurthe-et-moselle-equipements-hivernaux
+  - securite-routiere-arrete-moselle-equipements-hivernaux
+  - prefecture-nievre-equipements-hivernaux
+  - prefecture-puy-de-dome-equipements-hivernaux
+  - prefecture-hautes-pyrenees-equipements-hivernaux
+  - prefecture-pyrenees-orientales-equipements-hivernaux
+  - securite-routiere-arrete-bas-rhin-equipements-hivernaux
+  - securite-routiere-arrete-haut-rhin-equipements-hivernaux
+  - securite-routiere-arrete-rhone-equipements-hivernaux
+  - securite-routiere-arrete-haute-saone-equipements-hivernaux
+  - securite-routiere-arrete-saone-et-loire-equipements-hivernaux
+  - prefecture-tarn-equipements-hivernaux
+  - securite-routiere-arrete-tarn-et-garonne-equipements-hivernaux
+  - securite-routiere-arrete-var-equipements-hivernaux
+  - securite-routiere-arrete-vaucluse-equipements-hivernaux
+  - securite-routiere-arrete-haute-vienne-equipements-hivernaux
+  - securite-routiere-arrete-vosges-equipements-hivernaux
+  - securite-routiere-arrete-yonne-equipements-hivernaux
+  - securite-routiere-arrete-territoire-de-belfort-jura-equipements-hivernaux
+  - securite-routiere-arrete-territoire-de-belfort-vosges-equipements-hivernaux
 auteur: houssem-jeddou
 date_publication: 2026-11-03
 date_modification: 2026-11-30
@@ -135,27 +173,64 @@ La période est la même chaque année : du 1er novembre au 31 mars de l'année 
 
 ## Dans quels départements les pneus hiver ou les chaînes sont-ils obligatoires ?
 
-La Sécurité routière liste 48 départements de montagne où le préfet a pris un arrêté ({{cite:securite-routiere-equipements-hivernaux-departements|rubrique « arrêtés préfectoraux dans les départements concernés »}}). Selon l'arrêté, l'obligation vaut dans tout le département ou dans les communes qu'il liste, parfois sur certaines routes seulement.
+La Sécurité routière liste 48 départements de montagne où le préfet a pris un arrêté ({{cite:securite-routiere-equipements-hivernaux-departements|rubrique « arrêtés préfectoraux dans les départements concernés »}}). Selon l'arrêté, l'obligation vaut dans tout le département, dans les communes qu'il liste, parfois sur certaines routes seulement, ou dans aucune commune.
 
-Arrêtés lus en entier le 30/11/2026 sur les sites des préfectures : 11 départements sur 48. Un arrêté peut changer : la page de la préfecture fait foi.
+Arrêtés lus en entier le 30/11/2026, sur les sites des préfectures ou dans leurs copies publiées par la Sécurité routière. Un arrêté peut changer : la préfecture fait foi.
 
 {{tableau:compact}}
 
 | Département | Obligation | Arrêté en vigueur | Source |
 |---|---|---|---|
 | Ain (01) | Communes listées | Arrêté du 05/07/2021, modifié le 20/09/2021 et rectifié le 18/10/2021 | [préfecture](https://www.ain.gouv.fr/Actions-de-l-Etat/Securite-et-education-routieres.-transports-et-deplacements/Infrastructures-routieres-et-transports/Transports-et-deplacements/Obligation-d-equipement-de-certains-vehicules-en-periode-hivernale) |
+| Allier (03) | Communes listées | Arrêté du 28/09/2021 | [Sécurité routière](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/03-ap.pdf) |
+| Alpes-de-Haute-Provence (04) | 182 communes listées | Arrêté du 27/09/2021 | [Sécurité routière](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/04-ap.pdf) |
+| Hautes-Alpes (05) | Tout le département | Arrêté du 07/10/2021 | [Sécurité routière](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/05-ap.pdf) |
 | Alpes-Maritimes (06) | Communes listées | Arrêté du 04/10/2021, modifié le 10/10/2022 | [préfecture](https://www.alpes-maritimes.gouv.fr/Actions-de-l-Etat/Securite-routiere-et-deplacements/La-Securite-Routiere/Obligation-d-equipement-de-certains-vehicules-en-periode-hivernale/Obligation-d-equipement-de-certains-vehicules-en-periode-hivernale) |
 | Ardèche (07) | Communes listées | Arrêté du 01/10/2021 | [préfecture](https://www.ardeche.gouv.fr/Actions-de-l-Etat/Transports.-deplacements-et-securite-routiere/Securite-routiere-et-circulation/Obligation-d-equipement-de-certains-vehicules-en-periode-hivernale) |
 | Ariège (09) | 46 communes listées, sauf certaines voies | Arrêté du 04/10/2021 | [préfecture](https://www.ariege.gouv.fr/Publications/Espace-presse/Communiques-de-presse/Tournee-de-prevention-Bon-ete-bons-reflexes-sante/Conduite-hivernale-s-equiper-pour-rouler-en-toute-securite) |
 | Aude (11) | Communes listées | Arrêté du 01/10/2021 | [préfecture](https://www.aude.gouv.fr/Actions-de-l-Etat/Transport-deplacement-et-securite-routiere/Securite-routiere/Actualites/Rappel-obligation-d-equipements-en-periode-hivernale-du-1er-novembre-au-31-mars) |
+| Aveyron (12) | Communes listées | Arrêté du 06/10/2021 | [Sécurité routière](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/12-ap.pdf) |
+| Cantal (15) | Tout le département | Arrêté du 09/09/2021 | [Sécurité routière](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/15-ap.pdf) |
+| Corrèze (19) | Aucune commune | Arrêté du 06/10/2021 | [Sécurité routière](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/19-ap.pdf) |
+| Corse-du-Sud (2A) | Aucune commune | Arrêté du 29/10/2021 | [Sécurité routière](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/2A-ap.pdf) |
+| Haute-Corse (2B) | Aucune commune | Arrêté du 23/11/2021 | [Sécurité routière](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/2B-ap.pdf) |
+| Côte-d'Or (21) | Aucune commune | Arrêté du 04/10/2021 | [Sécurité routière](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/21-ap.pdf) |
+| Creuse (23) | Aucune commune | Arrêté du 20/09/2021 | [Sécurité routière](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/23-ap.pdf) |
+| Doubs (25) | Communes listées | Arrêté du 29/07/2021 | [Sécurité routière](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/25-ap.pdf) |
 | Drôme (26) | Communes listées | Arrêté du 27/09/2021 | [préfecture](https://www.drome.gouv.fr/Actions-de-l-Etat/Securite-et-protection-des-personnes/Securite-routiere/Communication-et-actions-locales/Equipements-obligatoires-en-periode-hivernale) |
+| Gard (30) | Aucune commune (mesures locales possibles) | Arrêté du 23/09/2021 | [Sécurité routière](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/30-ap.pdf) |
+| Haute-Garonne (31) | Communes listées | Arrêté du 11/10/2021 | [Sécurité routière](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/31-ap.pdf) |
+| Hérault (34) | Aucune commune (mesures temporaires possibles) | Arrêté publié le 07/12/2021 | [Sécurité routière](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/34-ap.pdf) |
 | Isère (38) | Communes listées, en entier ou sur certains axes | Arrêté du 12/01/2026 | [préfecture](https://www.isere.gouv.fr/Actions-de-l-Etat/Securites/Securite-routiere/Equipements-hivernaux-obligatoires-les-regles-a-connaitre-en-Isere) |
+| Jura (39) | Communes listées | Arrêté du 19/08/2021 | [Sécurité routière](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/39-ap.pdf) |
 | Loire (42) | Communes listées, sauf certains tronçons | Arrêté du 28/09/2021 | [préfecture](https://www.loire.gouv.fr/Actualites/Actualite/Les-equipements-hivernaux-obligatoires-entre-le-1er-novembre-et-le-31-mars) |
+| Haute-Loire (43) | Tout le département | Arrêté du 16/09/2021 | [préfecture](https://www.haute-loire.gouv.fr/contenu/telechargement/6035/47765/file/recueil-43-2021-139-recueil-des-actes-administratifs-special.pdf) |
+| Lot (46) | Aucune commune | Arrêté d'octobre 2021 | [Sécurité routière](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/46-ap.pdf) |
+| Lozère (48) | Tout le département | Arrêté du 15/10/2021 | [préfecture](https://www.lozere.gouv.fr/contenu/telechargement/27189/194894/file/arret%C3%A9-pneus-hiverv-Sign%C3%A9.pdf) |
+| Meurthe-et-Moselle (54) | Aucune commune | Arrêté du 15/11/2021 | [Sécurité routière](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/54-ap.pdf) |
+| Moselle (57) | Communes listées | Arrêté du 30/09/2021 | [Sécurité routière](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/57-ap.pdf) |
+| Nièvre (58) | Aucune commune | Arrêté du 28/09/2021 | [préfecture](https://www.nievre.gouv.fr/contenu/telechargement/10616/93004/file/recueil-58-2021-165_du_30_septembre_2021.pdf) |
+| Puy-de-Dôme (63) | Communes listées | Arrêté du 11/10/2022 | [préfecture](https://www.puy-de-dome.gouv.fr/contenu/telechargement/24128/201139/file/63_ap_HIVER.pdf) |
 | Pyrénées-Atlantiques (64) | Communes et voies listées | Arrêté du 26/10/2023 | [préfecture](https://www.pyrenees-atlantiques.gouv.fr/Actions-de-l-Etat/Securite-routiere/Equipements-hivernaux-les-obligations-du-1er-novembre-au-31-mars) |
+| Hautes-Pyrénées (65) | Communes et voies listées | Arrêté du 28/09/2021 | [préfecture](https://www.hautes-pyrenees.gouv.fr/contenu/telechargement/11533/83704/file/recueil-65-2021-223-recueil-des-actes-administratifs.pdf) |
+| Pyrénées-Orientales (66) | Communes listées et routes qui y mènent | Arrêté du 05/10/2021, modifié le 18/10/2021 | [préfecture](https://www.pyrenees-orientales.gouv.fr/Actions-de-l-Etat/Transports-deplacements-securite-routiere/Viabilite-hivernale/Des-equipements-obligatoires-dans-48-communes-de-la-zone-montagne-du-1er-novembre-au-31-mars) |
+| Bas-Rhin (67) | Communes listées | Arrêté du 11/10/2021 | [Sécurité routière](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/67-ap.pdf) |
+| Haut-Rhin (68) | Communes listées | Arrêté du 29/10/2021 | [Sécurité routière](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/68-ap.pdf) |
+| Rhône (69) | Communes listées | Arrêté du 05/10/2021 | [Sécurité routière](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/69-ap.pdf) |
+| Haute-Saône (70) | 42 communes listées, sauf certaines routes | Arrêté du 20/10/2021 | [Sécurité routière](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/70-ap.pdf) |
+| Saône-et-Loire (71) | Aucune commune | Arrêté du 13/09/2021 | [Sécurité routière](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/71-ap.pdf) |
 | Savoie (73) | Tout le département | Arrêté du 27/09/2021 | [préfecture](https://www.savoie.gouv.fr/Actions-de-l-Etat/Transports-deplacements-et-securite-routiere/Securite-routiere/Equipements-obligatoires-en-periode-hivernale-soyez-prets) |
 | Haute-Savoie (74) | Tout le département | Arrêté du 30/09/2021 | [préfecture](https://www.haute-savoie.gouv.fr/Actions-de-l-Etat/Prevenir-le-risque-et-se-proteger/Securite-routiere/Equipements-hivernaux-obligatoires) |
+| Tarn (81) | 18 communes listées | Arrêté de 2021 | [préfecture](https://www.tarn.gouv.fr/Actualites/Securite-routiere-Equipements-hivernaux-obligatoires-dans-le-Tarn) |
+| Tarn-et-Garonne (82) | Aucune commune | Arrêté du 28/09/2021 | [Sécurité routière](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/82-ap.pdf) |
+| Var (83) | Communes listées | Arrêté du 23/09/2021 | [Sécurité routière](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/83-ap.pdf) |
+| Vaucluse (84) | 9 communes listées, en entier ou sur certains axes | Arrêté du 17/10/2022 | [Sécurité routière](https://www.securite-routiere.gouv.fr/sites/default/files/2022-11/84_ap.pdf) |
+| Haute-Vienne (87) | Aucune commune | Arrêté du 27/09/2021 | [Sécurité routière](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/87-ap.pdf) |
+| Vosges (88) | Communes listées | Arrêté du 20/09/2021 | [Sécurité routière](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/88-ap.pdf) |
+| Yonne (89) | Aucune commune | Arrêté d'octobre 2021 | [Sécurité routière](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/89-ap.pdf) |
+| Territoire de Belfort (90) | Communes listées, sauf la RD 83 (Vosges) | Arrêtés du 26/08/2021 (massif du Jura) et du 04/10/2021 (massif des Vosges) | [Sécurité routière (Jura)](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/90-ap-massif1.pdf) ; [Sécurité routière (Vosges)](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/90-ap-massif2.pdf) |
 
-**Liste en cours** : 37 départements restent à ajouter ici (Allier, Alpes-de-Haute-Provence, Hautes-Alpes, Aveyron, Cantal, Corrèze, Corse-du-Sud, Haute-Corse, Côte-d'Or, Creuse, Doubs, Gard, Haute-Garonne, Hérault, Jura, Haute-Loire, Lot, Lozère, Meurthe-et-Moselle, Moselle, Nièvre, Puy-de-Dôme, Hautes-Pyrénées, Pyrénées-Orientales, Bas-Rhin, Haut-Rhin, Rhône, Haute-Saône, Saône-et-Loire, Tarn, Tarn-et-Garonne, Var, Vaucluse, Haute-Vienne, Vosges, Yonne, Territoire de Belfort). Pour ceux-là, voyez [les arrêtés des préfets publiés par la Sécurité routière](https://www.securite-routiere.gouv.fr/equipements-hivernaux-departements-et-communes), ou le panneau à l'entrée de la zone. Pour une commune précise, la Sécurité routière publie aussi [une carte des zones où l'équipement est obligatoire](https://www.securite-routiere.gouv.fr/chacun-son-mode-de-deplacement/dangers-de-la-route-en-voiture/equipement-de-la-voiture/nouveaux).
+La Sécurité routière publie aussi [les arrêtés des préfets](https://www.securite-routiere.gouv.fr/equipements-hivernaux-departements-et-communes) et, pour trouver une commune précise, [une carte des zones où l'équipement est obligatoire](https://www.securite-routiere.gouv.fr/chacun-son-mode-de-deplacement/dangers-de-la-route-en-voiture/equipement-de-la-voiture/nouveaux).
 
 ## Quel équipement pour la loi montagne ?
 
@@ -221,6 +296,6 @@ Selon la Sécurité routière, tous les véhicules à quatre roues et plus : voi
 
 ## Que faire avant de partir en montagne ?
 
-1. Vérifiez si votre trajet passe par une commune soumise à l'obligation : tableau des départements, plus haut, [arrêtés des préfets publiés par la Sécurité routière](https://www.securite-routiere.gouv.fr/equipements-hivernaux-departements-et-communes), ou panneau à l'entrée de la zone.
+1. Vérifiez si votre trajet passe par une commune soumise à l'obligation : tableau des départements, plus haut, arrêté de votre département, ou panneau à l'entrée de la zone.
 2. Équipez la voiture : quatre pneus hiver (symbole alpin et M+S), ou des chaînes ou chaussettes à neige à bord, adaptées à vos roues.
 3. Gardez les chaînes ou chaussettes prêtes à servir, et montez-les là où le panneau B26 les rend obligatoires. Avec des pneus hiver, elles ne sont obligatoires que si un panonceau exige les chaînes.
