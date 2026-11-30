@@ -263,11 +263,11 @@
   },
   {
     "id": "arrete-1967-11-24-signalisation",
-    "titre": "Arrêté du 24 novembre 1967 relatif à la signalisation des routes et des autoroutes, article 4 (panneau B26)",
+    "titre": "Arrêté du 24 novembre 1967 relatif à la signalisation des routes et des autoroutes, article 4 (panneau B26 ; version en vigueur depuis le 24/03/2024)",
     "editeur": "Légifrance",
     "categorie": "legifrance",
     "url": "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000829916",
-    "date_consultation": "2026-11-10"
+    "date_consultation": "2026-11-30"
   },
   {
     "id": "arrete-2021-06-23-signalisation",
@@ -487,5 +487,93 @@
     "nature": "document-technique",
     "url": "https://www.acea.auto/files/2023_ACEA_oil_sequences_light-duty_engines.pdf",
     "date_consultation": "2026-11-17"
+  },
+  {
+    "id": "prefecture-ain-equipements-hivernaux",
+    "titre": "Préfecture de l'Ain — obligation d'équipement de certains véhicules en période hivernale (arrêté du 05/07/2021, modifié le 20/09/2021 et rectifié le 18/10/2021)",
+    "editeur": "Préfecture de l'Ain (ain.gouv.fr)",
+    "categorie": "arrete-prefectoral",
+    "url": "https://www.ain.gouv.fr/Actions-de-l-Etat/Securite-et-education-routieres.-transports-et-deplacements/Infrastructures-routieres-et-transports/Transports-et-deplacements/Obligation-d-equipement-de-certains-vehicules-en-periode-hivernale",
+    "date_consultation": "2026-11-30"
+  },
+  {
+    "id": "prefecture-alpes-maritimes-equipements-hivernaux",
+    "titre": "Préfecture des Alpes-Maritimes — obligation d'équipement de certains véhicules en période hivernale (arrêté n° 73/2021 du 04/10/2021, modifié par l'arrêté n° 59/2022 du 10/10/2022)",
+    "editeur": "Préfecture des Alpes-Maritimes (alpes-maritimes.gouv.fr)",
+    "categorie": "arrete-prefectoral",
+    "url": "https://www.alpes-maritimes.gouv.fr/Actions-de-l-Etat/Securite-routiere-et-deplacements/La-Securite-Routiere/Obligation-d-equipement-de-certains-vehicules-en-periode-hivernale/Obligation-d-equipement-de-certains-vehicules-en-periode-hivernale",
+    "date_consultation": "2026-11-30"
+  },
+  {
+    "id": "prefecture-ardeche-equipements-hivernaux",
+    "titre": "Préfecture de l'Ardèche — obligation d'équipement de certains véhicules en période hivernale (arrêté n° 07-2021-10-01-00002 du 01/10/2021)",
+    "editeur": "Préfecture de l'Ardèche (ardeche.gouv.fr)",
+    "categorie": "arrete-prefectoral",
+    "url": "https://www.ardeche.gouv.fr/Actions-de-l-Etat/Transports.-deplacements-et-securite-routiere/Securite-routiere-et-circulation/Obligation-d-equipement-de-certains-vehicules-en-periode-hivernale",
+    "date_consultation": "2026-11-30"
+  },
+  {
+    "id": "prefecture-ariege-equipements-hivernaux",
+    "titre": "Préfecture de l'Ariège — obligation d'équipement de certains véhicules en période hivernale (arrêté du 04/10/2021)",
+    "editeur": "Préfecture de l'Ariège (ariege.gouv.fr)",
+    "categorie": "arrete-prefectoral",
+    "url": "https://www.ariege.gouv.fr/Publications/Espace-presse/Communiques-de-presse/Tournee-de-prevention-Bon-ete-bons-reflexes-sante/Conduite-hivernale-s-equiper-pour-rouler-en-toute-securite",
+    "date_consultation": "2026-11-30"
+  },
+  {
+    "id": "prefecture-aude-equipements-hivernaux",
+    "titre": "Préfecture de l'Aude — obligation d'équipement de certains véhicules en période hivernale (arrêté n° DDTM/SPRISR/USR/2021-051 du 01/10/2021)",
+    "editeur": "Préfecture de l'Aude (aude.gouv.fr)",
+    "categorie": "arrete-prefectoral",
+    "url": "https://www.aude.gouv.fr/Actions-de-l-Etat/Transport-deplacement-et-securite-routiere/Securite-routiere/Actualites/Rappel-obligation-d-equipements-en-periode-hivernale-du-1er-novembre-au-31-mars",
+    "date_consultation": "2026-11-30"
+  },
+  {
+    "id": "prefecture-drome-equipements-hivernaux",
+    "titre": "Préfecture de la Drôme — obligation d'équipement de certains véhicules en période hivernale (arrêté n° 26-2021-09-27-00001 du 27/09/2021)",
+    "editeur": "Préfecture de la Drôme (drome.gouv.fr)",
+    "categorie": "arrete-prefectoral",
+    "url": "https://www.drome.gouv.fr/Actions-de-l-Etat/Securite-et-protection-des-personnes/Securite-routiere/Communication-et-actions-locales/Equipements-obligatoires-en-periode-hivernale",
+    "date_consultation": "2026-11-30"
+  },
+  {
+    "id": "prefecture-isere-equipements-hivernaux",
+    "titre": "Préfecture de l'Isère — obligation d'équipement de certains véhicules en période hivernale (arrêté n° 38-2026-01-12-00005 du 12/01/2026)",
+    "editeur": "Préfecture de l'Isère (isere.gouv.fr)",
+    "categorie": "arrete-prefectoral",
+    "url": "https://www.isere.gouv.fr/Actions-de-l-Etat/Securites/Securite-routiere/Equipements-hivernaux-obligatoires-les-regles-a-connaitre-en-Isere",
+    "date_consultation": "2026-11-30"
+  },
+  {
+    "id": "prefecture-loire-equipements-hivernaux",
+    "titre": "Préfecture de la Loire — obligation d'équipement de certains véhicules en période hivernale (arrêté n° DT-21-0351 du 28/09/2021)",
+    "editeur": "Préfecture de la Loire (loire.gouv.fr)",
+    "categorie": "arrete-prefectoral",
+    "url": "https://www.loire.gouv.fr/Actualites/Actualite/Les-equipements-hivernaux-obligatoires-entre-le-1er-novembre-et-le-31-mars",
+    "date_consultation": "2026-11-30"
+  },
+  {
+    "id": "prefecture-pyrenees-atlantiques-equipements-hivernaux",
+    "titre": "Préfecture des Pyrénées-Atlantiques — obligation d'équipement de certains véhicules en période hivernale (arrêté n° 64-2023-10-26-00031 du 26/10/2023)",
+    "editeur": "Préfecture des Pyrénées-Atlantiques (pyrenees-atlantiques.gouv.fr)",
+    "categorie": "arrete-prefectoral",
+    "url": "https://www.pyrenees-atlantiques.gouv.fr/Actions-de-l-Etat/Securite-routiere/Equipements-hivernaux-les-obligations-du-1er-novembre-au-31-mars",
+    "date_consultation": "2026-11-30"
+  },
+  {
+    "id": "prefecture-savoie-equipements-hivernaux",
+    "titre": "Préfecture de la Savoie — obligation d'équipement de certains véhicules en période hivernale (arrêté n° DS-BSRPRRDC/2021-53 du 27/09/2021)",
+    "editeur": "Préfecture de la Savoie (savoie.gouv.fr)",
+    "categorie": "arrete-prefectoral",
+    "url": "https://www.savoie.gouv.fr/Actions-de-l-Etat/Transports-deplacements-et-securite-routiere/Securite-routiere/Equipements-obligatoires-en-periode-hivernale-soyez-prets",
+    "date_consultation": "2026-11-30"
+  },
+  {
+    "id": "prefecture-haute-savoie-equipements-hivernaux",
+    "titre": "Préfecture de la Haute-Savoie — obligation d'équipement de certains véhicules en période hivernale (arrêté n° DDT-2021-1275 du 30/09/2021)",
+    "editeur": "Préfecture de la Haute-Savoie (haute-savoie.gouv.fr)",
+    "categorie": "arrete-prefectoral",
+    "url": "https://www.haute-savoie.gouv.fr/Actions-de-l-Etat/Prevenir-le-risque-et-se-proteger/Securite-routiere/Equipements-hivernaux-obligatoires",
+    "date_consultation": "2026-11-30"
   }
 ]

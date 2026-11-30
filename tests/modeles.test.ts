@@ -42,7 +42,8 @@ const AUJOURDHUI = await dateDesDonnees(racine, ['data/sources.json', 'data/cout
 const erreurs = (constats: readonly Constat[]): string[] => constats.filter((c) => c.gravite === 'erreur').map((c) => c.regle).sort();
 
 /**
- * Conversion minimale du corps Markdown des exemples : titres « ## », paragraphes, listes à puces « - » et numérotées
+ * Conversion minimale du corps Markdown des exemples : titres « ## », paragraphes (y compris ceux qui commencent par du
+ * gras), listes à puces « - » et numérotées
  * « 1. », tableaux « | … | » avec leur ligne d'en-tête (le vrai rendu est celui d'Astro).
  */
 function corpsMinimal(markdown: string): string {
@@ -60,7 +61,8 @@ function corpsMinimal(markdown: string): string {
         const [entete, , ...rangees] = texte.split('\n');
         return `<table><thead><tr>${cellules(entete ?? '').map((c) => `<th>${c}</th>`).join('')}</tr></thead><tbody>${rangees.map((r) => `<tr>${cellules(r).map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
       }
-      assert.ok(!/^[*\d#>]/.test(texte), `bloc non pris en charge par la conversion minimale : ${texte.slice(0, 40)}`);
+      // Un paragraphe peut commencer par du gras (« **Liste en cours** : … ») ; une puce « * », un chiffre, un titre ou une citation, non.
+      assert.ok(!/^(?!\*\*\S)[*\d#>]/.test(texte), `bloc non pris en charge par la conversion minimale : ${texte.slice(0, 40)}`);
       return `<p>${texte.replace(/\s*\n\s*/g, ' ')}</p>`;
     })
     .join('');
@@ -413,7 +415,10 @@ describe("page rédigée « loi montagne » (exemples/ jusqu'au passage, livrabl
     assert.deepEqual(constatsTexteRedige(html, EXEMPLE_PNEUS), []);
     assert.deepEqual(constatsPartCitee(html, EXEMPLE_PNEUS), []);
     assert.ok(!html.includes('{{'), 'référence non remplacée');
-    assert.match(html, /<div class="tableau-corps" data-element-unique="tableau" role="region" aria-label="Quel équipement pour la loi montagne \?" tabindex="0"><table>/);
+    // Élément unique : le tableau des départements, en variante compacte (« {{tableau:compact}} », lot loi montagne de
+    // l'audit n° 2, 30/11/2026) ; le tableau des équipements reste un tableau du texte.
+    assert.match(html, /<div class="tableau-corps tableau-compact" data-element-unique="tableau" role="region" aria-label="Dans quels départements les pneus hiver ou les chaînes sont-ils obligatoires \?" tabindex="0"><table>/);
+    assert.equal(html.match(/data-element-unique=/g)?.length, 1);
   });
 });
 

@@ -87,7 +87,10 @@ export type Modele = (page: PageEditoriale, site: DonneesSite, corpsHtml: string
  *    jamais un montant écrit à la main ; livrable 6.6c) ;
  *  - « {{tableau}} », seul dans son paragraphe, juste avant un tableau Markdown : ce tableau est l'élément unique de la
  *    page (data-element-unique="tableau"). Permis seulement si le modèle n'en construit pas (pages pneus et obligations,
- *    panne, dossier et fluide) et si la page déclare un tableau comme élément unique ; un seul par page (livrable 6.6c) ;
+ *    panne, dossier et fluide) et si la page déclare un tableau comme élément unique ; un seul par page (livrable 6.6c).
+ *    « {{tableau:compact}} » : le même, dans la variante compacte de la charte (une seule carte sur téléphone, une rangée
+ *    par ligne, chaque valeur précédée de son libellé ; tableau des départements de la loi montagne, validé par Houssem le
+ *    30/11/2026) ;
  *  - « {{arbre}} », seul dans son paragraphe, juste avant une liste numérotée de questions, chacune suivie de la liste
  *    à puces de ses réponses (au moins deux) : l'arbre de décision, élément unique d'une page panne (étape 10) ;
  *  - « {{etapes}} », seul dans son paragraphe, juste avant une liste numérotée : les étapes d'un tutoriel
@@ -97,7 +100,7 @@ export type Modele = (page: PageEditoriale, site: DonneesSite, corpsHtml: string
 export const REFERENCE = /\{\{(notice|verdict|cite|montant):([a-z0-9-]+)(?:\|([^{}|]+))?\}\}/g;
 
 /** Marqueur du tableau du texte qui sert d'élément unique, tel que le rend le Markdown (paragraphe seul). */
-export const MARQUEUR_TABLEAU = /<p>\s*\{\{tableau\}\}\s*<\/p>\s*/g;
+export const MARQUEUR_TABLEAU = /<p>\s*\{\{tableau(?::compact)?\}\}\s*<\/p>\s*/g;
 
 /**
  * Marqueur de l'arbre de décision d'une page panne (étape 10), seul dans son paragraphe, juste avant une liste
@@ -267,7 +270,8 @@ function tableauDuTexte(
   if (marqueurs.length > 1) echec('« {{tableau}} » : un seul tableau par page est l\'élément unique');
   // Nom de la région : le titre (H2 ou H3) qui précède le tableau, sinon « Tableau ».
   const nom = nomDeRegion(html.slice(0, html.search(MARQUEUR_TABLEAU)), 'Tableau');
-  const resultat = html.replace(/<p>\s*\{\{tableau\}\}\s*<\/p>\s*(<table[\s\S]*?<\/table>)/, `<div class="tableau-corps" data-element-unique="tableau" role="region" aria-label="${nom}" tabindex="0">$1</div>`);
+  const resultat = html.replace(/<p>\s*\{\{tableau(:compact)?\}\}\s*<\/p>\s*(<table[\s\S]*?<\/table>)/, (_tout, compact: string | undefined, table: string) =>
+    `<div class="tableau-corps${compact !== undefined ? ' tableau-compact' : ''}" data-element-unique="tableau" role="region" aria-label="${nom}" tabindex="0">${table}</div>`);
   if (resultat === html) echec('« {{tableau}} » doit précéder immédiatement un tableau');
   return resultat;
 }

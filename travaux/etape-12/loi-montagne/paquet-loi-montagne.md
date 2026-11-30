@@ -252,6 +252,53 @@ d'obligation ») :
 Dates à lire sur les copies (9) : Doubs, Hérault, Lot, Moselle, Bas-Rhin, Rhône, Tarn, Territoire de Belfort (massif des
 Vosges), Haute-Corse. Pistes à vérifier (2) : Cantal 2023-99, Pyrénées-Orientales 2026-273-0001.
 
+### 1.9 Décisions de Houssem du 30/11/2026 (17 h 20 à 17 h 35) et intégration
+
+- **Lien sans page de la préfecture** (« Copie Sécurité routière ») : le lien du tableau est la copie de l'arrêté publiée
+  par la Sécurité routière ; si l'arrêté lu est publié sur le site de la préfecture (PDF ou recueil), ce lien passe avant.
+  Champ 3 de ces lignes : « liste de la Sécurité routière consultée le 30/11/2026 », plus le résultat de la recherche d'un
+  arrêté plus récent (passage 2). **Ces lignes restent hors du paquet final jusqu'au passage 2.** Colonne « Préfecture »
+  renommée « Source » (lien « préfecture » ou « Sécurité routière »).
+- **Ardèche** : page de la préfecture sans date admise ; ligne publiable.
+- **Dates** : jour illisible, la cellule dit le mois ; date absente, « arrêté publié le … » ; sans l'un ni l'autre, liste en
+  cours. Dates relues à l'image le 30/11 (tampons, 300 ppp) : Doubs 29/07/2021 ; Hautes-Alpes 07/10/2021 ; Hérault
+  « arrêté publié le 07/12/2021 » ; Loire 28/09/2021 ; Lot « octobre 2021 » ; Meurthe-et-Moselle 15/11/2021 ; Moselle
+  30/09/2021 ; Bas-Rhin 11/10/2021 ; Rhône 05/10/2021 ; Vosges 20/09/2021 ; Territoire de Belfort, massif des Vosges
+  04/10/2021 ; Haute-Corse 23/11/2021 (numéro d'acte 2B-2021-11-23-00002) ; Jura 19/08/2021 ; **Tarn : ni date ni numéro,
+  bloqué**.
+- **Hautes-Alpes et Hautes-Pyrénées** : lien = la copie de l'arrêté ; la page du 07/01/2026 des Hautes-Pyrénées va au
+  champ 3 comme indice.
+- **Heures de lecture** (champ 8) corrigées d'après les fichiers, heure de Paris : Isère 16 h 22, Ain 16 h 27,
+  Alpes-Maritimes 16 h 28, Savoie et Drôme 16 h 30, Haute-Savoie 16 h 35, Pyrénées-Atlantiques et Pyrénées-Orientales
+  17 h 06, recueil du Cantal 17 h 14 ; copies de la Sécurité routière entre 16 h 45 et 17 h 20.
+- **Cas B26 hors commune loi montagne, sans pneus hiver ni chaînes** (« Non, idée reportée ») : pas de ligne ; à proposer
+  pour les « Idées reportées » du journal (`docs/04`) : « Loi montagne : dire ce que demande le panneau B26 à une voiture
+  sans pneus hiver ni chaînes hors d'une commune soumise à l'obligation ; source à chercher : Sécurité routière, code de la
+  route ».
+
+**Intégré sur `etape-12/loi-montagne` le 30/11/2026** (sans pull request, décision 1) : le tableau des départements avec
+**les 11 lignes publiables** (Ain, Alpes-Maritimes, Ardèche, Ariège, Aude, Drôme, Isère, Loire, Pyrénées-Atlantiques,
+Savoie, Haute-Savoie ; toutes avec la page de la préfecture, colonne « Source ») et la liste en cours des 37 autres ; le
+panneau B26 dans le texte ; la reprise des lignes 151, 153 et 177 (2.3). L'encadré n'est pas modifié (ligne 4 : 2.4, en
+attente). Détail : section 4.
+
+### 1.10 Ce qui reste bloqué (37 départements), pour le passage 2
+
+- **Tarn (81)** : ni date ni numéro sur la copie ; date à trouver.
+- **36 lignes liées à une copie** (Sécurité routière, ou préfecture quand elle publie l'arrêté lu), qui attendent la
+  recherche d'un arrêté plus récent : Allier (03), Alpes-de-Haute-Provence (04), Hautes-Alpes (05), Aveyron (12),
+  Cantal (15, **et la piste n° 2023-99**), Corrèze (19), Côte-d'Or (21), Creuse (23), Doubs (25), Gard (30),
+  Haute-Garonne (31), Hérault (34), Jura (39), Haute-Loire (43), Lot (46), Lozère (48), Meurthe-et-Moselle (54),
+  Moselle (57), Nièvre (58), Puy-de-Dôme (63), Hautes-Pyrénées (65), Pyrénées-Orientales (66, **et la piste
+  2026-273-0001**), Bas-Rhin (67), Haut-Rhin (68), Rhône (69), Haute-Saône (70), Saône-et-Loire (71), Tarn-et-Garonne (82),
+  Var (83), Vaucluse (84), Haute-Vienne (87), Vosges (88), Yonne (89), Territoire de Belfort (90), Corse-du-Sud (2A),
+  Haute-Corse (2B). Dont 14 « aucune commune ».
+- **Lien de la préfecture possible** (copie de l'arrêté publiée par la préfecture, à confirmer que c'est l'arrêté lu) :
+  Lozère (PDF `lozere.gouv.fr/contenu/telechargement/27189/194894/…`, lu en entier le 10/11) ; Pyrénées-Orientales
+  (recueil spécial `RS+20211020-01.pdf`, lu le 30/11) ; pistes du relevé du 10/11, non relues : Puy-de-Dôme
+  (`63_ap_HIVER.pdf`), Haute-Loire (recueil 43-2021-139, sur `haute-loire.gouv.fr`), Doubs (recueil 25-2021-062),
+  Hautes-Pyrénées (recueil 65-2021-223), Alpes-de-Haute-Provence (recueil 04-2021-084, ancienne adresse introuvable).
+
 ## 2. Panneau B26 (P3b)
 
 Dessin, place, composant, captures : `conception.md`, partie 2 ; dessin `dessins/panneau-b26.svg`. Formes validées par
@@ -351,3 +398,31 @@ Nouvelle ligne proposée, d'après l'article 4 :
 - Validation des deux variantes de la charte (tableau des départements, panneau dans le texte), puis intégration : contenu,
   registre des sources (une source `arrete-prefectoral` par département publié), marqueur `{{panneau:b26}}`, contrôles,
   « Mis à jour le » changé, title et H1 inchangés ; contrôles verts ; une revue indépendante ; pull request en brouillon.
+
+## 4. Intégration du 30/11/2026 (branche `etape-12/loi-montagne`, sans pull request)
+
+- `src/content/pneus/loi-montagne.md` : section « Dans quels départements les pneus hiver ou les chaînes sont-ils
+  obligatoires ? » après la première, avec `{{tableau:compact}}` (élément unique ; le tableau des équipements reste un
+  tableau du texte), la date du relevé et la liste en cours ; panneau B26 (`{{panneau:panneau-b26|…}}`) après le paragraphe
+  qui le nomme ; lignes 151, 153 et 177 reprises (2.3) ; « Que faire avant de partir » renvoie aussi au tableau ;
+  `date_modification` au 2026-11-30 (vraie modification : faits et sources nouveaux) ; title, H1, description et encadré
+  inchangés (empreinte de validation inchangée).
+- `data/sources.json` : 11 sources `arrete-prefectoral` (`prefecture-<département>-equipements-hivernaux`, page de la
+  préfecture, consultée le 2026-11-30) ; `arrete-1967-11-24-signalisation` : version en vigueur depuis le 24/03/2024,
+  consultée le 2026-11-30.
+- Code et charte : `{{tableau:compact}}` (`src/lib/modeles.ts`, `src/lib/format2.ts`) ; `{{panneau:<fichier>|<texte
+  alternatif>}}` (`panneauxDuTexte`, `src/lib/format2.ts`), dessin `src/illustrations/panneau-b26.svg` ; variantes
+  `tableau-compact` et `panneau-texte` dans `src/styles/charte-b.css` ; tests `tests/panneau-et-tableau-compact.test.ts`
+  (7) ; attendu de l'élément unique mis à jour (`tests/modeles.test.ts`) ; `tests/format1.ts` retire le panneau (format 2
+  seulement). `docs/11` sera mis à jour par la pull request de la copie `docs/`, après la note au journal.
+- Contrôles du 30/11 : `npm run schemas` 0 erreur ; `npm test` 946 sur 946 ; `npm run build` 0 erreur bloquante (5 alertes,
+  les mêmes que sur `main`) ; `npm run liens` 0 problème ; `verifier-indexation-durable --base origin/main` (avec
+  `SITE_INDEXABLE=true`, comme la CI) 0 erreur, 40 pages publiées inchangées.
+- Captures (`captures/integration/`), 375 × 667 et 1366 × 800, police chargée et police de secours : tableau
+  (`tableau/`), panneau (`b26/`), premier écran (`apres-premier-ecran-*`). Section du tableau : haut à 3 514 px au
+  téléphone (2 138 px sur ordinateur), 2 144 px de haut au téléphone pour 11 lignes et la liste en cours (992 px sur
+  ordinateur) ; haut du panneau à 7 662 px au téléphone (7 688 px avec la police de secours), 4 132 px sur ordinateur ;
+  aucun défilement horizontal ; premier écran et haut du visuel inchangés (la section commence après la première section).
+- Reste avant la pull request : passage 2 (lignes liées à une copie), validation par Houssem de la légende du B26 (2.2),
+  des reprises de texte (2.3), de la ligne 4 (2.4) et des lignes du tableau ; Lighthouse ; une revue indépendante.
+

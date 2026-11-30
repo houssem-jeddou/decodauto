@@ -507,6 +507,25 @@ export function figureIllustration(svgEnLigne: string, legende: string, classe =
   return `<figure class="${attributHtml(classe)}" data-illustration>${svgEnLigne}<figcaption>${texte}<span class="credit">${texteHtml(FORMAT2.credit)}</span></figcaption></figure>`;
 }
 
+/**
+ * Panneau dans le texte (lot loi montagne de l'audit n° 2, P3b ; variante de l'illustration, charte graphique §4, validée
+ * par Houssem le 30/11/2026) : « {{panneau:<fichier>|<texte alternatif>}} » en tête d'un paragraphe, dont le reste est la
+ * légende. Le paragraphe devient une figure `panneau-texte` (data-panneau) : le dessin de src/illustrations, posé en ligne
+ * comme une illustration (`illustrationEnLigne`), puis la légende terminée par « Illustration decodauto. ». Dessin inconnu,
+ * texte alternatif ou légende vides, marqueur hors du début d'un paragraphe : la construction échoue.
+ */
+export function panneauxDuTexte(html: string, illustrations: ReadonlyMap<string, string> | undefined, pageId: string): string {
+  const avecFigures = html.replace(/<p>\s*\{\{panneau:([a-z0-9-]+)\|([^{}|]*)\}\}([\s\S]*?)<\/p>/g, (_tout, fichier: string, alt: string, legende: string) => {
+    const dessin = illustrations?.get(fichier);
+    if (dessin === undefined) throw new Error(`page « ${pageId} » : panneau « ${fichier} » introuvable (${DOSSIER_ILLUSTRATIONS}/${fichier}.svg)`);
+    if (alt.trim() === '') throw new Error(`page « ${pageId} » : panneau « ${fichier} » sans texte alternatif ({{panneau:<fichier>|<texte alternatif>}})`);
+    if (legende.replace(/<[^>]+>/g, '').trim() === '') throw new Error(`page « ${pageId} » : panneau « ${fichier} » sans légende (le reste du paragraphe)`);
+    return `<figure class="panneau-texte" data-panneau="${attributHtml(fichier)}">${illustrationEnLigne(dessin, alt.trim(), fichier)}<figcaption>${legende.trim()} <span class="credit">${texteHtml(FORMAT2.credit)}</span></figcaption></figure>`;
+  });
+  if (avecFigures.includes('{{panneau:')) throw new Error(`page « ${pageId} » : « {{panneau:<fichier>|<texte alternatif>}} » ne s'écrit qu'en tête d'un paragraphe, suivi de la légende`);
+  return avecFigures;
+}
+
 // ---- Sommaire et repères --------------------------------------------------------------------------------
 
 export interface EntreeSommaire {
@@ -840,7 +859,7 @@ export function pageFormat2(
   const phrases = lignes.map((l) => phraseSources({ ...sourcesDeLaLigne(l.sources, site.sources), ecart: l.ecart_marques }));
 
   // Texte rédigé : repères, puis références du modèle commun ; tableaux du texte dans le style de la charte.
-  const texte = texteRedige(reperesDuTexte(corpsHtml, page, lignes));
+  const texte = texteRedige(panneauxDuTexte(reperesDuTexte(corpsHtml, page, lignes), site.illustrations, page.id));
   const texteHtmlFinal = tableauxDuTexteFormat2(texte.html);
   const texteDuCorps = insererApresPartieArbre(texteHtmlFinal, blocs.apresPartieArbre ?? '');
   const tableau = tableauNoticesCompact(tableaux, { elementUnique: blocs.tableauElementUnique, pageId: page.id });
@@ -941,10 +960,10 @@ export function tableauxDuTexteFormat2(html: string): string {
       });
     return { table: corps, cartes: true };
   };
-  // Tableau élément unique, déjà dans son bloc.
-  const avecBloc = html.replace(/<div class="tableau-corps"([^>]*)>(<table\b[\s\S]*?<\/table>)<\/div>/g, (_tout, attributs: string, table: string) => {
+  // Tableau élément unique, déjà dans son bloc (variante compacte : « {{tableau:compact}} », charte graphique §4).
+  const avecBloc = html.replace(/<div class="tableau-corps( tableau-compact)?"([^>]*)>(<table\b[\s\S]*?<\/table>)<\/div>/g, (_tout, compact: string | undefined, attributs: string, table: string) => {
     const e = enrichir(table);
-    return `<div class="tableau tableau-corps${e.cartes ? ' tableau-cartes' : ''}"${attributs}>${e.table}</div>`;
+    return `<div class="tableau tableau-corps${compact ?? ''}${e.cartes ? ' tableau-cartes' : ''}"${attributs}>${e.table}</div>`;
   });
   // Autres tableaux du texte : posés dans un bloc de la charte.
   return avecBloc.replace(/(<div class="tableau[^"]*"[^>]*>)?(<table\b[\s\S]*?<\/table>)/g, (tout, bloc: string | undefined, table: string) => {

@@ -1,0 +1,50 @@
+{
+ "reel-integre-375": {
+  "hautSection": 7292,
+  "basSection": 8102,
+  "hauteurSection": 810,
+  "hauteurTableau": 0,
+  "rangees": 0,
+  "rangeeMoyenne": 0,
+  "hautB26": 7662,
+  "police": "true/Outfit",
+  "debordement": false,
+  "hauteurPage": 11256
+ },
+ "reel-integre-375-secours": {
+  "hautSection": 7292,
+  "basSection": 8127,
+  "hauteurSection": 835,
+  "hauteurTableau": 0,
+  "rangees": 0,
+  "rangeeMoyenne": 0,
+  "hautB26": 7688,
+  "police": "true/",
+  "debordement": false,
+  "hauteurPage": 11358
+ },
+ "reel-integre-1366": {
+  "hautSection": 3911,
+  "basSection": 4434,
+  "hauteurSection": 523,
+  "hauteurTableau": 0,
+  "rangees": 0,
+  "rangeeMoyenne": 0,
+  "hautB26": 4132,
+  "police": "true/Outfit",
+  "debordement": false,
+  "hauteurPage": 6409
+ },
+ "reel-integre-1366-secours": {
+  "hautSection": 3911,
+  "basSection": 4434,
+  "hauteurSection": 523,
+  "hauteurTableau": 0,
+  "rangees": 0,
+  "rangeeMoyenne": 0,
+  "hautB26": 4132,
+  "police": "true/",
+  "debordement": false,
+  "hauteurPage": 6409
+ }
+}
