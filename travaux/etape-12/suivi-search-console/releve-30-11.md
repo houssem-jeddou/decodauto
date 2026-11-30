@@ -87,9 +87,10 @@ Requêtes les plus vues (25 premières sur 132 ; aucune n'a de clic) :
   relevé du 25/11 est levé.
 
 ## 4. Ce que ces chiffres disent pour la suite (étape 12, audit n° 2)
-- Les 8 pages non indexées sont exactement celles des propositions **P1** (grades d'huile 5W30, 5W40, 10W40 : trois
-  pages proches), **P4** (codes P0087, P0299 et P0420 : sections sans document lu) et, pour « fumée » et « perte de
-  puissance », des pages voisines de **P5** (« voiture qui broute ») : Google les a lues et ne les a pas retenues.
+- Google a lu ces 8 pages et ne les a pas retenues. Cinq sont celles des propositions **P1** (grades d'huile 5W30,
+  5W40, 10W40 : trois pages proches) et **P4** (codes P0087 et P0299 : sections sans document lu). Les trois autres
+  n'ont pas de proposition dans l'audit n° 2 : le code P0420, et « fumée à l'échappement » et « perte de puissance »,
+  voisines de **P5** (« voiture qui broute ») ; à examiner avec ces lots.
 - La loi montagne a les impressions mais pas les positions (71,3) ; ses requêtes les plus vues portent sur le
   **panneau** (« panneau chaine obligatoire », « panneau loi montagne », « panneau pneu neige obligatoire ») et sur
   le **lieu** (« region », « zone ») : c'est le contenu des propositions **P3** (départements concernés) et **P3b**
