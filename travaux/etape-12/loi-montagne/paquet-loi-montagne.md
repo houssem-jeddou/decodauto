@@ -79,6 +79,28 @@ permanent ; **page de la préfecture à trouver** ; vérification : liste SR seu
 Affichage prévu, quand la page de la préfecture sera trouvée : « Aucune commune » · « Arrêté du JJ/MM/AAAA » ; Gard :
 « Aucune commune (mesures locales possibles) » ; Lot : « Arrêté de 2021 » tant que la date n'est pas lue.
 
+### 1.4 ter Lot 5, reste du Massif central (reçu le 30/11/2026) : 12 départements lus en entier
+
+Copies de la Sécurité routière (`…/sites/default/files/2021-12/NN-ap.pdf`, sauf mention), lues en entier entre 18 h 50 et
+19 h 05 ; tous permanents (Cantal et Puy-de-Dôme : « valable chaque année »).
+
+| Dép. | Arrêté | Vérification | Périmètre | Page de la préfecture | Remarque |
+|---|---|---|---|---|---|
+| Allier (03) | sans numéro imprimé, Moulins, 28/09/2021 | liste SR seulement | communes « situées en zone Montagne », nombre non écrit | à trouver | — |
+| Ardèche (07) | AP n° 07-2021-10-01-00002 du 01/10/2021 | page qui publie l'arrêté, **sans date de mise à jour affichée** | communes listées (art. 1 et annexe), nombre non écrit (la page dit 169) | « Obligation d'équipement de certains véhicules en période hivernale » | à trancher (page non datée) |
+| Aveyron (12) | AP n° 12-2021-10-06-00002 du 06/10/2021 | liste SR seulement | communes listées (art. 3, codes INSEE), nombre non écrit | à trouver | — |
+| Cantal (15) | AP n° 2021-1221 du 09/09/2021 | liste SR seulement ; AP 2022-443 = arrêté temporaire du 02/04/2022 (épisode neigeux du 1er au 5 avril 2022), ne remplace pas 2021 | tout le département ; B58 et B59 en limite départementale (art. 3) | à trouver | piste 2023-99 non vérifiée |
+| Hérault (34) | AP n° 2021-01-1406, recueil spécial n° 185 du 07/12/2021, Montpellier | liste SR seulement | **aucune commune** (art. 1) ; obligations temporaires possibles selon la météo (art. 2) | à trouver | date du tampon non lue |
+| Loire (42) | AP n° DT-21-0351, Saint-Étienne, septembre 2021 | **page mise à jour le 02/11/2026**, qui publie l'arrêté et ses annexes ; piste 24-0780 introuvable | communes listées (annexe 2), périmètre en annexe 1, tronçons exclus (art. 3, annexe 3) ; nombre non écrit (la page dit 193) | « Les équipements hivernaux obligatoires entre le 1er novembre et le 31 mars » | jour du tampon mal lu (scan du 30/09/2021) |
+| Haute-Loire (43) | AP n° DSC-SESR 2021-47 du 16/09/2021 | liste SR seulement | tout le département | à trouver | — |
+| Lozère (48) | AP n° PREF/CAB/SIDPC/2021-288-001 du 15/10/2021 | liste SR ; piste « arrêté de 2022 » close (arrêté de chasse, sans rapport) | tout le département | à trouver | — |
+| Puy-de-Dôme (63) | AP n° 2022149 (acte 63-2022-10-11-00002) du 11/10/2022 | copie SR mise à jour en octobre 2022 | communes listées (annexe 2), nombre non écrit | à trouver | copie `2022-10/63_ap.pdf` |
+| Rhône (69) | AP n° « DDT_SST_69_2021_… » | liste SR seulement | communes listées en annexe, nombre non écrit | à trouver | numéro incomplet, date non lue |
+| Tarn (81) | arrêté signé à Albi | liste SR seulement | 18 communes (nombre écrit, art. 1er) | à trouver | numéro et date non lus |
+| Yonne (89) | AP n° DDT-SHBS-2021-0047, Auxerre, octobre 2021 | liste SR seulement | **aucune commune** | à trouver | jour mal lu |
+
+Extraits mot pour mot (11 à 25 mots) : `releve-lignes.json`, lot 5.
+
 ### 1.5 Comment elles s'afficheraient (à valider)
 
 Lignes publiables (arrêté lu en entier, page de la préfecture datée qui le confirme) :
@@ -91,17 +113,20 @@ Lignes publiables (arrêté lu en entier, page de la préfecture datée qui le c
 | Aude (11) | Communes listées | Arrêté du 01/10/2021 | aude.gouv.fr |
 | Drôme (26) | Communes listées | Arrêté du 27/09/2021 | drome.gouv.fr |
 | Isère (38) | Communes listées, en entier ou sur certains axes | Arrêté du 12/01/2026 | isere.gouv.fr |
+| Loire (42) | Communes listées, sauf certains tronçons | Arrêté de septembre 2021 | loire.gouv.fr |
 | Pyrénées-Atlantiques (64) | Communes et voies listées | Arrêté du 26/10/2023 | pyrenees-atlantiques.gouv.fr |
 | Savoie (73) | Tout le département | Arrêté du 27/09/2021 | savoie.gouv.fr |
 | Haute-Savoie (74) | Tout le département | Arrêté du 30/09/2021 | haute-savoie.gouv.fr |
 
-À trancher avant d'entrer (voir 1.6) : Hautes-Alpes (05 : tout le département ; arrêté d'octobre 2021) et
-Hautes-Pyrénées (65 : communes et voies listées ; arrêté du 28/09/2021).
+À trancher avant d'entrer (voir 1.6) : Hautes-Alpes (05 : tout le département ; arrêté d'octobre 2021),
+Hautes-Pyrénées (65 : communes et voies listées ; arrêté du 28/09/2021) et Ardèche (07 : communes listées ; arrêté du
+01/10/2021 ; page sans date de mise à jour).
 
 En « liste en cours », arrêté lu mais **page de la préfecture à trouver** : Alpes-de-Haute-Provence (182 communes,
 27/09/2021), Haute-Garonne (11/10/2021), Pyrénées-Orientales (05/10/2021, modifié le 18/10/2021 ; piste 2026 à
-vérifier), Var (23/09/2021), Vaucluse (9 communes, 17/10/2022), et les 9 départements « aucune commune » du lot 4
-(19, 21, 23, 30, 46, 58, 71, 82, 87). Sans page de la préfecture, ils restent en « liste en cours » (Houssem, 30/11).
+vérifier), Var (23/09/2021), Vaucluse (9 communes, 17/10/2022), les 9 départements « aucune commune » du lot 4
+(19, 21, 23, 30, 46, 58, 71, 82, 87) et 10 départements du lot 5 (03, 12, 15, 34, 43, 48, 63, 69, 81, 89 ; dont
+l'Hérault et l'Yonne, « aucune commune »). Sans page de la préfecture, ils restent en « liste en cours » (Houssem, 30/11).
 
 Le lien « Préfecture » mène à la page de la préfecture lue (champ 5), inscrite au registre comme source
 `arrete-prefectoral` (une par département, titre avec le numéro et la date de l'arrêté, `date_consultation` 2026-11-30)
@@ -128,15 +153,22 @@ fait foi. »
    communes qu'il liste, ou dans aucune commune ») : les trois cas sont maintenant établis par des arrêtés lus (Savoie,
    Ain, lot 4). Elle reste à sourcer sur la page : par les lignes du tableau, quand un département « aucune commune » y
    entre ; sinon, la phrase s'arrête aux deux premiers cas.
-6. **Pyrénées-Orientales** : la piste « 2026-273-0001 » (un arrêté de 2026 ?) reste à vérifier quand la page de la
+6. **Ardèche** : la page de la préfecture publie l'arrêté du 01/10/2021 mais n'affiche pas de date de mise à jour ; la
+   vérification principale (page datée) manque. Proposition : publier, la page étant celle qui publie l'arrêté en
+   vigueur et la liste SR concordant ; ou liste en cours si Houssem s'en tient à la page datée.
+7. **Loire** : jour de signature mal lu (scan publié le 30/09/2021) ; la cellule dit « Arrêté de septembre 2021 ».
+8. **Cantal** : la piste n° 2023-99 n'est pas vérifiée ; à regarder avec la page de la préfecture, avant d'entrer.
+9. **Dates ou numéros non lus** (sans effet tant que les pages manquent) : Hérault (date), Rhône (numéro, date), Tarn
+   (numéro, date), Yonne (jour).
+10. **Pyrénées-Orientales** : la piste « 2026-273-0001 » (un arrêté de 2026 ?) reste à vérifier quand la page de la
    préfecture sera trouvée.
 
 ### 1.7 Liste en cours
 
-25 départements relevés sur 48 : 9 publiables, 2 à trancher (05, 65), 14 sans page de la préfecture (04, 19, 21, 23,
-30, 31, 46, 58, 66, 71, 82, 83, 84, 87). En « liste en cours » : les 23 non relevés, les 14 sans page et, d'ici la
-décision, les 2 à trancher, soit 39. Prochains lots annoncés : reste du Massif central (Allier, Ardèche, Aveyron, Cantal,
-Hérault, Loire, Haute-Loire, Lozère, Puy-de-Dôme, Rhône, Tarn, Yonne), puis le Nord-Est et la Corse.
+37 départements relevés sur 48 : 10 publiables, 3 à trancher (05, 07, 65), 24 sans page de la préfecture (03, 04, 12,
+15, 19, 21, 23, 30, 31, 34, 43, 46, 48, 58, 63, 66, 69, 71, 81, 82, 83, 84, 87, 89). Non relevés : 11 (Nord-Est : 25,
+39, 54, 57, 67, 68, 70, 88, 90 ; Corse : 2A, 2B). En « liste en cours » : 11 + 24 + les 3 à trancher, soit 38.
+Prochain lot annoncé : Nord-Est et Corse.
 
 ## 2. Panneau B26 (P3b)
 
