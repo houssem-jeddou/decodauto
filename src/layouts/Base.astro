@@ -15,7 +15,7 @@ import { bandeau, pied } from '../lib/gabarit.ts';
 import { adresseBoutonVoyant, bandeauFormat2, menuFormat2, piedFormat2 } from '../lib/format2.ts';
 import { ID_OUTIL_VOYANTS } from '../lib/plan.ts';
 import { pagesListees } from '../lib/accueil.ts';
-import { PAGE_METHODE } from '../lib/charte.ts';
+import { PAGE_METHODE, PAGE_REUTILISER } from '../lib/charte.ts';
 import type { PageEditoriale, PageSaisie } from '../schemas/pages.ts';
 import type { Theme } from '../schemas/listes.ts';
 import { demoFormat2Active } from '../../scripts/lib/demo-format2.ts';
@@ -71,7 +71,11 @@ const menu = format === 2 ? menuFormat2({ pages: pagesDuMenu, adressePage: sansC
 const aPropos = format === 2 ? (await getCollection('socle')).map((entree) => entree.data as PageSaisie<'socle'>).find((page) => page.id === PAGE_METHODE) : undefined;
 const adresseAPropos = aPropos !== undefined ? plan.get(PAGE_METHODE)?.adresse : undefined;
 const themesDuMenu = [...new Set(pagesDuMenu.map((p) => p.theme))].filter((t): t is Exclude<Theme, 'socle'> => t !== 'socle');
-const navigationPied = aPropos !== undefined && adresseAPropos !== undefined ? { aPropos: adresseAPropos, libelleAPropos: aPropos.libelle_court ?? aPropos.title, themes: themesDuMenu } : undefined;
+// Page « Réutiliser et citer » (demande de changement n° 47, lot N3) : lien du pied après « Méthode », dès qu'elle est construite.
+const reutiliser = format === 2 ? (await getCollection('socle')).map((entree) => entree.data as PageSaisie<'socle'>).find((page) => page.id === PAGE_REUTILISER) : undefined;
+const adresseReutiliser = reutiliser !== undefined ? plan.get(PAGE_REUTILISER)?.adresse : undefined;
+const lienReutiliser = reutiliser !== undefined && adresseReutiliser !== undefined ? { adresse: adresseReutiliser, libelle: reutiliser.libelle_court ?? reutiliser.title } : undefined;
+const navigationPied = aPropos !== undefined && adresseAPropos !== undefined ? { aPropos: adresseAPropos, libelleAPropos: aPropos.libelle_court ?? aPropos.title, themes: themesDuMenu, reutiliser: lienReutiliser } : undefined;
 // Sur la page outil elle-même, pas de bouton « Trouver mon voyant » (revue de F1.3a) ; ni sur la page 404 (sans canonical),
 // qui porte le sien sous sa phrase : un seul bouton par page (revue de F1.3b).
 const haut = format === 2 ? bandeauFormat2({ adresseOutil: sansCanonical ? undefined : adresseBoutonVoyant(adresseOutil, Astro.url.pathname), pictogrammeBouton, menu }) : bandeau();

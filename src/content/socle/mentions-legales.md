@@ -3,16 +3,24 @@
 # Passée de exemples/ à src/content par la pull request du premier lot (travaux/etape-8/regle-de-passage.md), texte validé
 # par Houssem (7.2 le 09/11/2026, 7.4b le 10/11/2026). Le bloc « Mentions légales » (éditeur, directeur de la publication, hébergeur, droit de réponse) est généré
 # par le modèle depuis src/lib/editeur.ts et passe avant ce texte : il ne s'écrit pas ici.
+# Clause « Propriété et réutilisation » ajoutée par le lot N3 (demande de changement n° 47, licence CC BY 4.0 des dessins
+# acceptée par Houssem le 30/11/2026), validée par lui le 30/11 vers 13 h 35 (travaux/etape-12/lot-n3-reutiliser/paquet-n3.md).
 # Le texte décrit la mesure d'audience sans traceur (décision 1 du paquet 7.2) : TIERS-RESSOURCE et PROD-TRACEUR le tiennent vrai.
 id: mentions-legales
 title: "Mentions légales et confidentialité"
 description: "Qui édite decodauto.com et ce que le site fait de vos données : aucun compte, aucune publicité, aucun cookie du site, et vos droits."
 libelle_court: Mentions légales et confidentialité
-date_modification: 2026-11-10
+date_modification: 2026-11-30
 date_revue: 2026-11-10
 prochaine_revue: 2027-11-10
 format: 2
 ---
+
+## Propriété et réutilisation
+
+Les dessins réalisés pour le site (pictogrammes des voyants, illustrations et images tirées de ces illustrations, sauf l'image de la marque) sont sous licence Creative Commons Attribution 4.0 International (CC BY 4.0), qui porte sur le dessin du site et non sur les symboles qu'il représente. Les textes et le dessin de la marque decodauto.com ne sont pas sous cette licence : au-delà d'une courte citation avec le lien de la page, leur reprise demande l'accord de l'éditeur.
+
+Les photos restent sous leur propre licence, indiquée sous chacune avec son auteur, et les extraits de notices appartiennent aux constructeurs. Ce qui peut être repris, et comment citer une page : [Réutiliser et citer decodauto.com](/reutiliser/).
 
 ## Confidentialité
 

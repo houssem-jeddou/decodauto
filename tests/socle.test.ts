@@ -30,7 +30,7 @@ const contenu = versionFormat1(await readFile(join(racine, EXEMPLE), 'utf8'));
 const brut = lireFrontmatter(contenu) as Record<string, unknown>;
 const page = soclePageSchema.parse(brut);
 const corpsMarkdown = separerFrontmatter(contenu).corps;
-const plan = JSON.parse(await readFile(join(racine, 'data/plan-du-site.json'), 'utf8')) as { id: string; type: string; adresse: string }[];
+const plan = JSON.parse(await readFile(join(racine, 'data/plan-du-site.json'), 'utf8')) as { id: string; type: string; adresse: string; liens?: string[] }[];
 const adresse = plan.find((p) => p.id === PAGE_CONFIDENTIALITE)?.adresse ?? '';
 
 /** Corps Markdown converti par une fonction minimale : titres, paragraphes, listes à puces, gras et liens. */
@@ -96,10 +96,10 @@ describe('page du socle : schéma et modèle', () => {
 });
 
 describe('politique de confidentialité : texte', () => {
-  test('la page est celle des mentions légales du plan, de type socle : aucune page ajoutée au plan', () => {
+  test('la page est celle des mentions légales du plan, de type socle (43 pages au plan depuis la demande n° 47)', () => {
     assert.equal(brut['id'], PAGE_CONFIDENTIALITE);
     assert.equal(plan.find((p) => p.id === PAGE_CONFIDENTIALITE)?.type, 'socle');
-    assert.equal(plan.length, 42);
+    assert.equal(plan.length, 43);
   });
 
   test('elle garde les rubriques de l’article 13 du RGPD (la présence d’un mot, pas la justesse du texte, que Houssem valide)', () => {
@@ -121,10 +121,13 @@ describe('politique de confidentialité : texte', () => {
     assert.deepEqual([...constatsExpressionsInterdites(html, 'x'), ...constatsTypographie(html, 'x'), ...constatsIdentifiants(html, 'x')], []);
   });
 
-  test('ses liens vers d’autres sites sont en https et ses liens internes n’existent pas (le plan n’en déclare aucun pour le socle)', () => {
+  test('ses liens vers d’autres sites sont en https ; un seul lien interne, vers « Réutiliser et citer », page liée dans le plan (clause « Propriété et réutilisation », demande n° 47)', () => {
     const liens = [...corpsMarkdown.matchAll(/\]\(([^)]+)\)/g)].map((m) => m[1] ?? '');
     assert.ok(liens.length > 0);
-    for (const lien of liens) assert.match(lien, /^https:\/\//, lien);
+    const internes = liens.filter((lien) => lien.startsWith('/'));
+    assert.deepEqual(internes, ['/reutiliser/']);
+    assert.ok(plan.find((p) => p.id === PAGE_CONFIDENTIALITE)?.liens?.includes('reutiliser') || plan.find((p) => p.adresse === '/reutiliser/')?.liens?.includes(PAGE_CONFIDENTIALITE));
+    for (const lien of liens.filter((l) => !l.startsWith('/'))) assert.match(lien, /^https:\/\//, lien);
   });
 });
 

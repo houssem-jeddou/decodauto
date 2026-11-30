@@ -227,6 +227,14 @@ describe('format 2 : briques (lot F1, F1.2)', () => {
     assert.deepEqual(regles(modifier(($) => $('[data-menu-theme="pannes-et-symptomes"]').attr('open', '')), '/voyants/moteur/', '/a-propos/'), ['MENU-ACTUELLE']);
     assert.deepEqual(regles(modifier(($) => $('[data-pied-nav] li').last().remove()), '/voyants/moteur/', '/a-propos/'), ['PIED-LIENS']);
     assert.deepEqual(regles(pageAvecMenu('/voyants/moteur/', '/a-propos/'), '/voyants/moteur/'), ['PIED-LIENS']);
+    // Page « Réutiliser et citer » (demande n° 47, lot N3) : après « Méthode », seulement si elle est construite.
+    const avecReutiliser = `<html data-format="2"><body><header class="bandeau">${bandeauFormat2({ adresseOutil: '/voyants/', menu: menuFormat2({ pages: PAGES_MENU, adressePage: '/' }) })}</header><main><h1>T</h1></main><footer class="pied">${piedFormat2('/', undefined, { aPropos: '/a-propos/', libelleAPropos: 'À propos', themes: ['pannes-et-symptomes', 'alertes-et-codes'], reutiliser: { adresse: '/reutiliser/', libelle: 'Réutiliser' } })}</footer></body></html>`;
+    const $r = cheerio.load(avecReutiliser);
+    assert.deepEqual($r('footer [data-pied-nav] a').toArray().map((a) => `${$r(a).attr('href')} ${$r(a).text()}`), ['/a-propos/ À propos', '/a-propos/#methode Méthode', '/reutiliser/ Réutiliser', '/#da-accueil-alertes-et-codes Alertes et codes', '/#da-accueil-pannes-et-symptomes Pannes et symptômes']);
+    const reglesR = (html: string, reutiliser?: string): string[] => constatsMenuEtPied(html, 'x.html', { ...attenduMenu('/a-propos/'), reutiliser }, '/').map((c) => c.regle);
+    assert.deepEqual(reglesR(avecReutiliser, '/reutiliser/'), []);
+    assert.deepEqual(reglesR(avecReutiliser), ['PIED-LIENS'], 'lien sans page construite');
+    assert.deepEqual(reglesR(pageAvecMenu('/', '/a-propos/'), '/reutiliser/'), ['PIED-LIENS'], 'page construite sans lien');
     // Page au format 1 : hors de ces contrôles.
     assert.deepEqual(regles(pageAvecMenu('/voyants/moteur/').replace('data-format="2"', 'data-format="1"').replace(/<details class="menu-site"[\s\S]*?<\/nav><\/details>/, ''), '/voyants/moteur/'), []);
   });
