@@ -139,9 +139,10 @@ describe('contrôle FORMAT2-VAGUE (demande de changement n° 30, F1.4)', () => {
     const plan = JSON.parse(await readFile(join(racineDepot, 'data/plan-du-site.json'), 'utf8')) as { id: string; type: string; vague: string }[];
     const lotF2 = ['accueil', ...plan.filter((l) => l.type === 'voyant' && l.vague === 'A').map((l) => l.id)];
     assert.equal(lotF2.length, 13);
-    const F3 = new Set(['mentions-legales', 'a-propos', 'code-p0087', 'code-p0299', 'code-p0420', 'loi-montagne', 'pression-des-pneus']);
+    // « reutiliser » : page du socle de la vague A écrite d'emblée au format 2 (demande n° 47, lot N3), inscrite à sa place du plan.
+    const F3 = new Set(['mentions-legales', 'a-propos', 'reutiliser', 'code-p0087', 'code-p0299', 'code-p0420', 'loi-montagne', 'pression-des-pneus']);
     const lotF3 = plan.filter((l) => F3.has(l.id)).map((l) => l.id);
-    assert.equal(lotF3.length, 7);
+    assert.equal(lotF3.length, 8);
     assert.deepEqual(await chargerLotsFormat2(racineDepot), [...lotF2, ...lotF3]);
     assert.deepEqual(JSON.parse(await readFile(join(racineDepot, FICHIER_LOTS_FORMAT2), 'utf8')), { pages: [...lotF2, ...lotF3] });
   });

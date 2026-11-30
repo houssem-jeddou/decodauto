@@ -2,7 +2,7 @@ import { adressePictogramme } from './images-fichiers.ts';
 import * as cheerio from 'cheerio';
 import { z } from 'astro/zod';
 import { empreintePage, empreinteTexteDeCout, empreinteVoyant, normaliserTexte } from './empreinte.ts';
-import { ANCRE_METHODE, DELAI_REVUE_MOIS, DELAI_REVUE_SOCLE_MOIS, LIGNE_TRANSPARENCE, PAGE_METHODE, REVUE_LOI_MONTAGNE, signature, categoriesQuiFixentUnVerdict } from './charte.ts';
+import { ANCRE_METHODE, DELAI_REVUE_MOIS, DELAI_REVUE_SOCLE_MOIS, LIENS_EXTERNES_SOCLE, LIGNE_TRANSPARENCE, PAGE_METHODE, REVUE_LOI_MONTAGNE, signature, categoriesQuiFixentUnVerdict } from './charte.ts';
 import { IDENTIFIANTS, LIBELLE_LIEN_NOTICES, ancreNotices, graviteDuVerdict, phraseSources, sourcesDeLaLigne } from './composants.ts';
 import { LIBELLE_CONSIGNE_RETENUE, NOTE_SANS_CONSIGNE_RETENUE, modeleTableauNotices, type TableauVoyant } from './tableau-notices.ts';
 import { modeleFicheCode, modeleParMarque, type FicheCode, type RangeeParMarque } from './fiche-code.ts';
@@ -1997,6 +1997,20 @@ export function controlerEnsemble(pages: readonly PageControlee[], ctx: Contexte
     for (const lien of p.liensExternes ?? []) {
       if (!permises.has(lien)) {
         constats.push(erreur('R7-LIEN-EXTERNE', `lien dans le texte vers ${lien} : un lien vers un autre site ne mène qu'à une source officielle citée sur la page (adresse exacte du registre, liste « sources »)`, p.fichier));
+      }
+    }
+  }
+
+  // Pages du socle (charte §2.7) : un lien vers un autre site ne mène qu'à une adresse de la liste fermée de la page
+  // (LIENS_EXTERNES_SOCLE : hébergeur et CNIL sur la politique de confidentialité, licence CC BY 4.0 sur « Réutiliser et
+  // citer », demande de changement n° 47).
+  for (const p of pages) {
+    const id = p.page?.id ?? p.id;
+    if (p.type !== 'socle' || id === undefined) continue;
+    const permises = new Set(LIENS_EXTERNES_SOCLE[id] ?? []);
+    for (const lien of p.liensExternes ?? []) {
+      if (!permises.has(lien)) {
+        constats.push(erreur('R7-LIEN-EXTERNE-SOCLE', `lien dans le texte vers ${lien} : sur une page du socle, un lien vers un autre site ne mène qu'à une adresse de LIENS_EXTERNES_SOCLE (src/lib/charte.ts) pour cette page`, p.fichier));
       }
     }
   }

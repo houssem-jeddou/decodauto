@@ -37,6 +37,17 @@
       "Parcours de l'auteur : fourni par Houssem, jamais rédigé sans lui."
     ]
   },
+  "reutiliser": {
+    "angle": "Ce qu'un autre site, un enseignant ou un atelier peut reprendre de decodauto.com et comment citer une page : dessins du site sous licence CC BY 4.0 (demande de changement n° 47, acceptée par Houssem le 30/11/2026), le reste non.",
+    "a_traiter": [
+      "Licence CC BY 4.0 pour les seuls dessins réalisés pour le site (pictogrammes, illustrations, images tirées des illustrations) : ni les symboles normalisés (règlement ONU n° 121), ni les photos sous licence libre (leur licence, data/photos.json), ni les textes, ni les extraits de notices ; le dessin de la marque (logo, icônes, image de partage du socle) reste réservé, choix à valider par Houssem.",
+      "Crédit demandé par la licence : auteur, lien vers la page du dessin, lien vers la licence, modifications signalées.",
+      "Un verdict ne se reprend qu'avec le lien de sa page et sa date « Mis à jour le » (un verdict change avec sa source).",
+      "Comment citer une page (titre, nom du site, date « Mis à jour le », adresse) ; version imprimable (maquette V4, @media print).",
+      "Contact par {{contact}} ; liens dans le texte seulement vers « à propos » et les mentions légales (paires du plan) ; le lien vers la licence est une adresse de la liste fermée du socle (LIENS_EXTERNES_SOCLE, R7-LIEN-EXTERNE-SOCLE), à valider par Houssem avec le paquet du lot N3.",
+      "Expressions interdites (charte §2.7) : ni « nous », ni « notre équipe »."
+    ]
+  },
   "voyants": {
     "angle": "Identifier le voyant par son pictogramme et sa couleur, puis donner pour chacun le verdict de la base. Ce que l'aperçu IA ne dit pas : la couleur ne suffit pas, des voyants orange de la base imposent l'arrêt, et l'écart entre marques est affiché (relevé, constat 2).",
     "element_unique": "Outil : liste des voyants générée depuis la base (pictogramme redessiné, couleur, verdict, urgence, page du voyant), filtre par couleur, lisible sans JavaScript (docs/08 §2). Modèle livré en 8.1 (src/lib/outil-voyants.ts).",
