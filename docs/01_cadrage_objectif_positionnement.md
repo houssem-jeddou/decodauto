@@ -34,7 +34,7 @@ En tête des résultats aujourd'hui : enseignes qui vendent leur intervention, m
 ## Décisions prises (22/10/2026)
 - Niche voiture retenue (préférée au site analyses de sang et aux simulateurs d'argent).
 - Base de mots-clés v1.0 puis v1.1 (passe complémentaire) figées.
-- Périmètre figé : un seul lot de 42 pages (outil voyants et socle compris), 4 thèmes, après trois revues indépendantes.
+- Périmètre figé : un seul lot de 42 pages (outil voyants et socle compris), 4 thèmes, après trois revues indépendantes. Depuis la demande de changement n° 47 (acceptée par Houssem le 30/11/2026), 43 pages : le socle compte aussi la page « Réutiliser et citer decodauto.com ».
 - Électrique et hybride hors périmètre (recherches d'achat de véhicule et de bornes, pas d'alertes).
 - Pas d'achat de lecteurs OBD : pas de comparatif de valises.
 - Plan d'avancement corrigé validé : fondations d'abord, base voyants comme source unique, publication en 3 vagues (A ≤ 31/10, B ≈ 07/11, C ≈ 14/11). Depuis le 23/10/2026 (03 v3), ces dates sont des cibles : 03 vise le 31/10 pour un minimum en ligne, et le journal tient la prévision.
