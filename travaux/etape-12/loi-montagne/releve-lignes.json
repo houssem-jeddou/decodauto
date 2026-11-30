@@ -364,11 +364,11 @@
             "intitule": "portant obligation d'équipement de certains véhicules en période hivernale",
             "duree": "valable chaque année à partir de 2021 ; signé à Perpignan"
           },
-          "modifications": "Modifié par l'AP n° DDTM/SER/2021291-0001 du 18/10/2021 (remplace l'art. 3 : voies communales d'Olette exclues, zone à partir du croisement RN 116 et RD 4, RD 68 entre Llivia et Puigcerda exclue), recueil spécial du 20/10/2021. Piste « 2026-273-0001 » introuvable sur le site de la préfecture : à vérifier.",
+          "modifications": "Modifié par l'AP n° DDTM/SER/2021291-0001 du 18/10/2021 (remplace l'art. 3 : voies communales d'Olette exclues, zone à partir du croisement RN 116 et RD 4, RD 68 entre Llivia et Puigcerda exclue), recueil spécial du 20/10/2021. Piste « 2026-273-0001 » introuvable sur le site de la préfecture : à vérifier. Passage 2 (30/11, 17 h 45 à 18 h 05) : piste 2026-273-0001 introuvable (recherche du site de la préfecture et du web), classée non confirmée.",
           "perimetre": "communes",
           "perimetre_precision": "communes listées en annexe 1, plus les routes qui y donnent accès, nombre non écrit",
-          "page": null,
-          "page_note": "page à trouver",
+          "page": "https://www.pyrenees-orientales.gouv.fr/Actions-de-l-Etat/Transports-deplacements-securite-routiere/Viabilite-hivernale/Des-equipements-obligatoires-dans-48-communes-de-la-zone-montagne-du-1er-novembre-au-31-mars",
+          "page_note": "page « Des équipements obligatoires dans 48 communes de la zone montagne du 1er novembre au 31 mars », mise à jour le 25/10/2022 : « Depuis le 1er novembre 2021, les équipements spéciaux sont obligatoires sur 48 communes du département en zone de montagne », sans citer l'arrêté ; lien du tableau (passage 2)",
           "pdf": [
             "https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/66-ap.pdf",
             "https://www.pyrenees-orientales.gouv.fr/contenu/telechargement/33824/240671/file/RS+20211020-01.pdf"
@@ -668,7 +668,7 @@
             "intitule": "relatif à l'obligation d'équipement de certains véhicules en période hivernale",
             "duree": "valable chaque année à partir de 2021"
           },
-          "modifications": "La piste AP n° 2022-443 (recueil 15-2022-037) est un arrêté temporaire du 02/04/2022 pour un épisode neigeux (équipements obligatoires du 1er au 5 avril 2022) : il ne remplace pas celui de 2021 ; la piste 2023-99 n'est pas vérifiée (sans doute du même type).",
+          "modifications": "La piste AP n° 2022-443 (recueil 15-2022-037) est un arrêté temporaire du 02/04/2022 pour un épisode neigeux (équipements obligatoires du 1er au 5 avril 2022) : il ne remplace pas celui de 2021 ; la piste 2023-99 n'est pas vérifiée (sans doute du même type). Passage 2 : piste 2023-99 introuvable ; l'arrêté n° 2023-0150 du Cantal est du 30/01/2023, le n° 2023-99 tombe vers la mi-janvier 2023, quand un arrêté temporaire a interdit les poids lourds sur la RN 122 (communiqué du 16/01/2023) : probablement temporaire, non confirmé.",
           "perimetre": "tout",
           "perimetre_precision": "tout le département ; panneaux B58 et B59 en limite départementale (art. 3)",
           "page": null,
@@ -834,8 +834,8 @@
           "modifications": "liste SR seulement",
           "perimetre": "communes",
           "perimetre_precision": "18 communes, nombre écrit (art. 1er)",
-          "page": null,
-          "page_note": "page à trouver",
+          "page": "https://www.tarn.gouv.fr/Actualites/Securite-routiere-Equipements-hivernaux-obligatoires-dans-le-Tarn",
+          "page_note": "deux pages de la préfecture lues, sans date d'arrêté : « Entrée en vigueur de l'obligation d'équipement hivernal en zones montagneuses », mise à jour le 22/10/2021 (« la préfète du Tarn, a fixé par arrêté la liste des communes », 18 communes nommées) https://www.tarn.gouv.fr/Actions-de-l-Etat/Transport-Deplacements-Securite-Routiere/Securite-routiere/Reglementation/Entree-en-vigueur-de-l-obligation-d-equipement-hivernal-en-zones-montagneuses ; « Sécurité routière | Équipements hivernaux obligatoires dans le Tarn », mise à jour le 08/01/2026, mêmes 18 communes. Date de l'arrêté introuvable : ligne bloquée, question posée à Houssem.",
           "pdf": [
             "https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/81-ap.pdf"
           ],
@@ -1139,5 +1139,11 @@
     "hautes_alpes_hautes_pyrenees": "Lien = la copie de l'arrêté (recueil de la préfecture si connu, sinon Sécurité routière) ; la page du 07/01/2026 des Hautes-Pyrénées va au champ 3 comme indice.",
     "b26_hors_zone": "Cas B26 sans pneus hiver ni chaînes hors commune loi montagne : pas de ligne ; idée reportée (source à chercher : Sécurité routière, code de la route).",
     "heures": "Heures du champ 8 corrigées d'après les fichiers (heure de Paris)."
+  },
+  "passage_2": {
+    "date": "2026-11-30, entre 17 h 45 et 18 h 05",
+    "pistes_prefecture_non_ouvertes": "Aveyron : recueil spécial 12-2021-150 (AP n° 12-2021-10-06-00002 du 06/10/2021) ; Saône-et-Loire : page « Obligation d'équipement de certains véhicules en période hivernale » avec l'arrêté n° 71-2021-09-13-00005 ; Lozère : PDF de l'AP 2021-288-001 ; Puy-de-Dôme : PDF de l'AP n° 2022149 et communiqué du 12/10/2022 ; Haute-Loire : recueil 43-2021-139 ; Haute-Garonne : la copie SR est le recueil spécial 31-2021-381 (AP n° 2021-067, acte 31-2021-10-11-00001). À ne pas utiliser avant confirmation.",
+    "controle_ensemble": "Plusieurs médias citent la fiche Service-public du 20/10/2026 et la Sécurité routière : obligation dans 34 départements ; 48 moins nos 14 « aucune commune » = 34 : relevé cohérent. Ne pas le citer avant la lecture de la source officielle.",
+    "recherche_arrete_plus_recent": "Faite par Claude avec l'outil de recherche web (moteur seulement, aucune page ouverte, aucune requête aux sites de l'État), deux recherches par département ; pistes transmises au chat de pilotage pour vérification. Sans piste, champ 3 : « liste de la Sécurité routière consultée le 30/11/2026 ; aucun arrêté plus récent trouvé (recherche web du 30/11/2026) »."
   }
 }
