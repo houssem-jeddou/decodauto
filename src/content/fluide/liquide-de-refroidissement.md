@@ -1,6 +1,8 @@
 ---
 # Validé par Houssem le 17/11/2026 à 15 h 05 (heure de Tunis). Étape 11 (vague C), lot C3 : page « liquide de refroidissement » (modèle fluide, format 2).
 # Empreinte posée après la validation.
+# Lot P1 de l'audit n° 2 : réponse directe précisée (« parmi les notices lues pour cette page »), formulation validée par
+#   Houssem le 30/11/2026 (16 h 10, point V7 du paquet travaux/etape-12/lot-p1-grades-huile/paquet-p1.md) ; empreinte reposée.
 # - Sources : relevé à l'écran du 17/11/2026 vers 12 h 30 (pdf.js dans Chrome ; travaux/etape-11/textes/releve-sources.md,
 #   §12) : Seat Ibiza p. 297-298 ; Peugeot 208 p. 167 ; Citroën C3 p. 113 ; Renault Clio 5 phase 2 p. 334-335 et 387 ;
 #   Dacia Sandero 3 p. 298, 349 et 350. Toyota Yaris : seulement la ligne de base (p. 292, 322-323).
@@ -20,7 +22,7 @@ h1: "Liquide de refroidissement : quel liquide mettre, comment lire le niveau, q
 description: "Mettez le liquide que demande votre notice et lisez le niveau moteur froid. Vase vide : arrêtez-vous. Ce que disent les notices des constructeurs."
 libelle_court: Liquide de refroidissement
 question_decision: "Quel liquide de refroidissement mettre, et puis-je rouler s'il en manque ?"
-reponse_directe: "Celui que demande la notice ou le réseau de votre marque : parmi les notices lues, seule Seat Ibiza le nomme (G12evo). S'il en manque, faites l'appoint moteur froid ; si le vase d'expansion est vide, arrêtez-vous."
+reponse_directe: "Celui que demande la notice ou le réseau de votre marque : parmi les notices lues pour cette page, seule Seat Ibiza le nomme (G12evo). S'il en manque, faites l'appoint moteur froid ; si le vase d'expansion est vide, arrêtez-vous."
 situations:
   - situation: "Moteur froid, le niveau est proche du repère mini ou en dessous, et il reste du liquide dans le vase d'expansion"
     verdict: oui avec précautions
@@ -146,19 +148,20 @@ sources:
   - notice-toyota-yaris
 auteur: houssem-jeddou
 date_publication: 2026-11-17
-date_modification: 2026-11-21
+date_modification: 2026-11-30
 date_revue: 2026-11-17
 prochaine_revue: 2027-11-17
 # Encadré de décision (question, réponse directe, lignes, coût probable) validé par Houssem le 17/11/2026 à 15 h 05
 # (heure de Tunis), avec les faits du texte (lot C3, travaux/etape-11/lot-c3/paquet-liquide-de-refroidissement.md).
-validation: 4807cbe34150e70908de27b5ed604714c0cdacf632095e7db5500887320c229e
+# Encadré revalidé par Houssem le 30/11/2026 à 16 h 10 (lot P1, point V7 du paquet travaux/etape-12/lot-p1-grades-huile/paquet-p1.md).
+validation: 23f94cb08630f07e4940ab9f08396fa27acab61100ec0df7e3f2db249c1fbb79
 ---
 
 ## Quel liquide de refroidissement mettre dans ma voiture ?
 
 Celui que demande la notice ou le réseau de votre marque. Les notices Renault Clio 5 et Dacia Sandero 3 demandent de n'utiliser que les produits agréés par les services techniques de la marque, qui protègent contre le gel et contre la corrosion du circuit. La notice Seat Ibiza interdit de mélanger le liquide d'origine avec un liquide non homologué par Seat ({{cite:notice-renault-clio-5|p. 334-335}} ; {{cite:notice-dacia-sandero-3|p. 298}} ; {{cite:notice-seat-ibiza|p. 297}}).
 
-Parmi les notices lues, seule la notice Seat Ibiza nomme son liquide : un mélange d'eau et d'au moins 40 % d'additif G12evo (TL-VW 774 L). Pour un appoint, elle demande de l'eau distillée et au moins 40 % de G12evo. Les notices Peugeot 208 et Citroën C3 ne nomment aucun liquide dans leur rubrique.
+Parmi les notices lues pour cette page, seule la notice Seat Ibiza nomme son liquide : un mélange d'eau et d'au moins 40 % d'additif G12evo (TL-VW 774 L). Pour un appoint, elle demande de l'eau distillée et au moins 40 % de G12evo. Les notices Peugeot 208 et Citroën C3 ne nomment aucun liquide dans leur rubrique.
 
 ## Liquide de refroidissement rose, lilas ou G12 : ce que disent les notices
 
