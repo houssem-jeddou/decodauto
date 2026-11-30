@@ -442,6 +442,17 @@ describe('liens vers une source officielle dans le texte (R7-LIEN-EXTERNE, livra
     assert.ok(rossTech !== undefined);
     assert.equal(controlerEnsemble([{ type: 'code-defaut', fichier: 'f', page: code, id: code.id, liensExternes: [rossTech.url] }], ctxCode).filter((c) => c.regle === 'R7-LIEN-EXTERNE').length, 1);
   });
+
+  test('[CI] page du socle : un lien vers un autre site ne mène qu’à une adresse de sa liste fermée (R7-LIEN-EXTERNE-SOCLE, demande n° 47)', async () => {
+    const { contexte } = await exemplePneus();
+    const socle = (id: string, liens: string[]): number =>
+      controlerEnsemble([{ type: 'socle', fichier: 'f', id, liensExternes: liens }], contexte).filter((c) => c.regle === 'R7-LIEN-EXTERNE-SOCLE').length;
+    assert.equal(socle('reutiliser', ['https://creativecommons.org/licenses/by/4.0/deed.fr']), 0);
+    assert.equal(socle('mentions-legales', ['https://www.cloudflare.com/privacypolicy/', 'https://www.cnil.fr/fr/plaintes']), 0);
+    assert.equal(socle('reutiliser', ['https://creativecommons.org/licenses/by/4.0/legalcode.fr']), 1, 'adresse hors de la liste');
+    assert.equal(socle('mentions-legales', ['https://creativecommons.org/licenses/by/4.0/deed.fr']), 1, 'adresse d’une autre page du socle');
+    assert.equal(socle('a-propos', ['https://www.cnil.fr/fr/plaintes']), 1, 'page sans liste');
+  });
 });
 
 describe('part de texte cité (CITATIONS-PART, charte §2.6)', () => {

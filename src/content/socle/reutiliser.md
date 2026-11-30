@@ -16,41 +16,42 @@ format: 2
 
 ## En bref
 
-Vous pouvez reprendre les dessins du site, y compris pour un usage commercial, en citant decodauto.com. Les textes, les photos et les extraits de notices ne sont pas sous cette licence. Si vous citez un verdict, donnez toujours le lien de sa page et sa date de mise à jour.
+Vous pouvez reprendre les dessins du site, y compris pour un usage commercial, avec le crédit que demande leur licence. Les textes, les photos et les extraits de notices ne sont pas sous cette licence. Si vous citez un verdict, donnez toujours le lien de sa page et sa date de mise à jour.
 
 ## Ce qu'est le site
 
-decodauto.com dit au conducteur s'il peut rouler quand un voyant s'allume, quand un code défaut s'affiche ou quand une obligation approche. Chaque verdict vient de la notice d'un constructeur ou d'une source officielle, citée sur la page. Les textes sont rédigés par une IA, et Houssem Jeddou vérifie les verdicts : la méthode est détaillée sur la page [À propos](/a-propos/).
+decodauto.com dit au conducteur s'il peut rouler quand un voyant s'allume, quand un code défaut s'affiche ou quand une obligation approche. Chaque verdict vient des notices des constructeurs ou de sources officielles, citées sur la page. Les textes sont rédigés par une IA, et Houssem Jeddou vérifie les verdicts : la méthode est détaillée sur la page [À propos](/a-propos/).
 
-## Les dessins, sous licence CC BY 4.0
+## Dessins sous licence CC BY 4.0
 
-Les dessins réalisés pour le site sont sous licence [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/deed.fr) :
+Les dessins réalisés pour le site sont sous licence [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/deed.fr) :
 
 - les pictogrammes des voyants ;
 - les illustrations des pages, qui montrent où regarder ;
-- les images tirées de ces illustrations, celles qui s'affichent quand une page est partagée.
+- les images tirées de ces illustrations : images de partage et images d'aperçu des pages, sauf l'image de la marque.
 
-Vous pouvez les copier, les publier et les modifier, y compris pour un usage commercial. En échange, la licence demande trois choses :
+Vous pouvez les copier, les publier et les modifier, y compris pour un usage commercial. En échange, la licence vous demande de :
 
 - citer l'auteur : « Dessin : decodauto.com », avec un lien vers la page où figure le dessin ;
-- indiquer la licence, avec un lien vers son texte ;
-- dire si vous avez modifié le dessin.
+- indiquer la licence, avec un lien vers elle ;
+- dire si vous avez modifié le dessin ;
+- n'ajouter aucune condition ni mesure technique qui empêche d'autres personnes de faire ce que la licence permet.
 
-Un pictogramme de voyant représente un symbole qui n'appartient pas au site : la forme et la couleur des voyants sont fixées par le règlement ONU n° 121. La licence porte sur le dessin du site, pas sur le symbole lui-même.
+Plusieurs dessins représentent un symbole qui n'appartient pas au site : les symboles des voyants, dont le règlement ONU n° 121 fixe le dessin et la couleur pour une partie, ou le symbole alpin des pneus d'hiver. La licence porte sur le dessin du site, pas sur le symbole lui-même.
 
 ## Ce que la licence ne couvre pas
 
 - **Les textes** : citez un court passage entre guillemets, avec le lien de la page.
 - **Les verdicts** : un verdict sans sa page peut devenir faux, car il change quand une notice ou un texte officiel change. Donnez toujours le lien de la page et sa date « Mis à jour le ».
 - **Les photos** : elles viennent de Wikimedia Commons, sous leur propre licence, indiquée sous chaque photo avec son auteur.
-- **Les extraits de notices** : ils appartiennent aux constructeurs et ne sont cités que pour la page qui les explique.
+- **Les extraits de notices** : ils appartiennent aux constructeurs, et le site n'en cite que de courts passages. Reprenez-les depuis la notice.
 - **Le dessin de la marque** : le logo et les icônes de decodauto.com restent réservés.
 
 ## Citer une page
 
 Donnez le titre de la page, le nom du site, sa date « Mis à jour le » et son adresse. Par exemple : « Titre de la page », decodauto.com, mis à jour le JJ/MM/AAAA, suivi de l'adresse de la page.
 
-Pour une fiche à garder dans la voiture ou à afficher dans un atelier, imprimez la page depuis votre navigateur. La version imprimée garde la décision et les verdicts écrits en toutes lettres, déplie les sources et se termine par l'adresse de la page.
+Pour une fiche à garder dans la voiture ou à afficher dans un atelier, imprimez la page depuis votre navigateur. La version imprimée garde la décision et les verdicts écrits en toutes lettres, et indique l'adresse de la page.
 
 ## Pour un autre usage
 

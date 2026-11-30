@@ -18,7 +18,7 @@ format: 2
 
 ## Propriété et réutilisation
 
-Les dessins réalisés pour le site (pictogrammes des voyants, illustrations et images tirées de ces illustrations) sont sous licence Creative Commons Attribution 4.0 International (CC BY 4.0). Les textes et le dessin de la marque decodauto.com ne sont pas sous cette licence : au-delà d'une courte citation avec le lien de la page, leur reprise demande l'accord de l'éditeur.
+Les dessins réalisés pour le site (pictogrammes des voyants, illustrations et images tirées de ces illustrations, sauf l'image de la marque) sont sous licence Creative Commons Attribution 4.0 International (CC BY 4.0), qui porte sur le dessin du site et non sur les symboles qu'il représente. Les textes et le dessin de la marque decodauto.com ne sont pas sous cette licence : au-delà d'une courte citation avec le lien de la page, leur reprise demande l'accord de l'éditeur.
 
 Les photos restent sous leur propre licence, indiquée sous chacune avec son auteur, et les extraits de notices appartiennent aux constructeurs. Ce qui peut être repris, et comment citer une page : [Réutiliser et citer decodauto.com](/reutiliser/).
 
