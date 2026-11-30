@@ -478,15 +478,6 @@
     "date_consultation": "2026-11-30"
   },
   {
-    "id": "bulletin-ford-ssm-54392-p0299",
-    "titre": "Message de service Ford SSM 54392 — F-150, Expedition et Navigator 2021-2025, moteur 3.5L EcoBoost : code P0299 enregistré (en anglais)",
-    "editeur": "Ford Motor Company (document publié par la NHTSA, États-Unis)",
-    "categorie": "secondaire",
-    "nature": "document-technique",
-    "url": "https://static.nhtsa.gov/odi/tsbs/2025/MC-11025816-0001.pdf",
-    "date_consultation": "2026-11-30"
-  },
-  {
     "id": "varta-interpretation-tests",
     "titre": "VARTA (Clarios) : « Interprétation des tests de batteries » (base de connaissances, version belge en français)",
     "editeur": "Clarios (marque VARTA)",

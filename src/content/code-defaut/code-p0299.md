@@ -2,7 +2,8 @@
 # Page « code P0299 » de la vague A (étape 8, lot 4a), rédigée le 14/11/2026 et validée par Houssem le 14/11/2026.
 # Passée de exemples/ à src/content par la pull request du lot 4a (règle de passage, travaux/etape-8/regle-de-passage.md).
 # La ligne de l'encadré vient de la base voyants validée (voyant moteur orange fixe, cité avec le code par les bulletins).
-# Lot P4 de l'audit n° 2 (30/11/2026) : cas Opel Insignia (deux fiches Hella) et Ford (SSM 54392), lus le 30/11/2026 ;
+# Lot P4 de l'audit n° 2 (30/11/2026) : cas Opel Insignia (deux fiches Hella), lus le 30/11/2026 (cas Ford retiré à la
+# validation de Houssem du 30/11, 16 h 10 : modèles non vendus en France) ;
 # encadré inchangé ; faits nouveaux à valider par Houssem (paquet travaux/etape-12/lot-p4-p5/paquet-p4-p5.md).
 id: code-p0299
 title: "Code P0299 : pression de turbo trop faible, peut-on rouler ?"
@@ -51,10 +52,6 @@ precisions_par_marque:
     precision: "Insignia 1.6 (LLU, A16LET) de 2012-2013 : perte de puissance, voyant moteur allumé, codes P0234 et P0299 possibles. Selon la fiche Hella, en anglais (traduction decodauto), une électrovanne de la soupape de décharge du turbo peut être en cause : un résidu collant dans sa buse peut gêner son fonctionnement, et la fiche fait remplacer l'électrovanne."
     sources:
       - hella-opel-insignia-1-6-p0299
-  - marque: Ford
-    precision: "F-150, Expedition et Lincoln Navigator 2021-2025 à moteur 3.5L EcoBoost (document publié aux États-Unis) : code P0299 enregistré, parfois un bruit de ferraille du turbo. Selon le message de service SSM 54392 de Ford, en anglais (traduction decodauto), la tige de l'actionneur de la soupape de décharge peut être décrochée ; le message permet de la réparer sans remplacer tout l'actionneur."
-    sources:
-      - bulletin-ford-ssm-54392-p0299
 cout_probable:
   base_de_calcul: "Chaque cause est classée d'après la pièce la plus lourde qu'elle peut toucher (liste des pièces du site). Les causes viennent des documents techniques cités : aucun des passages lus des notices d'utilisation ne parle de ce code."
   sources:
@@ -78,7 +75,6 @@ sources:
   - bulletin-gm-23-na-058-p0299
   - hella-opel-insignia-2-0-cdti-p0299
   - hella-opel-insignia-1-6-p0299
-  - bulletin-ford-ssm-54392-p0299
 auteur: houssem-jeddou
 date_publication: 2026-11-15
 date_modification: 2026-11-30
@@ -159,6 +155,6 @@ Selon Hella, une panne de l'actionneur électrique du turbo peut se traduire par
 
 Le code garde la même signification sur toutes les marques : c'est un code générique (voir la fiche du code).
 
-Pour Opel, deux fiches Hella décrivent l'Insignia : en 2.0 CDTI, une durite d'admission du turbo fissurée ; en 1.6 A16LET, l'électrovanne de la soupape de décharge du turbo ({{cite:hella-opel-insignia-2-0-cdti-p0299|fiche entière}} ; {{cite:hella-opel-insignia-1-6-p0299|fiche entière}}). Pour Ford, le message de service SSM 54392, publié aux États-Unis, vise le 3.5L EcoBoost des F-150, Expedition et Navigator : une tige d'actionneur de la soupape de décharge décrochée ({{cite:bulletin-ford-ssm-54392-p0299|p. 1}}). Ces cas ne valent que pour les modèles et moteurs nommés.
+Pour Opel, deux fiches Hella décrivent l'Insignia : en 2.0 CDTI, une durite d'admission du turbo fissurée ; en 1.6 A16LET, l'électrovanne de la soupape de décharge du turbo ({{cite:hella-opel-insignia-2-0-cdti-p0299|fiche entière}} ; {{cite:hella-opel-insignia-1-6-p0299|fiche entière}}). Ces cas ne valent que pour les modèles et moteurs nommés.
 
-Pour les Peugeot (dont le 1.6 HDi), les Citroën, les Renault (dont le 1.5 dCi), les Mercedes, les Hyundai, les Mazda et les Ford vendues en Europe, aucun document lu ne décrit de cas. Sur votre voiture, seul le diagnostic dit d'où vient le défaut ; la marche à suivre reste la même.
+Pour les Peugeot (dont le 1.6 HDi), les Citroën, les Renault (dont le 1.5 dCi), les Ford, les Mercedes, les Hyundai et les Mazda, aucun document lu ne décrit de cas. Sur votre voiture, seul le diagnostic dit d'où vient le défaut ; la marche à suivre reste la même.
