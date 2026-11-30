@@ -100,7 +100,8 @@ date_revue: 2026-11-17
 prochaine_revue: 2027-11-17
 # Encadré de décision (question, réponse directe, lignes, coût probable) validé par Houssem le 17/11/2026 à 22 h 44
 # (lot C5, travaux/etape-11/lot-c5/paquet-lot-c5.md, §6).
-validation: 80446a0e659d59fcd13204ac9c4c88312126335378bb8c677804c6cf8aef9110
+# Encadré revalidé par Houssem le 30/11/2026 à 16 h 10 (lot P1, point V2 du paquet travaux/etape-12/lot-p1-grades-huile/paquet-p1.md).
+validation: 668ccdc155d8213076de67cda7d5384a6c423e8781d4628d6fdf52925168a54b
 ---
 
 ## Que veut dire 5W30 ?
