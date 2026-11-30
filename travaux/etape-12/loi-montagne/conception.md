@@ -87,10 +87,10 @@ tableau sont en police du système.
   from site de la Sécurité routière »), vu en vignette de 500 px le 30/11/2026
   (https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/France_road_sign_B26.svg/500px-France_road_sign_B26.svg.png).
   Rien n'en est copié ; le fichier n'est pas dans le dépôt.
-- **À vérifier par Houssem sur Légifrance** (pistes officielles : `paquet-loi-montagne.md`, 2.1) (Légifrance refuse la session : vérification anti-robot) : le modèle officiel
-  du B26 (arrêté du 24 novembre 1967, article 4, et son instruction interministérielle) : forme du pictogramme, liseré,
-  et teinte du bleu (`#1d47a1` dans le dessin, valeur approchée). La source citée sur la page reste
-  `arrete-1967-11-24-signalisation`, déjà au registre.
+- **Légifrance, lu par Houssem le 30/11/2026** (`paquet-loi-montagne.md`, 2.1) : l'article 4 de l'arrêté du
+  24 novembre 1967 (version en vigueur depuis le 24/03/2024) définit le B26 ; le texte consolidé n'affiche **aucun modèle
+  de panneau**. Le dessin n'est donc pas présenté comme fait « d'après le modèle officiel » ; la teinte du bleu
+  (`#1d47a1`) reste une valeur approchée. Source citée sur la page : `arrete-1967-11-24-signalisation`, déjà au registre.
 - Le B26 est un symbole normalisé : il n'entre pas dans la licence CC BY 4.0 des dessins du site (demande n° 47).
 
 ### Place
@@ -103,12 +103,11 @@ tableau sont en police du système.
 
 ### Composant : « panneau dans le texte » (variante compacte de l'illustration)
 
-- Carte en ligne : dessin à gauche (88 px au téléphone, 104 px sur ordinateur), légende à droite : « **Panneau B26**,
-  « Chaînes à neige obligatoires ». Une voiture équipée de pneus hiver le respecte, sauf si un panonceau exige les
-  chaînes. **Illustration decodauto.** » (crédit habituel des dessins, inchangé).
-  Légende corrigée le 30/11 : la première disait les chaînes obligatoires sans la réserve des pneus hiver, que donne le
-  texte de la page (voir `paquet-loi-montagne.md`, 2.2). **Légende en attente** (Houssem, 30/11, 16 h 10) : elle sera
-  revue après la lecture de Légifrance ; d'ici là, elle ne dit pas « d'après le modèle officiel ». Largeur de 34 rem au plus. Nom du dessin pour les
+- Carte en ligne : dessin à gauche (88 px au téléphone, 104 px sur ordinateur), légende à droite : « **Panneau B26** :
+  chaînes à neige obligatoires sur au moins deux roues motrices. Une voiture ou un utilitaire léger équipé de pneus
+  hiver conformes au code de la route le respecte aussi. **Illustration decodauto.** » (texte recommandé par Houssem le
+  30/11 à 16 h 25, d'après l'article 4 de l'arrêté du 24 novembre 1967 lu sur Légifrance ; voir le paquet, 2.2).
+  Largeur de 34 rem au plus. Nom du dessin pour les
   lecteurs d'écran : « Panneau B26 : disque bleu, une roue équipée de chaînes à neige dessinée en blanc ».
 - Deux fonds essayés : **sombre** (carte de l'illustration : fond `--panneau`, angles de 20 px, légende en texte doux sur
   nuit) et **clair** (carte du corps : blanche, bordée, angles de 16 px). **Sombre retenu** : c'est le composant de
