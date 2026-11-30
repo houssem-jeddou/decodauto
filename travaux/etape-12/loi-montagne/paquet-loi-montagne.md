@@ -14,49 +14,74 @@ partie 1 (variante B, validée le 30/11).
 | Dép. | Arrêté en vigueur | Modifications, vérification | Périmètre | Extrait (art. qui fixe le périmètre) | Lu le |
 |---|---|---|---|---|---|
 | Ain (01) | AP du 05/07/2021 (sans numéro imprimé), permanent | modifié le 20/09/2021 (art. 1 et 2 remplacés), rectifié le 18/10/2021 (liste des communes) ; page mise à jour le 27/10/2026 ; recueils non consultés | communes listées, nombre non écrit | « Le nom des communes du département de l'Ain sur lesquelles des obligations d'équipement des véhicules en circulation s'appliquent en période hivernale est listé ci-dessous » | 30/11, 16 h 45 |
-| Alpes-Maritimes (06) | AP n° 73/2021 du 04/10/2021, permanent | art. 1 remplacé par l'AP n° 59/2022 d'octobre 2022 (**date exacte à confirmer** : tampon peu lisible, 10/10/2022 selon le nom du fichier) ; page mise à jour le 03/11/2026 | communes listées, nombre non écrit | « l'obligation d'équipement de certains véhicules, prévue par le décret n°2020-1264 précité, est applicable sur l'ensemble du territoire des communes suivantes » | 30/11, 16 h 50 |
+| Alpes-Maritimes (06) | AP n° 73/2021 du 04/10/2021, permanent | art. 1 remplacé par l'AP n° 59/2022 du 10/10/2022 (tampon « Nice, le 10 OCT. 2022 », lu sur l'image) ; page mise à jour le 03/11/2026 | communes listées, nombre non écrit | « l'obligation d'équipement de certains véhicules, prévue par le décret n°2020-1264 précité, est applicable sur l'ensemble du territoire des communes suivantes » | 30/11, 16 h 50 |
 | Drôme (26) | AP n° 26-2021-09-27-00001 du 27/09/2021, permanent | aucune modification trouvée ; page mise à jour le 03/11/2026 ; recueils depuis non consultés | communes listées, nombre non écrit dans l'arrêté (la page dit 55) | « Les communes du département de la Drôme sur lesquelles des obligations d'équipement des véhicules en circulation s'appliquent en période hivernale (...) sont » | 30/11, 17 h 05 |
 | Isère (38) | AP n° 38-2026-01-12-00005 du 12/01/2026, permanent | abroge l'AP n° 38-2023-10-10-00006 du 10/10/2023 ; page mise à jour le 27/10/2026 ; recueils non consultés | communes listées (en entier) et communes sur des axes définis, nombre non écrit | « La liste des communes intégrées totalement dans les périmètres d'obligation de cette mesure se compose ainsi (cf. carte en annexe 1) » | 30/11, 16 h 35 |
 | Savoie (73) | AP n° DS-BSRPRRDC/2021-53 du 27/09/2021, permanent | aucune modification trouvée ; page mise à jour le 20/10/2026 (« sur l'ensemble du département ») ; recueils non consultés | tout le département | « L'obligation d'équipement des véhicules en circulation s'applique sur toutes les communes et axes routiers du département durant la période hivernale » | 30/11, 16 h 55 |
 
 Adresses (page de la préfecture et PDF lus) : `releve-lignes.json`. Extraits : 20 à 24 mots.
 
-### 1.2 Comment elles s'afficheraient (à valider)
+### 1.2 Méthode retenue (Houssem, 30/11/2026, réponses aux points du lot 1)
+
+- **Arrêté en vigueur** : lu en entier, sur le site de la préfecture ou dans la copie publiée par la Sécurité routière
+  (site national officiel), dans le Chrome du PC de Houssem.
+- **Aucun arrêté plus récent** : écarté par la page de la préfecture datée et par la liste de la Sécurité routière
+  (https://www.securite-routiere.gouv.fr/equipements-hivernaux-departements-et-communes, qui publie l'arrêté de chaque
+  département et ses mises à jour de 2022 et 2026). **Les recueils des actes administratifs n'ont pas été consultés.**
+- **Nombre de communes** : seulement s'il est écrit dans l'arrêté (la Drôme garde « Communes listées »).
+- **Dates** : celles imprimées ou tamponnées sur l'arrêté ; les noms des fichiers ne comptent pas (Ain : 5 juillet,
+  20 septembre et 18 octobre 2021, confirmées ; Alpes-Maritimes : n° 59/2022 du 10/10/2022, tampon lu sur l'image).
+- **« Page à trouver »** : aucune page de la préfecture trouvée ; le département reste en « liste en cours », même si son
+  arrêté est lu ; Houssem tranchera s'il faut lier la copie de la Sécurité routière à la place.
+
+### 1.3 Lot 2 (reçu le 30/11/2026) : 5 départements lus en entier
+
+| Dép. | Arrêté en vigueur | Modifications, vérification | Périmètre | Extrait | Page de la préfecture | Lu le |
+|---|---|---|---|---|---|---|
+| Alpes-de-Haute-Provence (04) | AP n° 2021-270-001 du 27/09/2021, permanent | aucune sur la liste Sécurité routière | 182 communes (nombre écrit, art. 1) | « l'obligation d'équipement de certains véhicules, prévue par le décret n°2020-1264 du 16 octobre 2020, s'appliquera sur les 182 communes suivantes » | **à trouver** (site refondu, recherche en 403) | 30/11, 17 h 30 |
+| Hautes-Alpes (05) | AP n° 05-2021-10-07-00004 d'octobre 2021 (**jour à confirmer** : tampon mal lu, 7 octobre selon le numéro d'acte), effet au 01/11/2021, permanent | aucune ; liste Sécurité routière ; actualités du 15/11/2021 et du 13/11/2025 sans autre arrêté | tout le département | « l'obligation d'équipement des véhicules en circulation (...) s'applique sur toutes les communes et axes routiers du département durant la période hivernale » | actualité du 15/11/2021 (pas de page dédiée) | 30/11, 17 h 30 |
+| Var (83) | AP n° 2021-09-001-PH du 23/09/2021, permanent | aucune sur la liste Sécurité routière | communes listées (art. 1), nombre non écrit | « L'obligation d'équipement de certains véhicules en période hivernale est applicable sur l'ensemble du territoire des communes suivantes » | **à trouver** | 30/11, 17 h 35 |
+| Vaucluse (84) | Arrêté du 17/10/2022 (sans numéro imprimé), permanent | abroge l'arrêté du 05/10/2021 (art. 5 ; ses visas citent un arrêté du 04/10/2021 : écart interne à l'arrêté, sans effet sur la ligne) ; liste Sécurité routière mise à jour en novembre 2022 | neuf communes (nombre écrit, art. 1), dont trois sur certains axes seulement (accès au Mont Ventoux, RD 974, voies de la station du Mont Serein, art. 2) | « Les neuf communes suivantes du massif alpin relèvent de l'application du décret n°2020-1264 » | **à trouver** | 30/11, 17 h 40 |
+| Haute-Savoie (74) | AP n° DDT-2021-1275 du 30/09/2021, permanent | aucune ; page mise à jour le 26/11/2026 ; liste Sécurité routière : même arrêté | tout le département (art. 3) | « L'ensemble des axes routiers et autoroutiers du département de la Haute-Savoie sont concernés par cette obligation, sans aucune exception. » | page « Équipements hivernaux obligatoires » | 30/11, 17 h 20 |
+
+Adresses des PDF lus (préfecture ou copie de la Sécurité routière) : `releve-lignes.json`.
+
+### 1.4 Comment elles s'afficheraient (à valider)
+
+Lignes publiables (arrêté lu en entier et page de la préfecture) :
 
 | Département | Obligation | Arrêté en vigueur | Préfecture |
 |---|---|---|---|
 | Ain (01) | Communes listées | Arrêté du 05/07/2021, modifié le 20/09/2021 et rectifié le 18/10/2021 | ain.gouv.fr |
-| Alpes-Maritimes (06) | Communes listées | Arrêté du 04/10/2021, modifié en octobre 2022 | alpes-maritimes.gouv.fr |
+| Hautes-Alpes (05) | Tout le département | Arrêté d'octobre 2021 (jour à confirmer) | hautes-alpes.gouv.fr |
+| Alpes-Maritimes (06) | Communes listées | Arrêté du 04/10/2021, modifié le 10/10/2022 | alpes-maritimes.gouv.fr |
 | Drôme (26) | Communes listées | Arrêté du 27/09/2021 | drome.gouv.fr |
 | Isère (38) | Communes listées, en entier ou sur certains axes | Arrêté du 12/01/2026 | isere.gouv.fr |
 | Savoie (73) | Tout le département | Arrêté du 27/09/2021 | savoie.gouv.fr |
+| Haute-Savoie (74) | Tout le département | Arrêté du 30/09/2021 | haute-savoie.gouv.fr |
+
+En « liste en cours », arrêté lu mais page de la préfecture à trouver : Alpes-de-Haute-Provence (182 communes listées,
+arrêté du 27/09/2021), Var (communes listées, arrêté du 23/09/2021), Vaucluse (« 9 communes listées, en entier ou sur
+certains axes », arrêté du 17/10/2022). Si Houssem admet la copie de la Sécurité routière comme lien, elles entrent
+avec la cellule « Préfecture » remplacée par « securite-routiere.gouv.fr » (source `securite-routiere` au registre).
 
 Le lien « Préfecture » mène à la page de la préfecture lue (champ 5), inscrite au registre comme source
 `arrete-prefectoral` (une par département, titre avec le numéro et la date de l'arrêté, `date_consultation` 2026-11-30)
-et citée dans « Sources » (R7-LIEN-EXTERNE).
+et citée dans « Sources » (R7-LIEN-EXTERNE). La phrase de date du tableau dit la méthode en une ligne : « Arrêtés lus le
+30/11/2026 sur les sites des préfectures et de la Sécurité routière ; un arrêté peut changer : la page de la préfecture
+fait foi. »
 
-### 1.3 Points à trancher par Houssem
+### 1.5 Points à trancher par Houssem
 
-1. **Vérification qu'aucun arrêté plus récent ne s'applique** : pour les cinq, elle repose sur la page de la préfecture,
-   mise à jour entre le 20/10 et le 03/11/2026, qui ne publie que ces arrêtés ; les recueils des actes depuis n'ont pas
-   été consultés. Proposition : l'accepter (la page de la préfecture, à jour pour la saison, est la source que le tableau
-   donne au lecteur), et le dire dans la phrase de date du tableau (« Arrêtés lus le 30/11/2026 sur les sites des
-   préfectures »).
-2. **Alpes-Maritimes** : date du n° 59/2022 non lisible sur le tampon ; la cellule dit « modifié en octobre 2022 » tant
-   qu'elle n'est pas confirmée (le nom du fichier ne suffit pas).
-3. **Drôme** : la page de la préfecture dit « 55 communes », l'arrêté n'écrit pas de nombre. Règle du relevé (champ 4) :
-   le nombre seulement s'il est écrit dans l'arrêté ; la cellule dit donc « Communes listées ». À changer seulement si
-   Houssem admet le nombre donné par la page de la préfecture (il faudrait alors la même règle pour tous).
-4. **Ain** : les noms des fichiers ne suivent pas les dates des arrêtés (« 20211806… » pour l'arrêté du 05/07/2021,
-   « 20211011… » pour le rectificatif du 18/10/2021). Les dates retenues sont celles imprimées dans les arrêtés :
-   à confirmer par le chat de pilotage.
-5. **Isère** : l'arrêté liste des communes entières et des communes où l'obligation ne vaut que sur des axes définis ;
-   la cellule dit « Communes listées, en entier ou sur certains axes ».
+1. **Hautes-Alpes** : jour de signature (tampon mal lu ; 7 octobre selon le numéro d'acte 05-2021-10-07-00004). La
+   cellule dit « Arrêté d'octobre 2021 » tant qu'il n'est pas lu sur l'image ; la page liée est une actualité de 2021
+   (pas de page dédiée) : à admettre comme page de la préfecture.
+2. **Copie de la Sécurité routière** comme lien pour les départements sans page de la préfecture (04, 83, 84 à ce jour).
 
-### 1.4 Liste en cours
+### 1.6 Liste en cours
 
-43 départements, dont les Alpes-de-Haute-Provence (site refondu, ancien recueil introuvable, recherche du site en 403).
-Prochains annoncés : Haute-Savoie, Hautes-Alpes, Vaucluse, Var.
+10 départements relevés sur 48 (7 publiables, 3 sans page de la préfecture). En « liste en cours » : les 38 non relevés
+et les 3 sans page, soit 41. Prochain lot annoncé : Pyrénées.
 
 ## 2. Panneau B26 (P3b)
 
