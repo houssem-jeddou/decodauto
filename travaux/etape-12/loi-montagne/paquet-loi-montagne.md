@@ -5,15 +5,58 @@
 
 ## 1. Tableau des départements (P3)
 
-- **Lignes publiables à ce jour : aucune.** Relevé du 30/11 arrêté au premier blocage (préfecture de la Savoie, 13 h 23
-  UTC) ; reprise en attente de la décision de Houssem. Détail : `releve.md`.
-- Une ligne par département sera donnée ici : arrêté (numéro, date, modifications et abrogations), périmètre (tout le
-  département, communes listées, aucune commune), adresse lue, date de consultation, extrait court. Les autres restent
-  « liste en cours ».
-- Dessin du tableau, place, états, captures et mesures : `conception.md`, partie 1 (variante B retenue).
-- À valider : la variante de la charte « Tableau des départements » ; le tableau des départements comme élément unique
-  de la page (le tableau des équipements reste, comme tableau du texte) ; la phrase « ou dans aucune commune », à garder
-  seulement si un arrêté lu le dit.
+Relevé fait par le chat de pilotage dans le Chrome du PC de Houssem (décision du 30/11, 16 h 10) ; lignes reçues par lots,
+gardées telles quelles dans `releve-lignes.json` (champs 1 à 8 de `releve.md`). Dessin du tableau : `conception.md`,
+partie 1 (variante B, validée le 30/11).
+
+### 1.1 Lot 1 (reçu le 30/11/2026) : 5 départements lus en entier
+
+| Dép. | Arrêté en vigueur | Modifications, vérification | Périmètre | Extrait (art. qui fixe le périmètre) | Lu le |
+|---|---|---|---|---|---|
+| Ain (01) | AP du 05/07/2021 (sans numéro imprimé), permanent | modifié le 20/09/2021 (art. 1 et 2 remplacés), rectifié le 18/10/2021 (liste des communes) ; page mise à jour le 27/10/2026 ; recueils non consultés | communes listées, nombre non écrit | « Le nom des communes du département de l'Ain sur lesquelles des obligations d'équipement des véhicules en circulation s'appliquent en période hivernale est listé ci-dessous » | 30/11, 16 h 45 |
+| Alpes-Maritimes (06) | AP n° 73/2021 du 04/10/2021, permanent | art. 1 remplacé par l'AP n° 59/2022 d'octobre 2022 (**date exacte à confirmer** : tampon peu lisible, 10/10/2022 selon le nom du fichier) ; page mise à jour le 03/11/2026 | communes listées, nombre non écrit | « l'obligation d'équipement de certains véhicules, prévue par le décret n°2020-1264 précité, est applicable sur l'ensemble du territoire des communes suivantes » | 30/11, 16 h 50 |
+| Drôme (26) | AP n° 26-2021-09-27-00001 du 27/09/2021, permanent | aucune modification trouvée ; page mise à jour le 03/11/2026 ; recueils depuis non consultés | communes listées, nombre non écrit dans l'arrêté (la page dit 55) | « Les communes du département de la Drôme sur lesquelles des obligations d'équipement des véhicules en circulation s'appliquent en période hivernale (...) sont » | 30/11, 17 h 05 |
+| Isère (38) | AP n° 38-2026-01-12-00005 du 12/01/2026, permanent | abroge l'AP n° 38-2023-10-10-00006 du 10/10/2023 ; page mise à jour le 27/10/2026 ; recueils non consultés | communes listées (en entier) et communes sur des axes définis, nombre non écrit | « La liste des communes intégrées totalement dans les périmètres d'obligation de cette mesure se compose ainsi (cf. carte en annexe 1) » | 30/11, 16 h 35 |
+| Savoie (73) | AP n° DS-BSRPRRDC/2021-53 du 27/09/2021, permanent | aucune modification trouvée ; page mise à jour le 20/10/2026 (« sur l'ensemble du département ») ; recueils non consultés | tout le département | « L'obligation d'équipement des véhicules en circulation s'applique sur toutes les communes et axes routiers du département durant la période hivernale » | 30/11, 16 h 55 |
+
+Adresses (page de la préfecture et PDF lus) : `releve-lignes.json`. Extraits : 20 à 24 mots.
+
+### 1.2 Comment elles s'afficheraient (à valider)
+
+| Département | Obligation | Arrêté en vigueur | Préfecture |
+|---|---|---|---|
+| Ain (01) | Communes listées | Arrêté du 05/07/2021, modifié le 20/09/2021 et rectifié le 18/10/2021 | ain.gouv.fr |
+| Alpes-Maritimes (06) | Communes listées | Arrêté du 04/10/2021, modifié en octobre 2022 | alpes-maritimes.gouv.fr |
+| Drôme (26) | Communes listées | Arrêté du 27/09/2021 | drome.gouv.fr |
+| Isère (38) | Communes listées, en entier ou sur certains axes | Arrêté du 12/01/2026 | isere.gouv.fr |
+| Savoie (73) | Tout le département | Arrêté du 27/09/2021 | savoie.gouv.fr |
+
+Le lien « Préfecture » mène à la page de la préfecture lue (champ 5), inscrite au registre comme source
+`arrete-prefectoral` (une par département, titre avec le numéro et la date de l'arrêté, `date_consultation` 2026-11-30)
+et citée dans « Sources » (R7-LIEN-EXTERNE).
+
+### 1.3 Points à trancher par Houssem
+
+1. **Vérification qu'aucun arrêté plus récent ne s'applique** : pour les cinq, elle repose sur la page de la préfecture,
+   mise à jour entre le 20/10 et le 03/11/2026, qui ne publie que ces arrêtés ; les recueils des actes depuis n'ont pas
+   été consultés. Proposition : l'accepter (la page de la préfecture, à jour pour la saison, est la source que le tableau
+   donne au lecteur), et le dire dans la phrase de date du tableau (« Arrêtés lus le 30/11/2026 sur les sites des
+   préfectures »).
+2. **Alpes-Maritimes** : date du n° 59/2022 non lisible sur le tampon ; la cellule dit « modifié en octobre 2022 » tant
+   qu'elle n'est pas confirmée (le nom du fichier ne suffit pas).
+3. **Drôme** : la page de la préfecture dit « 55 communes », l'arrêté n'écrit pas de nombre. Règle du relevé (champ 4) :
+   le nombre seulement s'il est écrit dans l'arrêté ; la cellule dit donc « Communes listées ». À changer seulement si
+   Houssem admet le nombre donné par la page de la préfecture (il faudrait alors la même règle pour tous).
+4. **Ain** : les noms des fichiers ne suivent pas les dates des arrêtés (« 20211806… » pour l'arrêté du 05/07/2021,
+   « 20211011… » pour le rectificatif du 18/10/2021). Les dates retenues sont celles imprimées dans les arrêtés :
+   à confirmer par le chat de pilotage.
+5. **Isère** : l'arrêté liste des communes entières et des communes où l'obligation ne vaut que sur des axes définis ;
+   la cellule dit « Communes listées, en entier ou sur certains axes ».
+
+### 1.4 Liste en cours
+
+43 départements, dont les Alpes-de-Haute-Provence (site refondu, ancien recueil introuvable, recherche du site en 403).
+Prochains annoncés : Haute-Savoie, Hautes-Alpes, Vaucluse, Var.
 
 ## 2. Panneau B26 (P3b)
 

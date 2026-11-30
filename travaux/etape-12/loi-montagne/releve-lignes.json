@@ -1,0 +1,94 @@
+{
+  "_": "Lignes du relevé des arrêtés loi montagne, lot par lot, telles que transmises par le chat de pilotage (relevé fait dans le Chrome du PC de Houssem, arrêtés téléchargés sur les sites des préfectures et lus en entier). Champs 1 à 8 de releve.md. Brouillon, jamais validé : rien n'est publié avant la validation de Houssem.",
+  "lots": [
+    {
+      "lot": 1,
+      "recu_le": "2026-11-30",
+      "lignes": [
+        {
+          "departement": "Isère",
+          "numero": "38",
+          "arrete": { "numero": "38-2026-01-12-00005", "date": "2026-01-12", "intitule": "portant obligation d'équipement de certains véhicules en période hivernale du 1er novembre au 31 mars", "duree": "permanent ; effet à sa publication et à la pose des panneaux (art. 4)" },
+          "modifications": "Abroge l'AP n° 38-2023-10-10-00006 du 10/10/2023 (art. 1). La page de la préfecture ne renvoie qu'à lui ; recueils non consultés.",
+          "perimetre": "communes",
+          "perimetre_precision": "communes listées (art. 2), nombre non écrit, plus des communes sur des axes définis",
+          "page": "https://www.isere.gouv.fr/Actions-de-l-Etat/Securites/Securite-routiere/Equipements-hivernaux-obligatoires-les-regles-a-connaitre-en-Isere",
+          "pdf": ["https://www.isere.gouv.fr/contenu/telechargement/81395/628842/file/2026_AP_PneuHiver_038.pdf"],
+          "pdf_note": "5 p., scanné, numéro vérifié sur l'image",
+          "extrait": "La liste des communes intégrées totalement dans les périmètres d'obligation de cette mesure se compose ainsi (cf. carte en annexe 1)",
+          "lu_le": "2026-11-30T16:35",
+          "lu_en_entier": true
+        },
+        {
+          "departement": "Ain",
+          "numero": "01",
+          "arrete": { "numero": null, "date": "2021-07-05", "intitule": "relatif à l'obligation d'équipement de certains véhicules en période hivernale", "duree": "permanent" },
+          "modifications": "Modifié par l'AP du 20/09/2021 (remplace les articles 1 et 2), rectifié par l'AP du 18/10/2021 (liste des communes). Page mise à jour le 27/10/2026, qui ne publie que ces trois arrêtés et un communiqué du 23/10/2026 ; recueils non consultés.",
+          "perimetre": "communes",
+          "perimetre_precision": "communes listées (art. 2 du rectificatif), nombre non écrit",
+          "page": "https://www.ain.gouv.fr/Actions-de-l-Etat/Securite-et-education-routieres.-transports-et-deplacements/Infrastructures-routieres-et-transports/Transports-et-deplacements/Obligation-d-equipement-de-certains-vehicules-en-periode-hivernale",
+          "pdf": [
+            "https://www.ain.gouv.fr/contenu/telechargement/15535/113081/file/20211806arreteprefectoralobligationperiodehivernalev2.pdf",
+            "https://www.ain.gouv.fr/contenu/telechargement/15537/113091/file/20210920modificatifarreteprefectoralobligationperiodehivernalev3.pdf",
+            "https://www.ain.gouv.fr/contenu/telechargement/15623/113521/file/20211011rectificatifarreteprefectoralobligationperiodehivernalev4raa.pdf"
+          ],
+          "pdf_note": "texte ; arrêté sans numéro imprimé",
+          "extrait": "Le nom des communes du département de l'Ain sur lesquelles des obligations d'équipement des véhicules en circulation s'appliquent en période hivernale est listé ci-dessous",
+          "lu_le": "2026-11-30T16:45",
+          "lu_en_entier": true
+        },
+        {
+          "departement": "Alpes-Maritimes",
+          "numero": "06",
+          "arrete": { "numero": "73/2021", "date": "2021-10-04", "intitule": "portant obligation d'équipement de certains véhicules en période hivernale", "duree": "permanent ; effet au 1er novembre 2021" },
+          "modifications": "Article 1 remplacé par l'AP n° 59/2022 d'octobre 2022 (tampon de date mal lisible ; 10/10/2022 selon le nom du fichier publié par la préfecture), effet au 1er novembre 2022. Page mise à jour le 03/11/2026, qui ne publie que ces deux arrêtés.",
+          "perimetre": "communes",
+          "perimetre_precision": "« sur l'ensemble du territoire des communes suivantes », nombre non écrit",
+          "page": "https://www.alpes-maritimes.gouv.fr/Actions-de-l-Etat/Securite-routiere-et-deplacements/La-Securite-Routiere/Obligation-d-equipement-de-certains-vehicules-en-periode-hivernale/Obligation-d-equipement-de-certains-vehicules-en-periode-hivernale",
+          "pdf": [
+            "https://www.alpes-maritimes.gouv.fr/contenu/telechargement/44684/328312/file/2021-10-04%20Arr%C3%AAt%C3%A9%2073-2021%20%C3%A9quipements%20sp%C3%A9ciaux%20hiver.pdf",
+            "https://www.alpes-maritimes.gouv.fr/contenu/telechargement/44685/328316/file/2022-10-10%20AP_59-2022_modificatif_de%20l'AP_73-2021_%C3%A9quipements%20sp%C3%A9ciaux%20hiver.pdf"
+          ],
+          "pdf_note": "scannés ; date exacte du n° 59/2022 à confirmer",
+          "extrait": "l'obligation d'équipement de certains véhicules, prévue par le décret n°2020-1264 précité, est applicable sur l'ensemble du territoire des communes suivantes",
+          "lu_le": "2026-11-30T16:50",
+          "lu_en_entier": true
+        },
+        {
+          "departement": "Savoie",
+          "numero": "73",
+          "arrete": { "numero": "DS-BSRPRRDC/2021-53", "date": "2021-09-27", "intitule": "portant obligation d'équipement de certains véhicules en période hivernale", "duree": "permanent" },
+          "modifications": "Aucune modification trouvée ; page « soyez prêts » mise à jour le 20/10/2026, qui dit « sur l'ensemble du département » sans autre arrêté ; recueils non consultés.",
+          "perimetre": "tout",
+          "perimetre_precision": "toutes les communes et axes routiers du département",
+          "page": "https://www.savoie.gouv.fr/Actions-de-l-Etat/Transports-deplacements-et-securite-routiere/Securite-routiere/Equipements-obligatoires-en-periode-hivernale-soyez-prets",
+          "pdf": ["https://www.savoie.gouv.fr/contenu/telechargement/37333/267137/file/Arr%C3%AAt%C3%A9%20pr%C3%A9fectoral%20sign%C3%A9%20avec%20carte%20p%C3%A9rim%C3%A8tre%20concern%C3%A9.pdf"],
+          "pdf_note": "4 p., scanné ; publié sur https://www.savoie.gouv.fr/Actualites/Actualites/Arrete-prefectoral-portant-obligation-d-equipement-de-certains-vehicules-en-periode-hivernale",
+          "extrait": "L'obligation d'équipement des véhicules en circulation s'applique sur toutes les communes et axes routiers du département durant la période hivernale",
+          "lu_le": "2026-11-30T16:55",
+          "lu_en_entier": true
+        },
+        {
+          "departement": "Drôme",
+          "numero": "26",
+          "arrete": { "numero": "26-2021-09-27-00001", "date": "2021-09-27", "intitule": null, "duree": "permanent ; recueil spécial n° 26-2021-185" },
+          "modifications": "Aucune modification trouvée ; page mise à jour le 03/11/2026, qui ne publie que cet arrêté (version signée scannée) ; recueils depuis non consultés.",
+          "perimetre": "communes",
+          "perimetre_precision": "communes listées (art. 1), nombre non écrit dans l'arrêté ; la page de la préfecture dit « En Drôme, 55 communes sont soumises à cette obligation »",
+          "page": "https://www.drome.gouv.fr/Actions-de-l-Etat/Securite-et-protection-des-personnes/Securite-routiere/Communication-et-actions-locales/Equipements-obligatoires-en-periode-hivernale",
+          "pdf": [
+            "https://www.drome.gouv.fr/contenu/telechargement/18793/124913/file/raa_special_no_26-2021-185.pdf",
+            "https://www.drome.gouv.fr/contenu/telechargement/25896/173687/file/26-ap.pdf"
+          ],
+          "pdf_note": "recueil en texte, arrêté signé scanné",
+          "extrait": "Les communes du département de la Drôme sur lesquelles des obligations d'équipement des véhicules en circulation s'appliquent en période hivernale (...) sont",
+          "lu_le": "2026-11-30T17:05",
+          "lu_en_entier": true
+        }
+      ],
+      "en_cours": [
+        { "departement": "Alpes-de-Haute-Provence", "numero": "04", "note": "site refondu, ancien recueil introuvable, recherche du site en 403 : rien pour l'instant" }
+      ]
+    }
+  ]
+}
