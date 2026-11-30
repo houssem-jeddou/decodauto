@@ -1,0 +1,34 @@
+{
+ "375": {
+  "h1": 128,
+  "finLigne1": 597,
+  "finEncadre": 1348,
+  "hautVisuel": 1624,
+  "hautTableau": 3870,
+  "hautB26": 11771
+ },
+ "1366": {
+  "h1": 107,
+  "finLigne1": 383,
+  "finEncadre": 848,
+  "hautVisuel": 1027,
+  "hautTableau": 2344,
+  "hautB26": 5831
+ },
+ "375-secours": {
+  "h1": 128,
+  "finLigne1": 597,
+  "finEncadre": 1348,
+  "hautVisuel": 1624,
+  "hautTableau": 3870,
+  "hautB26": 11771
+ },
+ "1366-secours": {
+  "h1": 107,
+  "finLigne1": 383,
+  "finEncadre": 848,
+  "hautVisuel": 1027,
+  "hautTableau": 2344,
+  "hautB26": 5831
+ }
+}

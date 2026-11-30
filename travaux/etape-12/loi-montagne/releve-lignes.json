@@ -1,0 +1,1180 @@
+{
+  "_": "Lignes du relevé des arrêtés loi montagne, lot par lot, telles que transmises par le chat de pilotage (relevé fait dans le Chrome du PC de Houssem, arrêtés téléchargés sur les sites des préfectures et lus en entier). Champs 1 à 8 de releve.md. Brouillon, jamais validé : rien n'est publié avant la validation de Houssem.",
+  "lots": [
+    {
+      "lot": 1,
+      "recu_le": "2026-11-30",
+      "lignes": [
+        {
+          "departement": "Isère",
+          "numero": "38",
+          "arrete": {
+            "numero": "38-2026-01-12-00005",
+            "date": "2026-01-12",
+            "intitule": "portant obligation d'équipement de certains véhicules en période hivernale du 1er novembre au 31 mars",
+            "duree": "permanent ; effet à sa publication et à la pose des panneaux (art. 4)"
+          },
+          "modifications": "Abroge l'AP n° 38-2023-10-10-00006 du 10/10/2023 (art. 1). La page de la préfecture ne renvoie qu'à lui ; recueils non consultés.",
+          "perimetre": "communes",
+          "perimetre_precision": "communes listées (art. 2), nombre non écrit, plus des communes sur des axes définis",
+          "page": "https://www.isere.gouv.fr/Actions-de-l-Etat/Securites/Securite-routiere/Equipements-hivernaux-obligatoires-les-regles-a-connaitre-en-Isere",
+          "pdf": [
+            "https://www.isere.gouv.fr/contenu/telechargement/81395/628842/file/2026_AP_PneuHiver_038.pdf"
+          ],
+          "pdf_note": "5 p., scanné, numéro vérifié sur l'image",
+          "extrait": "La liste des communes intégrées totalement dans les périmètres d'obligation de cette mesure se compose ainsi (cf. carte en annexe 1)",
+          "lu_le": "2026-11-30T16:22",
+          "lu_en_entier": true
+        },
+        {
+          "departement": "Ain",
+          "numero": "01",
+          "arrete": {
+            "numero": null,
+            "date": "2021-07-05",
+            "intitule": "relatif à l'obligation d'équipement de certains véhicules en période hivernale",
+            "duree": "permanent"
+          },
+          "modifications": "Modifié par l'AP du 20/09/2021 (remplace les articles 1 et 2), rectifié par l'AP du 18/10/2021 (liste des communes). Page mise à jour le 27/10/2026, qui ne publie que ces trois arrêtés et un communiqué du 23/10/2026 ; recueils non consultés.",
+          "perimetre": "communes",
+          "perimetre_precision": "communes listées (art. 2 du rectificatif), nombre non écrit",
+          "page": "https://www.ain.gouv.fr/Actions-de-l-Etat/Securite-et-education-routieres.-transports-et-deplacements/Infrastructures-routieres-et-transports/Transports-et-deplacements/Obligation-d-equipement-de-certains-vehicules-en-periode-hivernale",
+          "pdf": [
+            "https://www.ain.gouv.fr/contenu/telechargement/15535/113081/file/20211806arreteprefectoralobligationperiodehivernalev2.pdf",
+            "https://www.ain.gouv.fr/contenu/telechargement/15537/113091/file/20210920modificatifarreteprefectoralobligationperiodehivernalev3.pdf",
+            "https://www.ain.gouv.fr/contenu/telechargement/15623/113521/file/20211011rectificatifarreteprefectoralobligationperiodehivernalev4raa.pdf"
+          ],
+          "pdf_note": "texte ; arrêté sans numéro imprimé ; dates imprimées confirmées (5 juillet, 20 septembre, 18 octobre 2021) ; les noms des fichiers ne comptent pas",
+          "extrait": "Le nom des communes du département de l'Ain sur lesquelles des obligations d'équipement des véhicules en circulation s'appliquent en période hivernale est listé ci-dessous",
+          "lu_le": "2026-11-30T16:27",
+          "lu_en_entier": true
+        },
+        {
+          "departement": "Alpes-Maritimes",
+          "numero": "06",
+          "arrete": {
+            "numero": "73/2021",
+            "date": "2021-10-04",
+            "intitule": "portant obligation d'équipement de certains véhicules en période hivernale",
+            "duree": "permanent ; effet au 1er novembre 2021"
+          },
+          "modifications": "Article 1 remplacé par l'AP n° 59/2022 du 10/10/2022 (tampon « Nice, le 10 OCT. 2022 », lu sur l'image le 30/11), effet au 1er novembre 2022. Page mise à jour le 03/11/2026, qui ne publie que ces deux arrêtés.",
+          "perimetre": "communes",
+          "perimetre_precision": "« sur l'ensemble du territoire des communes suivantes », nombre non écrit",
+          "page": "https://www.alpes-maritimes.gouv.fr/Actions-de-l-Etat/Securite-routiere-et-deplacements/La-Securite-Routiere/Obligation-d-equipement-de-certains-vehicules-en-periode-hivernale/Obligation-d-equipement-de-certains-vehicules-en-periode-hivernale",
+          "pdf": [
+            "https://www.alpes-maritimes.gouv.fr/contenu/telechargement/44684/328312/file/2021-10-04%20Arr%C3%AAt%C3%A9%2073-2021%20%C3%A9quipements%20sp%C3%A9ciaux%20hiver.pdf",
+            "https://www.alpes-maritimes.gouv.fr/contenu/telechargement/44685/328316/file/2022-10-10%20AP_59-2022_modificatif_de%20l'AP_73-2021_%C3%A9quipements%20sp%C3%A9ciaux%20hiver.pdf"
+          ],
+          "pdf_note": "scannés",
+          "extrait": "l'obligation d'équipement de certains véhicules, prévue par le décret n°2020-1264 précité, est applicable sur l'ensemble du territoire des communes suivantes",
+          "lu_le": "2026-11-30T16:28",
+          "lu_en_entier": true
+        },
+        {
+          "departement": "Savoie",
+          "numero": "73",
+          "arrete": {
+            "numero": "DS-BSRPRRDC/2021-53",
+            "date": "2021-09-27",
+            "intitule": "portant obligation d'équipement de certains véhicules en période hivernale",
+            "duree": "permanent"
+          },
+          "modifications": "Aucune modification trouvée ; page « soyez prêts » mise à jour le 20/10/2026, qui dit « sur l'ensemble du département » sans autre arrêté ; recueils non consultés.",
+          "perimetre": "tout",
+          "perimetre_precision": "toutes les communes et axes routiers du département",
+          "page": "https://www.savoie.gouv.fr/Actions-de-l-Etat/Transports-deplacements-et-securite-routiere/Securite-routiere/Equipements-obligatoires-en-periode-hivernale-soyez-prets",
+          "pdf": [
+            "https://www.savoie.gouv.fr/contenu/telechargement/37333/267137/file/Arr%C3%AAt%C3%A9%20pr%C3%A9fectoral%20sign%C3%A9%20avec%20carte%20p%C3%A9rim%C3%A8tre%20concern%C3%A9.pdf"
+          ],
+          "pdf_note": "4 p., scanné ; publié sur https://www.savoie.gouv.fr/Actualites/Actualites/Arrete-prefectoral-portant-obligation-d-equipement-de-certains-vehicules-en-periode-hivernale",
+          "extrait": "L'obligation d'équipement des véhicules en circulation s'applique sur toutes les communes et axes routiers du département durant la période hivernale",
+          "lu_le": "2026-11-30T16:30",
+          "lu_en_entier": true
+        },
+        {
+          "departement": "Drôme",
+          "numero": "26",
+          "arrete": {
+            "numero": "26-2021-09-27-00001",
+            "date": "2021-09-27",
+            "intitule": null,
+            "duree": "permanent ; recueil spécial n° 26-2021-185"
+          },
+          "modifications": "Aucune modification trouvée ; page mise à jour le 03/11/2026, qui ne publie que cet arrêté (version signée scannée) ; recueils depuis non consultés.",
+          "perimetre": "communes",
+          "perimetre_precision": "communes listées (art. 1), nombre non écrit dans l'arrêté ; la page de la préfecture dit « En Drôme, 55 communes sont soumises à cette obligation »",
+          "page": "https://www.drome.gouv.fr/Actions-de-l-Etat/Securite-et-protection-des-personnes/Securite-routiere/Communication-et-actions-locales/Equipements-obligatoires-en-periode-hivernale",
+          "pdf": [
+            "https://www.drome.gouv.fr/contenu/telechargement/18793/124913/file/raa_special_no_26-2021-185.pdf",
+            "https://www.drome.gouv.fr/contenu/telechargement/25896/173687/file/26-ap.pdf"
+          ],
+          "pdf_note": "recueil en texte, arrêté signé scanné",
+          "extrait": "Les communes du département de la Drôme sur lesquelles des obligations d'équipement des véhicules en circulation s'appliquent en période hivernale (...) sont",
+          "lu_le": "2026-11-30T16:30",
+          "lu_en_entier": true
+        }
+      ],
+      "en_cours": [],
+      "reponses_30_11": {
+        "verification": "Corrigé par Houssem le 30/11 : la vérification principale est la page de la préfecture datée ; la liste de la Sécurité routière n'est qu'un indice (elle n'est pas toujours à jour : Pyrénées-Atlantiques, arrêté de 2021 abrogé en 2023 encore publié). Recueils non consultés, écrit dans la méthode. Sans page de la préfecture, le département reste en « liste en cours ».",
+        "drome": "Règle gardée : pas de nombre si l'arrêté ne l'écrit pas.",
+        "isere": "Cellule « Communes listées, en entier ou sur certains axes » confirmée."
+      }
+    },
+    {
+      "lot": 2,
+      "recu_le": "2026-11-30",
+      "note": "Arrêtés lus en entier dans les copies publiées par la Sécurité routière (site national officiel) quand la préfecture ne les publie plus ; « page à trouver » = aucune page de la préfecture trouvée : le département reste en « liste en cours » (Houssem tranchera s'il faut lier la copie de la Sécurité routière à la place).",
+      "lignes": [
+        {
+          "departement": "Haute-Savoie",
+          "numero": "74",
+          "arrete": {
+            "numero": "DDT-2021-1275",
+            "date": "2021-09-30",
+            "intitule": "portant obligation des équipements hivernaux",
+            "duree": "permanent ; du 1er novembre au 31 mars ; en vigueur à sa publication"
+          },
+          "modifications": "Aucune ; page mise à jour le 26/11/2026 qui renvoie à cet arrêté ; liste Sécurité routière : même arrêté.",
+          "perimetre": "tout",
+          "perimetre_precision": "tout le département (art. 3)",
+          "page": "https://www.haute-savoie.gouv.fr/Actions-de-l-Etat/Prevenir-le-risque-et-se-proteger/Securite-routiere/Equipements-hivernaux-obligatoires",
+          "pdf": [
+            "https://www.haute-savoie.gouv.fr/contenu/telechargement/37668/220390/file/ARP_DDT_2021_1275_equipements+hivernaux.pdf"
+          ],
+          "pdf_note": "4 p., scanné ; signé à Annecy",
+          "extrait": "L'ensemble des axes routiers et autoroutiers du département de la Haute-Savoie sont concernés par cette obligation, sans aucune exception.",
+          "lu_le": "2026-11-30T16:35",
+          "lu_en_entier": true
+        },
+        {
+          "departement": "Hautes-Alpes",
+          "numero": "05",
+          "arrete": {
+            "numero": "05-2021-10-07-00004",
+            "date": "2021-10-07",
+            "date_note": "n° d'acte 05-2021-10-07-00004 imprimé en pied de page",
+            "intitule": "relatif à l'obligation d'équipement de certains véhicules",
+            "duree": "permanent ; effet au 1er novembre 2021"
+          },
+          "modifications": "Aucune ; liste Sécurité routière : même arrêté ; actualités de la préfecture du 15/11/2021 et du 13/11/2025 sans autre arrêté.",
+          "perimetre": "tout",
+          "perimetre_precision": "tout le département",
+          "page": "https://www.hautes-alpes.gouv.fr/Actualites/Actualites-des-services-de-l-Etat/Pneus-neige.-chaussettes-ou-chaines-.-C-est-desormais-obligatoire",
+          "page_note": "pas de page dédiée ; actualité du 15/11/2021",
+          "pdf": [
+            "https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/05-ap.pdf"
+          ],
+          "pdf_note": "scanné ; copie publiée par la Sécurité routière ; signé à Gap",
+          "extrait": "l'obligation d'équipement des véhicules en circulation (...) s'applique sur toutes les communes et axes routiers du département durant la période hivernale",
+          "lu_le": "2026-11-30, entre 16 h 45 et 17 h 20 (copies de la Sécurité routière)",
+          "lu_en_entier": true
+        },
+        {
+          "departement": "Alpes-de-Haute-Provence",
+          "numero": "04",
+          "arrete": {
+            "numero": "2021-270-001",
+            "date": "2021-09-27",
+            "intitule": "déterminant la liste des communes pour lesquelles l'obligation d'équipements de certains véhicules [s'applique]",
+            "duree": "permanent ; signé à Digne-les-Bains"
+          },
+          "modifications": "Aucune sur la liste Sécurité routière ; site de la préfecture refondu (anciennes adresses introuvables, recherche refusée en 403).",
+          "perimetre": "communes",
+          "perimetre_precision": "182 communes, nombre écrit à l'art. 1",
+          "page": null,
+          "page_note": "page à trouver",
+          "pdf": [
+            "https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/04-ap.pdf"
+          ],
+          "pdf_note": "copie publiée par la Sécurité routière",
+          "extrait": "l'obligation d'équipement de certains véhicules, prévue par le décret n°2020-1264 du 16 octobre 2020, s'appliquera sur les 182 communes suivantes",
+          "lu_le": "2026-11-30, entre 16 h 45 et 17 h 20 (copies de la Sécurité routière)",
+          "lu_en_entier": true
+        },
+        {
+          "departement": "Var",
+          "numero": "83",
+          "arrete": {
+            "numero": "2021-09-001-PH",
+            "date": "2021-09-23",
+            "intitule": "déterminant le périmètre et les conditions d'application [de l'obligation]",
+            "duree": "permanent ; signé à Toulon"
+          },
+          "modifications": "Aucune sur la liste Sécurité routière ; recherche du site de la préfecture sans résultat.",
+          "perimetre": "communes",
+          "perimetre_precision": "communes listées (art. 1), nombre non écrit",
+          "page": null,
+          "page_note": "page à trouver",
+          "pdf": [
+            "https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/83-ap.pdf"
+          ],
+          "pdf_note": "copie publiée par la Sécurité routière",
+          "extrait": "L'obligation d'équipement de certains véhicules en période hivernale est applicable sur l'ensemble du territoire des communes suivantes",
+          "lu_le": "2026-11-30, entre 16 h 45 et 17 h 20 (copies de la Sécurité routière)",
+          "lu_en_entier": true
+        },
+        {
+          "departement": "Vaucluse",
+          "numero": "84",
+          "arrete": {
+            "numero": null,
+            "date": "2022-10-17",
+            "intitule": "définissant la liste des communes du massif alpin qui relèvent de l'application du décret n°2020-1264",
+            "duree": "permanent ; signé à Avignon (date lue sur l'image)"
+          },
+          "modifications": "Abroge l'arrêté du 5 octobre 2021 (art. 5 ; ses visas citent un arrêté du 4 octobre 2021 : écart interne à l'arrêté) ; liste Sécurité routière mise à jour en novembre 2022 avec cet arrêté.",
+          "perimetre": "communes",
+          "perimetre_precision": "neuf communes (nombre écrit, art. 1) ; pour trois d'entre elles, seuls l'axe d'accès au Mont Ventoux, la RD 974 et les voies de la station du Mont Serein (art. 2)",
+          "page": null,
+          "page_note": "page à trouver",
+          "pdf": [
+            "https://www.securite-routiere.gouv.fr/sites/default/files/2022-11/84_ap.pdf"
+          ],
+          "pdf_note": "copie publiée par la Sécurité routière",
+          "extrait": "Les neuf communes suivantes du massif alpin relèvent de l'application du décret n°2020-1264",
+          "lu_le": "2026-11-30, entre 16 h 45 et 17 h 20 (copies de la Sécurité routière)",
+          "lu_en_entier": true
+        }
+      ]
+    },
+    {
+      "lot": 3,
+      "recu_le": "2026-11-30",
+      "massif": "Pyrénées",
+      "lignes": [
+        {
+          "departement": "Ariège",
+          "numero": "09",
+          "arrete": {
+            "numero": "09-2021-10-04-00002",
+            "numero_note": "non imprimé sur la copie ; selon le recueil 09-2021-149 (relevé du 10/11), à confirmer",
+            "date": "2021-10-04",
+            "intitule": "fixant la liste des communes sur lesquelles [s'appliquent les obligations]",
+            "duree": "permanent ; à compter du 1er novembre 2021 ; signé à Foix (tampon)"
+          },
+          "modifications": "Page mise à jour le 29/01/2026 qui publie l'AP du 04/10/2021 ; liste SR : même arrêté.",
+          "perimetre": "communes",
+          "perimetre_precision": "46 communes, nombre écrit (art. 1) ; exclusions à l'art. 3 (sections de la RN 20 à Albiès, Unac et Verdun, et d'autres voies)",
+          "page": "https://www.ariege.gouv.fr/Publications/Espace-presse/Communiques-de-presse/Tournee-de-prevention-Bon-ete-bons-reflexes-sante/Conduite-hivernale-s-equiper-pour-rouler-en-toute-securite",
+          "pdf": [
+            "https://www.ariege.gouv.fr/contenu/telechargement/26330/158395/file/AP_%C3%A9quipements%20sp%C3%A9ciaux_09-041021.pdf",
+            "https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/09-ap.pdf"
+          ],
+          "pdf_note": "le premier publié par la préfecture ; copie lue : celle de la Sécurité routière (8 p., scanné)",
+          "extrait": "Cette obligation s'applique sur les 46 communes du massif des Pyrénées dont la liste et la carte sont annexées au présent arrêté.",
+          "lu_le": "2026-11-30, entre 16 h 45 et 17 h 20 (copies de la Sécurité routière)",
+          "lu_en_entier": true
+        },
+        {
+          "departement": "Aude",
+          "numero": "11",
+          "arrete": {
+            "numero": "DDTM/SPRISR/USR/2021-051",
+            "date": "2021-10-01",
+            "intitule": "portant obligation d'équipement de certains véhicules en période hivernale",
+            "duree": "permanent ; signé à Carcassonne"
+          },
+          "modifications": "Page mise à jour le 13/11/2026 qui publie « Arrêté préfectoral du 1er octobre 2021 » ; liste SR : même arrêté.",
+          "perimetre": "communes",
+          "perimetre_precision": "communes listées (art. 1), nombre non écrit",
+          "page": "https://www.aude.gouv.fr/Actions-de-l-Etat/Transport-deplacement-et-securite-routiere/Securite-routiere/Actualites/Rappel-obligation-d-equipements-en-periode-hivernale-du-1er-novembre-au-31-mars",
+          "pdf": [
+            "https://www.aude.gouv.fr/contenu/telechargement/26906/185793/file/AP2021-051_equipements-hivernaux.pdf",
+            "https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/11-ap-massif1-massif2.pdf"
+          ],
+          "pdf_note": "copie lue : celle de la Sécurité routière",
+          "extrait": "L'équipement de certains véhicules en période hivernale est obligatoire pour les communes suivantes",
+          "lu_le": "2026-11-30, entre 16 h 45 et 17 h 20 (copies de la Sécurité routière)",
+          "lu_en_entier": true
+        },
+        {
+          "departement": "Haute-Garonne",
+          "numero": "31",
+          "arrete": {
+            "numero": "2021-067",
+            "acte": "31-2021-10-11-00001",
+            "date": "2021-10-11",
+            "intitule": "relatif à l'obligation d'équipement de certains véhicules en période hivernale",
+            "duree": "permanent ; recueil spécial n° 31-2021-381 du 12/10/2021"
+          },
+          "modifications": "Liste SR : même arrêté ; site de la préfecture sans réponse à la recherche.",
+          "perimetre": "communes",
+          "perimetre_precision": "communes listées, nombre non écrit",
+          "page": null,
+          "page_note": "page à trouver",
+          "pdf": [
+            "https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/31-ap.pdf"
+          ],
+          "pdf_note": "recueil, scanné, copie de la Sécurité routière",
+          "extrait": "L'obligation d'équipement de certains véhicules en période hivernale, du 1er novembre au 31 mars, s'applique sur toutes les voies des communes suivantes",
+          "lu_le": "2026-11-30, entre 16 h 45 et 17 h 20 (copies de la Sécurité routière)",
+          "lu_en_entier": true
+        },
+        {
+          "departement": "Pyrénées-Atlantiques",
+          "numero": "64",
+          "arrete": {
+            "numero": "64-2023-10-26-00031",
+            "date": "2023-10-26",
+            "intitule": "relatif à l'obligation d'équipement de certains véhicules",
+            "duree": "permanent ; signé à Pau"
+          },
+          "modifications": "Abroge l'AP n° 64-2021-10-18-00004 du 18/10/2021 (art. 4), celui que publie encore la Sécurité routière ; page mise à jour le 20/11/2026 qui renvoie à l'arrêté du 26/10/2023.",
+          "perimetre": "communes",
+          "perimetre_precision": "communes et voies listées dans un tableau (art. 1), avec des axes exclus ; nombre non écrit dans l'arrêté (la page dit 29 communes)",
+          "page": "https://www.pyrenees-atlantiques.gouv.fr/Actions-de-l-Etat/Securite-routiere/Equipements-hivernaux-les-obligations-du-1er-novembre-au-31-mars",
+          "pdf": [
+            "https://www.pyrenees-atlantiques.gouv.fr/contenu/telechargement/50556/373366/file/Arr%C3%AAt%C3%A9%20equipements%20hivernaux%2026%2010%202023.pdf"
+          ],
+          "pdf_note": "4 p., scanné",
+          "extrait": "(...) s'appliquent sur les communes et les voies listées dans le tableau ci-après",
+          "lu_le": "2026-11-30T17:06",
+          "lu_en_entier": true
+        },
+        {
+          "departement": "Hautes-Pyrénées",
+          "numero": "65",
+          "arrete": {
+            "numero": "65-2021-09-28-0000?",
+            "numero_note": "dernier chiffre mal lu ; 00004 selon le recueil 65-2021-223 (relevé du 10/11)",
+            "date": "2021-09-28",
+            "intitule": "fixant la liste des communes et des voies concernées",
+            "duree": "permanent ; signé à Tarbes"
+          },
+          "modifications": "Page mise à jour le 07/01/2026, sans lien vers un arrêté (elle dit « 55 communes ») ; liste SR : cet arrêté.",
+          "perimetre": "communes",
+          "perimetre_precision": "communes et voies listées (art. 1er), nombre non écrit",
+          "page": "https://www.hautes-pyrenees.gouv.fr/Actions-de-l-Etat/Securite-et-protection-de-la-population/Securite-routiere/Les-equipements-hivernaux-dans-les-Hautes-Pyrenees/Les-equipements-hivernaux",
+          "pdf": [
+            "https://www.hautes-pyrenees.gouv.fr/contenu/telechargement/11533/83704/file/recueil-65-2021-223-recueil-des-actes-administratifs.pdf",
+            "https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/65-ap.pdf"
+          ],
+          "pdf_note": "scanné, copie de la Sécurité routière",
+          "extrait": "L'obligation de port des équipements hivernaux (...) est applicable aux véhicules à quatre roues et plus circulant sur les communes et les voies listées",
+          "lu_le": "2026-11-30, entre 16 h 45 et 17 h 20 (copies de la Sécurité routière)",
+          "lu_en_entier": true,
+          "lien_prefecture": "https://www.hautes-pyrenees.gouv.fr/contenu/telechargement/11533/83704/file/recueil-65-2021-223-recueil-des-actes-administratifs.pdf",
+          "lien_prefecture_note": "Copie de la préfecture vérifiée par le chat de pilotage le 30/11/2026 entre 18 h 08 et 18 h 14 (navigateur de Houssem) : le fichier s'ouvre, et son sommaire ou son texte cite l'arrêté connu ; lien du tableau. Recueil, p. 100."
+        },
+        {
+          "departement": "Pyrénées-Orientales",
+          "numero": "66",
+          "arrete": {
+            "numero": "DDTM/SER/2021278-0001",
+            "date": "2021-10-05",
+            "intitule": "portant obligation d'équipement de certains véhicules en période hivernale",
+            "duree": "valable chaque année à partir de 2021 ; signé à Perpignan"
+          },
+          "modifications": "Modifié par l'AP n° DDTM/SER/2021291-0001 du 18/10/2021 (remplace l'art. 3 : voies communales d'Olette exclues, zone à partir du croisement RN 116 et RD 4, RD 68 entre Llivia et Puigcerda exclue), recueil spécial du 20/10/2021. Piste « 2026-273-0001 » introuvable sur le site de la préfecture : à vérifier. Passage 2 (30/11, 17 h 45 à 18 h 05) : piste 2026-273-0001 introuvable (recherche du site de la préfecture et du web), classée non confirmée. Champ 3 : page de la préfecture « Des équipements obligatoires dans 48 communes de la zone montagne du 1er novembre au 31 mars », mise à jour le 25/10/2022 (https://www.pyrenees-orientales.gouv.fr/Actions-de-l-Etat/Transports-deplacements-securite-routiere/Viabilite-hivernale/Des-equipements-obligatoires-dans-48-communes-de-la-zone-montagne-du-1er-novembre-au-31-mars).",
+          "perimetre": "communes",
+          "perimetre_precision": "communes listées en annexe 1, plus les routes qui y donnent accès, nombre non écrit",
+          "page": "https://www.pyrenees-orientales.gouv.fr/Actions-de-l-Etat/Transports-deplacements-securite-routiere/Viabilite-hivernale/Des-equipements-obligatoires-dans-48-communes-de-la-zone-montagne-du-1er-novembre-au-31-mars",
+          "page_note": "page « Des équipements obligatoires dans 48 communes de la zone montagne du 1er novembre au 31 mars », mise à jour le 25/10/2022 : « Depuis le 1er novembre 2021, les équipements spéciaux sont obligatoires sur 48 communes du département en zone de montagne », sans citer l'arrêté ; lien du tableau (passage 2)",
+          "pdf": [
+            "https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/66-ap.pdf",
+            "https://www.pyrenees-orientales.gouv.fr/contenu/telechargement/33824/240671/file/RS+20211020-01.pdf"
+          ],
+          "pdf_note": "scannés",
+          "extrait": "L'équipement de certains véhicules en période hivernale est obligatoire pour les communes listées en annexe 1 du présent arrêté, ainsi que toutes les routes (...)",
+          "lu_le": "2026-11-30T17:06",
+          "lu_en_entier": true,
+          "lien_prefecture_note": "Décision du chat de pilotage, 30/11/2026, 18 h 58 (point C4 de la revue) : lien du tableau = le recueil spécial de la préfecture du 20/10/2021, lu en entier ; son sommaire cite l'AP DDTM/SER/2021278-0001 du 05/10/2021 et sa modification DDTM/SER/2021291-0001 du 18/10/2021. La page de la préfecture du 25/10/2022 (« 48 communes ») passe au champ 3.",
+          "lien_prefecture": "https://www.pyrenees-orientales.gouv.fr/contenu/telechargement/33824/240671/file/RS+20211020-01.pdf"
+        }
+      ]
+    },
+    {
+      "lot": 4,
+      "recu_le": "2026-11-30",
+      "note": "Départements « aucune commune » : copies de la Sécurité routière lues en entier ; pages de la préfecture pas encore relevées (champ 5 « page à trouver », champ 3 « liste SR seulement »).",
+      "lignes": [
+        {
+          "departement": "Corrèze",
+          "numero": "19",
+          "arrete": {
+            "numero": null,
+            "date": "2021-10-06",
+            "intitule": "portant sur la réglementation [des communes du Massif central pour la mise en œuvre du décret n° 2020-1264]",
+            "duree": "permanent ; sans numéro imprimé ; signé à Tulle"
+          },
+          "modifications": "liste SR seulement (indice) ; page de la préfecture pas encore relevée",
+          "perimetre": "aucune",
+          "perimetre_precision": "aucune commune (art. 1)",
+          "page": null,
+          "page_note": "page à trouver",
+          "pdf": [
+            "https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/19-ap.pdf"
+          ],
+          "pdf_note": "copie publiée par la Sécurité routière, scannée",
+          "extrait": "Aucune commune du département de la Corrèze n'est soumise à l'obligation d'équipement de certains véhicules en période hivernale (...)",
+          "lu_le": "2026-11-30, entre 16 h 45 et 17 h 20 (copies de la Sécurité routière)",
+          "lu_en_entier": true
+        },
+        {
+          "departement": "Côte-d'Or",
+          "numero": "21",
+          "arrete": {
+            "numero": "1318",
+            "date": "2021-10-04",
+            "intitule": "relatif à l'obligation d'équipement de certains véhicules en période hivernale",
+            "duree": "permanent ; Dijon"
+          },
+          "modifications": "liste SR seulement (indice) ; page de la préfecture pas encore relevée",
+          "perimetre": "aucune",
+          "perimetre_precision": "aucune commune (art. 1)",
+          "page": null,
+          "page_note": "page à trouver",
+          "pdf": [
+            "https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/21-ap.pdf"
+          ],
+          "pdf_note": "copie publiée par la Sécurité routière, scannée",
+          "extrait": "Aucune commune du département de la Côte-d'Or n'est soumise à l'obligation d'équipement de certains véhicules en période hivernale (...)",
+          "lu_le": "2026-11-30, entre 16 h 45 et 17 h 20 (copies de la Sécurité routière)",
+          "lu_en_entier": true
+        },
+        {
+          "departement": "Creuse",
+          "numero": "23",
+          "arrete": {
+            "numero": null,
+            "date": "2021-09-20",
+            "intitule": null,
+            "duree": "permanent ; sans numéro imprimé ; signé à Guéret (tampon lu sur l'image)"
+          },
+          "modifications": "liste SR seulement (indice) ; page de la préfecture pas encore relevée",
+          "perimetre": "aucune",
+          "perimetre_precision": "aucune commune (art. 1)",
+          "page": null,
+          "page_note": "page à trouver",
+          "pdf": [
+            "https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/23-ap.pdf"
+          ],
+          "pdf_note": "copie publiée par la Sécurité routière, scannée",
+          "extrait": "Aucune commune du département de la Creuse n'est soumise à l'obligation d'équipement de certains véhicules en période hivernale (...)",
+          "lu_le": "2026-11-30, entre 16 h 45 et 17 h 20 (copies de la Sécurité routière)",
+          "lu_en_entier": true
+        },
+        {
+          "departement": "Gard",
+          "numero": "30",
+          "arrete": {
+            "numero": "2021-09-23-074",
+            "date": "2021-09-23",
+            "intitule": "portant sur l'obligation de détenir des équipements spéciaux",
+            "duree": "permanent ; l'art. 2 prévoit des mesures selon les circonstances locales"
+          },
+          "modifications": "liste SR seulement (indice) ; page de la préfecture pas encore relevée",
+          "perimetre": "aucune",
+          "perimetre_precision": "aucune commune (art. 1) ; l'art. 2 prévoit des mesures selon les circonstances locales (relevé du lot 4)",
+          "page": null,
+          "page_note": "page à trouver",
+          "pdf": [
+            "https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/30-ap.pdf"
+          ],
+          "pdf_note": "copie publiée par la Sécurité routière, scannée",
+          "extrait": "l'obligation générale de détenir des équipements spéciaux en période hivernale ne s'appliquera sur aucune des 84 communes du Gard appartenant au périmètre du Massif Central",
+          "lu_le": "2026-11-30, entre 16 h 45 et 17 h 20 (copies de la Sécurité routière)",
+          "lu_en_entier": true
+        },
+        {
+          "departement": "Lot",
+          "numero": "46",
+          "arrete": {
+            "numero": "E-2021-277",
+            "date": "2021-10",
+            "intitule": null,
+            "duree": "permanent ; numéro manuscrit, lu sur l'image",
+            "date_note": "tampon « 2? OCT. 2021 » (jour 20 ou 28 illisible) : « arrêté d'octobre 2021 »"
+          },
+          "modifications": "liste SR seulement (indice) ; page de la préfecture pas encore relevée",
+          "perimetre": "aucune",
+          "perimetre_precision": "aucune commune (art. 1)",
+          "page": null,
+          "page_note": "page à trouver",
+          "pdf": [
+            "https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/46-ap.pdf"
+          ],
+          "pdf_note": "copie publiée par la Sécurité routière, scannée",
+          "extrait": "Aucune commune du département du Lot n'est soumise à l'obligation d'équipement de certains véhicules en période hivernale (...)",
+          "lu_le": "2026-11-30, entre 16 h 45 et 17 h 20 (copies de la Sécurité routière)",
+          "lu_en_entier": true
+        },
+        {
+          "departement": "Nièvre",
+          "numero": "58",
+          "arrete": {
+            "numero": "58-2021-09-28-00003",
+            "date": "2021-09-28",
+            "intitule": "portant sur l'obligation d'équipement de certains véhicules en période hivernale",
+            "duree": "permanent ; sans numéro imprimé ; signé à Nevers (tampon lu sur l'image)",
+            "numero_note": "non imprimé sur la copie de la Sécurité routière ; donné par le sommaire du recueil 58-2021-165 (p. 88), vérifié le 30/11"
+          },
+          "modifications": "liste SR seulement (indice) ; page de la préfecture pas encore relevée",
+          "perimetre": "aucune",
+          "perimetre_precision": "aucune commune (art. 1)",
+          "page": null,
+          "page_note": "page à trouver",
+          "pdf": [
+            "https://www.nievre.gouv.fr/contenu/telechargement/10616/93004/file/recueil-58-2021-165_du_30_septembre_2021.pdf",
+            "https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/58-ap.pdf"
+          ],
+          "pdf_note": "copie publiée par la Sécurité routière, scannée",
+          "extrait": "Aucune commune du département de la Nièvre n'est soumise à l'obligation d'équipement des véhicules en période hivernale (...)",
+          "lu_le": "2026-11-30, entre 16 h 45 et 17 h 20 (copies de la Sécurité routière)",
+          "lu_en_entier": true,
+          "lien_prefecture": "https://www.nievre.gouv.fr/contenu/telechargement/10616/93004/file/recueil-58-2021-165_du_30_septembre_2021.pdf",
+          "lien_prefecture_note": "Copie de la préfecture vérifiée par le chat de pilotage le 30/11/2026 entre 18 h 08 et 18 h 14 (navigateur de Houssem) : le fichier s'ouvre, et son sommaire ou son texte cite l'arrêté connu ; lien du tableau. Sommaire du recueil, p. 88 : « 58-2021-09-28-00003 - Arrêté portant sur l'obligation d'équipement de certains véhicules en période hivernale »."
+        },
+        {
+          "departement": "Saône-et-Loire",
+          "numero": "71",
+          "arrete": {
+            "numero": "71-2021-09-13-00005",
+            "date": "2021-09-13",
+            "intitule": null,
+            "duree": "permanent ; l'OCR lit « 2024 » dans le numéro, impossible pour une copie publiée en décembre 2021"
+          },
+          "modifications": "liste SR seulement (indice) ; page de la préfecture pas encore relevée",
+          "perimetre": "aucune",
+          "perimetre_precision": "aucune commune (art. 1)",
+          "page": null,
+          "page_note": "page à trouver",
+          "pdf": [
+            "https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/71-ap.pdf"
+          ],
+          "pdf_note": "copie publiée par la Sécurité routière, scannée",
+          "extrait": "Aucune commune du département de Saône-et-Loire n'est soumise à l'obligation d'équipement des véhicules en période hivernale (...)",
+          "lu_le": "2026-11-30, entre 16 h 45 et 17 h 20 (copies de la Sécurité routière)",
+          "lu_en_entier": true,
+          "lien_prefecture_note": "Page de la préfecture « Obligation d'équipement de certains véhicules en période hivernale », mise à jour le 27/01/2022, qui propose l'arrêté n° 71-2021-09-13-00005, vérifiée le 30/11 ; adresse non transmise : lien = copie de la Sécurité routière en attendant."
+        },
+        {
+          "departement": "Tarn-et-Garonne",
+          "numero": "82",
+          "arrete": {
+            "numero": "82-2021-…",
+            "date": "2021-09-28",
+            "intitule": null,
+            "duree": "permanent ; numéro et date laissés en blanc dans l'en-tête de la copie ; signé à Montauban"
+          },
+          "modifications": "liste SR seulement (indice) ; page de la préfecture pas encore relevée",
+          "perimetre": "aucune",
+          "perimetre_precision": "aucune commune (art. 1)",
+          "page": null,
+          "page_note": "page à trouver",
+          "pdf": [
+            "https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/82-ap.pdf"
+          ],
+          "pdf_note": "copie publiée par la Sécurité routière, scannée",
+          "extrait": "aucune commune du département de Tarn-et-Garonne n'est soumise à l'obligation d'équipement de certains véhicules en période hivernale (...)",
+          "lu_le": "2026-11-30, entre 16 h 45 et 17 h 20 (copies de la Sécurité routière)",
+          "lu_en_entier": true
+        },
+        {
+          "departement": "Haute-Vienne",
+          "numero": "87",
+          "arrete": {
+            "numero": null,
+            "date": "2021-09-27",
+            "intitule": "portant sur la réglementation [des communes du Massif central]",
+            "duree": "permanent ; sans numéro imprimé ; signé à Limoges (tampon lu sur l'image)"
+          },
+          "modifications": "liste SR seulement (indice) ; page de la préfecture pas encore relevée",
+          "perimetre": "aucune",
+          "perimetre_precision": "aucune commune (art. 1)",
+          "page": null,
+          "page_note": "page à trouver",
+          "pdf": [
+            "https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/87-ap.pdf"
+          ],
+          "pdf_note": "copie publiée par la Sécurité routière, scannée",
+          "extrait": "Aucune commune du département de la Haute-Vienne n'est soumise à l'obligation d'équipement de certains véhicules en période hivernale (...)",
+          "lu_le": "2026-11-30, entre 16 h 45 et 17 h 20 (copies de la Sécurité routière)",
+          "lu_en_entier": true
+        }
+      ]
+    },
+    {
+      "lot": 5,
+      "recu_le": "2026-11-30",
+      "massif": "Massif central (suite)",
+      "note": "Copies SR https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/NN-ap.pdf sauf mention ; lues en entier entre 18 h 50 et 19 h 05 ; tous permanents.",
+      "lignes": [
+        {
+          "departement": "Allier",
+          "numero": "03",
+          "arrete": {
+            "numero": null,
+            "date": "2021-09-28",
+            "intitule": "relatif à l'obligation d'équipement de certains véhicules",
+            "duree": "permanent ; numéro non imprimé sur la copie ; signé à Moulins"
+          },
+          "modifications": "liste SR seulement",
+          "perimetre": "communes",
+          "perimetre_precision": "communes listées « situées en zone Montagne » (Châtel-Montagne, Ferrières-sur-Sichon, La Chabanne, La Guillermie, Laprugne, Lavoine, Saint-Clément, Saint-Nicolas-des-Biefs…), nombre non écrit",
+          "page": null,
+          "page_note": "page à trouver",
+          "pdf": [
+            "https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/03-ap.pdf"
+          ],
+          "pdf_note": "copie publiée par la Sécurité routière, lue en entier",
+          "extrait": "L'équipement des véhicules de catégories M1 à M3 et N1 à N3 (...) en période hivernale est obligatoire pour les communes situées en zone Montagne ci-après",
+          "lu_le": "2026-11-30, entre 16 h 45 et 17 h 20 (copies de la Sécurité routière)",
+          "lu_en_entier": true
+        },
+        {
+          "departement": "Ardèche",
+          "numero": "07",
+          "arrete": {
+            "numero": "07-2021-10-01-00002",
+            "date": "2021-10-01",
+            "intitule": "portant désignation des communes du département de l'Ardèche sur lesquelles s'applique [l'obligation]",
+            "duree": "permanent ; signé à Privas"
+          },
+          "modifications": "Page qui publie l'AP du 1er octobre 2021 (date de mise à jour non affichée).",
+          "perimetre": "communes",
+          "perimetre_precision": "communes listées (art. 1 et annexe), nombre non écrit dans l'arrêté (la page dit 169 ; le « 73 » de l'en-tête du recueil était une erreur d'OCR)",
+          "page": "https://www.ardeche.gouv.fr/Actions-de-l-Etat/Transports.-deplacements-et-securite-routiere/Securite-routiere-et-circulation/Obligation-d-equipement-de-certains-vehicules-en-periode-hivernale",
+          "page_note": null,
+          "pdf": [
+            "https://www.ardeche.gouv.fr/contenu/telechargement/22771/189098/file/20210811_ap07_obligation_equipements_hiver_v6-1.pdf",
+            "https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/07-ap.pdf"
+          ],
+          "pdf_note": "copie lue : celle de la Sécurité routière",
+          "extrait": "Le port ou la détention, en période hivernale, des dispositifs prévus par le décret n°2020-1264 (...) s'applique sur les axes routiers des communes d'Ardèche mentionnées",
+          "lu_le": "2026-11-30, entre 16 h 45 et 17 h 20 (copies de la Sécurité routière)",
+          "lu_en_entier": true
+        },
+        {
+          "departement": "Aveyron",
+          "numero": "12",
+          "arrete": {
+            "numero": "12-2021-10-06-00002",
+            "date": "2021-10-06",
+            "intitule": "fixant la liste des communes sur lesquelles des obligations d'équipement des véhicules [s'appliquent]",
+            "duree": "permanent"
+          },
+          "modifications": "liste SR seulement",
+          "perimetre": "communes",
+          "perimetre_precision": "communes listées à l'art. 3 (codes INSEE), nombre non écrit",
+          "page": null,
+          "page_note": "page à trouver",
+          "pdf": [
+            "https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/12-ap.pdf"
+          ],
+          "pdf_note": "copie publiée par la Sécurité routière, lue en entier",
+          "extrait": "L'équipement des véhicules de catégories M1, M2, M3, N1, N2 et N3 (...) est obligatoire pour les communes dont la liste est mentionnée à l'article 3",
+          "lu_le": "2026-11-30, entre 16 h 45 et 17 h 20 (copies de la Sécurité routière)",
+          "lu_en_entier": true,
+          "lien_prefecture_note": "Recueil spécial 12-2021-150 vérifié le 30/11 (AP n° 12-2021-10-06-00002), adresse non transmise : lien = copie de la Sécurité routière en attendant."
+        },
+        {
+          "departement": "Cantal",
+          "numero": "15",
+          "arrete": {
+            "numero": "2021-1221",
+            "date": "2021-09-09",
+            "intitule": "relatif à l'obligation d'équipement de certains véhicules en période hivernale",
+            "duree": "valable chaque année à partir de 2021"
+          },
+          "modifications": "La piste AP n° 2022-443 (recueil 15-2022-037) est un arrêté temporaire du 02/04/2022 pour un épisode neigeux (équipements obligatoires du 1er au 5 avril 2022) : il ne remplace pas celui de 2021 ; la piste 2023-99 n'est pas vérifiée (sans doute du même type). Passage 2 : piste 2023-99 introuvable ; l'arrêté n° 2023-0150 du Cantal est du 30/01/2023, le n° 2023-99 tombe vers la mi-janvier 2023, quand un arrêté temporaire a interdit les poids lourds sur la RN 122 (communiqué du 16/01/2023) : probablement temporaire, non confirmé.",
+          "perimetre": "tout",
+          "perimetre_precision": "tout le département ; panneaux B58 et B59 en limite départementale (art. 3)",
+          "page": null,
+          "page_note": "page à trouver",
+          "pdf": [
+            "https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/15-ap.pdf"
+          ],
+          "pdf_note": "copie publiée par la Sécurité routière, lue en entier",
+          "extrait": "L'équipement des véhicules de catégories M1 à M3 et N1 à N3 en période hivernale est obligatoire sur l'ensemble des communes situées dans le Cantal.",
+          "lu_le": "2026-11-30, entre 16 h 45 et 17 h 20 (copies de la Sécurité routière)",
+          "lu_en_entier": true,
+          "lu_le_note": "recueil 15-2022-037 lu à 17 h 14"
+        },
+        {
+          "departement": "Hérault",
+          "numero": "34",
+          "arrete": {
+            "numero": "2021-01-1406",
+            "date": null,
+            "date_note": "n° 2021-01-1406 écrit à la main ; « Montpellier, le » laissé en blanc ; recueil spécial n° 185 du 7 décembre 2021 : « arrêté publié le 07/12/2021 »",
+            "intitule": "relatif à l'obligation d'équipement de certains véhicules en période hivernale",
+            "duree": "permanent",
+            "publie_le": "2021-12-07"
+          },
+          "modifications": "liste SR seulement",
+          "perimetre": "aucune",
+          "perimetre_precision": "aucune commune (art. 1) ; l'art. 2 permet des obligations temporaires selon la météo",
+          "page": null,
+          "page_note": "page à trouver",
+          "pdf": [
+            "https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/34-ap.pdf"
+          ],
+          "pdf_note": "copie publiée par la Sécurité routière, lue en entier",
+          "extrait": "L'obligation de détenir des équipements spéciaux en période hivernale ne s'applique sur aucune des 88 communes de l'Hérault appartenant au périmètre du Massif central",
+          "lu_le": "2026-11-30, entre 16 h 45 et 17 h 20 (copies de la Sécurité routière)",
+          "lu_en_entier": true
+        },
+        {
+          "departement": "Loire",
+          "numero": "42",
+          "arrete": {
+            "numero": "DT-21-0351",
+            "date": "2021-09-28",
+            "date_note": "« Saint-Étienne, le 28 SEP. 2021 », relu à l'image",
+            "intitule": "portant obligation d'équipement des véhicules en période hivernale",
+            "duree": "permanent ; signé à Saint-Étienne"
+          },
+          "modifications": "Page mise à jour le 02/11/2026 qui publie cet arrêté et ses annexes 1-4, 2-3 et 3-2 (les mêmes que la SR en 2022) ; piste 24-0780 introuvable.",
+          "perimetre": "communes",
+          "perimetre_precision": "communes listées en annexe 2, périmètre en annexe 1, tronçons exclus à l'art. 3 et en annexe 3 ; nombre non écrit dans l'arrêté (la page dit 193)",
+          "page": "https://www.loire.gouv.fr/Actualites/Actualite/Les-equipements-hivernaux-obligatoires-entre-le-1er-novembre-et-le-31-mars",
+          "page_note": null,
+          "pdf": [
+            "https://www.loire.gouv.fr/contenu/telechargement/17025/126432/file/arrete_prefectoral.pdf",
+            "https://www.loire.gouv.fr/contenu/telechargement/17027/126442/file/annexe_2-3.pdf",
+            "https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/42-ap.pdf"
+          ],
+          "pdf_note": "copie lue : celle de la Sécurité routière",
+          "extrait": "Le périmètre territorial d'application de l'obligation d'équipements spéciaux est celui figuré dans l'annexe 1. Il porte sur les communes visées dans l'annexe 2",
+          "lu_le": "2026-11-30, entre 16 h 45 et 17 h 20 (copies de la Sécurité routière)",
+          "lu_en_entier": true
+        },
+        {
+          "departement": "Haute-Loire",
+          "numero": "43",
+          "arrete": {
+            "numero": "DSC-SESR 2021-47",
+            "date": "2021-09-16",
+            "intitule": "portant obligation d'équipement de certains véhicules",
+            "duree": "permanent ; signé au Puy-en-Velay"
+          },
+          "modifications": "liste SR seulement",
+          "perimetre": "tout",
+          "perimetre_precision": "tout le département",
+          "page": null,
+          "page_note": "page à trouver",
+          "pdf": [
+            "https://www.haute-loire.gouv.fr/contenu/telechargement/6035/47765/file/recueil-43-2021-139-recueil-des-actes-administratifs-special.pdf",
+            "https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/43-ap.pdf"
+          ],
+          "pdf_note": "copie publiée par la Sécurité routière, lue en entier",
+          "extrait": "(...) sur l'ensemble des axes routiers et autoroutiers de toutes les communes du département de la Haute-Loire",
+          "lu_le": "2026-11-30, entre 16 h 45 et 17 h 20 (copies de la Sécurité routière)",
+          "lu_en_entier": true,
+          "lien_prefecture": "https://www.haute-loire.gouv.fr/contenu/telechargement/6035/47765/file/recueil-43-2021-139-recueil-des-actes-administratifs-special.pdf",
+          "lien_prefecture_note": "Copie de la préfecture vérifiée par le chat de pilotage le 30/11/2026 entre 18 h 08 et 18 h 14 (navigateur de Houssem) : le fichier s'ouvre, et son sommaire ou son texte cite l'arrêté connu ; lien du tableau. Adresse écrite avec « www. » (redirection, consigne du chat de pilotage)."
+        },
+        {
+          "departement": "Lozère",
+          "numero": "48",
+          "arrete": {
+            "numero": "PREF/CAB/SIDPC/2021-288-001",
+            "date": "2021-10-15",
+            "intitule": null,
+            "duree": "permanent"
+          },
+          "modifications": "Relevé du 10/11 confirmé par la copie SR ; piste « arrêté de 2022 » close : ce PDF est un arrêté de chasse (n° DDT-BIEF-2022-076-0002 du 17/03/2022), sans rapport.",
+          "perimetre": "tout",
+          "perimetre_precision": "tout le département",
+          "page": null,
+          "page_note": "page à trouver",
+          "pdf": [
+            "https://www.lozere.gouv.fr/contenu/telechargement/27189/194894/file/arret%C3%A9-pneus-hiverv-Sign%C3%A9.pdf",
+            "https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/48-ap.pdf"
+          ],
+          "pdf_note": "copie publiée par la Sécurité routière, lue en entier",
+          "extrait": "(...) est obligatoire sur l'ensemble des communes du département de la Lozère.",
+          "lu_le": "2026-11-30, entre 16 h 45 et 17 h 20 (copies de la Sécurité routière)",
+          "lu_en_entier": true,
+          "lien_prefecture": "https://www.lozere.gouv.fr/contenu/telechargement/27189/194894/file/arret%C3%A9-pneus-hiverv-Sign%C3%A9.pdf",
+          "lien_prefecture_note": "Copie de la préfecture vérifiée par le chat de pilotage le 30/11/2026 entre 18 h 08 et 18 h 14 (navigateur de Houssem) : le fichier s'ouvre, et son sommaire ou son texte cite l'arrêté connu ; lien du tableau."
+        },
+        {
+          "departement": "Puy-de-Dôme",
+          "numero": "63",
+          "arrete": {
+            "numero": "2022149",
+            "acte": "63-2022-10-11-00002",
+            "date": "2022-10-11",
+            "intitule": "relatif à l'obligation d'équipement de certains véhicules en période hivernale",
+            "duree": "valable chaque année"
+          },
+          "modifications": "Copie SR mise à jour en octobre 2022 (arrêté qui suit l'annulation de celui de 2021).",
+          "perimetre": "communes",
+          "perimetre_precision": "communes listées en annexe 2, nombre non écrit dans l'arrêté",
+          "page": null,
+          "page_note": "page à trouver",
+          "pdf": [
+            "https://www.puy-de-dome.gouv.fr/contenu/telechargement/24128/201139/file/63_ap_HIVER.pdf",
+            "https://www.securite-routiere.gouv.fr/sites/default/files/2022-10/63_ap.pdf"
+          ],
+          "pdf_note": "copie publiée par la Sécurité routière, lue en entier",
+          "extrait": "(...) s'applique sur l'ensemble des axes routiers et autoroutiers des communes du département du Puy-de-Dôme listées en annexe 2",
+          "lu_le": "2026-11-30, entre 16 h 45 et 17 h 20 (copies de la Sécurité routière)",
+          "lu_en_entier": true,
+          "lien_prefecture": "https://www.puy-de-dome.gouv.fr/contenu/telechargement/24128/201139/file/63_ap_HIVER.pdf",
+          "lien_prefecture_note": "Copie de la préfecture vérifiée par le chat de pilotage le 30/11/2026 entre 18 h 08 et 18 h 14 (navigateur de Houssem) : le fichier s'ouvre, et son sommaire ou son texte cite l'arrêté connu ; lien du tableau."
+        },
+        {
+          "departement": "Rhône",
+          "numero": "69",
+          "arrete": {
+            "numero": "DDT_SST_69_2021_…",
+            "date": "2021-10-05",
+            "date_note": "« Lyon, le 05 OCT. 2021 » (p. 3) ; n° « DDT_SST_69_2021_ » sans suite sur la copie",
+            "intitule": "relatif à l'obligation d'équipement de certains véhicules en période hivernale",
+            "duree": "permanent"
+          },
+          "modifications": "liste SR seulement",
+          "perimetre": "communes",
+          "perimetre_precision": "communes listées en annexe, nombre non écrit",
+          "page": null,
+          "page_note": "page à trouver",
+          "pdf": [
+            "https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/69-ap.pdf"
+          ],
+          "pdf_note": "copie publiée par la Sécurité routière, lue en entier",
+          "extrait": "L'équipement des véhicules de catégories M1 à M3 et N1 à N3 est obligatoire en période hivernale pour les communes incluses dans le Massif central",
+          "lu_le": "2026-11-30, entre 16 h 45 et 17 h 20 (copies de la Sécurité routière)",
+          "lu_en_entier": true
+        },
+        {
+          "departement": "Tarn",
+          "numero": "81",
+          "arrete": {
+            "numero": null,
+            "date": null,
+            "date_note": "ni date ni numéro sur la copie (« Fait à Albi, le » en blanc) : date cherchée au passage 2, ligne bloquée",
+            "intitule": "relatif à l'obligation d'équipement de certains véhicules en période hivernale",
+            "duree": "permanent"
+          },
+          "modifications": "liste SR seulement",
+          "perimetre": "communes",
+          "perimetre_precision": "18 communes, nombre écrit (art. 1er)",
+          "page": "https://www.tarn.gouv.fr/Actualites/Securite-routiere-Equipements-hivernaux-obligatoires-dans-le-Tarn",
+          "page_note": "deux pages de la préfecture lues, sans date d'arrêté : « Entrée en vigueur de l'obligation d'équipement hivernal en zones montagneuses », mise à jour le 22/10/2021 (« la préfète du Tarn, a fixé par arrêté la liste des communes », 18 communes nommées) https://www.tarn.gouv.fr/Actions-de-l-Etat/Transport-Deplacements-Securite-Routiere/Securite-routiere/Reglementation/Entree-en-vigueur-de-l-obligation-d-equipement-hivernal-en-zones-montagneuses ; « Sécurité routière | Équipements hivernaux obligatoires dans le Tarn », mise à jour le 08/01/2026, mêmes 18 communes. Date de l'arrêté introuvable : ligne bloquée, question posée à Houssem.",
+          "pdf": [
+            "https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/81-ap.pdf"
+          ],
+          "pdf_note": "copie publiée par la Sécurité routière, lue en entier",
+          "extrait": "(...) s'applique sur l'ensemble des axes routiers des 18 communes suivantes du département",
+          "lu_le": "2026-11-30, entre 16 h 45 et 17 h 20 (copies de la Sécurité routière)",
+          "lu_en_entier": true,
+          "lien_prefecture_note": "Lien du tableau : la page de la préfecture du 08/01/2026 (18 communes), choix de Houssem ; l'année 2021 vient de la page du 22/10/2021 (« la préfète du Tarn, a fixé par arrêté la liste des communes »)."
+        },
+        {
+          "departement": "Yonne",
+          "numero": "89",
+          "arrete": {
+            "numero": "DDT-SHBS-2021-0047",
+            "date": "2021-10",
+            "date_note": "jour mal lu ; signé à Auxerre",
+            "intitule": "relatif à l'obligation d'équipement de certains véhicules en période hivernale",
+            "duree": "permanent"
+          },
+          "modifications": "liste SR seulement",
+          "perimetre": "aucune",
+          "perimetre_precision": "aucune commune",
+          "page": null,
+          "page_note": "page à trouver",
+          "pdf": [
+            "https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/89-ap.pdf"
+          ],
+          "pdf_note": "copie publiée par la Sécurité routière, lue en entier",
+          "extrait": "(...) ne s'applique pas pour l'ensemble des axes routiers et autoroutiers de toutes les communes du département de l'Yonne",
+          "lu_le": "2026-11-30, entre 16 h 45 et 17 h 20 (copies de la Sécurité routière)",
+          "lu_en_entier": true
+        }
+      ]
+    },
+    {
+      "lot": 6,
+      "recu_le": "2026-11-30",
+      "massif": "Nord-Est et Corse",
+      "note": "Fin du premier passage : les 48 départements ont un arrêté lu.",
+      "lignes": [
+        {
+          "departement": "Doubs",
+          "numero": "25",
+          "arrete": {
+            "numero": "25-2021-07-29-00004",
+            "date": "2021-07-29",
+            "date_note": "« A Besançon, le 29 JUIL. 2021 » (p. 5), relu à l'image",
+            "intitule": "relatif à l'obligation d'équipement de certains véhicules en période hivernale",
+            "duree": "permanent"
+          },
+          "modifications": "liste SR seulement (indice)",
+          "perimetre": "communes",
+          "perimetre_precision": "communes listées (art. 1er, carte en annexe), nombre non écrit",
+          "page": null,
+          "page_note": "page à trouver",
+          "pdf": [
+            "https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/25-ap.pdf"
+          ],
+          "pdf_note": "copie publiée par la Sécurité routière, lue en entier",
+          "extrait": "Les communes du département du Doubs sur lesquelles des obligations d'équipement des véhicules en circulation s'appliquent en période hivernale sont",
+          "lu_le": "2026-11-30, entre 16 h 45 et 17 h 20 (copies de la Sécurité routière)",
+          "lu_en_entier": true
+        },
+        {
+          "departement": "Jura",
+          "numero": "39",
+          "arrete": {
+            "numero": "2021-08-19-…",
+            "date": "2021-08-19",
+            "date_note": "« Lons-le-Saunier, le 19 AOÛT 2021 », confirmé",
+            "intitule": "relatif à l'obligation d'équipement de certains véhicules",
+            "duree": "permanent"
+          },
+          "modifications": "liste SR seulement (indice)",
+          "perimetre": "communes",
+          "perimetre_precision": "communes listées (art. 1er, carte en annexe), nombre non écrit",
+          "page": null,
+          "page_note": "page à trouver",
+          "pdf": [
+            "https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/39-ap.pdf"
+          ],
+          "pdf_note": "copie publiée par la Sécurité routière, lue en entier",
+          "extrait": "Les communes du département du Jura sur lesquelles des obligations d'équipement des véhicules en circulation s'appliquent en période hivernale sont (cartographie en annexe)",
+          "lu_le": "2026-11-30, entre 16 h 45 et 17 h 20 (copies de la Sécurité routière)",
+          "lu_en_entier": true
+        },
+        {
+          "departement": "Haute-Saône",
+          "numero": "70",
+          "arrete": {
+            "numero": null,
+            "date": "2021-10-20",
+            "date_note": "sans numéro imprimé ; signé à Vesoul",
+            "intitule": "fixant la liste des communes sur lesquelles des obligations d'équipement des véhicules en circulation [s'appliquent]",
+            "duree": "permanent"
+          },
+          "modifications": "liste SR seulement (indice)",
+          "perimetre": "communes",
+          "perimetre_precision": "42 communes, nombre écrit (art. 1er) ; exclues : RN 19, RD 57B et RD 96 du PR 6+490 au PR 8+840 (art. 3)",
+          "page": null,
+          "page_note": "page à trouver",
+          "pdf": [
+            "https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/70-ap.pdf"
+          ],
+          "pdf_note": "copie publiée par la Sécurité routière, lue en entier",
+          "extrait": "Les 42 communes du département de la Haute-Saône incluses dans le périmètre d'obligation d'équipement en période hivernale des véhicules (...) sont",
+          "lu_le": "2026-11-30, entre 16 h 45 et 17 h 20 (copies de la Sécurité routière)",
+          "lu_en_entier": true
+        },
+        {
+          "departement": "Territoire de Belfort",
+          "numero": "90",
+          "arrete": {
+            "numero": "90-2021-08-26-00001 (massif du Jura, 26/08/2021) ; « 90-2021- » (massif des Vosges, « Fait à Belfort, le 04 octobre 2021 », manuscrit)",
+            "date": "2021-08-26",
+            "date_note": "deux arrêtés : 26/08/2021 (Jura) et 04/10/2021 (Vosges)",
+            "intitule": null,
+            "duree": "permanent"
+          },
+          "modifications": "liste SR seulement (indice)",
+          "perimetre": "communes",
+          "perimetre_precision": "deux arrêtés, un par massif, communes listées dans chacun ; RD 83 exclue (Vosges, art. 2)",
+          "page": null,
+          "page_note": "page à trouver",
+          "pdf": [
+            "https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/90-ap-massif1.pdf",
+            "https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/90-ap-massif2.pdf"
+          ],
+          "pdf_note": "copie publiée par la Sécurité routière, lue en entier",
+          "extrait": "La liste des communes du Territoire de Belfort incluses dans le périmètre du massif du Jura (...) est la suivante",
+          "lu_le": "2026-11-30, entre 16 h 45 et 17 h 20 (copies de la Sécurité routière)",
+          "lu_en_entier": true,
+          "lien_prefecture_note": "Recueil 90-2021-076 non vérifié : liens = copies de la Sécurité routière 90-ap-massif1.pdf et 90-ap-massif2.pdf."
+        },
+        {
+          "departement": "Vosges",
+          "numero": "88",
+          "arrete": {
+            "numero": "DDT/315/2021",
+            "date": "2021-09-20",
+            "date_note": "« Fait à Epinal, le 20 SEP. 2021 »",
+            "intitule": "fixant la liste des communes vosgiennes [concernées]",
+            "duree": "permanent"
+          },
+          "modifications": "liste SR seulement (indice)",
+          "perimetre": "communes",
+          "perimetre_precision": "communes listées (art. 1, carte en annexe), nombre non écrit",
+          "page": null,
+          "page_note": "page à trouver",
+          "pdf": [
+            "https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/88-ap.pdf"
+          ],
+          "pdf_note": "copie publiée par la Sécurité routière, lue en entier",
+          "extrait": "(...) sur l'ensemble des voies ouvertes à la circulation du territoire des communes du département des Vosges dont la liste suit",
+          "lu_le": "2026-11-30, entre 16 h 45 et 17 h 20 (copies de la Sécurité routière)",
+          "lu_en_entier": true
+        },
+        {
+          "departement": "Bas-Rhin",
+          "numero": "67",
+          "arrete": {
+            "numero": null,
+            "date": "2021-10-11",
+            "date_note": "« ARRÊTÉ PRÉFECTORAL du 11 OCT. 2021 » (tampon dans le titre, sans numéro)",
+            "intitule": "fixant la liste des communes du Bas-Rhin sur le territoire desquelles s'appliquent les obligations d'équipements de certains véhicules en période hivernale",
+            "duree": "permanent"
+          },
+          "modifications": "liste SR seulement (indice)",
+          "perimetre": "communes",
+          "perimetre_precision": "communes listées (art. 1, carte en annexe), nombre non écrit",
+          "page": null,
+          "page_note": "page à trouver",
+          "pdf": [
+            "https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/67-ap.pdf"
+          ],
+          "pdf_note": "copie publiée par la Sécurité routière, lue en entier",
+          "extrait": "(...) sur l'ensemble des voies ouvertes à la circulation du territoire des communes du département du Bas-Rhin dont la liste suit",
+          "lu_le": "2026-11-30, entre 16 h 45 et 17 h 20 (copies de la Sécurité routière)",
+          "lu_en_entier": true
+        },
+        {
+          "departement": "Haut-Rhin",
+          "numero": "68",
+          "arrete": {
+            "numero": "BSR-2021-302-01",
+            "date": "2021-10-29",
+            "date_note": "signé à Colmar",
+            "intitule": "fixant la liste des communes du Haut-Rhin sur le territoire desquelles s'appliquent les [obligations]",
+            "duree": "permanent"
+          },
+          "modifications": "liste SR seulement (indice)",
+          "perimetre": "communes",
+          "perimetre_precision": "communes listées (art. 1er), nombre non écrit",
+          "page": null,
+          "page_note": "page à trouver",
+          "pdf": [
+            "https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/68-ap.pdf"
+          ],
+          "pdf_note": "copie publiée par la Sécurité routière, lue en entier",
+          "extrait": "(...) sur l'ensemble des voies ouvertes à la circulation du territoire des communes du département du Haut-Rhin dont la liste suit",
+          "lu_le": "2026-11-30, entre 16 h 45 et 17 h 20 (copies de la Sécurité routière)",
+          "lu_en_entier": true
+        },
+        {
+          "departement": "Meurthe-et-Moselle",
+          "numero": "54",
+          "arrete": {
+            "numero": "21-086/DDT/AMEJ/STD",
+            "date": "2021-11-15",
+            "date_note": "« Fait à Nancy le 15 NOV. 2021 »",
+            "intitule": "portant sur l'obligation d'équipement de certains véhicules en période hivernale",
+            "duree": "permanent"
+          },
+          "modifications": "liste SR seulement (indice)",
+          "perimetre": "aucune",
+          "perimetre_precision": "aucune commune",
+          "page": null,
+          "page_note": "page à trouver",
+          "pdf": [
+            "https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/54-ap.pdf"
+          ],
+          "pdf_note": "copie publiée par la Sécurité routière, lue en entier",
+          "extrait": "(...) ne s'appliquent pas sur le territoire du département de Meurthe-et-Moselle.",
+          "lu_le": "2026-11-30, entre 16 h 45 et 17 h 20 (copies de la Sécurité routière)",
+          "lu_en_entier": true
+        },
+        {
+          "departement": "Moselle",
+          "numero": "57",
+          "arrete": {
+            "numero": "CAB/DS/SSI/PSR n° 19",
+            "date": "2021-09-30",
+            "date_note": "« ARRETE CAB/DS/SSI/PSR n° 19 du 30 SEP. 2021 » (tampon dans le titre, et sommaire du recueil)",
+            "intitule": "fixant la liste des communes de la Moselle sur le territoire desquelles s'appliquent les obligations [d'équipement]",
+            "duree": "permanent"
+          },
+          "modifications": "liste SR seulement (indice)",
+          "perimetre": "communes",
+          "perimetre_precision": "communes listées (art. 1er), nombre non écrit",
+          "page": null,
+          "page_note": "page à trouver",
+          "pdf": [
+            "https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/57-ap.pdf"
+          ],
+          "pdf_note": "copie publiée par la Sécurité routière, lue en entier",
+          "extrait": "l'obligation d'équipement mentionnée s'applique pour les véhicules sur l'ensemble des voies ouvertes à la circulation du territoire des communes du département de la Moselle",
+          "lu_le": "2026-11-30, entre 16 h 45 et 17 h 20 (copies de la Sécurité routière)",
+          "lu_en_entier": true
+        },
+        {
+          "departement": "Corse-du-Sud",
+          "numero": "2A",
+          "arrete": {
+            "numero": "2A-2021-10-29-00007",
+            "date": "2021-10-29",
+            "intitule": "relatif à l'obligation d'équipement de certains véhicules en période hivernale",
+            "duree": "permanent"
+          },
+          "modifications": "liste SR seulement (indice)",
+          "perimetre": "aucune",
+          "perimetre_precision": "aucune commune",
+          "page": null,
+          "page_note": "page à trouver",
+          "pdf": [
+            "https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/2a-ap.pdf"
+          ],
+          "pdf_note": "copie publiée par la Sécurité routière, lue en entier",
+          "extrait": "Aucune commune du département de Corse-du-Sud n'est soumise à l'obligation d'équipement de certains véhicules en période hivernale (...)",
+          "lu_le": "2026-11-30, entre 16 h 45 et 17 h 20 (copies de la Sécurité routière)",
+          "lu_en_entier": true,
+          "lien_prefecture_note": "Le recueil 2a-2021-176 (publié le 23/11/2021) ne contient PAS l'arrêté (vérifié le 30/11) : lien = copie de la Sécurité routière (…/2021-12/2A-ap.pdf : adresse écrite d'après la règle « NN-ap.pdf », casse à confirmer). 30/11, 18 h 58 : textes lus en entier à 16 h 46 (copies de la Sécurité routière) ; le site de la Sécurité routière affiche une page d'erreur dans le Chrome de Houssem (18 h 50 et 18 h 58) : adresse exacte (casse 2A ou 2a) à rouvrir plus tard. Vérifié le 30/11 à 19 h 42 par le chat de pilotage : l'adresse en majuscules (2A-ap.pdf) renvoie une erreur ; en minuscules (2a-ap.pdf), elle renvoie le PDF scanné lu en entier à 16 h 46 : lien corrigé."
+        },
+        {
+          "departement": "Haute-Corse",
+          "numero": "2B",
+          "arrete": {
+            "numero": "2B-2021-11-23-00002",
+            "date": "2021-11-23",
+            "date_note": "n° 2B-2021-11-23-00002 (manuscrit) ; « Fait à Bastia, » sans date : date tirée du numéro d'acte",
+            "intitule": "relatif à l'obligation d'équipement de certains véhicules en période hivernale",
+            "duree": "permanent"
+          },
+          "modifications": "liste SR seulement (indice)",
+          "perimetre": "aucune",
+          "perimetre_precision": "aucune commune",
+          "page": null,
+          "page_note": "page à trouver",
+          "pdf": [
+            "https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/2b-ap.pdf"
+          ],
+          "pdf_note": "copie publiée par la Sécurité routière, lue en entier",
+          "extrait": "Aucune commune du département de la Haute-Corse n'est soumise à l'obligation d'équipement de certains véhicules en période hivernale (...)",
+          "lu_le": "2026-11-30, entre 16 h 45 et 17 h 20 (copies de la Sécurité routière)",
+          "lu_en_entier": true,
+          "lien_prefecture_note": "Lien = copie de la Sécurité routière (…/2021-12/2B-ap.pdf : adresse écrite d'après la règle « NN-ap.pdf », casse à confirmer). 30/11, 18 h 58 : textes lus en entier à 16 h 46 (copies de la Sécurité routière) ; le site de la Sécurité routière affiche une page d'erreur dans le Chrome de Houssem (18 h 50 et 18 h 58) : adresse exacte (casse 2A ou 2a) à rouvrir plus tard. Vérifié le 30/11 à 19 h 42 par le chat de pilotage : l'adresse en majuscules (2B-ap.pdf) renvoie une erreur ; en minuscules (2b-ap.pdf), elle renvoie le PDF scanné lu en entier à 16 h 46 : lien corrigé."
+        }
+      ]
+    }
+  ],
+  "decisions_30_11_17h": {
+    "integration": "Intégrer les deux formes validées avec les lignes publiables, sur etape-12/loi-montagne, sans pull request.",
+    "lien_sans_page": "Choix « Copie Sécurité routière » : sans page de la préfecture, le lien du tableau est la copie de l'arrêté publiée par la Sécurité routière ; si l'arrêté lu est publié sur le site de la préfecture (PDF ou recueil), ce lien passe avant. Champ 3 : « liste de la Sécurité routière consultée le 30/11/2026 » plus le résultat de la recherche d'un arrêté plus récent (passage 2) ; lignes hors du paquet final jusque-là. Colonne « Préfecture » renommée « Source » (lien « préfecture » ou « Sécurité routière »).",
+    "ardeche": "Page sans date de mise à jour admise : ligne publiable.",
+    "dates": "Jour illisible : la cellule dit le mois ; date absente de l'arrêté : « arrêté publié le … » ; sans l'un ni l'autre : liste en cours.",
+    "hautes_alpes_hautes_pyrenees": "Lien = la copie de l'arrêté (recueil de la préfecture si connu, sinon Sécurité routière) ; la page du 07/01/2026 des Hautes-Pyrénées va au champ 3 comme indice.",
+    "b26_hors_zone": "Cas B26 sans pneus hiver ni chaînes hors commune loi montagne : pas de ligne ; idée reportée (source à chercher : Sécurité routière, code de la route).",
+    "heures": "Heures du champ 8 corrigées d'après les fichiers (heure de Paris)."
+  },
+  "passage_2": {
+    "date": "2026-11-30, entre 17 h 35 et 17 h 50 (heure corrigée par le chat de pilotage)",
+    "pistes_prefecture_non_ouvertes": "Aveyron : recueil spécial 12-2021-150 (AP n° 12-2021-10-06-00002 du 06/10/2021) ; Saône-et-Loire : page « Obligation d'équipement de certains véhicules en période hivernale » avec l'arrêté n° 71-2021-09-13-00005 ; Lozère : PDF de l'AP 2021-288-001 ; Puy-de-Dôme : PDF de l'AP n° 2022149 et communiqué du 12/10/2022 ; Haute-Loire : recueil 43-2021-139 ; Haute-Garonne : la copie SR est le recueil spécial 31-2021-381 (AP n° 2021-067, acte 31-2021-10-11-00001). À ne pas utiliser avant confirmation.",
+    "controle_ensemble": "Plusieurs médias citent la fiche Service-public du 20/10/2026 et la Sécurité routière : obligation dans 34 départements ; 48 moins nos 14 « aucune commune » = 34 : relevé cohérent. Ne pas le citer avant la lecture de la source officielle.",
+    "recherche_arrete_plus_recent": "Faite par Claude avec l'outil de recherche web (moteur seulement, aucune page ouverte, aucune requête aux sites de l'État), deux recherches par département ; pistes transmises au chat de pilotage pour vérification. Sans piste, champ 3 : « liste de la Sécurité routière consultée le 30/11/2026 ; aucun arrêté plus récent trouvé (recherche web du 30/11/2026) ».",
+    "verification_pistes": "Pistes vérifiées par le chat de pilotage le 30/11/2026 entre 18 h 08 et 18 h 14 (horloge lue) ; résultats précédents du passage 2 : entre 17 h 35 et 17 h 50 (heure corrigée). Aucune des 8 pistes n'est un arrêté plus récent."
+  },
+  "revue_30_11_18h58": {
+    "C4_pyrenees_orientales": "Lien = recueil spécial du 20/10/2021 (décidé).",
+    "C4_tarn": "Tranché par Houssem à 17 h 50 (« Arrêté de 2021 », page du 08/01/2026) : point clos.",
+    "C3_corse": "Réglé le 30/11 à 19 h 42 : adresses en minuscules (2a-ap.pdf, 2b-ap.pdf), vérifiées par le chat de pilotage ; liens corrigés.",
+    "R1_remorque": "Pièce pour Houssem : article D. 314-8 publié au JO du 18/10/2020 (décret n° 2020-1264, copie PDF sur le site de la préfecture de l'Ariège) : 1° M1 et N1 ; 2° M2 et M3 ; 3° N2 et N3, sans remorque ni semi-remorque ; 4° N2 et N3, avec remorque ou semi-remorque (chaînes seulement). La réserve sur la remorque ne vise que N2 et N3 ; l'article 4 de 1967 reprend ce découpage. Version d'origine, version en vigueur non relue."
+  }
+}

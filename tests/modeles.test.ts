@@ -413,7 +413,10 @@ describe("page rédigée « loi montagne » (exemples/ jusqu'au passage, livrabl
     assert.deepEqual(constatsTexteRedige(html, EXEMPLE_PNEUS), []);
     assert.deepEqual(constatsPartCitee(html, EXEMPLE_PNEUS), []);
     assert.ok(!html.includes('{{'), 'référence non remplacée');
-    assert.match(html, /<div class="tableau-corps" data-element-unique="tableau" role="region" aria-label="Quel équipement pour la loi montagne \?" tabindex="0"><table>/);
+    // Élément unique : le tableau des départements, en variante compacte (« {{tableau:compact}} », lot loi montagne de
+    // l'audit n° 2, 30/11/2026) ; le tableau des équipements reste un tableau du texte.
+    assert.match(html, /<div class="tableau-corps tableau-compact" data-element-unique="tableau" role="region" aria-label="Dans quels départements les pneus hiver ou les chaînes sont-ils obligatoires \?" tabindex="0"><table>/);
+    assert.equal(html.match(/data-element-unique=/g)?.length, 1);
   });
 });
 
