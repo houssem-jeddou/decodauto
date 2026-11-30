@@ -4,7 +4,7 @@ Figé le 22/10/2026 après trois revues indépendantes. Source : base « Perso_C
 
 ## Chiffres clés
 - 1 009 mots-clés comptés (variantes proches exclues), ≈ 1 140 760 recherches indicatives / mois, dont 379 200 sur des requêtes ≥ 10 000 / mois souvent tenues par de gros acteurs.
-- 42 pages, dont l'outil « identifier un voyant » et les 3 pages du socle (détail dans le plan du site, 09). Publication en 3 vagues, dates cibles : A le 31/10/2026 (cible du minimum en ligne défini dans 03), B vers le 07/11/2026, C vers le 14/11/2026.
+- 43 pages, dont l'outil « identifier un voyant » et les 4 pages du socle (détail dans le plan du site, 09 ; la quatrième, « Réutiliser et citer decodauto.com », ajoutée par la demande de changement n° 47, acceptée par Houssem le 30/11/2026). Publication en 3 vagues, dates cibles : A le 31/10/2026 (cible du minimum en ligne défini dans 03), B vers le 07/11/2026, C vers le 14/11/2026.
 - Les volumes sont des fourchettes Keyword Planner converties par moyenne géométrique (316 / 3 160 / 31 600 / 316 000) : ils servent à comparer, pas à prévoir un trafic.
 
 ## Les 4 thèmes du site
@@ -18,7 +18,7 @@ Figé le 22/10/2026 après trois revues indépendantes. Source : base « Perso_C
 ## Blocs retenus (dans l'ordre)
 ### Socle
 - Thème : Socle · Vague A (cible : 31/10/2026, minimum défini dans 03)
-- Pages prévues : Accueil, mentions légales, page « à propos, auteur et sources »
+- Pages prévues : Accueil, mentions légales, page « à propos, auteur et sources », page « Réutiliser et citer decodauto.com » (licence des dessins et façon de citer une page, demande de changement n° 47)
 - Mots-clés (comptés) : 0 · Volume indicatif : 0 / mois · dont requêtes ≥ 10 000 : 0
 - Requêtes phares : –
 

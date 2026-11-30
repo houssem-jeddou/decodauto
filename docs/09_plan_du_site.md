@@ -9,11 +9,11 @@ Menu du site (demande de changement n° 40, acceptée par Houssem le 21/11/2026)
 <!-- vue-plan:resume:debut (généré par npm run plan:vue : ne pas modifier à la main) -->
 ## Chiffres clés
 
-- **Pages :** 42, dont 3 du socle.
+- **Pages :** 43, dont 4 du socle.
 - **Mots-clés rattachés :** 1167 sur 1167, soit 1009 comptés et 158 variantes, chacun sur une seule page.
 - **Volume indicatif rattaché :** 1 140 760 recherches par mois.
-- **Vagues :** A = 22 pages, B = 11, C = 9, comme dans 02 et 03.
-- **Liens :** 66 paires de pages liées, chacune déclarée une seule fois dans le plan. Le lien retour est calculé.
+- **Vagues :** A = 23 pages, B = 11, C = 9, comme dans 02 et 03.
+- **Liens :** 68 paires de pages liées, chacune déclarée une seule fois dans le plan. Le lien retour est calculé.
 - **Parent :** la page mère, reprise dans l'adresse et dans le fil d'Ariane. Elle affiche aussi la liste de ses pages enfants, par un lien calculé.
 - **Accueil :** il liste toutes les pages publiées, par thème, et cette liste est générée depuis le plan. Aucune page n'est donc orpheline.
 
@@ -81,8 +81,9 @@ Menu du site (demande de changement n° 40, acceptée par Houssem le 21/11/2026)
 | Page | Adresse | Type | Vague | Requête principale | Mots-clés (comptés) | Volume / mois | Parent | Liens (aller et retour) |
 |---|---|---|---|---|---|---|---|---|
 | accueil | `/` | socle | A | – | 0 (0) | 0 | – | – |
-| mentions-legales | `/mentions-legales/` | socle | A | – | 0 (0) | 0 | – | – |
-| a-propos | `/a-propos/` | socle | A | – | 0 (0) | 0 | – | – |
+| mentions-legales | `/mentions-legales/` | socle | A | – | 0 (0) | 0 | – | reutiliser |
+| a-propos | `/a-propos/` | socle | A | – | 0 (0) | 0 | – | reutiliser |
+| reutiliser | `/reutiliser/` | socle | A | – | 0 (0) | 0 | – | a-propos, mentions-legales |
 <!-- vue-plan:resume:fin -->
 
 ## Règles de rattachement appliquées

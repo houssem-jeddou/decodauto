@@ -1,6 +1,6 @@
 // Ensemble des contrôles d'une construction : données, porte de l'étape 4, pages (frontmatter, texte et page
 // construite), puis site construit. Utilisé par scripts/controle.ts, qui affiche le bilan, et par les tests.
-import { PAGE_CONFIDENTIALITE, PAGE_METHODE } from '../../src/lib/charte.ts';
+import { PAGE_CONFIDENTIALITE, PAGE_METHODE, PAGE_REUTILISER } from '../../src/lib/charte.ts';
 import { readFile } from 'node:fs/promises';
 import { join, relative } from 'node:path';
 import { construireContexte, controlerEnsemble, controlerGrilleCouts, controlerPage, type Constat, type PageControlee } from '../../src/lib/controle.ts';
@@ -200,7 +200,9 @@ export async function controlerSite(options: { racine: string; dist: string; auj
     })),
   );
   // Menu du site et liens du pied de page (demande de changement n° 40, lot U1), sur chaque page au format 2.
-  constats.push(...(await controlerMenuEtPied(dist, { pages: pagesListeesDuSite, aPropos: aProposConstruite ? adresseAPropos : undefined })));
+  const adresseReutiliser = contexte.plan.get(PAGE_REUTILISER)?.adresse;
+  const reutiliserConstruite = adresseReutiliser !== undefined && (await listerFichiers(dist, '.html')).some((c) => adresseDepuisFichier(relative(dist, c).split('\\').join('/')) === adresseReutiliser);
+  constats.push(...(await controlerMenuEtPied(dist, { pages: pagesListeesDuSite, aPropos: aProposConstruite ? adresseAPropos : undefined, reutiliser: reutiliserConstruite ? adresseReutiliser : undefined })));
   constats.push(...(await controlerFixturesNonPubliees(dist)));
   constats.push(...(await controlerWrangler(racine)));
   // Favicon et icône de la marque (premier lot) : liens de chaque page et fichiers servis (FAVICON-*).

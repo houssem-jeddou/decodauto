@@ -206,16 +206,23 @@ export const adresseBoutonVoyant = (adresseOutil: string | undefined, adressePag
   adresseOutil !== undefined && adressePage !== adresseOutil ? adresseOutil : undefined;
 
 /**
- * Pied du format 2 : liens de navigation (demande de changement n° 40 : « À propos », « Méthode » et les thèmes qui ont des
- * pages, vers leurs sections de l'accueil ; seulement si « à propos » est construite : PIED-LIENS), « Signaler une erreur »
+ * Pied du format 2 : liens de navigation (demande de changement n° 40 : « À propos », « Méthode », « Réutiliser » si la page
+ * est construite (demande n° 47) et les thèmes qui ont des pages, vers leurs sections de l'accueil ; seulement si « à propos »
+ * est construite : PIED-LIENS), « Signaler une erreur »
  * (adresse de la page dans le message) et lien des mentions légales.
  */
-export function piedFormat2(adressePage?: string, adresseConfidentialite?: string, navigation?: { aPropos: string; libelleAPropos: string; themes: readonly Theme[] }): string {
+export function piedFormat2(
+  adressePage?: string,
+  adresseConfidentialite?: string,
+  navigation?: { aPropos: string; libelleAPropos: string; themes: readonly Theme[]; reutiliser?: { adresse: string; libelle: string } | undefined },
+): string {
   const nav =
     navigation !== undefined
       ? `<ul class="pied-nav" data-pied-nav>${[
           `<a href="${attributHtml(navigation.aPropos)}">${texteHtml(navigation.libelleAPropos)}</a>`,
           `<a href="${attributHtml(`${navigation.aPropos}#${ANCRE_METHODE}`)}">${texteHtml(LIBELLE_LIEN_METHODE)}</a>`,
+          // Page « Réutiliser et citer » (demande de changement n° 47, lot N3) : après « Méthode », dès qu'elle est construite.
+          ...(navigation.reutiliser !== undefined ? [`<a href="${attributHtml(navigation.reutiliser.adresse)}">${texteHtml(navigation.reutiliser.libelle)}</a>`] : []),
           ...THEMES.filter((t) => navigation.themes.includes(t)).map((t) => `<a href="/#${ancreThemeAccueil(t)}">${texteHtml(LIBELLES_THEMES[t])}</a>`),
         ]
           .map((a) => `<li>${a}</li>`)

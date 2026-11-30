@@ -46,6 +46,11 @@ export const LIBELLE_SIGNALER_ERREUR = 'Signaler une erreur';
 export const PAGE_CONFIDENTIALITE = 'mentions-legales';
 export const ANCRE_CONFIDENTIALITE = 'confidentialite';
 export const LIBELLE_LIEN_CONFIDENTIALITE = 'Mentions légales et confidentialité';
+/**
+ * Page du socle « Réutiliser et citer decodauto.com » (demande de changement n° 47, lot N3) : licence des dessins et façon
+ * de citer une page ; lien du pied de page au format 2, après « Méthode », dès qu'elle est construite (PIED-LIENS).
+ */
+export const PAGE_REUTILISER = 'reutiliser';
 
 /**
  * Mention en tête de page, avant le H1, sur toutes les pages (socle compris) : le lecteur sait dès la première

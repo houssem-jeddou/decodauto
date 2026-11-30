@@ -56,8 +56,8 @@ describe('briefs de la vague A (6.8)', () => {
     assert.deepEqual(presents, prevus);
   });
 
-  test('un brief par page de la vague A, socle compris (22 pages)', () => {
-    assert.equal(attendus.pages.length, 22);
+  test('un brief par page de la vague A, socle compris (23 pages : « Réutiliser et citer » ajoutée par la demande n° 47)', () => {
+    assert.equal(attendus.pages.length, 23);
     for (const p of attendus.pages) assert.ok(attendus.fichiers.has(`${DOSSIER_BRIEFS}/${p.id}.md`), p.id);
   });
 
