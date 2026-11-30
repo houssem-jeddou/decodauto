@@ -71,3 +71,53 @@ pas. » Styles : classe `tableau-departements` dans `src/styles/charte-b.css`, j
 Aucun défilement horizontal, à 375 et à 1366 px, avec les deux polices (`debordement: false`). Les hauteurs sont les
 mêmes avec la police chargée et la police de secours : seule la police des titres (Outfit) est chargée, le texte et le
 tableau sont en police du système.
+
+## 2. Panneau B26 (P3b)
+
+### Dessin
+
+- `dessins/panneau-b26.svg` : dessin **refait pour le site** (formes simples, SVG autonome de 4,7 Ko, sans script ni
+  ressource), d'après la forme du panneau : disque bleu bordé de blanc, pneu blanc vu de trois quarts, chaîne en
+  losanges sur le flanc, maillons en travers de la bande de roulement. Lisible de 48 à 240 px.
+- **Repère de forme** : fichier « France road sign B26.svg » de Wikimedia Commons (Roulex 45, 2009, CC BY-SA 4.0, « self-made
+  from site de la Sécurité routière »), vu en vignette de 500 px le 30/11/2026
+  (https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/France_road_sign_B26.svg/500px-France_road_sign_B26.svg.png).
+  Rien n'en est copié ; le fichier n'est pas dans le dépôt.
+- **À vérifier par Houssem sur Légifrance** (Légifrance refuse la session : vérification anti-robot) : le modèle officiel
+  du B26 (arrêté du 24 novembre 1967, article 4, et son instruction interministérielle) : forme du pictogramme, liseré,
+  et teinte du bleu (`#1d47a1` dans le dessin, valeur approchée). La source citée sur la page reste
+  `arrete-1967-11-24-signalisation`, déjà au registre.
+- Le B26 est un symbole normalisé : il n'entre pas dans la licence CC BY 4.0 des dessins du site (demande n° 47).
+
+### Place
+
+- Dans « Peut-on rouler sans pneus hiver ni chaînes en zone de montagne ? », **juste après le paragraphe qui nomme le
+  B26** (« … le panneau qui rend les chaînes obligatoires (B26) les impose, y compris hors de la période d'hiver. ») et
+  avant celui du panonceau. Là où le lecteur lit le mot, il voit le panneau.
+- Haut du dessin : 6 820 px au téléphone (avec le tableau, état court ; 6 846 px avec la police de secours), 3 830 px sur
+  ordinateur. Premier écran et haut du visuel inchangés.
+
+### Composant : « panneau dans le texte » (variante compacte de l'illustration)
+
+- Carte en ligne : dessin à gauche (88 px au téléphone, 104 px sur ordinateur), légende à droite : « **Panneau B26** :
+  chaînes à neige obligatoires sur au moins deux roues motrices, sur route enneigée. Dessin d'après le modèle officiel.
+  **Illustration decodauto.** » (crédit habituel des dessins, inchangé). Largeur de 34 rem au plus. Nom du dessin pour les
+  lecteurs d'écran : « Panneau B26 : disque bleu, une roue équipée de chaînes à neige dessinée en blanc ».
+- Deux fonds essayés : **sombre** (carte de l'illustration : fond `--panneau`, angles de 20 px, légende en texte doux sur
+  nuit) et **clair** (carte du corps : blanche, bordée, angles de 16 px). **Sombre retenu** : c'est le composant de
+  l'illustration, déjà validé, et le liseré blanc du panneau s'y détache ; le clair reste dans les captures pour comparer.
+- Impression : la version imprimable passe les surfaces sombres en clair ; le dessin garde ses couleurs.
+- **Variante de la charte à ajouter** (§4, ligne « Illustration », après validation) : « Panneau dans le texte : carte de
+  l'illustration en ligne, dessin du panneau (88 px au téléphone, 104 px sur ordinateur) à gauche de sa légende, placée
+  juste après le paragraphe qui nomme le panneau ; légende terminée par « Illustration decodauto. ». »
+- Intégration proposée : un marqueur `{{panneau:b26}}` dans le texte, seul dans son paragraphe, rendu par le modèle depuis
+  `src/illustrations/panneau-b26.svg` (même contrôle que les illustrations : un seul SVG avec viewBox, sans script ni
+  ressource), avec un contrôle (panneau inconnu, panneau absent du texte).
+
+### Captures
+
+`maquettes/b26-sombre/` et `maquettes/b26-clair/` : `court-B-375.png`, `court-B-375-secours.png`, `court-B-1366.png`,
+`court-B-1366-secours.png` (section entière, avec le tableau en variante B, état court) ; mesures dans `mesures.json`.
+Aucun défilement horizontal. Premier essai : la légende débordait au téléphone (crédit en `white-space: nowrap`, texte
+du crédit allongé) ; corrigé en gardant le crédit habituel et en mettant « Dessin d'après le modèle officiel » dans la
+légende.
