@@ -101,6 +101,25 @@ Copies de la Sécurité routière (`…/sites/default/files/2021-12/NN-ap.pdf`, 
 
 Extraits mot pour mot (11 à 25 mots) : `releve-lignes.json`, lot 5.
 
+### 1.4 quater Lot 6, Nord-Est et Corse (reçu le 30/11/2026) : 11 départements lus en entier
+
+Copies de la Sécurité routière (`…/2021-12/NN-ap.pdf`), lues en entier à 19 h 10 ; tous permanents ; vérification :
+liste SR seulement ; page de la préfecture à trouver. Détail et extraits (10 à 24 mots) : `releve-lignes.json`, lot 6.
+
+| Dép. | Arrêté | Périmètre |
+|---|---|---|
+| Doubs (25) | n° 25-2021-07-29-00004 du 29/07/2021 selon le recueil 25-2021-062 (en-tête mal lu : à confirmer) | communes listées (art. 1er, carte) |
+| Jura (39) | n° 2021-08-19-… (fin mal lue), Lons-le-Saunier, 19/08/2021 | communes listées (art. 1er, carte) |
+| Bas-Rhin (67) | recueil spécial du 11/10/2021 ; numéro et date de signature non relevés | communes listées (art. 1, carte) |
+| Haut-Rhin (68) | AP n° BSR-2021-302-01, Colmar, 29/10/2021 | communes listées (art. 1er) |
+| Haute-Saône (70) | sans numéro imprimé, Vesoul, 20/10/2021 | 42 communes (nombre écrit) ; RN 19, RD 57B et RD 96 (PR 6+490 à 8+840) exclues |
+| Vosges (88) | AP n° DDT/315/2021, Épinal, septembre 2021 (jour mal lu) | communes listées (art. 1, carte) |
+| Territoire de Belfort (90) | deux arrêtés : massif du Jura, n° 90-2021-08-26-00001 du 26/08/2021 ; massif des Vosges, n° « 90-2021- » (fin non imprimée), date non relevée | communes listées dans chacun ; RD 83 exclue (Vosges) |
+| Meurthe-et-Moselle (54) | AP n° 21-086/DDT/AMEJ/STD, Nancy, novembre 2021 (jour mal lu) | **aucune commune** |
+| Moselle (57) | recueil du 30/09/2021 ; numéro et date de signature non relevés | communes listées (art. 1er) |
+| Corse-du-Sud (2A) | AP n° 2A-2021-10-29-00007 du 29/10/2021 | **aucune commune** |
+| Haute-Corse (2B) | numéro et date mal lus par l'OCR | **aucune commune** |
+
 ### 1.5 Comment elles s'afficheraient (à valider)
 
 Lignes publiables (arrêté lu en entier, page de la préfecture datée qui le confirme) :
@@ -125,8 +144,8 @@ Hautes-Pyrénées (65 : communes et voies listées ; arrêté du 28/09/2021) et 
 En « liste en cours », arrêté lu mais **page de la préfecture à trouver** : Alpes-de-Haute-Provence (182 communes,
 27/09/2021), Haute-Garonne (11/10/2021), Pyrénées-Orientales (05/10/2021, modifié le 18/10/2021 ; piste 2026 à
 vérifier), Var (23/09/2021), Vaucluse (9 communes, 17/10/2022), les 9 départements « aucune commune » du lot 4
-(19, 21, 23, 30, 46, 58, 71, 82, 87) et 10 départements du lot 5 (03, 12, 15, 34, 43, 48, 63, 69, 81, 89 ; dont
-l'Hérault et l'Yonne, « aucune commune »). Sans page de la préfecture, ils restent en « liste en cours » (Houssem, 30/11).
+(19, 21, 23, 30, 46, 58, 71, 82, 87) 10 départements du lot 5 (03, 12, 15, 34, 43, 48, 63, 69, 81, 89 ; dont
+l'Hérault et l'Yonne, « aucune commune ») et les 11 du lot 6 (25, 39, 54, 57, 67, 68, 70, 88, 90, 2A, 2B). Sans page de la préfecture, ils restent en « liste en cours » (Houssem, 30/11).
 
 Le lien « Préfecture » mène à la page de la préfecture lue (champ 5), inscrite au registre comme source
 `arrete-prefectoral` (une par département, titre avec le numéro et la date de l'arrêté, `date_consultation` 2026-11-30)
@@ -163,12 +182,75 @@ fait foi. »
 10. **Pyrénées-Orientales** : la piste « 2026-273-0001 » (un arrêté de 2026 ?) reste à vérifier quand la page de la
    préfecture sera trouvée.
 
-### 1.7 Liste en cours
+### 1.7 État à la fin du premier passage (30/11/2026, 19 h 10)
 
-37 départements relevés sur 48 : 10 publiables, 3 à trancher (05, 07, 65), 24 sans page de la préfecture (03, 04, 12,
-15, 19, 21, 23, 30, 31, 34, 43, 46, 48, 58, 63, 66, 69, 71, 81, 82, 83, 84, 87, 89). Non relevés : 11 (Nord-Est : 25,
-39, 54, 57, 67, 68, 70, 88, 90 ; Corse : 2A, 2B). En « liste en cours » : 11 + 24 + les 3 à trancher, soit 38.
-Prochain lot annoncé : Nord-Est et Corse.
+Les 48 départements ont un arrêté lu en entier. **10 publiables, 3 à trancher, 35 sans page de la préfecture.**
+Pour un département, le tableau dit « aucune commune » dans 14 cas lus (19, 21, 23, 30, 34, 46, 54, 58, 71, 82, 87, 89,
+2A, 2B), tous aujourd'hui sans page de la préfecture.
+
+### 1.8 Ce qui bloque la publication, département par département (pour le passage suivant)
+
+Règles appliquées : une ligne entre avec (a) l'arrêté lu en entier, (b) une **page de la préfecture datée** qui confirme
+cet arrêté (ou, pour « aucune commune », qui dit qu'il n'y a pas d'obligation), (c) une **date de l'arrêté** affichable.
+Proposition, à confirmer par Houssem : un jour illisible n'empêche pas la ligne, la cellule dit le mois (« Arrêté de
+septembre 2021 ») ; un mois illisible l'empêche. Un numéro mal lu n'apparaît pas dans le tableau : il ne bloque pas (le
+titre de la source au registre s'écrit alors sans numéro).
+
+**A. Publiables (10) : rien ne bloque.** Ain (01), Alpes-Maritimes (06), Ariège (09), Aude (11), Drôme (26), Isère (38),
+Loire (42), Pyrénées-Atlantiques (64), Savoie (73), Haute-Savoie (74). Facultatif : jour de l'arrêté de la Loire
+(cellule « septembre 2021 ») ; numéro de l'Ariège (titre du registre).
+
+**B. À trancher par Houssem (3)** :
+
+| Dép. | Ce qui bloque | À faire au passage suivant |
+|---|---|---|
+| Hautes-Alpes (05) | pas de page dédiée : seules des actualités (15/11/2021, 13/11/2025) ; jour de l'arrêté mal lu | voir si l'actualité du 13/11/2025 renvoie à l'arrêté de 2021 ; lire le jour sur le tampon |
+| Ardèche (07) | page de la préfecture sans date de mise à jour | décision de Houssem (page non datée admise ou non) |
+| Hautes-Pyrénées (65) | la page datée du 07/01/2026 ne renvoie à aucun arrêté | trouver une page de la préfecture qui cite l'arrêté du 28/09/2021 ; dernier chiffre du numéro (facultatif) |
+
+**C. Page de la préfecture à trouver (35)** ; pour chacun, la page doit être datée et citer l'arrêté (ou dire « pas
+d'obligation ») :
+
+| Dép. | Page | Date de l'arrêté | Autre point |
+|---|---|---|---|
+| Allier (03) | à trouver | 28/09/2021 | — |
+| Alpes-de-Haute-Provence (04) | à trouver (site refondu, recherche en 403) | 27/09/2021 | — |
+| Aveyron (12) | à trouver | 06/10/2021 | — |
+| Cantal (15) | à trouver | 09/09/2021 | **piste n° 2023-99 à vérifier** (arrêté temporaire, ou nouvel arrêté ?) |
+| Corrèze (19) | à trouver | 06/10/2021 | — |
+| Côte-d'Or (21) | à trouver | 04/10/2021 | — |
+| Creuse (23) | à trouver | 20/09/2021 | — |
+| Doubs (25) | à trouver | **29/07/2021 à confirmer sur la copie** (en-tête mal lu) | — |
+| Gard (30) | à trouver | 23/09/2021 | — |
+| Haute-Garonne (31) | à trouver (recherche du site sans réponse) | 11/10/2021 | — |
+| Hérault (34) | à trouver | **date de signature non lue** (recueil du 07/12/2021) | — |
+| Jura (39) | à trouver | 19/08/2021 | fin du numéro (facultatif) |
+| Haute-Loire (43) | à trouver | 16/09/2021 | — |
+| Lot (46) | à trouver | **date de signature non lue** | — |
+| Lozère (48) | à trouver (seul le PDF de l'arrêté est connu sur lozere.gouv.fr) | 15/10/2021 | — |
+| Meurthe-et-Moselle (54) | à trouver | novembre 2021 (jour mal lu) | — |
+| Moselle (57) | à trouver | **date de signature non relevée** (recueil du 30/09/2021) | numéro non relevé (facultatif) |
+| Nièvre (58) | à trouver | 28/09/2021 | — |
+| Puy-de-Dôme (63) | à trouver | 11/10/2022 | — |
+| Pyrénées-Orientales (66) | à trouver | 05/10/2021, modifié le 18/10/2021 | **piste « 2026-273-0001 » à vérifier** (un arrêté de 2026 le remplacerait) |
+| Bas-Rhin (67) | à trouver | **date de signature non relevée** (recueil spécial du 11/10/2021) | numéro non relevé (facultatif) |
+| Haut-Rhin (68) | à trouver | 29/10/2021 | — |
+| Rhône (69) | à trouver | **date non lue** | numéro incomplet (facultatif) |
+| Haute-Saône (70) | à trouver | 20/10/2021 | — |
+| Saône-et-Loire (71) | à trouver | 13/09/2021 | numéro lu « 2024 » par l'OCR (facultatif) |
+| Tarn (81) | à trouver | **date non lue** | numéro non lu (facultatif) |
+| Tarn-et-Garonne (82) | à trouver | 28/09/2021 | numéro incomplet sur la copie (facultatif) |
+| Var (83) | à trouver | 23/09/2021 | — |
+| Vaucluse (84) | à trouver | 17/10/2022 | — |
+| Haute-Vienne (87) | à trouver | 27/09/2021 | — |
+| Vosges (88) | à trouver | septembre 2021 (jour mal lu) | — |
+| Yonne (89) | à trouver | octobre 2021 (jour mal lu) | — |
+| Territoire de Belfort (90) | à trouver | Jura : 26/08/2021 ; **Vosges : date non relevée** | deux arrêtés : la cellule dira les deux dates |
+| Corse-du-Sud (2A) | à trouver | 29/10/2021 | — |
+| Haute-Corse (2B) | à trouver | **date non lue** (OCR) | numéro non lu (facultatif) |
+
+Dates à lire sur les copies (9) : Doubs, Hérault, Lot, Moselle, Bas-Rhin, Rhône, Tarn, Territoire de Belfort (massif des
+Vosges), Haute-Corse. Pistes à vérifier (2) : Cantal 2023-99, Pyrénées-Orientales 2026-273-0001.
 
 ## 2. Panneau B26 (P3b)
 

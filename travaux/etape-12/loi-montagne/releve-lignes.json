@@ -866,6 +866,267 @@
           "lu_en_entier": true
         }
       ]
+    },
+    {
+      "lot": 6,
+      "recu_le": "2026-11-30",
+      "massif": "Nord-Est et Corse",
+      "note": "Fin du premier passage : les 48 départements ont un arrêté lu.",
+      "lignes": [
+        {
+          "departement": "Doubs",
+          "numero": "25",
+          "arrete": {
+            "numero": "25-2021-07-29-00004",
+            "date": "2021-07-29",
+            "date_note": "en-tête mal lu par l'OCR ; numéro et date selon le recueil 25-2021-062 (relevé du 10/11), à confirmer",
+            "intitule": "relatif à l'obligation d'équipement de certains véhicules en période hivernale",
+            "duree": "permanent"
+          },
+          "modifications": "liste SR seulement (indice)",
+          "perimetre": "communes",
+          "perimetre_precision": "communes listées (art. 1er, carte en annexe), nombre non écrit",
+          "page": null,
+          "page_note": "page à trouver",
+          "pdf": [
+            "https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/25-ap.pdf"
+          ],
+          "pdf_note": "copie publiée par la Sécurité routière, lue en entier",
+          "extrait": "Les communes du département du Doubs sur lesquelles des obligations d'équipement des véhicules en circulation s'appliquent en période hivernale sont",
+          "lu_le": "2026-11-30T19:10",
+          "lu_en_entier": true
+        },
+        {
+          "departement": "Jura",
+          "numero": "39",
+          "arrete": {
+            "numero": "2021-08-19-…",
+            "date": "2021-08-19",
+            "date_note": "fin du numéro mal lue ; signé à Lons-le-Saunier",
+            "intitule": "relatif à l'obligation d'équipement de certains véhicules",
+            "duree": "permanent"
+          },
+          "modifications": "liste SR seulement (indice)",
+          "perimetre": "communes",
+          "perimetre_precision": "communes listées (art. 1er, carte en annexe), nombre non écrit",
+          "page": null,
+          "page_note": "page à trouver",
+          "pdf": [
+            "https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/39-ap.pdf"
+          ],
+          "pdf_note": "copie publiée par la Sécurité routière, lue en entier",
+          "extrait": "Les communes du département du Jura sur lesquelles des obligations d'équipement des véhicules en circulation s'appliquent en période hivernale sont (cartographie en annexe)",
+          "lu_le": "2026-11-30T19:10",
+          "lu_en_entier": true
+        },
+        {
+          "departement": "Haute-Saône",
+          "numero": "70",
+          "arrete": {
+            "numero": null,
+            "date": "2021-10-20",
+            "date_note": "sans numéro imprimé ; signé à Vesoul",
+            "intitule": "fixant la liste des communes sur lesquelles des obligations d'équipement des véhicules en circulation [s'appliquent]",
+            "duree": "permanent"
+          },
+          "modifications": "liste SR seulement (indice)",
+          "perimetre": "communes",
+          "perimetre_precision": "42 communes, nombre écrit (art. 1er) ; exclues : RN 19, RD 57B et RD 96 du PR 6+490 au PR 8+840 (art. 3)",
+          "page": null,
+          "page_note": "page à trouver",
+          "pdf": [
+            "https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/70-ap.pdf"
+          ],
+          "pdf_note": "copie publiée par la Sécurité routière, lue en entier",
+          "extrait": "Les 42 communes du département de la Haute-Saône incluses dans le périmètre d'obligation d'équipement en période hivernale des véhicules (...) sont",
+          "lu_le": "2026-11-30T19:10",
+          "lu_en_entier": true
+        },
+        {
+          "departement": "Territoire de Belfort",
+          "numero": "90",
+          "arrete": {
+            "numero": "90-2021-08-26-00001 (massif du Jura) ; « 90-2021- » (massif des Vosges, fin non imprimée)",
+            "date": "2021-08-26",
+            "date_note": "date du seul arrêté du massif du Jura ; date de l'arrêté du massif des Vosges non relevée",
+            "intitule": null,
+            "duree": "permanent"
+          },
+          "modifications": "liste SR seulement (indice)",
+          "perimetre": "communes",
+          "perimetre_precision": "deux arrêtés, un par massif, communes listées dans chacun ; RD 83 exclue (Vosges, art. 2)",
+          "page": null,
+          "page_note": "page à trouver",
+          "pdf": [
+            "https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/90-ap-massif1.pdf",
+            "https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/90-ap-massif2.pdf"
+          ],
+          "pdf_note": "copie publiée par la Sécurité routière, lue en entier",
+          "extrait": "La liste des communes du Territoire de Belfort incluses dans le périmètre du massif du Jura (...) est la suivante",
+          "lu_le": "2026-11-30T19:10",
+          "lu_en_entier": true
+        },
+        {
+          "departement": "Vosges",
+          "numero": "88",
+          "arrete": {
+            "numero": "DDT/315/2021",
+            "date": "2021-09",
+            "date_note": "jour mal lu ; signé à Épinal",
+            "intitule": "fixant la liste des communes vosgiennes [concernées]",
+            "duree": "permanent"
+          },
+          "modifications": "liste SR seulement (indice)",
+          "perimetre": "communes",
+          "perimetre_precision": "communes listées (art. 1, carte en annexe), nombre non écrit",
+          "page": null,
+          "page_note": "page à trouver",
+          "pdf": [
+            "https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/88-ap.pdf"
+          ],
+          "pdf_note": "copie publiée par la Sécurité routière, lue en entier",
+          "extrait": "(...) sur l'ensemble des voies ouvertes à la circulation du territoire des communes du département des Vosges dont la liste suit",
+          "lu_le": "2026-11-30T19:10",
+          "lu_en_entier": true
+        },
+        {
+          "departement": "Bas-Rhin",
+          "numero": "67",
+          "arrete": {
+            "numero": null,
+            "date": null,
+            "date_note": "recueil spécial du 11/10/2021 ; numéro et date de signature non relevés",
+            "intitule": "fixant la liste des communes du Bas-Rhin sur le territoire desquelles s'appliquent les obligations d'équipements de certains véhicules en période hivernale",
+            "duree": "permanent"
+          },
+          "modifications": "liste SR seulement (indice)",
+          "perimetre": "communes",
+          "perimetre_precision": "communes listées (art. 1, carte en annexe), nombre non écrit",
+          "page": null,
+          "page_note": "page à trouver",
+          "pdf": [
+            "https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/67-ap.pdf"
+          ],
+          "pdf_note": "copie publiée par la Sécurité routière, lue en entier",
+          "extrait": "(...) sur l'ensemble des voies ouvertes à la circulation du territoire des communes du département du Bas-Rhin dont la liste suit",
+          "lu_le": "2026-11-30T19:10",
+          "lu_en_entier": true
+        },
+        {
+          "departement": "Haut-Rhin",
+          "numero": "68",
+          "arrete": {
+            "numero": "BSR-2021-302-01",
+            "date": "2021-10-29",
+            "date_note": "signé à Colmar",
+            "intitule": "fixant la liste des communes du Haut-Rhin sur le territoire desquelles s'appliquent les [obligations]",
+            "duree": "permanent"
+          },
+          "modifications": "liste SR seulement (indice)",
+          "perimetre": "communes",
+          "perimetre_precision": "communes listées (art. 1er), nombre non écrit",
+          "page": null,
+          "page_note": "page à trouver",
+          "pdf": [
+            "https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/68-ap.pdf"
+          ],
+          "pdf_note": "copie publiée par la Sécurité routière, lue en entier",
+          "extrait": "(...) sur l'ensemble des voies ouvertes à la circulation du territoire des communes du département du Haut-Rhin dont la liste suit",
+          "lu_le": "2026-11-30T19:10",
+          "lu_en_entier": true
+        },
+        {
+          "departement": "Meurthe-et-Moselle",
+          "numero": "54",
+          "arrete": {
+            "numero": "21-086/DDT/AMEJ/STD",
+            "date": "2021-11",
+            "date_note": "jour mal lu ; signé à Nancy",
+            "intitule": "portant sur l'obligation d'équipement de certains véhicules en période hivernale",
+            "duree": "permanent"
+          },
+          "modifications": "liste SR seulement (indice)",
+          "perimetre": "aucune",
+          "perimetre_precision": "aucune commune",
+          "page": null,
+          "page_note": "page à trouver",
+          "pdf": [
+            "https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/54-ap.pdf"
+          ],
+          "pdf_note": "copie publiée par la Sécurité routière, lue en entier",
+          "extrait": "(...) ne s'appliquent pas sur le territoire du département de Meurthe-et-Moselle.",
+          "lu_le": "2026-11-30T19:10",
+          "lu_en_entier": true
+        },
+        {
+          "departement": "Moselle",
+          "numero": "57",
+          "arrete": {
+            "numero": null,
+            "date": null,
+            "date_note": "recueil du 30/09/2021 ; numéro et date de signature non relevés",
+            "intitule": "fixant la liste des communes de la Moselle sur le territoire desquelles s'appliquent les obligations [d'équipement]",
+            "duree": "permanent"
+          },
+          "modifications": "liste SR seulement (indice)",
+          "perimetre": "communes",
+          "perimetre_precision": "communes listées (art. 1er), nombre non écrit",
+          "page": null,
+          "page_note": "page à trouver",
+          "pdf": [
+            "https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/57-ap.pdf"
+          ],
+          "pdf_note": "copie publiée par la Sécurité routière, lue en entier",
+          "extrait": "l'obligation d'équipement mentionnée s'applique pour les véhicules sur l'ensemble des voies ouvertes à la circulation du territoire des communes du département de la Moselle",
+          "lu_le": "2026-11-30T19:10",
+          "lu_en_entier": true
+        },
+        {
+          "departement": "Corse-du-Sud",
+          "numero": "2A",
+          "arrete": {
+            "numero": "2A-2021-10-29-00007",
+            "date": "2021-10-29",
+            "intitule": "relatif à l'obligation d'équipement de certains véhicules en période hivernale",
+            "duree": "permanent"
+          },
+          "modifications": "liste SR seulement (indice)",
+          "perimetre": "aucune",
+          "perimetre_precision": "aucune commune",
+          "page": null,
+          "page_note": "page à trouver",
+          "pdf": [
+            "https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/2A-ap.pdf"
+          ],
+          "pdf_note": "copie publiée par la Sécurité routière, lue en entier",
+          "extrait": "Aucune commune du département de Corse-du-Sud n'est soumise à l'obligation d'équipement de certains véhicules en période hivernale (...)",
+          "lu_le": "2026-11-30T19:10",
+          "lu_en_entier": true
+        },
+        {
+          "departement": "Haute-Corse",
+          "numero": "2B",
+          "arrete": {
+            "numero": null,
+            "date": null,
+            "date_note": "numéro et date mal lus par l'OCR",
+            "intitule": "relatif à l'obligation d'équipement de certains véhicules en période hivernale",
+            "duree": "permanent"
+          },
+          "modifications": "liste SR seulement (indice)",
+          "perimetre": "aucune",
+          "perimetre_precision": "aucune commune",
+          "page": null,
+          "page_note": "page à trouver",
+          "pdf": [
+            "https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/2B-ap.pdf"
+          ],
+          "pdf_note": "copie publiée par la Sécurité routière, lue en entier",
+          "extrait": "Aucune commune du département de la Haute-Corse n'est soumise à l'obligation d'équipement de certains véhicules en période hivernale (...)",
+          "lu_le": "2026-11-30T19:10",
+          "lu_en_entier": true
+        }
+      ]
     }
   ]
 }
