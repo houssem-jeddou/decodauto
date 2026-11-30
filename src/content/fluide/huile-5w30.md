@@ -115,7 +115,7 @@ Pour une 5W30, 5W porte donc sur le démarrage à froid, et 30 sur la viscosité
 
 Pour celui dont la notice ou le plan d'entretien la cite. La notice Toyota Yaris (génération 2020, non hybride) cite la 5W-30 pour son moteur essence, avec la 0W-16 et la 0W-20 ; elle recommande « de préférence » la 0W-16, montée en usine, pour l'économie de carburant et le démarrage par temps froid. Elle n'admet la 0W-20 que faute de 0W-16, jusqu'à la vidange suivante, et ne dit pas cela de la 5W-30 ({{cite:notice-toyota-yaris|p. 330}}).
 
-Les notices Fiat lues la demandent pour des moteurs diesel : Panda 1.3 Multijet 75 ch et Punto, en qualification FIAT 9.55535-S1, 500 diesel Euro 5, en ACEA C2. Leurs moteurs essence demandent une 5W-40, la 500 diesel Euro 6 et la 500L diesel une 0W-30 ({{cite:notice-fiat-panda|p. 204}} ; {{cite:notice-fiat-500|p. 182}} ; {{cite:notice-fiat-500l|p. 226}} ; {{cite:notice-fiat-punto|p. 252}}).
+Les notices Fiat lues la demandent pour des moteurs diesel : Panda de 2e génération en 1.3 Multijet 75 ch et Punto, en qualification FIAT 9.55535-S1, 500 diesel Euro 5, en ACEA C2. Leurs moteurs essence demandent une 5W-40 ou, pour les 500 et 500L TwinAir, une 0W-30 ; la 500 diesel Euro 6 et la 500L diesel, une 0W-30 ({{cite:notice-fiat-panda|p. 204}} ; {{cite:notice-fiat-500|p. 182}} ; {{cite:notice-fiat-500l|p. 226}} ; {{cite:notice-fiat-punto|p. 252}}).
 
 {{verdict:ligne-1}}, selon l'encadré : une 5W30 convient si elle porte aussi la norme demandée. Les notices Peugeot 208, Citroën C3, Renault Clio 5, Dacia Sandero 3 et Seat Ibiza ne citent aucun grade. Le tableau en bas de page reprend les voitures dont la notice cite la 5W-30 : aucune liste ne remplace la notice de la vôtre.
 
@@ -149,17 +149,17 @@ Selon la notice Seat Ibiza, l'entretien flexible utilise une huile longue durée
 
 ## Faire l'appoint : quelle huile verser ?
 
-Pour un appoint, la notice Toyota Yaris demande une huile du même type que celle qui se trouve déjà dans le moteur ({{cite:notice-toyota-yaris|p. 248}}). Sur un diesel Fiat, quand l'huile prévue manque, voyez plus haut l'appoint d'urgence en ACEA C2. Pour vérifier le niveau, voyez la page [huile moteur](/huile-moteur/), qui renvoie au niveau d'huile.
+Pour un appoint, la notice Toyota Yaris demande une huile du même type que celle qui se trouve déjà dans le moteur ({{cite:notice-toyota-yaris|p. 248}}). Sur un diesel Fiat Panda ou Punto, quand l'huile prévue manque, voyez plus haut l'appoint d'urgence en ACEA C2. Pour vérifier le niveau, voyez la page [huile moteur](/huile-moteur/), qui renvoie au niveau d'huile.
 
 ## Peut-on mettre de la 5W40 au lieu de la 5W30 ?
 
 Seulement si la notice de votre voiture la cite. La notice Toyota Yaris ne cite que la 0W-16, la 0W-20 et la 5W-30 ; elle cite une huile de viscosité inadéquate parmi les causes d'une consommation d'huile plus forte ({{cite:notice-toyota-yaris|p. 247 et 330}}).
 
-Sur les Fiat lues, la 5W-40 est l'huile des moteurs essence, pas celle des diesels qui demandent une 5W-30. La page [huile 5W40](/huile-moteur/5w40/) dit ce que les notices disent de ce grade.
+Sur les Fiat lues, la 5W-40 est l'huile de moteurs essence ; leurs diesels demandent une 5W-30 ou une 0W-30 selon la version. La page [huile 5W40](/huile-moteur/5w40/) dit ce que les notices disent de ce grade.
 
 ## Ce qu'on lit sur un bidon de 5W30
 
-Le grade, puis ce que votre notice exige en plus : pour la Toyota Yaris, un classement API ou ILSAC ; pour un diesel Fiat, la qualification « 9.55535-S1 » (et ACEA C2 sur la 500 Euro 5). La page [huile moteur](/huile-moteur/) explique chaque mention d'un bidon.
+Le grade, puis ce que votre notice exige en plus : pour la Toyota Yaris, un classement API ou ILSAC ; pour les diesels Fiat cités dans le tableau, la qualification « 9.55535-S1 » (et ACEA C2 sur la 500 Euro 5). La page [huile moteur](/huile-moteur/) explique chaque mention d'un bidon.
 
 ## Quelles voitures demandent de la 5W30 ?
 
@@ -168,8 +168,8 @@ Le grade, puis ce que votre notice exige en plus : pour la Toyota Yaris, un clas
 | Voiture (notice) | Moteur | Huile demandée |
 |---|---|---|
 | Toyota Yaris (génération 2020, non hybride) | Essence | 5W-30 admise, à côté de la 0W-16 recommandée et de la 0W-20 ; API SM « Energy-Conserving », SN, SN PLUS ou SP « Resource-Conserving », ou ILSAC GF-6A |
-| Fiat Panda (notice de septembre 2011) | Diesel 1.3 Multijet 75 ch | SAE 5W-30, qualification FIAT 9.55535-S1 |
-| Fiat 500 (notice de septembre 2017) | Diesel Euro 5 | SAE 5W-30, ACEA C2, 9.55535-S1 |
+| Fiat Panda 2e génération (notice de septembre 2011) | Diesel 1.3 Multijet 75 ch | SAE 5W-30, qualification FIAT 9.55535-S1 |
+| Fiat 500 (notice de juillet 2017) | Diesel Euro 5 | SAE 5W-30, ACEA C2, 9.55535-S1 |
 | Fiat Punto (notice de novembre 2011) | Diesel | SAE 5W-30, qualification FIAT 9.55535-S1 |
 
 Le tableau reprend les notices lues ({{cite:notice-toyota-yaris|p. 330}} ; {{cite:notice-fiat-panda|p. 204}} ; {{cite:notice-fiat-500|p. 182}} ; {{cite:notice-fiat-punto|p. 252}}). Ne citent pas la 5W-30 : les notices Peugeot 208, Citroën C3, Renault Clio 5, Dacia Sandero 3 et Seat Ibiza (aucun grade). Pour votre voiture, sa notice fait foi.

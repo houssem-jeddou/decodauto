@@ -53,20 +53,20 @@
   {
    "a": "/huile-moteur/5w30/",
    "b": "/huile-moteur/5w40/",
-   "partDeA": 0.3,
-   "partDeB": 0.33
+   "partDeA": 0.29,
+   "partDeB": 0.32
   },
   {
    "a": "/huile-moteur/10w40/",
    "b": "/huile-moteur/5w30/",
-   "partDeA": 0.28,
-   "partDeB": 0.2
+   "partDeA": 0.31,
+   "partDeB": 0.22
   },
   {
    "a": "/huile-moteur/10w40/",
    "b": "/huile-moteur/5w40/",
-   "partDeA": 0.27,
-   "partDeB": 0.22
+   "partDeA": 0.25,
+   "partDeB": 0.19
   },
   {
    "a": "/nettoyer-fap/",
@@ -91,12 +91,6 @@
    "b": "/codes-defaut/p0299/",
    "partDeA": 0.18,
    "partDeB": 0.14
-  },
-  {
-   "a": "/huile-moteur/10w40/",
-   "b": "/huile-moteur/",
-   "partDeA": 0.16,
-   "partDeB": 0.08
   },
   {
    "a": "/huile-moteur/verifier-niveau/",
