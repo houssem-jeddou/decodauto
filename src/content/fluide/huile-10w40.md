@@ -50,7 +50,7 @@ normes:
   - "Toyota Yaris non hybride : 0W-16, 0W-20 ou 5W-30"
   - "Fiat Panda, 500, 500L et Punto : 5W-40, 5W-30 ou 0W-30 selon le moteur"
   - "Seat Ibiza : huile conforme aux normes VW."
-comment_verifier: "Jauge entre les repères mini et maxi, au moment que donne votre notice. Un appoint se fait avec l'huile du moteur, pas avec une 10W40 que la notice ne demande pas."
+comment_verifier: "Jauge entre les repères mini et maxi, au moment que donne votre notice. Pour un appoint, la notice Toyota Yaris demande une huile du même type que celle du moteur, pas une 10W40 que la notice ne demande pas."
 quand_changer:
   texte: "À l'échéance du plan ou du document d'entretien de votre voiture, que rappelle le combiné : la page « huile moteur » donne ce que disent les notices sur la vidange."
   sources:
@@ -127,15 +127,19 @@ Les notices Fiat lues citent la 5W-40 pour des moteurs essence, jamais la 10W-40
 
 ## Ce qu'on lit sur un bidon de 10W40
 
+Le grade SAE 10W-40, une classe ACEA, parfois les symboles API et ILSAC, et la norme d'un constructeur. Aucune notice lue ne demandant de 10W-40, aucune norme ne peut être donnée ici pour ce grade : la page [huile moteur](/huile-moteur/) explique chaque mention d'un bidon.
+
+## Ce que disent les notices lues de la 10W40
+
 {{tableau}}
 
-| Mention sur le bidon | Ce qu'elle veut dire | Selon |
+| Notice | Grades cités | 10W-40 citée ? |
 |---|---|---|
-| SAE 10W-40 | Grade de viscosité : 10W pour le démarrage à froid, 40 pour la viscosité à température élevée | Notice Toyota Yaris (exemple de la 0W-16) |
-| Symbole service API, en haut « API SERVICE » et un code (par exemple SP) | Qualité d'huile désignée par l'API (American Petroleum Institute) | Notice Toyota Yaris |
-| Bas du symbole API : « Resource-Conserving » | L'huile contribue à économiser le carburant et à protéger l'environnement | Notice Toyota Yaris |
-| Symbole de certification ILSAC, sur l'avant du bidon | Certification de l'ILSAC (International Lubricant Specification Advisory Committee) | Notice Toyota Yaris |
-| ACEA C2, C3 ou C4 | Classe C : huile compatible avec le catalyseur et le filtre à particules (« Low SAPS ») | Document ACEA (traduction decodauto) |
-| Norme d'un constructeur (par exemple VW 504 00 ou 507 00) | La notice Seat Ibiza demande une huile conforme aux normes VW | Notice Seat Ibiza |
+| Toyota Yaris (génération 2020, non hybride) | 0W-16 de préférence, 0W-20, 5W-30 | Non |
+| Fiat Panda 2e génération (notice de septembre 2011) | 5W-40 (essence), 5W-30 (diesel 1.3 Multijet 75 ch) | Non |
+| Fiat 500 (notice de juillet 2017) | 5W-40, 0W-30 (TwinAir, diesel Euro 6), 5W-30 (diesel Euro 5) | Non |
+| Fiat 500L (notice de janvier 2018) | 5W-40, 0W-30 (TwinAir, diesel) | Non |
+| Fiat Punto (notice de novembre 2011) | 5W-40 (essence), 5W-30 (diesel) | Non |
+| Peugeot 208, Citroën C3, Renault Clio 5, Dacia Sandero 3, Seat Ibiza | Aucun grade : plan ou document d'entretien, normes VW pour Seat | Non |
 
-Le tableau résume les sources lues ({{cite:notice-toyota-yaris|p. 330-331}} ; {{cite:acea-oil-sequences-2023|p. 4}} ; {{cite:notice-seat-ibiza|p. 293}}). Pour votre voiture, sa notice fait foi.
+Le tableau reprend les notices lues ({{cite:notice-toyota-yaris|p. 330}} ; {{cite:notice-fiat-panda|p. 204}} ; {{cite:notice-fiat-500|p. 182}} ; {{cite:notice-fiat-500l|p. 226}} ; {{cite:notice-fiat-punto|p. 252}}). Pour votre voiture, sa notice fait foi.

@@ -26,7 +26,7 @@ h1: "Huile moteur : quelle huile mettre dans ma voiture, et quand faire la vidan
 description: "L'huile à mettre est celle du plan d'entretien de votre voiture, pas un grade choisi seul ; la vidange, à son échéance. Erreur d'huile : ce que dit Seat."
 libelle_court: Huile moteur
 question_decision: "Quelle huile mettre dans mon moteur, et à quel moment faire la vidange ?"
-reponse_directe: "Celle que demande le plan ou le document d'entretien de votre voiture : parmi les notices lues, celles de Toyota et de Fiat donnent un grade par moteur. La vidange se fait à l'échéance de ce plan, que rappelle le combiné."
+reponse_directe: "Celle que demande le plan ou le document d'entretien de votre voiture : parmi les notices lues, celles de Toyota et de Fiat citent des grades. La vidange se fait à l'échéance de ce plan, que rappelle le combiné."
 situations:
   - voyant: entretien-vidange
   - situation: "Vous avez versé une huile moteur différente de celle que demande la notice ou le plan d'entretien"
@@ -136,7 +136,7 @@ Le plan d'entretien Peugeot est fourni avec le véhicule ou disponible auprès d
 
 ## Huile moteur pour diesel ou pour essence : laquelle choisir ?
 
-Celle que le plan d'entretien donne pour votre moteur : parmi les notices lues, aucune ne donne une huile valable pour tous les diesels ou pour tous les moteurs essence. Les notices Fiat lues donnent une huile par moteur : 5W-40 ACEA C3 pour des moteurs essence, 5W-30 ou 0W-30 pour les diesels selon la version ({{cite:notice-fiat-panda|p. 204}} ; {{cite:notice-fiat-500|p. 182}}). La notice Seat Ibiza distingue aussi les deux, pour un appoint d'urgence fait une fois, de 0,5 litre au plus, quand l'huile recommandée manque ({{cite:notice-seat-ibiza|p. 293}}).
+Celle que le plan d'entretien donne pour votre moteur : parmi les notices lues, aucune ne donne une huile valable pour tous les diesels ou pour tous les moteurs essence. Les notices Fiat lues donnent une huile par moteur : 5W-40 ACEA C3 pour des moteurs essence, 0W-30 pour les TwinAir des 500 et 500L, 5W-30 ou 0W-30 pour les diesels selon la version ({{cite:notice-fiat-panda|p. 204}} ; {{cite:notice-fiat-500|p. 182}}). La notice Seat Ibiza distingue aussi les deux, pour un appoint d'urgence fait une fois, de 0,5 litre au plus, quand l'huile recommandée manque ({{cite:notice-seat-ibiza|p. 293}}).
 
 | Moteur | Huiles admises pour un appoint d'urgence sur une Seat Ibiza, selon sa notice |
 |---|---|
@@ -228,7 +228,7 @@ Non : les notices Peugeot 208 et Citroën C3 demandent de ne jamais utiliser d'a
 | Dacia Sandero 3 | Qualité d'huile : document d'entretien du véhicule | Comme Renault Clio 5 |
 | Seat Ibiza | Conforme aux normes VW ; jamais d'additif ; appoint d'urgence de 0,5 litre au plus, une fois, avec les normes listées plus haut | Au plus 2 ans, selon les conditions d'utilisation et le style de conduite ; vidange par un service technique recommandée |
 | Toyota Yaris | Moteur essence : 0W-16 de préférence ; 0W-20 faute de 0W-16, jusqu'à la vidange suivante ; 5W-30 | Message « Entretien d'huile requis » : faire vidanger l'huile moteur et changer le filtre |
-| Fiat Panda, 500, 500L et Punto | Une huile par moteur : 5W-40 ACEA C3 pour des moteurs essence, 5W-30 ou 0W-30 pour les diesels et les TwinAir ; 500 et 500L : faute de l'huile prévue, appoint avec un produit aux caractéristiques indiquées | Selon le plan d'entretien programmé |
+| Fiat Panda (2e génération), 500, 500L et Punto | Une huile par moteur : 5W-40 ACEA C3 pour des moteurs essence ; 0W-30 pour les 500 et 500L TwinAir ; 5W-30 ou 0W-30 pour les diesels selon la version ; 500 et 500L : faute de l'huile prévue, appoint avec un produit aux caractéristiques indiquées | Selon le plan d'entretien programmé |
 
 Le tableau résume les notices lues ({{cite:notice-peugeot-208|p. 19-20, 166 et 168}} ; {{cite:notice-citroen-c3|p. 112-114}} ; {{cite:notice-renault-clio-5|p. 122 et 333}} ; {{cite:notice-dacia-sandero-3|p. 99 et 296}} ; {{cite:notice-seat-ibiza|p. 90, 293-294 et 296}} ; {{cite:notice-toyota-yaris|p. 300 et 330}} ; {{cite:notice-fiat-panda|p. 204}} ; {{cite:notice-fiat-500|p. 182}} ; {{cite:notice-fiat-500l|p. 226}} ; {{cite:notice-fiat-punto|p. 252}}). Pour une autre voiture, sa notice et son plan d'entretien font foi.
 
