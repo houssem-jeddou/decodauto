@@ -460,6 +460,24 @@
     "date_consultation": "2026-11-14"
   },
   {
+    "id": "hella-opel-insignia-2-0-cdti-p0299",
+    "titre": "Hella Tech World — Opel Insignia (à partir de 2008), moteur 2.0 CDTI : perte de puissance, codes P0299 et P2282 (en anglais)",
+    "editeur": "Hella (HELLA GmbH & Co. KGaA, Lippstadt)",
+    "categorie": "secondaire",
+    "nature": "document-technique",
+    "url": "https://www.hella.com/techworld/us/bi/opel-insignia-loss-of-engine-power/",
+    "date_consultation": "2026-11-30"
+  },
+  {
+    "id": "hella-opel-insignia-1-6-p0299",
+    "titre": "Hella Tech World — Opel Insignia (2012-2013), moteur 1.6 (LLU) A16LET : perte de puissance, voyant moteur, codes P0234 et P0299 (en anglais)",
+    "editeur": "Hella (HELLA GmbH & Co. KGaA, Lippstadt)",
+    "categorie": "secondaire",
+    "nature": "document-technique",
+    "url": "https://www.hella.com/techworld/us/bi/opel-insignia-engine-warning-light-comes-on/",
+    "date_consultation": "2026-11-30"
+  },
+  {
     "id": "varta-interpretation-tests",
     "titre": "VARTA (Clarios) : « Interprétation des tests de batteries » (base de connaissances, version belge en français)",
     "editeur": "Clarios (marque VARTA)",
