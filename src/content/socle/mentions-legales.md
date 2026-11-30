@@ -4,7 +4,7 @@
 # par Houssem (7.2 le 09/11/2026, 7.4b le 10/11/2026). Le bloc « Mentions légales » (éditeur, directeur de la publication, hébergeur, droit de réponse) est généré
 # par le modèle depuis src/lib/editeur.ts et passe avant ce texte : il ne s'écrit pas ici.
 # Clause « Propriété et réutilisation » ajoutée par le lot N3 (demande de changement n° 47, licence CC BY 4.0 des dessins
-# acceptée par Houssem le 30/11/2026), à valider avec le paquet du lot (travaux/etape-12/lot-n3-reutiliser/paquet-n3.md).
+# acceptée par Houssem le 30/11/2026), validée par lui le 30/11 vers 13 h 35 (travaux/etape-12/lot-n3-reutiliser/paquet-n3.md).
 # Le texte décrit la mesure d'audience sans traceur (décision 1 du paquet 7.2) : TIERS-RESSOURCE et PROD-TRACEUR le tiennent vrai.
 id: mentions-legales
 title: "Mentions légales et confidentialité"

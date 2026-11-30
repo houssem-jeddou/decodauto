@@ -1,7 +1,7 @@
 ---
 # Page du socle (étape 12, lot N3 de l'audit n° 2, demande de changement n° 47 acceptée par Houssem le 30/11/2026 à
 # 12 h 24 : licence CC BY 4.0 pour les seuls dessins du site). Ce que d'autres peuvent reprendre et comment citer une page.
-# Texte soumis à la validation de Houssem dans le paquet du lot (travaux/etape-12/lot-n3-reutiliser/paquet-n3.md).
+# Texte validé par Houssem le 30/11/2026 vers 13 h 35 (paquet du lot : travaux/etape-12/lot-n3-reutiliser/paquet-n3.md).
 # Dans le texte, l'adresse de contact s'écrit {{contact}} ; les liens vers « à propos » et les mentions légales sont
 # déclarés au plan (data/plan-du-site.json).
 id: reutiliser

@@ -1,21 +1,27 @@
 # Paquet du lot N3 : page « Réutiliser et citer decodauto.com », clause des mentions légales, lien du pied
 
 Lot N3 de l'audit n° 2, demande de changement n° 47 **acceptée par Houssem le 30/11/2026 à 12 h 24** (« 1. OK pour CC BY 4.0 ») :
-licence CC BY 4.0 pour les seuls dessins du site. Branche `etape-12/lot-n3-reutiliser`. **Rien n'est fusionné** : la
-pull request attend l'accord de Houssem (fusions non déléguées ce jour).
+licence CC BY 4.0 pour les seuls dessins du site. Branche `etape-12/lot-n3-reutiliser`, PR #115.
+
+**Validé par Houssem le 30/11/2026 vers 13 h 35 (heure de Tunis)**, réponse mot pour mot à la question « Lot N3 (PR #115) :
+valides-tu tel quel le texte de la page « Réutiliser et citer decodauto.com » et la clause des mentions légales (V1, V2),
+le lien « Réutiliser » du pied (V3), la marque réservée (V4), le lien vers la licence (V5) et les deux paires de liens
+(V6), avec la fusion de la PR une fois sa CI verte ? » : « Je valide tout (Recommandé) ». V1 à V6 validés tels quels ;
+la page reste écrite directement dans `src/content` (méthode acceptée avec le paquet, §8) ; fusion de la PR une fois
+toute sa CI verte.
 
 ## 1. Ce qui est à valider par Houssem
 
 Une ligne par point, « OK » ou la correction :
 
-| # | Point | Recommandation de Claude |
-|---|---|---|
-| V1 | Texte de la page `/reutiliser/` (§2) : title et H1 « Réutiliser et citer decodauto.com », description, texte | valider |
-| V2 | Texte de la clause « Propriété et réutilisation » des mentions légales (§3), placée en tête du texte, juste après le bloc des mentions légales ; « Mis à jour le » passe au 30/11/2026 (vraie modification) | valider |
-| V3 | Lien « Réutiliser » du pied de page, après « Méthode », sur toutes les pages (§4) | valider |
-| V4 | **Dessin de la marque réservé** (logo, icônes, image de partage des pages du socle) : choix de Claude, absent de votre décision du 30/11 | réserver : la marque identifie le site ; la mettre sous licence permettrait à un autre site de la reprendre telle quelle |
-| V5 | **Lien vers la licence** sur la page : nouvelle exception de la charte §2.7 (le socle n'avait que l'hébergeur et la CNIL), tenue par une liste fermée contrôlée (`LIENS_EXTERNES_SOCLE`, R7-LIEN-EXTERNE-SOCLE) | accepter ; `docs/10` §2.7 mis à jour dans la PR de copie de `docs/` après votre validation |
-| V6 | Deux paires du plan (procédure du 23/10) : `reutiliser ↔ a-propos` (la page renvoie à la méthode, comme la demande n° 47 le prévoit) et `reutiliser ↔ mentions-legales` (la clause renvoie à la page, et la page aux mentions légales) | valider |
+| # | Point | Recommandation de Claude | Houssem, 30/11 vers 13 h 35 |
+|---|---|---|---|
+| V1 | Texte de la page `/reutiliser/` (§2) : title et H1 « Réutiliser et citer decodauto.com », description, texte | valider | OK (« Je valide tout ») |
+| V2 | Texte de la clause « Propriété et réutilisation » des mentions légales (§3), placée en tête du texte, juste après le bloc des mentions légales ; « Mis à jour le » passe au 30/11/2026 (vraie modification) | valider | OK (« Je valide tout ») |
+| V3 | Lien « Réutiliser » du pied de page, après « Méthode », sur toutes les pages (§4) | valider | OK (« Je valide tout ») |
+| V4 | **Dessin de la marque réservé** (logo, icônes, image de partage des pages du socle) : choix de Claude, absent de votre décision du 30/11 | réserver : la marque identifie le site ; la mettre sous licence permettrait à un autre site de la reprendre telle quelle | OK (« Je valide tout ») |
+| V5 | **Lien vers la licence** sur la page : nouvelle exception de la charte §2.7 (le socle n'avait que l'hébergeur et la CNIL), tenue par une liste fermée contrôlée (`LIENS_EXTERNES_SOCLE`, R7-LIEN-EXTERNE-SOCLE) | accepter ; `docs/10` §2.7 mis à jour dans la PR de copie de `docs/` après votre validation | OK (« Je valide tout ») |
+| V6 | Deux paires du plan (procédure du 23/10) : `reutiliser ↔ a-propos` (la page renvoie à la méthode, comme la demande n° 47 le prévoit) et `reutiliser ↔ mentions-legales` (la clause renvoie à la page, et la page aux mentions légales) | valider | OK (« Je valide tout ») |
 
 Limite à connaître (revue, constat 4) : les dessins et les textes sont produits avec une IA ; en droit français, la
 protection par le droit d'auteur suppose une création humaine, et elle est incertaine pour ces contenus. La licence
