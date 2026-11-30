@@ -552,6 +552,29 @@ body:has(.tete-404)>main{flex:1 0 auto}
   :root .tableau-par-marque tr+tr{border-top:1px solid var(--bord)}
   :root .tableau-par-marque th+td,:root .tableau-par-marque td+td{border-top:0}
 }
+/* Tableau compact (« {{tableau:compact}} », tableau des départements de la loi montagne, validé par Houssem le 30/11/2026) :
+   sur téléphone, une seule carte, une rangée par ligne séparée d'un filet, la première cellule en titre, chaque valeur
+   précédée de son libellé sur la même ligne, un lien ne se coupe pas (règles posées seulement quand le tableau passe en
+   cartes, à partir de trois colonnes). Sur ordinateur, le tableau du texte. */
+@media (max-width:40rem){
+  :root .tableau-compact.tableau-cartes table{background:var(--surface);border:1px solid var(--bord);border-radius:12px}
+  :root .tableau-compact.tableau-cartes tr{margin:0;padding:.6rem .85rem;border:0;border-radius:0;background:transparent}
+  :root .tableau-compact.tableau-cartes tr+tr{border-top:1px solid var(--bord)}
+  :root .tableau-compact.tableau-cartes th+td,:root .tableau-compact.tableau-cartes td+td{border-top:0}
+  :root .tableau-compact.tableau-cartes td{padding:.05rem 0}
+  :root .tableau-compact.tableau-cartes td::before{display:inline;content:attr(data-libelle) " : ";font-size:.8125rem}
+  :root .tableau-compact.tableau-cartes tbody th{font-size:1rem;padding-bottom:.15rem}
+  :root .tableau-compact td a{white-space:nowrap}
+}
+/* Panneau dans le texte (« {{panneau:<fichier>|<texte alternatif>}} », variante de l'illustration, validée par Houssem le
+   30/11/2026) : carte sombre de l'illustration, en ligne, le dessin à gauche de sa légende, juste après le paragraphe qui
+   nomme le panneau. */
+.panneau-texte{display:flex;align-items:center;gap:.9rem;margin:.9rem 0;padding:.75rem .9rem;max-width:34rem}
+.panneau-texte svg{flex:0 0 auto;width:5.5rem;height:5.5rem}
+.panneau-texte figcaption{flex:1 1 auto;min-width:0;font-size:.875rem;line-height:1.45;margin:0}
+@media (min-width:64rem){.panneau-texte svg{width:6.5rem;height:6.5rem}}
+:root .panneau-texte{background:var(--panneau);border-radius:20px;color:var(--nuit-doux)}
+:root .panneau-texte strong{color:var(--nuit-texte)}
 :root .decision .bouton-voyant{color:#1a1300}
 :root .diode{background:var(--dv);box-shadow:0 0 6px var(--dv)}
 :root .diode[data-couleur="orange"]{--dv:var(--v-orange)}:root .diode[data-couleur="rouge"]{--dv:var(--v-rouge)}:root .diode[data-couleur="vert"]{--dv:var(--v-vert)}:root .diode[data-couleur="bleu"]{--dv:var(--v-bleu)}
