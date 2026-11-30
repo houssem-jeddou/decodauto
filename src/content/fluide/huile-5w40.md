@@ -103,7 +103,8 @@ date_revue: 2026-11-17
 prochaine_revue: 2027-11-17
 # Encadré de décision (question, réponse directe, lignes, coût probable) validé par Houssem le 17/11/2026 à 22 h 44
 # (lot C5, travaux/etape-11/lot-c5/paquet-lot-c5.md, §6).
-validation: 5f8dc430cbff35b064bcc191b79ba2e18d766eb3d67593b4f49ba9624f6efecb
+# Encadré revalidé par Houssem le 30/11/2026 à 16 h 10 (lot P1, point V1 du paquet travaux/etape-12/lot-p1-grades-huile/paquet-p1.md).
+validation: f297323fe51eb00034bbd1581b0f423e6e1af0f4d588c8cefc5474dbcbc77564
 ---
 
 ## Que veut dire 5W40 ?

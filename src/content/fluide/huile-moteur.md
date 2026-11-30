@@ -123,7 +123,8 @@ prochaine_revue: 2027-11-17
 # Encadré de décision (question, réponse directe, lignes, coût probable) validé par Houssem le 17/11/2026 à 15 h 05
 # (heure de Tunis), avec les faits du texte (lot C2, travaux/etape-11/lot-c2/paquet-lot-c2.md) ; réponse directe révisée
 # et validée le 17/11/2026 à 22 h 44 (lot C5, travaux/etape-11/lot-c5/paquet-lot-c5.md, §7).
-validation: 5ecdd5b3282f98504677c995524b7a10f4bc50935eaa4475b3c327132bc2cbaa
+# Encadré revalidé par Houssem le 30/11/2026 à 16 h 10 (lot P1, point V3 du paquet travaux/etape-12/lot-p1-grades-huile/paquet-p1.md).
+validation: 0d2bef0db0e27bb1f1e870f9ce155535ee7a6d66665e28d2db0899bea1a790a3
 ---
 
 ## Quelle huile moteur mettre dans ma voiture ?

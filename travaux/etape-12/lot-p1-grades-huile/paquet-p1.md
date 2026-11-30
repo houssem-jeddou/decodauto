@@ -1,23 +1,28 @@
 # Paquet du lot P1 : grades d'huile 5W40, 5W30 et 10W40 (audit n° 2, proposition P1)
 
 Lot lancé par la décision de Houssem du 30/11/2026 à 12 h 24 (« 3. OK go » : sources d'abord, puis réécriture). Branche
-`etape-12/lot-p1-grades-huile`. **Rien n'est fusionné** : la pull request attend la validation de Houssem. Tant que les
-trois encadrés changés ne sont pas validés, la construction échoue sur R4-EMPREINTE (huile 5W30, huile 5W40, huile
-moteur) : c'est voulu, l'empreinte ne se recalcule qu'après la validation.
+`etape-12/lot-p1-grades-huile`, PR #120.
+
+**Validé par Houssem le 30/11/2026 à 16 h 10**, réponses appliquées telles quelles : lot P1, son choix « Tout, V7 corrigé
+ici » : V1 à V5 validés ; V6 : « petit lot à part plus tard (liste « Méthode » calculée depuis la base voyants), rien dans
+ce lot » ; V7 : « corrige dans ce lot la réponse directe de la page liquide de refroidissement en « parmi les notices lues
+pour cette page, seule Seat Ibiza le nomme » (formulation validée par Houssem, empreinte à poser) ». Fusions, son choix
+« Oui, à CI verte » : fusion de #120 puis de #121, vérification de la production. Empreintes posées le 30/11 après cette
+validation (`npm run empreinte`) sur huile 5W40, huile 5W30, huile moteur et liquide de refroidissement.
 
 ## 1. Ce qui est à valider par Houssem
 
 Une ligne par point, « OK » ou la correction.
 
-| # | Point | Recommandation de Claude |
-|---|---|---|
-| V1 | **Encadré « huile 5W40 »** : ligne 1 ajoutée (« La notice ou le plan d'entretien de votre voiture cite la 5W40 (5W-40) pour son moteur », verdict « oui », urgence « aucune », citations Fiat Panda p. 204 et Fiat 500 p. 182) ; ancienne ligne 1 devenue ligne 2, inchangée ; réponse directe changée (§2) | valider |
-| V2 | **Encadré « huile 5W30 »** : citation Fiat Panda p. 204 ajoutée à la ligne 1 (même verdict « oui », urgence « aucune ») ; action complétée (« pour les Fiat diesel citées, la qualification FIAT 9.55535-S1 ») ; réponse directe changée (§2) | valider |
-| V3 | **Encadré « huile moteur »** : réponse directe changée (§2), lignes inchangées | valider |
-| V4 | **Faits nouveaux** du §3 (voiture, moteur, grade, page de la notice, extrait court) | valider |
-| V5 | **Description de la page 5W40** (title et H1 inchangés) : « Une 5W40 convient si la notice de votre voiture la cite, comme celles des Fiat Panda, 500, 500L et Punto essence. Sens de 5W et 40, classe C3, bidon. » (149 caractères ; l'ancienne disait « aucune des notices lues ne la cite », devenu faux) | valider |
-| V6 | **Section « Méthode » (page « à propos », docs/10, générée)** : sa phrase « Pour les voyants… Notices citées aujourd'hui » liste toutes les notices du registre, donc désormais les quatre Fiat, qui ne servent à aucun voyant (c'était déjà le cas de la Seat Leon). Recommandation : calculer cette liste depuis la base voyants (texte de la charte : votre validation) dans un petit lot à part ; d'ici là, la liste générée est gardée (le test l'exige) | choisir |
-| V7 | **Page « liquide de refroidissement »** (hors lot) : sa réponse directe dit « parmi les notices lues, seule Seat Ibiza le nomme » ; les notices Fiat lues ici nomment le PARAFLUUP (Panda p. 203, 500 p. 182). Recommandation : « parmi les notices lues pour cette page » à la prochaine revue (encadré : votre validation), sans l'ouvrir dans ce lot | choisir |
+| # | Point | Recommandation de Claude | Houssem, 30/11, 16 h 10 |
+|---|---|---|---|
+| V1 | **Encadré « huile 5W40 »** : ligne 1 ajoutée (« La notice ou le plan d'entretien de votre voiture cite la 5W40 (5W-40) pour son moteur », verdict « oui », urgence « aucune », citations Fiat Panda p. 204 et Fiat 500 p. 182) ; ancienne ligne 1 devenue ligne 2, inchangée ; réponse directe changée (§2) | valider | validé |
+| V2 | **Encadré « huile 5W30 »** : citation Fiat Panda p. 204 ajoutée à la ligne 1 (même verdict « oui », urgence « aucune ») ; action complétée (« pour les Fiat diesel citées, la qualification FIAT 9.55535-S1 ») ; réponse directe changée (§2) | valider | validé |
+| V3 | **Encadré « huile moteur »** : réponse directe changée (§2), lignes inchangées | valider | validé |
+| V4 | **Faits nouveaux** du §3 (voiture, moteur, grade, page de la notice, extrait court) | valider | validé |
+| V5 | **Description de la page 5W40** (title et H1 inchangés) : « Une 5W40 convient si la notice de votre voiture la cite, comme celles des Fiat Panda, 500, 500L et Punto essence. Sens de 5W et 40, classe C3, bidon. » (149 caractères ; l'ancienne disait « aucune des notices lues ne la cite », devenu faux) | valider | validé |
+| V6 | **Section « Méthode » (page « à propos », docs/10, générée)** : sa phrase « Pour les voyants… Notices citées aujourd'hui » liste toutes les notices du registre, donc désormais les quatre Fiat, qui ne servent à aucun voyant (c'était déjà le cas de la Seat Leon). Recommandation : calculer cette liste depuis la base voyants (texte de la charte : votre validation) dans un petit lot à part ; d'ici là, la liste générée est gardée (le test l'exige) | choisir | petit lot à part plus tard, rien dans ce lot |
+| V7 | **Page « liquide de refroidissement »** (hors lot) : sa réponse directe dit « parmi les notices lues, seule Seat Ibiza le nomme » ; les notices Fiat lues ici nomment le PARAFLUUP (Panda p. 203, 500 p. 182). Recommandation : « parmi les notices lues pour cette page » à la prochaine revue (encadré : votre validation), sans l'ouvrir dans ce lot | choisir | corrigé dans ce lot : « parmi les notices lues pour cette page, seule Seat Ibiza le nomme » |
 
 ## 2. Réponses directes (encadrés), avant et après
 
@@ -101,9 +106,9 @@ ses essence) ; généralisations « les moteurs essence » / « les diesels » d
 en garde MultiAir rendue avec ses deux conditions, verdict placé avant ; tournure « N'en versez pas » ; réponse directe
 de la page mère (« citent des grades ») ; geste de l'appoint attribué à Toyota sur la 10W40 ; tableau propre à la
 10W40 ; liste `normes` sans « ; » interne ; en-tête de l'outil de capture. Présentés ici : V6 (section « Méthode »), V7
-(liquide de refroidissement), mesure de proximité (§5). Non relu : ces corrections.
+(liquide de refroidissement), mesure de proximité (§5). Non relu : ces corrections, ni les deux faites après la validation du 30/11 à 16 h 10 (réponse directe et texte de la page « liquide de refroidissement », V7 ; empreintes posées).
 
-## 8. Après la validation
+## 8. Après la validation (fait le 30/11)
 
 `npm run empreinte -- src/content/fluide/huile-5w40.md` (et 5w30, huile-moteur), empreintes posées dans les pages, CI
 verte, fusion sur l'accord de Houssem ; puis vérification de la production (pages en 200, encadrés, tableaux).
