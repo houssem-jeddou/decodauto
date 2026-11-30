@@ -17,13 +17,16 @@
 #   Toyota du tableau, depuis la notice Toyota p. 330. Validée par Houssem le 17/11/2026 à 22 h 44, mot pour mot :
 #   « Je valide tout ! Goo » (ligne de validation du §7) ; empreinte reposée après la validation. Title, H1, description et les quatre
 #   lignes de l'encadré inchangés.
+# - Lot P1 de l'audit n° 2 (30/11/2026) : notices Fiat Panda p. 204, 500 p. 182, 500L p. 226 et Punto p. 252 ajoutées ;
+#   réponse directe changée (Toyota n'est plus la seule notice lue à donner un grade) : encadré à revalider par Houssem
+#   (paquet travaux/etape-12/lot-p1-grades-huile/paquet-p1.md) ; lecture d'un bidon et classes ACEA C rassemblées ici.
 id: huile-moteur
 title: "Huile moteur, vidange : quelle huile mettre et quand vidanger ?"
 h1: "Huile moteur : quelle huile mettre dans ma voiture, et quand faire la vidange ?"
 description: "L'huile à mettre est celle du plan d'entretien de votre voiture, pas un grade choisi seul ; la vidange, à son échéance. Erreur d'huile : ce que dit Seat."
 libelle_court: Huile moteur
 question_decision: "Quelle huile mettre dans mon moteur, et à quel moment faire la vidange ?"
-reponse_directe: "Celle que demande le plan ou le document d'entretien de votre voiture : parmi les notices lues, seule la Toyota Yaris non hybride recommande un grade, la 0W-16. La vidange se fait à l'échéance de ce plan, que rappelle le combiné."
+reponse_directe: "Celle que demande le plan ou le document d'entretien de votre voiture : parmi les notices lues, celles de Toyota et de Fiat donnent un grade par moteur. La vidange se fait à l'échéance de ce plan, que rappelle le combiné."
 situations:
   - voyant: entretien-vidange
   - situation: "Vous avez versé une huile moteur différente de celle que demande la notice ou le plan d'entretien"
@@ -107,9 +110,14 @@ sources:
   - notice-dacia-sandero-3
   - notice-seat-ibiza
   - notice-toyota-yaris
+  - notice-fiat-panda
+  - notice-fiat-500
+  - notice-fiat-500l
+  - notice-fiat-punto
+  - acea-oil-sequences-2023
 auteur: houssem-jeddou
 date_publication: 2026-11-17
-date_modification: 2026-11-21
+date_modification: 2026-11-30
 date_revue: 2026-11-17
 prochaine_revue: 2027-11-17
 # Encadré de décision (question, réponse directe, lignes, coût probable) validé par Houssem le 17/11/2026 à 15 h 05
@@ -128,7 +136,7 @@ Le plan d'entretien Peugeot est fourni avec le véhicule ou disponible auprès d
 
 ## Huile moteur pour diesel ou pour essence : laquelle choisir ?
 
-Celle que le plan d'entretien donne pour votre moteur : parmi les notices lues, aucune ne donne une huile valable pour tous les diesels ou pour tous les moteurs essence. Seule la notice Seat Ibiza distingue les deux, pour un appoint d'urgence fait une fois, de 0,5 litre au plus, quand l'huile recommandée manque ({{cite:notice-seat-ibiza|p. 293}}).
+Celle que le plan d'entretien donne pour votre moteur : parmi les notices lues, aucune ne donne une huile valable pour tous les diesels ou pour tous les moteurs essence. Les notices Fiat lues donnent une huile par moteur : 5W-40 ACEA C3 pour des moteurs essence, 5W-30 ou 0W-30 pour les diesels selon la version ({{cite:notice-fiat-panda|p. 204}} ; {{cite:notice-fiat-500|p. 182}}). La notice Seat Ibiza distingue aussi les deux, pour un appoint d'urgence fait une fois, de 0,5 litre au plus, quand l'huile recommandée manque ({{cite:notice-seat-ibiza|p. 293}}).
 
 | Moteur | Huiles admises pour un appoint d'urgence sur une Seat Ibiza, selon sa notice |
 |---|---|
@@ -139,11 +147,26 @@ C'est une solution d'urgence, jusqu'à la prochaine vidange : la notice demande 
 
 ## 5W30, 15W40, SAE 30 : que disent les notices des grades ?
 
-Parmi les notices lues, seule la notice Toyota Yaris (génération 2020, non hybride) explique ces codes de viscosité et cite des grades. Le nombre avant le W dit l'aptitude de l'huile au démarrage à froid ; le nombre après le W, sa viscosité à température élevée. Pour son moteur essence, elle recommande « de préférence » la 0W-16, n'admet la 0W-20 que faute de 0W-16, jusqu'à la vidange suivante, et cite aussi la 5W-30 ({{cite:notice-toyota-yaris|p. 330}}).
+Ce sont des grades de viscosité SAE. Selon la notice Toyota Yaris (génération 2020, non hybride), le nombre avant le W dit l'aptitude de l'huile au démarrage à froid ; le nombre après le W, sa viscosité à température élevée. Pour son moteur essence, elle recommande « de préférence » la 0W-16, n'admet la 0W-20 que faute de 0W-16, jusqu'à la vidange suivante, et cite aussi la 5W-30 ({{cite:notice-toyota-yaris|p. 330}}).
 
-Les notices Peugeot 208, Citroën C3, Renault Clio 5 et Dacia Sandero 3 ne citent aucun grade ; la notice Seat Ibiza cite seulement la classe ACEA C3 et des normes VW et API. Aucune notice lue ne cite la 15W40, la 20W50, la SAE 30, la 0W40, la 10W50, la 10W60 ni la 85W140 : faute de source, cette page n'en dit pas plus.
+Les notices Fiat Panda, 500, 500L et Punto citent la 5W-40, la 5W-30 et la 0W-30, chacune pour des moteurs précis : les pages [huile 5W40](/huile-moteur/5w40/) et [huile 5W30](/huile-moteur/5w30/) en donnent le tableau. Les notices Peugeot 208, Citroën C3, Renault Clio 5 et Dacia Sandero 3 ne citent aucun grade ; la notice Seat Ibiza cite seulement la classe ACEA C3 et des normes VW et API. Aucune notice lue ne cite la 10W40, la 15W40, la 20W50, la SAE 30, la 0W40, la 10W50, la 10W60 ni la 85W140 : faute de source, cette page n'en dit pas plus.
 
 Sur le bidon, cherchez la norme que demande votre plan d'entretien.
+
+## Ce qu'on lit sur un bidon d'huile
+
+| Mention sur le bidon | Ce qu'elle veut dire | Selon |
+|---|---|---|
+| SAE 5W-30 (par exemple) | Grade de viscosité : 5W pour le démarrage à froid, 30 pour la viscosité à température élevée | Notice Toyota Yaris |
+| Symbole service API, en haut « API SERVICE » et un code (par exemple SP) | Qualité d'huile désignée par l'API (American Petroleum Institute) | Notice Toyota Yaris |
+| Bas du symbole API : « Resource-Conserving » | L'huile contribue à économiser le carburant et à protéger l'environnement | Notice Toyota Yaris |
+| Symbole de certification ILSAC, sur l'avant du bidon | Certification de l'ILSAC (International Lubricant Specification Advisory Committee) | Notice Toyota Yaris |
+| ACEA C2, C3 ou C4 | Classe C : huile compatible avec le catalyseur et le filtre à particules | Document ACEA (traduction decodauto) |
+| Norme d'un constructeur (par exemple FIAT 9.55535-S2 ou VW 504 00) | La norme que demande la notice : Fiat, une qualification FIAT ; Seat, les normes VW | Notices Fiat et Seat Ibiza |
+
+Le tableau résume les sources lues ({{cite:notice-toyota-yaris|p. 330-331}} ; {{cite:acea-oil-sequences-2023|p. 4}} ; {{cite:notice-fiat-panda|p. 204}} ; {{cite:notice-seat-ibiza|p. 293}}).
+
+Les classes C sont celles du document « Oil Sequences » 2023 de l'ACEA, en anglais (traduction decodauto) : des huiles compatibles avec les catalyseurs et les filtres à particules des moteurs essence et diesel, dites « Low SAPS », un terme que les passages lus ne définissent pas. C2 et C3 sont à niveau de SAPS moyen, C4 à niveau faible, toutes prévues pour des intervalles de vidange allongés ; le document prévient que certaines catégories peuvent ne pas convenir à certains moteurs ({{cite:acea-oil-sequences-2023|p. 4}}).
 
 ## Quand faire la vidange ?
 
@@ -205,7 +228,8 @@ Non : les notices Peugeot 208 et Citroën C3 demandent de ne jamais utiliser d'a
 | Dacia Sandero 3 | Qualité d'huile : document d'entretien du véhicule | Comme Renault Clio 5 |
 | Seat Ibiza | Conforme aux normes VW ; jamais d'additif ; appoint d'urgence de 0,5 litre au plus, une fois, avec les normes listées plus haut | Au plus 2 ans, selon les conditions d'utilisation et le style de conduite ; vidange par un service technique recommandée |
 | Toyota Yaris | Moteur essence : 0W-16 de préférence ; 0W-20 faute de 0W-16, jusqu'à la vidange suivante ; 5W-30 | Message « Entretien d'huile requis » : faire vidanger l'huile moteur et changer le filtre |
+| Fiat Panda, 500, 500L et Punto | Une huile par moteur : 5W-40 ACEA C3 pour des moteurs essence, 5W-30 ou 0W-30 pour les diesels et les TwinAir ; 500 et 500L : faute de l'huile prévue, appoint avec un produit aux caractéristiques indiquées | Selon le plan d'entretien programmé |
 
-Le tableau résume les notices lues ({{cite:notice-peugeot-208|p. 19-20, 166 et 168}} ; {{cite:notice-citroen-c3|p. 112-114}} ; {{cite:notice-renault-clio-5|p. 122 et 333}} ; {{cite:notice-dacia-sandero-3|p. 99 et 296}} ; {{cite:notice-seat-ibiza|p. 90, 293-294 et 296}} ; {{cite:notice-toyota-yaris|p. 300 et 330}}). Pour une autre voiture, sa notice et son plan d'entretien font foi.
+Le tableau résume les notices lues ({{cite:notice-peugeot-208|p. 19-20, 166 et 168}} ; {{cite:notice-citroen-c3|p. 112-114}} ; {{cite:notice-renault-clio-5|p. 122 et 333}} ; {{cite:notice-dacia-sandero-3|p. 99 et 296}} ; {{cite:notice-seat-ibiza|p. 90, 293-294 et 296}} ; {{cite:notice-toyota-yaris|p. 300 et 330}} ; {{cite:notice-fiat-panda|p. 204}} ; {{cite:notice-fiat-500|p. 182}} ; {{cite:notice-fiat-500l|p. 226}} ; {{cite:notice-fiat-punto|p. 252}}). Pour une autre voiture, sa notice et son plan d'entretien font foi.
 
 La page [voyant huile](/voyants/huile/) explique les voyants d'huile, et le dossier [moteur PureTech](/moteur-puretech/) traite de l'huile de ces moteurs.

@@ -2,6 +2,10 @@
 # Validé par Houssem le 17/11/2026 à 22 h 44, mot pour mot : « Je valide tout ! Goo » (ligne de validation de la page, paquet du lot C5,
 # §6). Étape 11 (vague C), lot C5 : page « huile 5W40 » (modèle fluide, format 2), enfant de la page « huile moteur ».
 # Empreinte posée après la validation.
+# - Lot P1 de l'audit n° 2 (30/11/2026) : notices Fiat Panda p. 204, 500 p. 182, 500L p. 226 et Punto p. 252 ajoutées
+#   (lues dans les PDF officiels le 30/11/2026) ; ligne 1 ajoutée, réponse directe changée : encadré à revalider par
+#   Houssem (paquet travaux/etape-12/lot-p1-grades-huile/paquet-p1.md) ; tableau des voitures, explications communes
+#   renvoyées à la page « huile moteur ».
 # - Sources : notice Toyota Yaris (génération 2020, non hybride) p. 247, 248, 330 et 331 (relevé des sources, §18, lue dans
 #   le PDF officiel le 17/11/2026 vers 21 h 35) ; notices Peugeot 208 p. 166, Citroën C3 p. 113, Renault Clio 5 p. 333,
 #   Dacia Sandero 3 p. 296, Seat Ibiza p. 293 et 316 (§11, relues à l'écran le 17/11 vers 11 h 50) ; document ACEA 2023
@@ -17,11 +21,26 @@
 id: huile-5w40
 title: "Huile 5W40 : que veut dire ce grade, et pour quel moteur ?"
 h1: "Huile 5W40 : que veut dire 5W40, et puis-je en mettre dans ma voiture ?"
-description: "Une 5W40 ne convient que si la notice de votre voiture la cite ; aucune des notices lues ne la cite. Sens de 5W et 40, classe C3, ce que dit le bidon."
+description: "Une 5W40 convient si la notice de votre voiture la cite, comme celles des Fiat Panda, 500, 500L et Punto essence. Sens de 5W et 40, classe C3, bidon."
 libelle_court: Huile 5W40
 question_decision: "Puis-je mettre de l'huile 5W40 dans ma voiture ?"
-reponse_directe: "Seulement si la notice ou le plan d'entretien de votre voiture la cite. Aucune notice lue ne la cite : la Toyota Yaris non hybride ne cite que les 0W-16, 0W-20 et 5W-30. Le bidon doit aussi porter la norme demandée."
+reponse_directe: "Oui, si la notice ou le plan d'entretien de votre voiture la cite : des Fiat Panda, 500, 500L et Punto essence la demandent, en ACEA C3. Sinon, n'en versez pas. Le bidon doit aussi porter la norme demandée."
 situations:
+  - situation: "La notice ou le plan d'entretien de votre voiture cite la 5W40 (5W-40) pour son moteur"
+    verdict: oui
+    urgence: aucune
+    action: "Vous pouvez rouler. Pour l'appoint ou la vidange, une 5W40 convient si elle porte aussi la norme que demande la notice : pour les Fiat essence citées, ACEA C3 et la qualification FIAT 9.55535-S2."
+    citations:
+      - source: notice-fiat-panda
+        emplacement: "p. 204, « Fluides et lubrifiants »"
+        extrait: "Lubrifiants pour moteurs à essence […] Lubrifiants synthétique de degré SAE 5W-40 ACEA C3 Qualification FIAT 9.55535-S2"
+        verdict: oui
+        urgence: aucune
+      - source: notice-fiat-500
+        emplacement: "p. 182, « Fluides et lubrifiants », « Caractéristiques des produits »"
+        extrait: "Lubrifiants pour moteurs a essence (versions 1.2 8v et 1.4 16V) […] SAE 5W-40 ACEA C3 / API SN. 9.55535-S2"
+        verdict: oui
+        urgence: aucune
   - situation: "Ni la notice ni le plan d'entretien de votre voiture ne citent la 5W40"
     verdict: oui avec précautions
     urgence: aucune
@@ -44,10 +63,11 @@ illustration:
   alt: "L'étiquette d'un bidon d'huile sans marque : le grade SAE 5W-40, une classe ACEA, le symbole API et une norme ; à côté, ce que dit chaque partie du grade : 5W pour le démarrage à froid, 40 pour la viscosité à chaud, et la norme à comparer avec la notice"
   legende: "Sur le bidon, le grade (5W-40) ne suffit pas : cherchez aussi la norme que demande la notice de votre voiture. Sens du grade selon la notice Toyota Yaris."
 normes:
-  - "Celles que demande la notice ou le plan d'entretien de votre voiture ; parmi les notices lues, seule la Toyota Yaris non hybride donne des grades"
-  - "Toyota Yaris non hybride : 0W-16 de préférence ; 0W-20 faute de 0W-16, jusqu'à la vidange suivante ; 5W-30 citée, en API SM « Energy-Conserving », SN, SN PLUS ou SP « Resource-Conserving », ou ILSAC GF-6A ; pas de 5W-40"
+  - "Celles que demande la notice ou le plan d'entretien de votre voiture"
+  - "Fiat Panda et Punto, moteurs essence ; Fiat 500 (1.2 8V, 1.4 16V) et 500L (1.4 16V) : SAE 5W-40, ACEA C3, qualification FIAT 9.55535-S2 ; versions essence et GPL ou méthane des 500 et 500L : 9.55535-T2"
+  - "Toyota Yaris non hybride : 0W-16 de préférence, 0W-20 ou 5W-30 ; pas de 5W-40"
   - "Seat Ibiza : huile conforme aux normes VW."
-comment_verifier: "Le niveau se lit à la jauge, entre les repères mini et maxi, au moment que donne votre notice. Pour un appoint, la notice Toyota Yaris demande une huile du même type que celle qui se trouve déjà dans le moteur."
+comment_verifier: "Le niveau se lit à la jauge, entre les repères mini et maxi, au moment que donne votre notice. Sur une Fiat 500 ou 500L, faute de l'huile prévue, l'appoint se fait avec un produit aux caractéristiques indiquées par la notice."
 quand_changer:
   texte: "À l'échéance du plan ou du document d'entretien de votre voiture, que rappelle le combiné : la page « huile moteur » donne ce que disent les notices sur la vidange."
   sources:
@@ -70,9 +90,13 @@ sources:
   - notice-dacia-sandero-3
   - notice-seat-ibiza
   - acea-oil-sequences-2023
+  - notice-fiat-panda
+  - notice-fiat-500
+  - notice-fiat-500l
+  - notice-fiat-punto
 auteur: houssem-jeddou
 date_publication: 2026-11-17
-date_modification: 2026-11-17
+date_modification: 2026-11-30
 date_revue: 2026-11-17
 prochaine_revue: 2027-11-17
 # Encadré de décision (question, réponse directe, lignes, coût probable) validé par Houssem le 17/11/2026 à 22 h 44
@@ -82,55 +106,65 @@ validation: 5f8dc430cbff35b064bcc191b79ba2e18d766eb3d67593b4f49ba9624f6efecb
 
 ## Que veut dire 5W40 ?
 
-C'est un grade de viscosité SAE, inscrit sur le bidon. Selon la notice Toyota Yaris (génération 2020, non hybride), qui l'explique sur l'exemple de la 0W-16, le nombre avant le W dit l'aptitude de l'huile au démarrage à froid : plus il est petit, plus le moteur démarre facilement par temps froid. Le nombre après le W dit sa viscosité à température élevée : une valeur plus grande convient mieux à des vitesses élevées ou à des charges extrêmes ({{cite:notice-toyota-yaris|p. 330}}).
+Deux nombres de viscosité SAE : 5W pour le démarrage à froid, 40 pour la viscosité à chaud. La notice Toyota Yaris (génération 2020, non hybride) en donne le sens : un premier nombre plus petit facilite le démarrage par temps froid, un second plus grand convient à des vitesses élevées ou à des charges extrêmes ({{cite:notice-toyota-yaris|p. 330}}).
 
-Pour une 5W40, 5W porte donc sur le démarrage à froid, et 40 sur la viscosité à chaud. Le grade ne suffit pas à choisir une huile : la notice de votre voiture demande aussi une norme, que le bidon doit porter.
+Le grade ne suffit pas à choisir une huile : la notice de votre voiture demande aussi une norme, que le bidon doit porter. La page [huile moteur](/huile-moteur/) explique ces codes et chaque mention d'un bidon.
 
 ## Huile 5W40 : pour quel moteur ?
 
 {{repere:ligne-1}}
 
-Pour celui dont la notice ou le plan d'entretien la cite. Parmi les notices lues, aucune ne la cite : la notice Toyota Yaris (génération 2020, non hybride) ne cite que la 0W-16, la 0W-20 et la 5W-30 ; les notices Peugeot 208, Citroën C3, Renault Clio 5, Dacia Sandero 3 et Seat Ibiza ne citent aucun grade ({{cite:notice-toyota-yaris|p. 330}}). Aucune liste de voitures ne remplace la notice de la vôtre.
+Pour celui dont la notice ou le plan d'entretien la cite. Les notices Fiat lues la donnent pour des moteurs essence : Panda et Punto, 500 en 1.2 8V et 1.4 16V, 500L en 1.4 16V, avec la classe ACEA C3 et la qualification FIAT 9.55535-S2. Les versions essence et GPL ou méthane des 500 et 500L demandent une 5W-40 de qualification 9.55535-T2 ({{cite:notice-fiat-panda|p. 204}} ; {{cite:notice-fiat-500|p. 182}} ; {{cite:notice-fiat-500l|p. 226}} ; {{cite:notice-fiat-punto|p. 252}}).
 
-N'en versez pas : les notices Peugeot 208 et Citroën C3 demandent, avant un appoint ou une vidange, de vérifier que l'huile corresponde à la motorisation et soit conforme au plan d'entretien ou aux recommandations du constructeur. Chez Peugeot, une huile non recommandée peut faire perdre la garantie contractuelle en cas de défaillance du moteur ({{cite:notice-peugeot-208|p. 166}} ; {{cite:notice-citroen-c3|p. 113}}). {{verdict:ligne-1}}, selon l'encadré : la consigne porte sur l'huile à verser, pas sur la conduite.
+Un même modèle ne demande pas toujours la même huile : sur ces Fiat, les versions TwinAir et les diesels ont la leur, 0W-30 ou 5W-30. La notice Punto prévient que sur un moteur essence MultiAir, une huile de grade autre que 5W-40 risque de causer des dommages au moteur, non couverts par la garantie. {{verdict:ligne-1}}, selon l'encadré.
+
+Les voitures dont la notice cite la 5W-40 sont reprises dans le tableau en bas de page, avec celles qui ne la citent pas : aucune liste ne remplace la notice de la vôtre.
+
+## Ni ma notice ni mon plan d'entretien ne citent la 5W40 : puis-je en mettre ?
+
+{{repere:ligne-2}}
+
+Non : versez l'huile que nomme votre notice ou votre plan d'entretien, même si une 5W-40 convient à une autre version du même modèle. Peugeot et Citroën demandent de vérifier, avant tout appoint, que l'huile corresponde à la motorisation ; chez Peugeot, une huile non recommandée peut coûter la garantie contractuelle ({{cite:notice-peugeot-208|p. 166}} ; {{cite:notice-citroen-c3|p. 113}}). {{verdict:ligne-2}}, selon l'encadré : rien ne change pour la conduite.
 
 Si vous avez déjà versé une autre huile que celle de la notice, voyez la page [huile moteur](/huile-moteur/).
 
 ## Huile 5W40 et température
 
-Le graphique de la notice Toyota Yaris ne montre pas de 5W-40 ({{cite:notice-toyota-yaris|p. 330}}). Selon le document de l'ACEA, en anglais (traduction decodauto), un constructeur peut indiquer des exigences de viscosité selon la température ambiante : c'est la notice de votre voiture qui le dit ({{cite:acea-oil-sequences-2023|p. 6-7}}).
+Aucune des notices lues ne relie la 5W-40 à une plage de températures ; le graphique Toyota s'arrête à la 5W-30 ({{cite:notice-toyota-yaris|p. 330}}). Selon le document de l'ACEA, en anglais (traduction decodauto), un constructeur peut indiquer des exigences de viscosité selon la température ambiante : c'est la notice de votre voiture qui le dit ({{cite:acea-oil-sequences-2023|p. 6-7}}).
 
 ## Huile 5W40 diesel ou essence ?
 
-Le grade ne le dit pas, et aucune notice lue ne réserve la 5W40 au diesel ou à l'essence. Chez Toyota, la liste des grades est celle du moteur essence ; chez Seat, les normes d'un appoint d'urgence diffèrent en partie : VW 504 00, 502 00, 508 00 ou API SN en essence, VW 507 00, 505 01 ou API CK-4 en diesel, et ACEA C3 dans les deux cas ({{cite:notice-toyota-yaris|p. 330}} ; {{cite:notice-seat-ibiza|p. 293}}).
-
-Selon le document de l'ACEA (association des constructeurs européens d'automobiles), en anglais (traduction decodauto), les huiles de la classe C sont prévues pour les moteurs essence et diesel ({{cite:acea-oil-sequences-2023|p. 4}}).
+Rien dans « 5W40 » ne désigne un carburant. Sur les Fiat lues, c'est pourtant l'huile de leurs moteurs essence, leurs diesels en ayant une autre, détaillée sur la page [huile 5W30](/huile-moteur/5w30/). Selon le document de l'ACEA, en anglais (traduction decodauto), les huiles de la classe C sont prévues pour les moteurs essence et diesel ({{cite:acea-oil-sequences-2023|p. 4}}).
 
 ## 5W40 C3 : que veut dire C3 ?
 
-C3 est une classe du document « Oil Sequences » 2023 de l'ACEA, en anglais ; les phrases qui suivent en sont une traduction par decodauto. La classe C regroupe des huiles compatibles avec les catalyseurs et les filtres à particules des moteurs essence et diesel, dites « Low SAPS », un terme que les passages lus ne définissent pas. Le document prévient que certaines de ces catégories peuvent ne pas convenir à certains moteurs : en cas de doute, consultez la notice du constructeur ({{cite:acea-oil-sequences-2023|p. 4}}).
+C3 est une classe du document « Oil Sequences » 2023 de l'ACEA, en anglais (traduction decodauto) : une huile compatible avec le catalyseur et le filtre à particules, à niveau de SAPS moyen, prévue pour des intervalles de vidange allongés ({{cite:acea-oil-sequences-2023|p. 4}}). La page [huile moteur](/huile-moteur/) présente les classes C.
 
-Selon le même document, une huile C3 est à niveau de SAPS moyen, prévue pour des intervalles de vidange allongés. Seule la notice de votre voiture dit quelle classe elle demande : chez Seat Ibiza, ACEA C3 est l'une des normes admises pour un appoint d'urgence. La notice Citroën C3 ne cite aucune classe ACEA : « C3 » sur un bidon désigne la classe, pas la voiture.
+Les notices Fiat lues demandent une 5W-40 ACEA C3 pour leurs moteurs essence ; chez Seat Ibiza, ACEA C3 est l'une des normes admises pour un appoint d'urgence ({{cite:notice-seat-ibiza|p. 293}}). La notice Citroën C3 ne cite aucune classe ACEA : « C3 » sur un bidon désigne la classe, pas la voiture.
 
 ## Faire l'appoint : quelle huile verser ?
 
-Pour un appoint, la notice Toyota Yaris demande une huile du même type que celle qui se trouve déjà dans le moteur ; elle cite une huile de viscosité inadéquate parmi les causes d'une consommation d'huile plus forte ({{cite:notice-toyota-yaris|p. 247-248}}). Pour vérifier le niveau et faire l'appoint, voyez la page [huile moteur](/huile-moteur/), qui renvoie au niveau d'huile.
+Sur une Fiat 500 ou 500L dont la notice demande une 5W-40, si cette huile manque, l'appoint peut se faire avec un produit aux caractéristiques du tableau de la notice ; les performances optimales du moteur ne sont alors plus garanties ({{cite:notice-fiat-500|p. 182}} ; {{cite:notice-fiat-500l|p. 226}}). La vérification du niveau est expliquée depuis la page [huile moteur](/huile-moteur/).
 
 ## 5W40 ou 5W30 : quelle différence ?
 
-Le nombre après le W : 40 au lieu de 30, une viscosité à température élevée plus grande, selon le sens que donne la notice Toyota Yaris ({{cite:notice-toyota-yaris|p. 330}}). Ce n'est pas une raison de changer de grade : seule la notice de votre voiture dit lequel convient. La page [huile 5W30](/huile-moteur/5w30/) dit ce que les notices disent de ce grade.
+Le nombre après le W : 40 au lieu de 30, une viscosité à température élevée plus grande, selon le sens que donne la notice Toyota Yaris ({{cite:notice-toyota-yaris|p. 330}}). Ce n'est pas un choix à faire : sur les Fiat lues, la notice donne la 5W-40 aux moteurs essence et la 5W-30 à certains diesels. La page [huile 5W30](/huile-moteur/5w30/) dit quelles notices citent ce grade.
 
 ## Ce qu'on lit sur un bidon de 5W40
 
+Sur un bidon de 5W40 vendu pour une Fiat essence, cherchez « ACEA C3 » et la qualification « 9.55535-S2 » (ou « T2 » pour une version GPL ou méthane) : sans elles, le grade seul ne suffit pas. Les autres mentions, symboles API et ILSAC compris, sont expliquées sur la page [huile moteur](/huile-moteur/).
+
+## Quelles voitures demandent de la 5W40 ?
+
 {{tableau}}
 
-| Mention sur le bidon | Ce qu'elle veut dire | Selon |
+| Voiture (notice) | Moteur | Huile demandée |
 |---|---|---|
-| SAE 5W-40 | Grade de viscosité : 5W pour le démarrage à froid, 40 pour la viscosité à température élevée | Notice Toyota Yaris (exemple de la 0W-16) |
-| Symbole service API, en haut « API SERVICE » et un code (par exemple SP) | Qualité d'huile désignée par l'API (American Petroleum Institute) | Notice Toyota Yaris |
-| Bas du symbole API : « Resource-Conserving » | L'huile contribue à économiser le carburant et à protéger l'environnement | Notice Toyota Yaris |
-| Symbole de certification ILSAC, sur l'avant du bidon | Certification de l'ILSAC (International Lubricant Specification Advisory Committee) | Notice Toyota Yaris |
-| ACEA C3 | Classe C : huile compatible avec le catalyseur et le filtre à particules (« Low SAPS ») | Document ACEA (traduction decodauto) |
-| Norme d'un constructeur (par exemple VW 504 00 ou 507 00) | La notice Seat Ibiza demande une huile conforme aux normes VW | Notice Seat Ibiza |
+| Fiat Panda (notice de septembre 2011) | Essence | SAE 5W-40, ACEA C3, qualification FIAT 9.55535-S2 |
+| Fiat 500 (notice de septembre 2017) | Essence 1.2 8V et 1.4 16V | SAE 5W-40, ACEA C3 / API SN, 9.55535-S2 |
+| Fiat 500 (notice de septembre 2017) | Essence et GPL | SAE 5W-40, ACEA C3 / API SN, 9.55535-T2 |
+| Fiat 500L (notice de février 2018) | Essence 1.4 16V | SAE 5W-40, ACEA C3, 9.55535-S2 |
+| Fiat 500L (notice de février 2018) | Essence et méthane, essence et GPL | SAE 5W-40, ACEA C3, 9.55535-T2 |
+| Fiat Punto (notice de novembre 2011) | Essence | SAE 5W-40, ACEA C3, qualification FIAT 9.55535-S2 |
 
-Le tableau résume les sources lues ({{cite:notice-toyota-yaris|p. 330-331}} ; {{cite:acea-oil-sequences-2023|p. 4}} ; {{cite:notice-seat-ibiza|p. 293}}). Pour votre voiture, sa notice fait foi.
+Le tableau reprend les notices lues ({{cite:notice-fiat-panda|p. 204}} ; {{cite:notice-fiat-500|p. 182}} ; {{cite:notice-fiat-500l|p. 226}} ; {{cite:notice-fiat-punto|p. 252}}). Ne citent pas la 5W-40 : la notice Toyota Yaris non hybride (0W-16, 0W-20 ou 5W-30) et les notices Peugeot 208, Citroën C3, Renault Clio 5, Dacia Sandero 3 et Seat Ibiza (aucun grade). Pour votre voiture, sa notice fait foi.

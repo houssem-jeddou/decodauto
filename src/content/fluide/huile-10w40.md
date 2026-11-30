@@ -14,6 +14,8 @@
 #   ligne « autre huile versée » : elle vit sur la page « huile moteur ».
 # - Tableau des viscosités et 85W140 : report de la demande de changement n° 35 maintenu.
 # - Illustration : `huile-10w40-bidon`, dessinée pour cette page (travaux/etape-11/generer-illustrations.py).
+# - Lot P1 de l'audit n° 2 (30/11/2026) : notices Fiat Panda, 500, 500L et Punto lues (aucune ne cite la 10W-40) ;
+#   encadré inchangé ; explications communes raccourcies, renvoyées à la page « huile moteur ».
 id: huile-10w40
 title: "Huile 10W40 : que veut dire ce grade, et pour quel moteur ?"
 h1: "Huile 10W40 : que veut dire 10W40, et puis-je en mettre dans ma voiture ?"
@@ -44,10 +46,11 @@ illustration:
   alt: "L'étiquette d'un bidon d'huile sans marque : le grade SAE 10W-40, une classe ACEA, le symbole API et une norme ; à côté, ce que dit chaque partie du grade : 10W pour le démarrage à froid, 40 pour la viscosité à chaud, et la norme à comparer avec la notice"
   legende: "Sur le bidon, le grade (10W-40) ne suffit pas : cherchez aussi la norme que demande la notice de votre voiture. Sens du grade selon la notice Toyota Yaris."
 normes:
-  - "Celles que demande la notice ou le plan d'entretien de votre voiture ; parmi les notices lues, seule la Toyota Yaris non hybride donne des grades"
-  - "Toyota Yaris non hybride : 0W-16 de préférence ; 0W-20 faute de 0W-16, jusqu'à la vidange suivante ; 5W-30 citée, en API SM « Energy-Conserving », SN, SN PLUS ou SP « Resource-Conserving », ou ILSAC GF-6A ; pas de 10W-40"
+  - "Celles que demande la notice ou le plan d'entretien de votre voiture : aucune notice lue ne cite la 10W-40"
+  - "Toyota Yaris non hybride : 0W-16, 0W-20 ou 5W-30"
+  - "Fiat Panda, 500, 500L et Punto : 5W-40, 5W-30 ou 0W-30 selon le moteur"
   - "Seat Ibiza : huile conforme aux normes VW."
-comment_verifier: "Le niveau se lit à la jauge, entre les repères mini et maxi, au moment que donne votre notice. Pour un appoint, la notice Toyota Yaris demande une huile du même type que celle qui se trouve déjà dans le moteur."
+comment_verifier: "Jauge entre les repères mini et maxi, au moment que donne votre notice. Un appoint se fait avec l'huile du moteur, pas avec une 10W40 que la notice ne demande pas."
 quand_changer:
   texte: "À l'échéance du plan ou du document d'entretien de votre voiture, que rappelle le combiné : la page « huile moteur » donne ce que disent les notices sur la vidange."
   sources:
@@ -70,9 +73,13 @@ sources:
   - notice-dacia-sandero-3
   - notice-seat-ibiza
   - acea-oil-sequences-2023
+  - notice-fiat-panda
+  - notice-fiat-500
+  - notice-fiat-500l
+  - notice-fiat-punto
 auteur: houssem-jeddou
 date_publication: 2026-11-17
-date_modification: 2026-11-17
+date_modification: 2026-11-30
 date_revue: 2026-11-17
 prochaine_revue: 2027-11-17
 # Encadré de décision (question, réponse directe, lignes, coût probable) validé par Houssem le 17/11/2026 à 22 h 44
@@ -82,43 +89,41 @@ validation: c8584fcc990b918304552c17670bcb7a6c1b2d5c847f800620b268c5c8bbb9a5
 
 ## Que veut dire 10W40 ?
 
-C'est un grade de viscosité SAE, inscrit sur le bidon. Selon la notice Toyota Yaris (génération 2020, non hybride), qui l'explique sur l'exemple de la 0W-16, le nombre avant le W dit l'aptitude de l'huile au démarrage à froid : plus il est petit, plus le moteur démarre facilement par temps froid. Le nombre après le W dit sa viscosité à température élevée : une valeur plus grande convient mieux à des vitesses élevées ou à des charges extrêmes ({{cite:notice-toyota-yaris|p. 330}}).
+10W40 se lit en deux temps : 10W, la tenue au démarrage à froid, et 40, la viscosité une fois le moteur chaud. Le sens de ces nombres vient de la notice Toyota Yaris (génération 2020, non hybride) : plus le premier est petit, plus le moteur démarre facilement par temps froid ({{cite:notice-toyota-yaris|p. 330}}).
 
-Pour une 10W40, 10W porte donc sur le démarrage à froid, et 40 sur la viscosité à chaud. Le grade ne suffit pas à choisir une huile : la notice de votre voiture demande aussi une norme, que le bidon doit porter.
+Un bidon de 10W40 n'en dit pas assez pour décider : la notice exige aussi une norme précise, que la page [huile moteur](/huile-moteur/) apprend à repérer.
 
 ## Ma notice ne cite pas la 10W40 : que faire ?
 
 {{repere:ligne-1}}
 
-Suivre la notice : une 10W40 ne convient que si la notice ou le plan d'entretien de votre voiture la cite. Parmi les notices lues, aucune ne la cite : la notice Toyota Yaris (génération 2020, non hybride) ne cite que la 0W-16, la 0W-20 et la 5W-30 ; les notices Peugeot 208, Citroën C3, Renault Clio 5, Dacia Sandero 3 et Seat Ibiza ne citent aucun grade ({{cite:notice-toyota-yaris|p. 330}}). Aucune liste de voitures ne remplace la notice de la vôtre.
+Suivre la notice, qui seule peut autoriser une 10W40. Aucune de celles lues ne le fait : Toyota pour la Yaris non hybride s'en tient à 0W-16, 0W-20 et 5W-30 ; Fiat donne, selon le moteur des Panda, 500, 500L et Punto, de la 5W-40, de la 5W-30 ou de la 0W-30 ; Peugeot, Citroën, Renault, Dacia et Seat ne donnent aucun grade ({{cite:notice-toyota-yaris|p. 330}} ; {{cite:notice-fiat-panda|p. 204}} ; {{cite:notice-fiat-500|p. 182}} ; {{cite:notice-fiat-500l|p. 226}} ; {{cite:notice-fiat-punto|p. 252}}). Aucune liste de voitures ne remplace la notice de la vôtre.
 
-N'en versez pas : les notices Peugeot 208 et Citroën C3 demandent, avant un appoint ou une vidange, de vérifier que l'huile corresponde à la motorisation et soit conforme au plan d'entretien ou aux recommandations du constructeur. Chez Peugeot, une huile non recommandée peut faire perdre la garantie contractuelle en cas de défaillance du moteur ({{cite:notice-peugeot-208|p. 166}} ; {{cite:notice-citroen-c3|p. 113}}). {{verdict:ligne-1}}, selon l'encadré : la consigne porte sur l'huile à verser, pas sur la conduite.
+Gardez le bidon de 10W40 pour une voiture dont la notice le demande. Peugeot et Citroën font vérifier, avant un appoint ou une vidange, la conformité de l'huile au moteur, et Peugeot lie la garantie contractuelle à l'huile recommandée ({{cite:notice-peugeot-208|p. 166}} ; {{cite:notice-citroen-c3|p. 113}}). {{verdict:ligne-1}}, selon l'encadré : vous pouvez continuer à rouler.
 
 Si vous avez déjà versé une autre huile que celle de la notice, voyez la page [huile moteur](/huile-moteur/).
 
 ## Huile 10W40 et température
 
-Le graphique de la notice Toyota Yaris ne montre pas de 10W-40 ({{cite:notice-toyota-yaris|p. 330}}). Selon le document de l'ACEA, en anglais (traduction decodauto), un constructeur peut indiquer des exigences de viscosité selon la température ambiante : c'est la notice de votre voiture qui le dit ({{cite:acea-oil-sequences-2023|p. 6-7}}).
+Aucune notice lue ne lie la 10W-40 à une température, et le graphique de la notice Toyota Yaris ne la montre pas ({{cite:notice-toyota-yaris|p. 330}}). Selon le document de l'ACEA, en anglais (traduction decodauto), un constructeur peut indiquer des exigences de viscosité selon la température ambiante : c'est la notice de votre voiture qui le dit ({{cite:acea-oil-sequences-2023|p. 6-7}}).
 
 ## Huile 10W40 diesel ou essence ?
 
-Le grade ne le dit pas, et aucune notice lue ne réserve la 10W40 au diesel ou à l'essence. Chez Toyota, la liste des grades est celle du moteur essence ; chez Seat, les normes d'un appoint d'urgence diffèrent en partie : VW 504 00, 502 00, 508 00 ou API SN en essence, VW 507 00, 505 01 ou API CK-4 en diesel, et ACEA C3 dans les deux cas ({{cite:notice-toyota-yaris|p. 330}} ; {{cite:notice-seat-ibiza|p. 293}}).
-
-Selon le document de l'ACEA (association des constructeurs européens d'automobiles), en anglais (traduction decodauto), les huiles de la classe C sont prévues pour les moteurs essence et diesel ({{cite:acea-oil-sequences-2023|p. 4}}).
+Le grade ne le dit pas, et aucune notice lue ne cite la 10W40, ni pour le diesel ni pour l'essence. Selon le document de l'ACEA (association des constructeurs européens d'automobiles), en anglais (traduction decodauto), les huiles de la classe C sont prévues pour les moteurs essence et diesel ({{cite:acea-oil-sequences-2023|p. 4}}). La page [huile moteur](/huile-moteur/) dit ce que les notices demandent selon le moteur.
 
 ## ACEA C sur le bidon : que veut dire cette classe ?
 
-C2, C3 et C4 sont des classes du document « Oil Sequences » 2023 de l'ACEA, en anglais ; les phrases qui suivent en sont une traduction par decodauto. La classe C regroupe des huiles compatibles avec les catalyseurs et les filtres à particules des moteurs essence et diesel, dites « Low SAPS », un terme que les passages lus ne définissent pas. Le document prévient que certaines de ces catégories peuvent ne pas convenir à certains moteurs : en cas de doute, consultez la notice du constructeur ({{cite:acea-oil-sequences-2023|p. 4}}).
-
-Selon le même document, C2 et C3 sont des huiles à niveau de SAPS moyen et C4 à niveau faible, toutes prévues pour des intervalles de vidange allongés ; C2 vise des moteurs conçus pour des huiles de faible viscosité. Seule la notice de votre voiture dit quelle classe elle demande : chez Seat Ibiza, ACEA C3 est l'une des normes admises pour un appoint d'urgence. La notice Citroën C3 ne cite aucune classe ACEA : « C3 » sur un bidon désigne la classe, pas la voiture.
+C2, C3 et C4 sont des classes du document « Oil Sequences » 2023 de l'ACEA, en anglais (traduction decodauto) : des huiles compatibles avec le catalyseur et le filtre à particules, prévues pour des intervalles de vidange allongés ({{cite:acea-oil-sequences-2023|p. 4}}). La page [huile moteur](/huile-moteur/) présente ces classes. Seule la notice de votre voiture dit laquelle elle demande ; « C3 » sur un bidon désigne la classe, pas la Citroën C3.
 
 ## Faire l'appoint : quelle huile verser ?
 
-Pour un appoint, la notice Toyota Yaris demande une huile du même type que celle qui se trouve déjà dans le moteur ; elle cite une huile de viscosité inadéquate parmi les causes d'une consommation d'huile plus forte ({{cite:notice-toyota-yaris|p. 247-248}}). Pour vérifier le niveau et faire l'appoint, voyez la page [huile moteur](/huile-moteur/), qui renvoie au niveau d'huile.
+Pas une 10W40 prise au hasard : chez Toyota, l'appoint se fait avec une huile du même type que celle du moteur, et une viscosité inadéquate figure parmi les causes d'une consommation d'huile plus forte ({{cite:notice-toyota-yaris|p. 247-248}}). Le niveau se vérifie comme l'explique la page [huile moteur](/huile-moteur/).
 
 ## 10W40 ou 5W40 : quelle différence ?
 
 Le nombre avant le W : 10 au lieu de 5. Selon le sens que donne la notice Toyota Yaris, plus ce nombre est petit, plus le démarrage par temps froid est facile ({{cite:notice-toyota-yaris|p. 330}}). Ce n'est pas une raison de changer de grade : seule la notice de votre voiture dit lequel convient.
+
+Les notices Fiat lues citent la 5W-40 pour des moteurs essence, jamais la 10W-40 : la page [huile 5W40](/huile-moteur/5w40/) les présente.
 
 ## Ce qu'on lit sur un bidon de 10W40
 
