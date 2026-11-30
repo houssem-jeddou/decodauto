@@ -12,6 +12,8 @@
 #   Seat) ; question du réservoir retirée de l'arbre (sa réponse redit la ligne du moteur essence) ; risque « si vous
 #   continuez » déclaré ; définition non sourcée de « brouter » retirée.
 # - Illustration dessinée pour le site : broute-voyant-moteur (travaux/etape-10/generer-illustrations-b4.py).
+# - Lot P5 de l'audit n° 2 (30/11/2026) : section sur la fonction SPORT de la Fiat 500 (notice p. 47, lue dans le PDF
+#   officiel le 30/11/2026) ; textes propres au « broute » reformulés (proximité avec « perte de puissance »). Encadré inchangé.
 id: voiture-qui-broute
 title: "Voiture qui broute : causes, et peut-on encore rouler ?"
 h1: "Ma voiture broute ou donne des à-coups : que faire ?"
@@ -103,9 +105,10 @@ sources:
   - notice-renault-clio-5
   - notice-seat-ibiza
   - notice-peugeot-208
+  - notice-fiat-500
 auteur: houssem-jeddou
 date_publication: 2026-11-16
-date_modification: 2026-11-21
+date_modification: 2026-11-30
 date_revue: 2026-11-16
 prochaine_revue: 2027-11-16
 validation: 560ee701c801b855638499e7e225b8023458044c1de78f6a719b2302673904d4
@@ -155,15 +158,19 @@ Un voyant moteur qui clignote signale des ratés de combustion, qui peuvent abî
 
 {{repere:ligne-3}}
 
-La notice {{notice:notice-toyota-yaris}} range les ratés d'allumage, les à-coups et le fonctionnement irrégulier du moteur parmi les signes d'un réglage ou d'une réparation à faire : elle demande de contacter un réparateur dès que possible ({{cite:notice-toyota-yaris|p. 291}}). Sur les versions essence, les notices {{notice:notice-renault-clio-5}} et {{notice:notice-dacia-sandero-3}} précisent que ces ratés et à-coups échauffent le pot catalytique et peuvent amener sa destruction : elles demandent de faire réparer la voiture au plus vite ({{cite:notice-renault-clio-5|p. 188}} ; {{cite:notice-dacia-sandero-3|p. 162}}). La notice Seat Ibiza demande de contacter un atelier spécialisé, et prévient que le catalyseur risquerait d'être endommagé par surchauffe.
+Une voiture essence qui broute sans voyant n'est pas pour autant sans risque : chaque à-coup peut être un raté d'allumage, et l'essence qui ne brûle pas dans le cylindre chauffe le pot catalytique. C'est pourquoi les notices {{notice:notice-renault-clio-5}} et {{notice:notice-dacia-sandero-3}} demandent une réparation au plus vite, le pot pouvant être détruit ({{cite:notice-renault-clio-5|p. 188}} ; {{cite:notice-dacia-sandero-3|p. 162}}). La notice {{notice:notice-toyota-yaris}} classe ces à-coups parmi les signes d'une réparation à faire dès que possible, et la notice Seat Ibiza renvoie à un atelier spécialisé ({{cite:notice-toyota-yaris|p. 291}}).
 
-Selon les notices Dacia Sandero 3 et Renault Clio 5, ces ratés et à-coups peuvent venir d'un système d'allumage défectueux, d'une bougie débranchée ou d'une panne d'essence. Si la voiture perd aussi de la puissance, voyez la page [perte de puissance](/perte-de-puissance-voiture/).
+D'où viennent ces à-coups ? Les mêmes notices Renault et Dacia nomment un allumage défectueux, une bougie débranchée ou une panne d'essence. Une voiture qui ne broute pas mais manque de reprise relève plutôt de la page [perte de puissance](/perte-de-puissance-voiture/).
+
+## À-coups à l'accélération : le cas de la fonction SPORT de la Fiat 500
+
+Une notice décrit des à-coups qui ne sont pas une panne : sur une Fiat 500 équipée de la fonction SPORT, quand elle est activée, « pendant l'accélération, des à-coups caractéristiques de la conduite sportive peuvent se vérifier » ({{cite:notice-fiat-500|p. 47}}). Cette remarque ne vaut que pour cette fonction, sur les versions qui la prévoient. Sur une autre voiture, ou quand les à-coups persistent sans elle, les consignes ci-dessus s'appliquent.
 
 ## Moteur diesel : voiture qui broute sans voyant moteur
 
 {{repere:ligne-4}}
 
-Pour un diesel, la seule consigne des notices lues est celle de la notice Seat Ibiza, dont le passage ne se limite pas à l'essence : contacter un atelier spécialisé, le catalyseur risquant d'être endommagé par surchauffe ({{cite:notice-seat-ibiza|p. 289}}). Les passages des notices Renault Clio 5 et Dacia Sandero 3 ne visent que les versions essence, et la notice Toyota Yaris lue ne couvre aucune version diesel. Aucun des documents lus ne donne de cause propre au diesel : un code défaut lu au garage peut la préciser.
+Un diesel qui broute n'a, dans les notices lues, qu'une consigne écrite : celle de Seat Ibiza, dont le passage ne se limite pas à l'essence, qui renvoie à un atelier spécialisé et craint pour le catalyseur ({{cite:notice-seat-ibiza|p. 289}}). Les passages des notices Renault Clio 5 et Dacia Sandero 3 ne visent que les versions essence, et la notice Toyota Yaris lue ne couvre aucune version diesel. Aucun des documents lus ne donne de cause propre au diesel : un code défaut lu au garage peut la préciser.
 
 ## Réservoir presque vide et ratés
 

@@ -2,6 +2,7 @@
 # Page « code P0087 » de la vague A (modèle de page code défaut ; exemple du livrable 6.6b, publié sans changement,
 # validé par Houssem le 14/11/2026). Passée de exemples/ à src/content par la pull request du lot 2 (règle de passage,
 # travaux/etape-8/regle-de-passage.md). La ligne de l'encadré vient de la base voyants validée (voyant moteur).
+# Lot P4 de l'audit n° 2 (30/11/2026) : aucun document nouveau pour les 1.4 et 1.6 HDi ni pour Mercedes ; section raccourcie.
 id: code-p0087
 title: "Code P0087 : pression de carburant trop basse, peut-on rouler ?"
 h1: "Code défaut P0087 : pression de la rampe de carburant trop basse"
@@ -59,7 +60,7 @@ sources:
   - bosch-rampe-common-rail
 auteur: houssem-jeddou
 date_publication: 2026-11-03
-date_modification: 2026-11-21
+date_modification: 2026-11-30
 date_revue: 2026-11-03
 prochaine_revue: 2027-11-03
 # Encadré de décision (question, ligne, coût probable et pièces des causes) validé par Houssem le 03/11/2026 (20 h 06),
@@ -136,4 +137,4 @@ Selon Bosch, sur les systèmes diesel à rampe commune, la rampe porte toujours,
 
 Le code garde la même signification sur toutes les marques : c'est un code générique (voir la fiche du code).
 
-Mais les documents lus ne décrivent aucun cas sur ces moteurs ni sur les Mercedes. Les causes ci-dessus sont celles que ces documents décrivent pour d'autres voitures : seul le diagnostic dit d'où vient le défaut sur la vôtre. La marche à suivre reste la même : la consigne de l'encadré si le voyant moteur est allumé, puis le diagnostic.
+Aucun document lu ne décrit de cas sur les 1.4 HDi, les 1.6 HDi ou les Mercedes ; le plus proche est le 2,2 HDi des Peugeot et Citroën des fiches Hella, plus haut. Sur votre voiture, seul le diagnostic dit d'où vient le défaut, après la consigne de l'encadré si le voyant moteur est allumé.

@@ -1,0 +1,300 @@
+FORMAT2-MESURES : 42 page(s) au format 2 dans dist
+Adresse | Largeur | Police | Réponse directe | Verdict et urgence | 1re situation | Bas de l’encadré | Illustration | Après « Notices » | Arbre ou étapes | Hauteur | Sommaire | Largeur de page | Débordements | Rangées du bandeau
+/ | 320 | chargée | – | – | – | – | 0 | non | – | 4267 | non | 320 | 0 | 1
+/ | 375 | chargée | – | – | – | – | 0 | non | – | 3116 | non | 375 | 0 | 1
+/ | 1366 | chargée | – | – | – | – | 97 | non | – | 1982 | non | 1366 | 0 | 1
+/404.html | 320 | chargée | – | – | – | – | – | non | – | 753 | non | 320 | 0 | 1
+/404.html | 375 | chargée | – | – | – | – | – | non | – | 667 | non | 375 | 0 | 1
+/404.html | 1366 | chargée | – | – | – | – | – | non | – | 800 | non | 1366 | 0 | 1
+/a-propos/ | 320 | chargée | – | – | – | – | – | non | – | 10119 | oui | 320 | 0 | 1
+/a-propos/ | 375 | chargée | – | – | – | – | – | non | – | 8507 | oui | 375 | 0 | 1
+/a-propos/ | 1366 | chargée | – | – | – | – | – | non | – | 4948 | oui | 1366 | 0 | 1
+/batterie-voiture/ | 320 | chargée | – | 413 | 603 | 2322 | 3002 | oui | 4177 | 12734 | oui | 320 | 0 | 1
+/batterie-voiture/ | 375 | chargée | – | 371 | 520 | 1967 | 2569 | oui | 3703 | 11068 | oui | 375 | 0 | 1
+/batterie-voiture/ | 1366 | chargée | – | 268 | 335 | 1173 | 1488 | oui | 2413 | 7085 | oui | 1366 | 0 | 1
+/batterie-voiture/changer/ | 320 | chargée | – | 418 | 526 | 1572 | 2001 | oui | 4399 | 9674 | oui | 320 | 0 | 1
+/batterie-voiture/changer/ | 375 | chargée | – | 377 | 464 | 1313 | 1683 | oui | 3845 | 8520 | oui | 375 | 0 | 1
+/batterie-voiture/changer/ | 1366 | chargée | – | 250 | 295 | 836 | 1033 | oui | 2623 | 5472 | oui | 1366 | 0 | 1
+/batterie-voiture/recharger/ | 320 | chargée | – | 459 | 608 | 1594 | 2158 | oui | 4579 | 12030 | oui | 320 | 0 | 1
+/batterie-voiture/recharger/ | 375 | chargée | – | 377 | 505 | 1334 | 1783 | oui | 4040 | 10397 | oui | 375 | 0 | 1
+/batterie-voiture/recharger/ | 1366 | chargée | – | 287 | 353 | 841 | 1098 | oui | 2526 | 6361 | oui | 1366 | 0 | 1
+/bruit-moteur/ | 320 | chargée | – | 453 | 602 | 2207 | 2831 | oui | 3938 | 9205 | oui | 320 | 0 | 1
+/bruit-moteur/ | 375 | chargée | – | 371 | 479 | 1908 | 2435 | oui | 3481 | 7905 | oui | 375 | 0 | 1
+/bruit-moteur/ | 1366 | chargée | – | 272 | 338 | 1186 | 1483 | oui | 2402 | 5415 | oui | 1366 | 0 | 1
+/codes-defaut/p0087/ | 320 | chargée | – | 431 | 621 | 1091 | 1502 | oui | – | 9134 | oui | 320 | 0 | 1
+/codes-defaut/p0087/ | 375 | chargée | – | 371 | 520 | 931 | 1264 | oui | – | 7851 | oui | 375 | 0 | 1
+/codes-defaut/p0087/ | 1366 | chargée | – | 272 | 338 | 566 | 763 | oui | – | 5255 | oui | 1366 | 0 | 1
+/codes-defaut/p0299/ | 320 | chargée | – | 431 | 621 | 1091 | 1502 | oui | – | 11647 | oui | 320 | 0 | 1
+/codes-defaut/p0299/ | 375 | chargée | – | 396 | 545 | 934 | 1267 | oui | – | 10049 | oui | 375 | 0 | 1
+/codes-defaut/p0299/ | 1366 | chargée | – | 309 | 375 | 603 | 800 | oui | – | 6312 | oui | 1366 | 0 | 1
+/codes-defaut/p0420/ | 320 | chargée | – | 431 | 621 | 1091 | 1502 | oui | – | 10538 | oui | 320 | 0 | 1
+/codes-defaut/p0420/ | 375 | chargée | – | 396 | 545 | 934 | 1267 | oui | – | 9071 | oui | 375 | 0 | 1
+/codes-defaut/p0420/ | 1366 | chargée | – | 309 | 375 | 603 | 800 | oui | – | 5771 | oui | 1366 | 0 | 1
+/contre-visite-controle-technique/ | 320 | chargée | 535 | 685 | 792 | 1648 | 2115 | oui | – | 11392 | oui | 320 | 0 | 1
+/contre-visite-controle-technique/ | 375 | chargée | 445 | 560 | 647 | 1390 | 1779 | oui | – | 9910 | oui | 375 | 0 | 1
+/contre-visite-controle-technique/ | 1366 | chargée | 337 | 404 | 450 | 871 | 1105 | oui | – | 5983 | oui | 1366 | 0 | 1
+/fumee-echappement/ | 320 | chargée | – | 442 | 550 | 1590 | 2038 | oui | 3175 | 8755 | oui | 320 | 0 | 1
+/fumee-echappement/ | 375 | chargée | – | 377 | 464 | 1388 | 1759 | oui | 2854 | 7526 | oui | 375 | 0 | 1
+/fumee-echappement/ | 1366 | chargée | – | 287 | 332 | 871 | 1087 | oui | 2006 | 4985 | oui | 1366 | 0 | 1
+/huile-moteur/ | 320 | chargée | 489 | 696 | 845 | 2180 | 2628 | oui | – | 14126 | oui | 320 | 0 | 1
+/huile-moteur/ | 375 | chargée | 424 | 595 | 723 | 1825 | 2196 | oui | – | 12362 | oui | 375 | 0 | 1
+/huile-moteur/ | 1366 | chargée | 315 | 405 | 471 | 1124 | 1340 | oui | – | 7301 | oui | 1366 | 0 | 1
+/huile-moteur/10w40/ | 320 | chargée | 445 | 579 | 728 | 846 | 1182 | oui | – | 7168 | oui | 320 | 0 | 1
+/huile-moteur/10w40/ | 375 | chargée | 424 | 538 | 646 | 743 | 1019 | oui | – | 6181 | oui | 375 | 0 | 1
+/huile-moteur/10w40/ | 1366 | chargée | 315 | 383 | 449 | 522 | 681 | oui | – | 3909 | oui | 1366 | 0 | 1
+/huile-moteur/5w30/ | 320 | chargée | 445 | 579 | 790 | 1198 | 1590 | oui | – | 9191 | oui | 320 | 0 | 1
+/huile-moteur/5w30/ | 375 | chargée | 424 | 557 | 727 | 1053 | 1367 | oui | – | 7796 | oui | 375 | 0 | 1
+/huile-moteur/5w30/ | 1366 | chargée | 315 | 383 | 469 | 683 | 880 | oui | – | 4979 | oui | 1366 | 0 | 1
+/huile-moteur/5w40/ | 320 | chargée | 445 | 579 | 728 | 1136 | 1528 | oui | – | 8536 | oui | 320 | 0 | 1
+/huile-moteur/5w40/ | 375 | chargée | 424 | 557 | 665 | 991 | 1324 | oui | – | 7356 | oui | 375 | 0 | 1
+/huile-moteur/5w40/ | 1366 | chargée | 315 | 383 | 449 | 662 | 859 | oui | – | 4673 | oui | 1366 | 0 | 1
+/huile-moteur/verifier-niveau/ | 320 | chargée | 535 | 666 | 794 | 2707 | 3713 | oui | 5660 | 16743 | oui | 320 | 0 | 1
+/huile-moteur/verifier-niveau/ | 375 | chargée | 467 | 582 | 689 | 2272 | 3087 | oui | 4902 | 14344 | oui | 375 | 0 | 1
+/huile-moteur/verifier-niveau/ | 1366 | chargée | 337 | 404 | 470 | 1403 | 1856 | oui | 2915 | 8443 | oui | 1366 | 0 | 1
+/liquide-de-frein/ | 320 | chargée | 445 | 614 | 742 | 1966 | 2628 | oui | – | 9813 | oui | 320 | 0 | 1
+/liquide-de-frein/ | 375 | chargée | 424 | 557 | 665 | 1678 | 2205 | oui | – | 8681 | oui | 375 | 0 | 1
+/liquide-de-frein/ | 1366 | chargée | 315 | 401 | 447 | 1019 | 1334 | oui | – | 4862 | oui | 1366 | 0 | 1
+/liquide-de-refroidissement/ | 320 | chargée | 514 | 666 | 794 | 2676 | 3469 | oui | – | 12540 | oui | 320 | 0 | 1
+/liquide-de-refroidissement/ | 375 | chargée | 445 | 579 | 687 | 2239 | 2879 | oui | – | 11069 | oui | 375 | 0 | 1
+/liquide-de-refroidissement/ | 1366 | chargée | 315 | 401 | 447 | 1304 | 1658 | oui | – | 6197 | oui | 1366 | 0 | 1
+/loi-montagne/ | 320 | chargée | – | 477 | 647 | 1526 | 1861 | oui | – | 10346 | oui | 320 | 0 | 1
+/loi-montagne/ | 375 | chargée | – | 440 | 588 | 1348 | 1624 | oui | – | 9007 | oui | 375 | 0 | 1
+/loi-montagne/ | 1366 | chargée | – | 308 | 374 | 848 | 1027 | oui | – | 5275 | oui | 1366 | 0 | 1
+/mentions-legales/ | 320 | chargée | – | – | – | – | – | non | – | 6058 | oui | 320 | 0 | 1
+/mentions-legales/ | 375 | chargée | – | – | – | – | – | non | – | 5254 | oui | 375 | 0 | 1
+/mentions-legales/ | 1366 | chargée | – | – | – | – | – | non | – | 3375 | oui | 1366 | 0 | 1
+/moteur-puretech/ | 320 | chargée | – | 474 | 623 | 2810 | 3391 | oui | – | 9630 | oui | 320 | 0 | 1
+/moteur-puretech/ | 375 | chargée | – | 418 | 525 | 2386 | 2869 | oui | – | 8366 | oui | 375 | 0 | 1
+/moteur-puretech/ | 1366 | chargée | – | 331 | 397 | 1422 | 1694 | oui | – | 5288 | oui | 1366 | 0 | 1
+/moteur-qui-surchauffe/ | 320 | chargée | – | 488 | 761 | 2279 | 2959 | oui | 4221 | 12416 | oui | 320 | 0 | 1
+/moteur-qui-surchauffe/ | 375 | chargée | – | 409 | 641 | 1948 | 2513 | oui | 3689 | 10711 | oui | 375 | 0 | 1
+/moteur-qui-surchauffe/ | 1366 | chargée | – | 272 | 380 | 1205 | 1539 | oui | 2508 | 6969 | oui | 1366 | 0 | 1
+/nettoyer-fap/ | 320 | chargée | – | 434 | 645 | 2259 | 2899 | oui | 4750 | 9626 | oui | 320 | 0 | 1
+/nettoyer-fap/ | 375 | chargée | – | 390 | 580 | 1904 | 2429 | oui | 4167 | 8376 | oui | 375 | 0 | 1
+/nettoyer-fap/ | 1366 | chargée | – | 272 | 359 | 1105 | 1400 | oui | 2816 | 5267 | oui | 1366 | 0 | 1
+/perte-de-puissance-voiture/ | 320 | chargée | – | 490 | 660 | 3323 | 4095 | oui | 5224 | 12685 | oui | 320 | 0 | 1
+/perte-de-puissance-voiture/ | 375 | chargée | – | 409 | 558 | 2779 | 3435 | oui | 4523 | 10757 | oui | 375 | 0 | 1
+/perte-de-puissance-voiture/ | 1366 | chargée | – | 272 | 338 | 1572 | 1904 | oui | 2829 | 6813 | oui | 1366 | 0 | 1
+/pression-des-pneus/ | 320 | chargée | 448 | 674 | 905 | 1375 | 1748 | oui | – | 9509 | oui | 320 | 0 | 1
+/pression-des-pneus/ | 375 | chargée | 402 | 573 | 764 | 1153 | 1448 | oui | – | 8466 | oui | 375 | 0 | 1
+/pression-des-pneus/ | 1366 | chargée | 293 | 384 | 470 | 698 | 876 | oui | – | 4861 | oui | 1366 | 0 | 1
+/reutiliser/ | 320 | chargée | – | – | – | – | – | non | – | 3619 | oui | 320 | 0 | 1
+/reutiliser/ | 375 | chargée | – | – | – | – | – | non | – | 3062 | oui | 375 | 0 | 1
+/reutiliser/ | 1366 | chargée | – | – | – | – | – | non | – | 1906 | oui | 1366 | 0 | 1
+/usure-des-pneus/ | 320 | chargée | 467 | 617 | 724 | 2011 | 2672 | oui | – | 11196 | oui | 320 | 0 | 1
+/usure-des-pneus/ | 375 | chargée | 402 | 536 | 622 | 1698 | 2263 | oui | – | 9883 | oui | 375 | 0 | 1
+/usure-des-pneus/ | 1366 | chargée | 315 | 401 | 447 | 1056 | 1352 | oui | – | 5913 | oui | 1366 | 0 | 1
+/voiture-ne-demarre-pas/ | 320 | chargée | – | 435 | 625 | 2612 | 3248 | oui | 4491 | 16002 | oui | 320 | 0 | 1
+/voiture-ne-demarre-pas/ | 375 | chargée | – | 396 | 545 | 2200 | 2721 | oui | 3875 | 13383 | oui | 375 | 0 | 1
+/voiture-ne-demarre-pas/ | 1366 | chargée | – | 305 | 371 | 1328 | 1619 | oui | 2570 | 8448 | oui | 1366 | 0 | 1
+/voiture-qui-broute/ | 320 | chargée | – | 444 | 614 | 2277 | 2976 | oui | 4098 | 9003 | oui | 320 | 0 | 1
+/voiture-qui-broute/ | 375 | chargée | – | 409 | 558 | 1913 | 2515 | oui | 3553 | 7696 | oui | 375 | 0 | 1
+/voiture-qui-broute/ | 1366 | chargée | – | 272 | 338 | 1126 | 1461 | oui | 2385 | 5081 | oui | 1366 | 0 | 1
+/voyants/ | 320 | chargée | – | 502 | 692 | 1867 | 2221 | oui | – | 25138 | oui | 320 | 0 | 1
+/voyants/ | 375 | chargée | – | 445 | 594 | 1548 | 1825 | oui | – | 21209 | oui | 375 | 0 | 1
+/voyants/ | 1366 | chargée | – | 338 | 404 | 1079 | 1238 | oui | – | 12365 | oui | 1366 | 0 | 1
+/voyants/abs-esp/ | 320 | chargée | – | 468 | 617 | 2315 | 2839 | oui | – | 15594 | oui | 320 | 0 | 1
+/voyants/abs-esp/ | 375 | chargée | – | 409 | 537 | 1958 | 2385 | oui | – | 13408 | oui | 375 | 0 | 1
+/voyants/abs-esp/ | 1366 | chargée | – | 272 | 338 | 1124 | 1359 | oui | – | 8287 | oui | 1366 | 0 | 1
+/voyants/adblue/ | 320 | chargée | – | 534 | 682 | 2753 | 3333 | oui | – | 16132 | oui | 320 | 0 | 1
+/voyants/adblue/ | 375 | chargée | – | 491 | 598 | 2341 | 2825 | oui | – | 13867 | oui | 375 | 0 | 1
+/voyants/adblue/ | 1366 | chargée | – | 324 | 390 | 1298 | 1552 | oui | – | 8257 | oui | 1366 | 0 | 1
+/voyants/airbag/ | 320 | chargée | – | 485 | 654 | 1205 | 1672 | oui | – | 10380 | oui | 320 | 0 | 1
+/voyants/airbag/ | 375 | chargée | – | 447 | 575 | 1027 | 1416 | oui | – | 8995 | oui | 375 | 0 | 1
+/voyants/airbag/ | 1366 | chargée | – | 287 | 353 | 637 | 872 | oui | – | 5615 | oui | 1366 | 0 | 1
+/voyants/batterie/ | 320 | chargée | – | 493 | 704 | 1154 | 1564 | oui | – | 9678 | oui | 320 | 0 | 1
+/voyants/batterie/ | 375 | chargée | – | 434 | 603 | 973 | 1324 | oui | – | 8349 | oui | 375 | 0 | 1
+/voyants/batterie/ | 1366 | chargée | – | 272 | 359 | 586 | 783 | oui | – | 5151 | oui | 1366 | 0 | 1
+/voyants/direction/ | 320 | chargée | – | 518 | 666 | 1582 | 2068 | oui | – | 11508 | oui | 320 | 0 | 1
+/voyants/direction/ | 375 | chargée | – | 458 | 586 | 1326 | 1735 | oui | – | 9963 | oui | 375 | 0 | 1
+/voyants/direction/ | 1366 | chargée | – | 272 | 338 | 771 | 987 | oui | – | 6134 | oui | 1366 | 0 | 1
+/voyants/fap/ | 320 | chargée | – | 456 | 666 | 1949 | 2454 | oui | – | 12404 | oui | 320 | 0 | 1
+/voyants/fap/ | 375 | chargée | – | 415 | 605 | 1636 | 2063 | oui | – | 10461 | oui | 375 | 0 | 1
+/voyants/fap/ | 1366 | chargée | – | 272 | 359 | 940 | 1175 | oui | – | 6293 | oui | 1366 | 0 | 1
+/voyants/frein/ | 320 | chargée | – | 531 | 721 | 1596 | 2007 | oui | – | 13036 | oui | 320 | 0 | 1
+/voyants/frein/ | 375 | chargée | – | 453 | 602 | 1379 | 1712 | oui | – | 11256 | oui | 375 | 0 | 1
+/voyants/frein/ | 1366 | chargée | – | 324 | 390 | 874 | 1071 | oui | – | 7181 | oui | 1366 | 0 | 1
+/voyants/huile/ | 320 | chargée | – | 455 | 604 | 1938 | 2462 | oui | – | 13690 | oui | 320 | 0 | 1
+/voyants/huile/ | 375 | chargée | – | 371 | 479 | 1617 | 2044 | oui | – | 11987 | oui | 375 | 0 | 1
+/voyants/huile/ | 1366 | chargée | – | 272 | 338 | 965 | 1218 | oui | – | 7398 | oui | 1366 | 0 | 1
+/voyants/moteur/ | 320 | chargée | – | 430 | 621 | 1967 | 2434 | oui | – | 14291 | oui | 320 | 0 | 1
+/voyants/moteur/ | 375 | chargée | – | 371 | 520 | 1636 | 2025 | oui | – | 12275 | oui | 375 | 0 | 1
+/voyants/moteur/ | 1366 | chargée | – | 272 | 338 | 944 | 1160 | oui | – | 7766 | oui | 1366 | 0 | 1
+/voyants/prechauffage/ | 320 | chargée | – | 504 | 570 | 1690 | 2176 | oui | – | 7832 | oui | 320 | 0 | 1
+/voyants/prechauffage/ | 375 | chargée | – | 461 | 506 | 1432 | 1840 | oui | – | 6757 | oui | 375 | 0 | 1
+/voyants/prechauffage/ | 1366 | chargée | – | 309 | 334 | 864 | 1099 | oui | – | 4433 | oui | 1366 | 0 | 1
+/voyants/pression-pneus/ | 320 | chargée | – | 534 | 765 | 1599 | 2047 | oui | – | 12315 | oui | 320 | 0 | 1
+/voyants/pression-pneus/ | 375 | chargée | – | 455 | 645 | 1339 | 1710 | oui | – | 10718 | oui | 375 | 0 | 1
+/voyants/pression-pneus/ | 1366 | chargée | – | 272 | 359 | 744 | 960 | oui | – | 6629 | oui | 1366 | 0 | 1
+/ | 320 | secours | – | – | – | – | 0 | non | – | 4267 | non | 320 | 0 | 1
+/ | 375 | secours | – | – | – | – | 0 | non | – | 3148 | non | 375 | 0 | 1
+/ | 1366 | secours | – | – | – | – | 97 | non | – | 1982 | non | 1366 | 0 | 1
+/404.html | 320 | secours | – | – | – | – | – | non | – | 753 | non | 320 | 0 | 1
+/404.html | 375 | secours | – | – | – | – | – | non | – | 667 | non | 375 | 0 | 1
+/404.html | 1366 | secours | – | – | – | – | – | non | – | 800 | non | 1366 | 0 | 1
+/a-propos/ | 320 | secours | – | – | – | – | – | non | – | 10144 | oui | 320 | 0 | 1
+/a-propos/ | 375 | secours | – | – | – | – | – | non | – | 8507 | oui | 375 | 0 | 1
+/a-propos/ | 1366 | secours | – | – | – | – | – | non | – | 4948 | oui | 1366 | 0 | 1
+/batterie-voiture/ | 320 | secours | – | 413 | 603 | 2322 | 3002 | oui | 4177 | 12785 | oui | 320 | 0 | 1
+/batterie-voiture/ | 375 | secours | – | 396 | 545 | 1992 | 2594 | oui | 3728 | 11118 | oui | 375 | 0 | 1
+/batterie-voiture/ | 1366 | secours | – | 268 | 335 | 1173 | 1488 | oui | 2413 | 7085 | oui | 1366 | 0 | 1
+/batterie-voiture/changer/ | 320 | secours | – | 418 | 526 | 1572 | 2001 | oui | 4424 | 9700 | oui | 320 | 0 | 1
+/batterie-voiture/changer/ | 375 | secours | – | 377 | 464 | 1313 | 1683 | oui | 3845 | 8520 | oui | 375 | 0 | 1
+/batterie-voiture/changer/ | 1366 | secours | – | 250 | 295 | 836 | 1033 | oui | 2623 | 5472 | oui | 1366 | 0 | 1
+/batterie-voiture/recharger/ | 320 | secours | – | 459 | 608 | 1594 | 2158 | oui | 4579 | 12056 | oui | 320 | 0 | 1
+/batterie-voiture/recharger/ | 375 | secours | – | 377 | 505 | 1334 | 1783 | oui | 4040 | 10422 | oui | 375 | 0 | 1
+/batterie-voiture/recharger/ | 1366 | secours | – | 287 | 353 | 841 | 1098 | oui | 2526 | 6361 | oui | 1366 | 0 | 1
+/bruit-moteur/ | 320 | secours | – | 453 | 602 | 2207 | 2831 | oui | 3964 | 9230 | oui | 320 | 0 | 1
+/bruit-moteur/ | 375 | secours | – | 371 | 479 | 1908 | 2435 | oui | 3481 | 7905 | oui | 375 | 0 | 1
+/bruit-moteur/ | 1366 | secours | – | 272 | 338 | 1186 | 1483 | oui | 2402 | 5415 | oui | 1366 | 0 | 1
+/codes-defaut/p0087/ | 320 | secours | – | 431 | 621 | 1091 | 1502 | oui | – | 9159 | oui | 320 | 0 | 1
+/codes-defaut/p0087/ | 375 | secours | – | 396 | 545 | 956 | 1288 | oui | – | 7901 | oui | 375 | 0 | 1
+/codes-defaut/p0087/ | 1366 | secours | – | 309 | 375 | 603 | 800 | oui | – | 5292 | oui | 1366 | 0 | 1
+/codes-defaut/p0299/ | 320 | secours | – | 456 | 646 | 1116 | 1526 | oui | – | 11697 | oui | 320 | 0 | 1
+/codes-defaut/p0299/ | 375 | secours | – | 396 | 545 | 934 | 1267 | oui | – | 10049 | oui | 375 | 0 | 1
+/codes-defaut/p0299/ | 1366 | secours | – | 309 | 375 | 603 | 800 | oui | – | 6312 | oui | 1366 | 0 | 1
+/codes-defaut/p0420/ | 320 | secours | – | 431 | 621 | 1091 | 1502 | oui | – | 10564 | oui | 320 | 0 | 1
+/codes-defaut/p0420/ | 375 | secours | – | 396 | 545 | 934 | 1267 | oui | – | 9122 | oui | 375 | 0 | 1
+/codes-defaut/p0420/ | 1366 | secours | – | 309 | 375 | 603 | 800 | oui | – | 5821 | oui | 1366 | 0 | 1
+/contre-visite-controle-technique/ | 320 | secours | 535 | 685 | 792 | 1648 | 2115 | oui | – | 11454 | oui | 320 | 0 | 1
+/contre-visite-controle-technique/ | 375 | secours | 470 | 585 | 672 | 1414 | 1804 | oui | – | 10001 | oui | 375 | 0 | 1
+/contre-visite-controle-technique/ | 1366 | secours | 337 | 404 | 450 | 871 | 1105 | oui | – | 5983 | oui | 1366 | 0 | 1
+/fumee-echappement/ | 320 | secours | – | 442 | 550 | 1590 | 2038 | oui | 3175 | 8755 | oui | 320 | 0 | 1
+/fumee-echappement/ | 375 | secours | – | 377 | 464 | 1388 | 1759 | oui | 2854 | 7526 | oui | 375 | 0 | 1
+/fumee-echappement/ | 1366 | secours | – | 287 | 332 | 871 | 1087 | oui | 2006 | 4985 | oui | 1366 | 0 | 1
+/huile-moteur/ | 320 | secours | 489 | 696 | 845 | 2180 | 2628 | oui | – | 14202 | oui | 320 | 0 | 1
+/huile-moteur/ | 375 | secours | 424 | 595 | 723 | 1825 | 2196 | oui | – | 12362 | oui | 375 | 0 | 1
+/huile-moteur/ | 1366 | secours | 315 | 405 | 471 | 1124 | 1340 | oui | – | 7301 | oui | 1366 | 0 | 1
+/huile-moteur/10w40/ | 320 | secours | 445 | 579 | 728 | 846 | 1182 | oui | – | 7194 | oui | 320 | 0 | 1
+/huile-moteur/10w40/ | 375 | secours | 424 | 538 | 646 | 743 | 1019 | oui | – | 6231 | oui | 375 | 0 | 1
+/huile-moteur/10w40/ | 1366 | secours | 315 | 383 | 449 | 522 | 681 | oui | – | 3909 | oui | 1366 | 0 | 1
+/huile-moteur/5w30/ | 320 | secours | 445 | 579 | 790 | 1198 | 1590 | oui | – | 9191 | oui | 320 | 0 | 1
+/huile-moteur/5w30/ | 375 | secours | 424 | 557 | 727 | 1053 | 1367 | oui | – | 7847 | oui | 375 | 0 | 1
+/huile-moteur/5w30/ | 1366 | secours | 315 | 383 | 469 | 683 | 880 | oui | – | 4979 | oui | 1366 | 0 | 1
+/huile-moteur/5w40/ | 320 | secours | 445 | 579 | 728 | 1136 | 1528 | oui | – | 8561 | oui | 320 | 0 | 1
+/huile-moteur/5w40/ | 375 | secours | 424 | 557 | 665 | 991 | 1324 | oui | – | 7432 | oui | 375 | 0 | 1
+/huile-moteur/5w40/ | 1366 | secours | 315 | 383 | 449 | 662 | 859 | oui | – | 4673 | oui | 1366 | 0 | 1
+/huile-moteur/verifier-niveau/ | 320 | secours | 535 | 666 | 794 | 2707 | 3713 | oui | 5660 | 16794 | oui | 320 | 0 | 1
+/huile-moteur/verifier-niveau/ | 375 | secours | 492 | 607 | 714 | 2297 | 3112 | oui | 4926 | 14368 | oui | 375 | 0 | 1
+/huile-moteur/verifier-niveau/ | 1366 | secours | 337 | 404 | 470 | 1403 | 1856 | oui | 2915 | 8443 | oui | 1366 | 0 | 1
+/liquide-de-frein/ | 320 | secours | 445 | 614 | 742 | 1966 | 2628 | oui | – | 9813 | oui | 320 | 0 | 1
+/liquide-de-frein/ | 375 | secours | 424 | 557 | 665 | 1678 | 2205 | oui | – | 8706 | oui | 375 | 0 | 1
+/liquide-de-frein/ | 1366 | secours | 315 | 401 | 447 | 1019 | 1334 | oui | – | 4887 | oui | 1366 | 0 | 1
+/liquide-de-refroidissement/ | 320 | secours | 538 | 691 | 819 | 2701 | 3494 | oui | – | 12615 | oui | 320 | 0 | 1
+/liquide-de-refroidissement/ | 375 | secours | 470 | 604 | 711 | 2264 | 2904 | oui | – | 11119 | oui | 375 | 0 | 1
+/liquide-de-refroidissement/ | 1366 | secours | 315 | 401 | 447 | 1304 | 1658 | oui | – | 6248 | oui | 1366 | 0 | 1
+/loi-montagne/ | 320 | secours | – | 502 | 671 | 1551 | 1886 | oui | – | 10417 | oui | 320 | 0 | 1
+/loi-montagne/ | 375 | secours | – | 440 | 588 | 1348 | 1624 | oui | – | 9108 | oui | 375 | 0 | 1
+/loi-montagne/ | 1366 | secours | – | 308 | 374 | 848 | 1027 | oui | – | 5275 | oui | 1366 | 0 | 1
+/mentions-legales/ | 320 | secours | – | – | – | – | – | non | – | 6058 | oui | 320 | 0 | 1
+/mentions-legales/ | 375 | secours | – | – | – | – | – | non | – | 5254 | oui | 375 | 0 | 1
+/mentions-legales/ | 1366 | secours | – | – | – | – | – | non | – | 3375 | oui | 1366 | 0 | 1
+/moteur-puretech/ | 320 | secours | – | 474 | 623 | 2810 | 3391 | oui | – | 9655 | oui | 320 | 0 | 1
+/moteur-puretech/ | 375 | secours | – | 418 | 525 | 2386 | 2869 | oui | – | 8392 | oui | 375 | 0 | 1
+/moteur-puretech/ | 1366 | secours | – | 331 | 397 | 1422 | 1694 | oui | – | 5288 | oui | 1366 | 0 | 1
+/moteur-qui-surchauffe/ | 320 | secours | – | 488 | 761 | 2279 | 2959 | oui | 4221 | 12416 | oui | 320 | 0 | 1
+/moteur-qui-surchauffe/ | 375 | secours | – | 409 | 641 | 1948 | 2513 | oui | 3689 | 10737 | oui | 375 | 0 | 1
+/moteur-qui-surchauffe/ | 1366 | secours | – | 272 | 380 | 1205 | 1539 | oui | 2508 | 6969 | oui | 1366 | 0 | 1
+/nettoyer-fap/ | 320 | secours | – | 434 | 645 | 2259 | 2899 | oui | 4775 | 9727 | oui | 320 | 0 | 1
+/nettoyer-fap/ | 375 | secours | – | 390 | 580 | 1904 | 2429 | oui | 4167 | 8397 | oui | 375 | 0 | 1
+/nettoyer-fap/ | 1366 | secours | – | 272 | 359 | 1105 | 1400 | oui | 2816 | 5267 | oui | 1366 | 0 | 1
+/perte-de-puissance-voiture/ | 320 | secours | – | 490 | 660 | 3323 | 4095 | oui | 5249 | 12710 | oui | 320 | 0 | 1
+/perte-de-puissance-voiture/ | 375 | secours | – | 434 | 583 | 2804 | 3460 | oui | 4547 | 10807 | oui | 375 | 0 | 1
+/perte-de-puissance-voiture/ | 1366 | secours | – | 309 | 375 | 1609 | 1941 | oui | 2865 | 6850 | oui | 1366 | 0 | 1
+/pression-des-pneus/ | 320 | secours | 448 | 674 | 905 | 1375 | 1748 | oui | – | 9560 | oui | 320 | 0 | 1
+/pression-des-pneus/ | 375 | secours | 402 | 573 | 764 | 1153 | 1448 | oui | – | 8466 | oui | 375 | 0 | 1
+/pression-des-pneus/ | 1366 | secours | 293 | 384 | 470 | 698 | 876 | oui | – | 4887 | oui | 1366 | 0 | 1
+/reutiliser/ | 320 | secours | – | – | – | – | – | non | – | 3619 | oui | 320 | 0 | 1
+/reutiliser/ | 375 | secours | – | – | – | – | – | non | – | 3087 | oui | 375 | 0 | 1
+/reutiliser/ | 1366 | secours | – | – | – | – | – | non | – | 1906 | oui | 1366 | 0 | 1
+/usure-des-pneus/ | 320 | secours | 467 | 617 | 724 | 2011 | 2672 | oui | – | 11247 | oui | 320 | 0 | 1
+/usure-des-pneus/ | 375 | secours | 402 | 536 | 622 | 1698 | 2263 | oui | – | 9883 | oui | 375 | 0 | 1
+/usure-des-pneus/ | 1366 | secours | 315 | 401 | 447 | 1056 | 1352 | oui | – | 5913 | oui | 1366 | 0 | 1
+/voiture-ne-demarre-pas/ | 320 | secours | – | 459 | 649 | 2636 | 3273 | oui | 4516 | 16026 | oui | 320 | 0 | 1
+/voiture-ne-demarre-pas/ | 375 | secours | – | 396 | 545 | 2200 | 2721 | oui | 3900 | 13434 | oui | 375 | 0 | 1
+/voiture-ne-demarre-pas/ | 1366 | secours | – | 305 | 371 | 1328 | 1619 | oui | 2570 | 8448 | oui | 1366 | 0 | 1
+/voiture-qui-broute/ | 320 | secours | – | 469 | 638 | 2301 | 3000 | oui | 4123 | 9078 | oui | 320 | 0 | 1
+/voiture-qui-broute/ | 375 | secours | – | 409 | 558 | 1913 | 2515 | oui | 3553 | 7722 | oui | 375 | 0 | 1
+/voiture-qui-broute/ | 1366 | secours | – | 272 | 338 | 1126 | 1461 | oui | 2385 | 5081 | oui | 1366 | 0 | 1
+/voyants/ | 320 | secours | – | 502 | 692 | 1867 | 2221 | oui | – | 25189 | oui | 320 | 0 | 1
+/voyants/ | 375 | secours | – | 445 | 594 | 1548 | 1825 | oui | – | 21258 | oui | 375 | 0 | 1
+/voyants/ | 1366 | secours | – | 338 | 404 | 1079 | 1238 | oui | – | 12390 | oui | 1366 | 0 | 1
+/voyants/abs-esp/ | 320 | secours | – | 493 | 642 | 2340 | 2864 | oui | – | 15618 | oui | 320 | 0 | 1
+/voyants/abs-esp/ | 375 | secours | – | 409 | 537 | 1958 | 2385 | oui | – | 13433 | oui | 375 | 0 | 1
+/voyants/abs-esp/ | 1366 | secours | – | 272 | 338 | 1124 | 1359 | oui | – | 8287 | oui | 1366 | 0 | 1
+/voyants/adblue/ | 320 | secours | – | 558 | 707 | 2777 | 3358 | oui | – | 16156 | oui | 320 | 0 | 1
+/voyants/adblue/ | 375 | secours | – | 491 | 598 | 2341 | 2825 | oui | – | 13867 | oui | 375 | 0 | 1
+/voyants/adblue/ | 1366 | secours | – | 324 | 390 | 1298 | 1552 | oui | – | 8282 | oui | 1366 | 0 | 1
+/voyants/airbag/ | 320 | secours | – | 509 | 679 | 1230 | 1697 | oui | – | 10430 | oui | 320 | 0 | 1
+/voyants/airbag/ | 375 | secours | – | 447 | 575 | 1027 | 1416 | oui | – | 8995 | oui | 375 | 0 | 1
+/voyants/airbag/ | 1366 | secours | – | 287 | 353 | 637 | 872 | oui | – | 5615 | oui | 1366 | 0 | 1
+/voyants/batterie/ | 320 | secours | – | 493 | 704 | 1154 | 1564 | oui | – | 9703 | oui | 320 | 0 | 1
+/voyants/batterie/ | 375 | secours | – | 434 | 603 | 973 | 1324 | oui | – | 8349 | oui | 375 | 0 | 1
+/voyants/batterie/ | 1366 | secours | – | 309 | 396 | 623 | 820 | oui | – | 5188 | oui | 1366 | 0 | 1
+/voyants/direction/ | 320 | secours | – | 518 | 666 | 1582 | 2068 | oui | – | 11559 | oui | 320 | 0 | 1
+/voyants/direction/ | 375 | secours | – | 458 | 586 | 1326 | 1735 | oui | – | 9988 | oui | 375 | 0 | 1
+/voyants/direction/ | 1366 | secours | – | 309 | 375 | 808 | 1023 | oui | – | 6171 | oui | 1366 | 0 | 1
+/voyants/fap/ | 320 | secours | – | 456 | 666 | 1949 | 2454 | oui | – | 12455 | oui | 320 | 0 | 1
+/voyants/fap/ | 375 | secours | – | 415 | 605 | 1636 | 2063 | oui | – | 10461 | oui | 375 | 0 | 1
+/voyants/fap/ | 1366 | secours | – | 309 | 396 | 977 | 1212 | oui | – | 6330 | oui | 1366 | 0 | 1
+/voyants/frein/ | 320 | secours | – | 555 | 745 | 1621 | 2032 | oui | – | 13086 | oui | 320 | 0 | 1
+/voyants/frein/ | 375 | secours | – | 453 | 602 | 1379 | 1712 | oui | – | 11282 | oui | 375 | 0 | 1
+/voyants/frein/ | 1366 | secours | – | 324 | 390 | 874 | 1071 | oui | – | 7181 | oui | 1366 | 0 | 1
+/voyants/huile/ | 320 | secours | – | 455 | 604 | 1938 | 2462 | oui | – | 13690 | oui | 320 | 0 | 1
+/voyants/huile/ | 375 | secours | – | 371 | 479 | 1617 | 2044 | oui | – | 12012 | oui | 375 | 0 | 1
+/voyants/huile/ | 1366 | secours | – | 272 | 338 | 965 | 1218 | oui | – | 7398 | oui | 1366 | 0 | 1
+/voyants/moteur/ | 320 | secours | – | 455 | 645 | 1991 | 2459 | oui | – | 14367 | oui | 320 | 0 | 1
+/voyants/moteur/ | 375 | secours | – | 371 | 520 | 1636 | 2025 | oui | – | 12325 | oui | 375 | 0 | 1
+/voyants/moteur/ | 1366 | secours | – | 272 | 338 | 944 | 1160 | oui | – | 7766 | oui | 1366 | 0 | 1
+/voyants/prechauffage/ | 320 | secours | – | 504 | 570 | 1690 | 2176 | oui | – | 7883 | oui | 320 | 0 | 1
+/voyants/prechauffage/ | 375 | secours | – | 461 | 506 | 1432 | 1840 | oui | – | 6757 | oui | 375 | 0 | 1
+/voyants/prechauffage/ | 1366 | secours | – | 309 | 334 | 864 | 1099 | oui | – | 4433 | oui | 1366 | 0 | 1
+/voyants/pression-pneus/ | 320 | secours | – | 534 | 765 | 1599 | 2047 | oui | – | 12341 | oui | 320 | 0 | 1
+/voyants/pression-pneus/ | 375 | secours | – | 455 | 645 | 1339 | 1710 | oui | – | 10718 | oui | 375 | 0 | 1
+/voyants/pression-pneus/ | 1366 | secours | – | 272 | 359 | 744 | 960 | oui | – | 6629 | oui | 1366 | 0 | 1
+Bandeau (demande n° 40) : / 390 px chargée : 1 ; / 414 px chargée : 1 ; / 430 px chargée : 1 ; / 481 px chargée : 1 ; / 768 px chargée : 1 ; /404.html 390 px chargée : 1 ; /404.html 414 px chargée : 1 ; /404.html 430 px chargée : 1 ; /404.html 481 px chargée : 1 ; /404.html 768 px chargée : 1 ; /voyants/ 390 px chargée : 1 ; /voyants/ 414 px chargée : 1 ; /voyants/ 430 px chargée : 1 ; /voyants/ 481 px chargée : 1 ; /voyants/ 768 px chargée : 1 ; /voyants/moteur/ 390 px chargée : 1 ; /voyants/moteur/ 414 px chargée : 1 ; /voyants/moteur/ 430 px chargée : 1 ; /voyants/moteur/ 481 px chargée : 1 ; /voyants/moteur/ 768 px chargée : 1 ; / 390 px secours : 1 ; / 414 px secours : 1 ; / 430 px secours : 1 ; / 481 px secours : 1 ; / 768 px secours : 1 ; /404.html 390 px secours : 1 ; /404.html 414 px secours : 1 ; /404.html 430 px secours : 1 ; /404.html 481 px secours : 1 ; /404.html 768 px secours : 1 ; /voyants/ 390 px secours : 1 ; /voyants/ 414 px secours : 1 ; /voyants/ 430 px secours : 1 ; /voyants/ 481 px secours : 1 ; /voyants/ 768 px secours : 1 ; /voyants/moteur/ 390 px secours : 1 ; /voyants/moteur/ 414 px secours : 1 ; /voyants/moteur/ 430 px secours : 1 ; /voyants/moteur/ 481 px secours : 1 ; /voyants/moteur/ 768 px secours : 1
+SIGNALÉ [FORMAT2-MESURES] /batterie-voiture/ (police chargée) : illustration à 2569 px, au-delà de trois écrans (2001 px) ; raison : encadré de 5 ligne(s), bas à 1967 px (règle 2i, demande n° 32 : à dire dans le paquet)
+SIGNALÉ [FORMAT2-MESURES] /batterie-voiture/recharger/ (police chargée) : arbre de décision ou étapes à 4040 px, au-delà de six écrans (4002 px) : décision de Houssem sur captures (demande n° 32)
+SIGNALÉ [FORMAT2-MESURES] /bruit-moteur/ (police chargée) : illustration à 2435 px, au-delà de trois écrans (2001 px) ; raison : encadré de 6 ligne(s), bas à 1908 px (règle 2i, demande n° 32 : à dire dans le paquet)
+SIGNALÉ [FORMAT2-MESURES] /huile-moteur/ (police chargée) : illustration à 2196 px, au-delà de trois écrans (2001 px) ; raison : encadré de 4 ligne(s), bas à 1825 px (règle 2i, demande n° 32 : à dire dans le paquet)
+SIGNALÉ [FORMAT2-MESURES] /huile-moteur/verifier-niveau/ (police chargée) : illustration à 3087 px, au-delà de trois écrans (2001 px) ; raison : encadré de 5 ligne(s), bas à 2272 px (règle 2i, demande n° 32 : à dire dans le paquet)
+SIGNALÉ [FORMAT2-MESURES] /huile-moteur/verifier-niveau/ (police chargée) : arbre de décision ou étapes à 4902 px, au-delà de six écrans (4002 px) : décision de Houssem sur captures (demande n° 32)
+SIGNALÉ [FORMAT2-MESURES] /liquide-de-frein/ (police chargée) : illustration à 2205 px, au-delà de trois écrans (2001 px) ; raison : encadré de 3 ligne(s), bas à 1678 px (règle 2i, demande n° 32 : à dire dans le paquet)
+SIGNALÉ [FORMAT2-MESURES] /liquide-de-refroidissement/ (police chargée) : illustration à 2879 px, au-delà de trois écrans (2001 px) ; raison : encadré de 5 ligne(s), bas à 2239 px (règle 2i, demande n° 32 : à dire dans le paquet)
+SIGNALÉ [FORMAT2-MESURES] /moteur-puretech/ (police chargée) : illustration à 2869 px, au-delà de trois écrans (2001 px) ; raison : encadré de 6 ligne(s), bas à 2386 px (règle 2i, demande n° 32 : à dire dans le paquet)
+SIGNALÉ [FORMAT2-MESURES] /moteur-qui-surchauffe/ (police chargée) : illustration à 2513 px, au-delà de trois écrans (2001 px) ; raison : encadré de 6 ligne(s), bas à 1948 px (règle 2i, demande n° 32 : à dire dans le paquet)
+SIGNALÉ [FORMAT2-MESURES] /nettoyer-fap/ (police chargée) : illustration à 2429 px, au-delà de trois écrans (2001 px) ; raison : encadré de 4 ligne(s), bas à 1904 px (règle 2i, demande n° 32 : à dire dans le paquet)
+SIGNALÉ [FORMAT2-MESURES] /nettoyer-fap/ (police chargée) : arbre de décision ou étapes à 4167 px, au-delà de six écrans (4002 px) : décision de Houssem sur captures (demande n° 32)
+SIGNALÉ [FORMAT2-MESURES] /perte-de-puissance-voiture/ (police chargée) : illustration à 3435 px, au-delà de trois écrans (2001 px) ; raison : encadré de 7 ligne(s), bas à 2779 px (règle 2i, demande n° 32 : à dire dans le paquet)
+SIGNALÉ [FORMAT2-MESURES] /perte-de-puissance-voiture/ (police chargée) : arbre de décision ou étapes à 4523 px, au-delà de six écrans (4002 px) : décision de Houssem sur captures (demande n° 32)
+SIGNALÉ [FORMAT2-MESURES] /usure-des-pneus/ (police chargée) : illustration à 2263 px, au-delà de trois écrans (2001 px) ; raison : encadré de 4 ligne(s), bas à 1698 px (règle 2i, demande n° 32 : à dire dans le paquet)
+SIGNALÉ [FORMAT2-MESURES] /voiture-ne-demarre-pas/ (police chargée) : illustration à 2721 px, au-delà de trois écrans (2001 px) ; raison : encadré de 6 ligne(s), bas à 2200 px (règle 2i, demande n° 32 : à dire dans le paquet)
+SIGNALÉ [FORMAT2-MESURES] /voiture-qui-broute/ (police chargée) : illustration à 2515 px, au-delà de trois écrans (2001 px) ; raison : encadré de 4 ligne(s), bas à 1913 px (règle 2i, demande n° 32 : à dire dans le paquet)
+SIGNALÉ [FORMAT2-MESURES] /voyants/abs-esp/ (police chargée) : illustration à 2385 px, au-delà de trois écrans (2001 px) ; raison : encadré de 4 ligne(s), bas à 1958 px (règle 2i, demande n° 32 : à dire dans le paquet)
+SIGNALÉ [FORMAT2-MESURES] /voyants/adblue/ (police chargée) : illustration à 2825 px, au-delà de trois écrans (2001 px) ; raison : encadré de 4 ligne(s), bas à 2341 px (règle 2i, demande n° 32 : à dire dans le paquet)
+SIGNALÉ [FORMAT2-MESURES] /voyants/fap/ (police chargée) : illustration à 2063 px, au-delà de trois écrans (2001 px) ; raison : encadré de 3 ligne(s), bas à 1636 px (règle 2i, demande n° 32 : à dire dans le paquet)
+SIGNALÉ [FORMAT2-MESURES] /voyants/huile/ (police chargée) : illustration à 2044 px, au-delà de trois écrans (2001 px) ; raison : encadré de 3 ligne(s), bas à 1617 px (règle 2i, demande n° 32 : à dire dans le paquet)
+SIGNALÉ [FORMAT2-MESURES] /voyants/moteur/ (police chargée) : illustration à 2025 px, au-delà de trois écrans (2001 px) ; raison : encadré de 3 ligne(s), bas à 1636 px (règle 2i, demande n° 32 : à dire dans le paquet)
+SIGNALÉ [FORMAT2-MESURES] /batterie-voiture/ (police de secours) : illustration à 2594 px, au-delà de trois écrans (2001 px) ; raison : encadré de 5 ligne(s), bas à 1992 px (règle 2i, demande n° 32 : à dire dans le paquet)
+SIGNALÉ [FORMAT2-MESURES] /batterie-voiture/recharger/ (police de secours) : arbre de décision ou étapes à 4040 px, au-delà de six écrans (4002 px) : décision de Houssem sur captures (demande n° 32)
+SIGNALÉ [FORMAT2-MESURES] /bruit-moteur/ (police de secours) : illustration à 2435 px, au-delà de trois écrans (2001 px) ; raison : encadré de 6 ligne(s), bas à 1908 px (règle 2i, demande n° 32 : à dire dans le paquet)
+SIGNALÉ [FORMAT2-MESURES] /huile-moteur/ (police de secours) : illustration à 2196 px, au-delà de trois écrans (2001 px) ; raison : encadré de 4 ligne(s), bas à 1825 px (règle 2i, demande n° 32 : à dire dans le paquet)
+SIGNALÉ [FORMAT2-MESURES] /huile-moteur/verifier-niveau/ (police de secours) : illustration à 3112 px, au-delà de trois écrans (2001 px) ; raison : encadré de 5 ligne(s), bas à 2297 px (règle 2i, demande n° 32 : à dire dans le paquet)
+SIGNALÉ [FORMAT2-MESURES] /huile-moteur/verifier-niveau/ (police de secours) : arbre de décision ou étapes à 4926 px, au-delà de six écrans (4002 px) : décision de Houssem sur captures (demande n° 32)
+SIGNALÉ [FORMAT2-MESURES] /liquide-de-frein/ (police de secours) : illustration à 2205 px, au-delà de trois écrans (2001 px) ; raison : encadré de 3 ligne(s), bas à 1678 px (règle 2i, demande n° 32 : à dire dans le paquet)
+SIGNALÉ [FORMAT2-MESURES] /liquide-de-refroidissement/ (police de secours) : illustration à 2904 px, au-delà de trois écrans (2001 px) ; raison : encadré de 5 ligne(s), bas à 2264 px (règle 2i, demande n° 32 : à dire dans le paquet)
+SIGNALÉ [FORMAT2-MESURES] /moteur-puretech/ (police de secours) : illustration à 2869 px, au-delà de trois écrans (2001 px) ; raison : encadré de 6 ligne(s), bas à 2386 px (règle 2i, demande n° 32 : à dire dans le paquet)
+SIGNALÉ [FORMAT2-MESURES] /moteur-qui-surchauffe/ (police de secours) : illustration à 2513 px, au-delà de trois écrans (2001 px) ; raison : encadré de 6 ligne(s), bas à 1948 px (règle 2i, demande n° 32 : à dire dans le paquet)
+SIGNALÉ [FORMAT2-MESURES] /nettoyer-fap/ (police de secours) : illustration à 2429 px, au-delà de trois écrans (2001 px) ; raison : encadré de 4 ligne(s), bas à 1904 px (règle 2i, demande n° 32 : à dire dans le paquet)
+SIGNALÉ [FORMAT2-MESURES] /nettoyer-fap/ (police de secours) : arbre de décision ou étapes à 4167 px, au-delà de six écrans (4002 px) : décision de Houssem sur captures (demande n° 32)
+SIGNALÉ [FORMAT2-MESURES] /perte-de-puissance-voiture/ (police de secours) : illustration à 3460 px, au-delà de trois écrans (2001 px) ; raison : encadré de 7 ligne(s), bas à 2804 px (règle 2i, demande n° 32 : à dire dans le paquet)
+SIGNALÉ [FORMAT2-MESURES] /perte-de-puissance-voiture/ (police de secours) : arbre de décision ou étapes à 4547 px, au-delà de six écrans (4002 px) : décision de Houssem sur captures (demande n° 32)
+SIGNALÉ [FORMAT2-MESURES] /usure-des-pneus/ (police de secours) : illustration à 2263 px, au-delà de trois écrans (2001 px) ; raison : encadré de 4 ligne(s), bas à 1698 px (règle 2i, demande n° 32 : à dire dans le paquet)
+SIGNALÉ [FORMAT2-MESURES] /voiture-ne-demarre-pas/ (police de secours) : illustration à 2721 px, au-delà de trois écrans (2001 px) ; raison : encadré de 6 ligne(s), bas à 2200 px (règle 2i, demande n° 32 : à dire dans le paquet)
+SIGNALÉ [FORMAT2-MESURES] /voiture-qui-broute/ (police de secours) : illustration à 2515 px, au-delà de trois écrans (2001 px) ; raison : encadré de 4 ligne(s), bas à 1913 px (règle 2i, demande n° 32 : à dire dans le paquet)
+SIGNALÉ [FORMAT2-MESURES] /voyants/abs-esp/ (police de secours) : illustration à 2385 px, au-delà de trois écrans (2001 px) ; raison : encadré de 4 ligne(s), bas à 1958 px (règle 2i, demande n° 32 : à dire dans le paquet)
+SIGNALÉ [FORMAT2-MESURES] /voyants/adblue/ (police de secours) : illustration à 2825 px, au-delà de trois écrans (2001 px) ; raison : encadré de 4 ligne(s), bas à 2341 px (règle 2i, demande n° 32 : à dire dans le paquet)
+SIGNALÉ [FORMAT2-MESURES] /voyants/fap/ (police de secours) : illustration à 2063 px, au-delà de trois écrans (2001 px) ; raison : encadré de 3 ligne(s), bas à 1636 px (règle 2i, demande n° 32 : à dire dans le paquet)
+SIGNALÉ [FORMAT2-MESURES] /voyants/huile/ (police de secours) : illustration à 2044 px, au-delà de trois écrans (2001 px) ; raison : encadré de 3 ligne(s), bas à 1617 px (règle 2i, demande n° 32 : à dire dans le paquet)
+SIGNALÉ [FORMAT2-MESURES] /voyants/moteur/ (police de secours) : illustration à 2025 px, au-delà de trois écrans (2001 px) ; raison : encadré de 3 ligne(s), bas à 1636 px (règle 2i, demande n° 32 : à dire dans le paquet)
+Mesures : 42 page(s), 252 mesure(s), 0 erreur(s), 44 signalement(s) à reprendre dans le paquet.
