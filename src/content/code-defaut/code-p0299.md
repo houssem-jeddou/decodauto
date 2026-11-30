@@ -44,15 +44,15 @@ precisions_par_marque:
     sources:
       - bulletin-gm-23-na-058-p0299
   - marque: Opel
-    precision: "Insignia 2.0 CDTI, à partir de 2008 : message « Service Vehicle Soon », souvent avec une perte de puissance soudaine, parfois le voyant moteur, codes P0299 (pression d'admission trop basse) et P2282. La fiche Hella, en anglais (traduction decodauto), cite une fissure de la durite d'admission du turbo : contrôle visuel du circuit d'air, pièce défectueuse remplacée."
+    precision: "Insignia 2.0 CDTI, à partir de 2008 : message « Service Vehicle Soon » (en anglais dans la fiche ; dans la langue de la voiture à l'écran), généralement avec une perte de puissance soudaine, parfois le voyant moteur, code P0299 (pression d'admission trop basse) ou P2282, ou les deux. La fiche Hella, en anglais (traduction decodauto), cite une fissure de la durite d'admission du turbo ; l'atelier contrôle le circuit d'air et remplace la pièce défectueuse."
     sources:
       - hella-opel-insignia-2-0-cdti-p0299
   - marque: Opel
-    precision: "Insignia 1.6 (LLU, A16LET) de 2012-2013 : perte de puissance, voyant moteur allumé, codes P0234 et P0299 possibles. Selon la fiche Hella, en anglais (traduction decodauto), une électrovanne de la soupape de décharge du turbo peut être en cause : un résidu collant dans sa buse gêne son fonctionnement, et l'électrovanne est à remplacer."
+    precision: "Insignia 1.6 (LLU, A16LET) de 2012-2013 : perte de puissance, voyant moteur allumé, codes P0234 et P0299 possibles. Selon la fiche Hella, en anglais (traduction decodauto), une électrovanne de la soupape de décharge du turbo peut être en cause : un résidu collant dans sa buse peut gêner son fonctionnement, et la fiche fait remplacer l'électrovanne."
     sources:
       - hella-opel-insignia-1-6-p0299
   - marque: Ford
-    precision: "F-150, Expedition et Lincoln Navigator 2021-2025 à moteur 3.5L EcoBoost, vendus aux États-Unis : code P0299 enregistré, parfois un bruit de ferraille du turbo. Selon le message de service SSM 54392 de Ford, en anglais (traduction decodauto), la tige de l'actionneur de la soupape de décharge peut être décrochée ; elle se répare sans remplacer tout l'actionneur."
+    precision: "F-150, Expedition et Lincoln Navigator 2021-2025 à moteur 3.5L EcoBoost (document publié aux États-Unis) : code P0299 enregistré, parfois un bruit de ferraille du turbo. Selon le message de service SSM 54392 de Ford, en anglais (traduction decodauto), la tige de l'actionneur de la soupape de décharge peut être décrochée ; le message permet de la réparer sans remplacer tout l'actionneur."
     sources:
       - bulletin-ford-ssm-54392-p0299
 cout_probable:
@@ -159,6 +159,6 @@ Selon Hella, une panne de l'actionneur électrique du turbo peut se traduire par
 
 Le code garde la même signification sur toutes les marques : c'est un code générique (voir la fiche du code).
 
-Pour Opel, deux fiches Hella décrivent l'Insignia : en 2.0 CDTI, une durite d'admission du turbo fissurée ; en 1.6 A16LET, l'électrovanne de la soupape de décharge du turbo ({{cite:hella-opel-insignia-2-0-cdti-p0299|fiche entière}} ; {{cite:hella-opel-insignia-1-6-p0299|fiche entière}}). Pour Ford, le message de service SSM 54392 vise le 3.5L EcoBoost des F-150, Expedition et Navigator vendus aux États-Unis : une tige d'actionneur de la soupape de décharge décrochée ({{cite:bulletin-ford-ssm-54392-p0299|p. 1}}). Ces cas ne valent que pour les modèles et moteurs nommés.
+Pour Opel, deux fiches Hella décrivent l'Insignia : en 2.0 CDTI, une durite d'admission du turbo fissurée ; en 1.6 A16LET, l'électrovanne de la soupape de décharge du turbo ({{cite:hella-opel-insignia-2-0-cdti-p0299|fiche entière}} ; {{cite:hella-opel-insignia-1-6-p0299|fiche entière}}). Pour Ford, le message de service SSM 54392, publié aux États-Unis, vise le 3.5L EcoBoost des F-150, Expedition et Navigator : une tige d'actionneur de la soupape de décharge décrochée ({{cite:bulletin-ford-ssm-54392-p0299|p. 1}}). Ces cas ne valent que pour les modèles et moteurs nommés.
 
-Pour les Peugeot 1.6 HDi, Citroën, Renault 1.5 dCi et Mercedes, aucun document lu ne décrit de cas. Sur votre voiture, seul le diagnostic dit d'où vient le défaut ; la marche à suivre reste la même.
+Pour les Peugeot (dont le 1.6 HDi), les Citroën, les Renault (dont le 1.5 dCi), les Mercedes, les Hyundai, les Mazda et les Ford vendues en Europe, aucun document lu ne décrit de cas. Sur votre voiture, seul le diagnostic dit d'où vient le défaut ; la marche à suivre reste la même.

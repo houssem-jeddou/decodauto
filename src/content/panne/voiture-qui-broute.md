@@ -164,7 +164,7 @@ D'où viennent ces à-coups ? Les mêmes notices Renault et Dacia nomment un all
 
 ## À-coups à l'accélération : le cas de la fonction SPORT de la Fiat 500
 
-Une notice décrit des à-coups qui ne sont pas une panne : sur une Fiat 500 équipée de la fonction SPORT, quand elle est activée, « pendant l'accélération, des à-coups caractéristiques de la conduite sportive peuvent se vérifier » ({{cite:notice-fiat-500|p. 47}}). Cette remarque ne vaut que pour cette fonction, sur les versions qui la prévoient. Sur une autre voiture, ou quand les à-coups persistent sans elle, les consignes ci-dessus s'appliquent.
+Une notice lie des à-coups à un mode de conduite : la notice {{notice:notice-fiat-500}} prévient que, fonction SPORT activée, « pendant l'accélération, des à-coups caractéristiques de la conduite sportive peuvent se vérifier » ({{cite:notice-fiat-500|p. 47}}). Cette remarque ne vaut que pendant l'accélération, fonction activée, sur les versions qui la prévoient. Si un voyant s'allume ou clignote, ou si les à-coups continuent fonction désactivée ou en dehors des accélérations, suivez la consigne de l'encadré pour votre moteur.
 
 ## Moteur diesel : voiture qui broute sans voyant moteur
 

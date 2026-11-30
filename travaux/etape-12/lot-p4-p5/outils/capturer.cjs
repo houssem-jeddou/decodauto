@@ -1,7 +1,7 @@
-// Lot N3 (demande de changement n° 47) : captures de la page « Réutiliser et citer », de la clause des mentions légales et
-// du pied de page, avant et après, à 320 × 640, 375 × 667 et 1366 × 800, police chargée (font-display forcé à block) et
+// Captures de pages (lots N3, P1, P4 et P5 de l'audit n° 2) : page entière et premier écran, ou pied de page, avant et après,
+// à 320 × 640, 375 × 667 et 1366 × 800, police chargée (font-display forcé à block) et
 // police de secours (polices bloquées). Mesures : largeur de page (débordement), hauteur du pied, cibles du pied, titres.
-// node capturer-n3.cjs <base> <dossier> <étiquette> <sortie.json> <mode: page|pied> [chemins…]
+// node capturer.cjs <base> <dossier> <étiquette> <sortie.json> <mode: page|pied> [chemins…]
 const { chromium } = require('playwright');
 const fs = require('node:fs');
 const [base, dossier, etiquette, sortie, mode, ...chemins] = process.argv.slice(2);

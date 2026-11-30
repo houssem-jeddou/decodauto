@@ -137,4 +137,4 @@ Selon Bosch, sur les systèmes diesel à rampe commune, la rampe porte toujours,
 
 Le code garde la même signification sur toutes les marques : c'est un code générique (voir la fiche du code).
 
-Aucun document lu ne décrit de cas sur les 1.4 HDi, les 1.6 HDi ou les Mercedes ; le plus proche est le 2,2 HDi des Peugeot et Citroën des fiches Hella, plus haut. Sur votre voiture, seul le diagnostic dit d'où vient le défaut, après la consigne de l'encadré si le voyant moteur est allumé.
+Aucun document lu ne décrit de cas sur les 1.4 HDi, les 1.6 HDi ou les Mercedes : les cas décrits plus haut concernent d'autres moteurs. Sur votre voiture, seul le diagnostic dit d'où vient le défaut, après la consigne de l'encadré si le voyant moteur est allumé.

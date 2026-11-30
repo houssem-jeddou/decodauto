@@ -12,8 +12,8 @@
   "/contre-visite-controle-technique/": 0.09,
   "/fumee-echappement/": 0.18,
   "/huile-moteur/10w40/": 0.09,
-  "/huile-moteur/5w30/": 0.08,
-  "/huile-moteur/5w40/": 0.08,
+  "/huile-moteur/5w30/": 0.07,
+  "/huile-moteur/5w40/": 0.07,
   "/huile-moteur/": 0.1,
   "/huile-moteur/verifier-niveau/": 0.11,
   "/": 0,
@@ -51,22 +51,22 @@
    "partDeB": 0.38
   },
   {
-   "a": "/huile-moteur/5w30/",
-   "b": "/huile-moteur/5w40/",
-   "partDeA": 0.3,
-   "partDeB": 0.33
-  },
-  {
    "a": "/huile-moteur/10w40/",
    "b": "/huile-moteur/5w30/",
-   "partDeA": 0.28,
-   "partDeB": 0.2
+   "partDeA": 0.31,
+   "partDeB": 0.22
+  },
+  {
+   "a": "/huile-moteur/5w30/",
+   "b": "/huile-moteur/5w40/",
+   "partDeA": 0.29,
+   "partDeB": 0.31
   },
   {
    "a": "/huile-moteur/10w40/",
    "b": "/huile-moteur/5w40/",
-   "partDeA": 0.27,
-   "partDeB": 0.21
+   "partDeA": 0.25,
+   "partDeB": 0.19
   },
   {
    "a": "/nettoyer-fap/",
@@ -78,7 +78,7 @@
    "a": "/codes-defaut/p0087/",
    "b": "/codes-defaut/p0299/",
    "partDeA": 0.18,
-   "partDeB": 0.13
+   "partDeB": 0.12
   },
   {
    "a": "/codes-defaut/p0087/",
@@ -91,12 +91,6 @@
    "b": "/codes-defaut/p0420/",
    "partDeA": 0.15,
    "partDeB": 0.18
-  },
-  {
-   "a": "/huile-moteur/10w40/",
-   "b": "/huile-moteur/",
-   "partDeA": 0.16,
-   "partDeB": 0.08
   },
   {
    "a": "/huile-moteur/verifier-niveau/",
