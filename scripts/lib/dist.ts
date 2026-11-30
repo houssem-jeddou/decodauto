@@ -994,6 +994,8 @@ export interface MenuAttendu {
   pages: readonly { adresse: string; theme: string }[];
   /** Adresse de la page « à propos », si elle est construite : les liens du pied de page en dépendent. */
   aPropos?: string | undefined;
+  /** Adresse de la page « Réutiliser et citer », si elle est construite (demande de changement n° 47) : lien du pied après « Méthode ». */
+  reutiliser?: string | undefined;
 }
 
 /**
@@ -1003,8 +1005,8 @@ export interface MenuAttendu {
  *    (`data-menu-theme`), dans l'ordre de l'accueil (thèmes, puis ordre du plan) ;
  *  - MENU-ACTUELLE : la page affichée y porte aria-current="page", et son thème est le seul volet ouvert ; ailleurs
  *    (accueil, socle, 404), aucune page marquée et aucun volet ouvert ;
- *  - PIED-LIENS : le pied de page porte « à propos », sa section « Méthode » et les thèmes qui ont des pages (sections de
- *    l'accueil), seulement si « à propos » est construite.
+ *  - PIED-LIENS : le pied de page porte « à propos », sa section « Méthode », la page « Réutiliser et citer » si elle est
+ *    construite (demande n° 47) et les thèmes qui ont des pages (sections de l'accueil), seulement si « à propos » est construite.
  * `adressePage` : adresse de la page (undefined pour la 404, dont l'adresse n'est pas connue du site statique).
  */
 export function constatsMenuEtPied(html: string, fichier: string, attendu: MenuAttendu, adressePage: string | undefined): Constat[] {
@@ -1074,7 +1076,7 @@ export function constatsMenuEtPied(html: string, fichier: string, attendu: MenuA
     if ($('[data-pied-nav]').length > 0) constats.push(erreur('PIED-LIENS', 'les liens du pied de page n\'existent que si la page « à propos » est construite', fichier));
   } else {
     const themes = THEMES.filter((t) => attendu.pages.some((p) => p.theme === t));
-    const voulus = [attendu.aPropos, `${attendu.aPropos}#${ANCRE_METHODE}`, ...themes.map((t) => `/#${ancreThemeAccueil(t)}`)];
+    const voulus = [attendu.aPropos, `${attendu.aPropos}#${ANCRE_METHODE}`, ...(attendu.reutiliser !== undefined ? [attendu.reutiliser] : []), ...themes.map((t) => `/#${ancreThemeAccueil(t)}`)];
     const liens = pied.find('a[href]').toArray().map((a) => $(a).attr('href') ?? '');
     if (pied.length !== 1 || liens.join('|') !== voulus.join('|')) {
       constats.push(erreur('PIED-LIENS', `le pied de page porte, dans cet ordre, ${voulus.join(', ')} ; trouvé : ${liens.join(', ') || 'aucun lien'}`, fichier));

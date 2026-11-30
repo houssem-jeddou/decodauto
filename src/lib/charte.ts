@@ -46,6 +46,21 @@ export const LIBELLE_SIGNALER_ERREUR = 'Signaler une erreur';
 export const PAGE_CONFIDENTIALITE = 'mentions-legales';
 export const ANCRE_CONFIDENTIALITE = 'confidentialite';
 export const LIBELLE_LIEN_CONFIDENTIALITE = 'Mentions légales et confidentialité';
+/**
+ * Page du socle « Réutiliser et citer decodauto.com » (demande de changement n° 47, lot N3) : licence des dessins et façon
+ * de citer une page ; lien du pied de page au format 2, après « Méthode », dès qu'elle est construite (PIED-LIENS).
+ */
+export const PAGE_REUTILISER = 'reutiliser';
+/**
+ * Liens vers d'autres sites permis dans le texte d'une page du socle (charte §2.7), liste fermée, page par page :
+ * politique de confidentialité de l'hébergeur et page de réclamation de la CNIL (validées avec le livrable 7.2) ; résumé
+ * de la licence CC BY 4.0 sur la page « Réutiliser et citer » (demande de changement n° 47, lot N3 : la licence demande
+ * à qui reprend un dessin un lien vers elle). Contrôle R7-LIEN-EXTERNE-SOCLE.
+ */
+export const LIENS_EXTERNES_SOCLE: Readonly<Record<string, readonly string[]>> = {
+  [PAGE_CONFIDENTIALITE]: ['https://www.cloudflare.com/privacypolicy/', 'https://www.cnil.fr/fr/plaintes'],
+  [PAGE_REUTILISER]: ['https://creativecommons.org/licenses/by/4.0/deed.fr'],
+};
 
 /**
  * Mention en tête de page, avant le H1, sur toutes les pages (socle compris) : le lecteur sait dès la première

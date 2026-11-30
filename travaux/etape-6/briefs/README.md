@@ -7,6 +7,7 @@
 | [`accueil`](accueil.md) | socle | (socle) | 0 | 0 | non |
 | [`mentions-legales`](mentions-legales.md) | socle | (socle) | 0 | 0 | non |
 | [`a-propos`](a-propos.md) | socle | (socle) | 0 | 0 | non |
+| [`reutiliser`](reutiliser.md) | socle | (socle) | 0 | 0 | non |
 | [`voyants`](voyants.md) | voyant | voyant orange voiture | 205 | 142 516 | oui |
 | [`voyant-moteur`](voyant-moteur.md) | voyant | voyant moteur orange | 159 | 119 764 | oui |
 | [`voyant-huile`](voyant-huile.md) | voyant | voyant huile moteur | 29 | 51 508 | oui |

@@ -24,6 +24,18 @@
     "mots_cles": []
   },
   {
+    "id": "reutiliser",
+    "type": "socle",
+    "theme": "socle",
+    "vague": "A",
+    "adresse": "/reutiliser/",
+    "mots_cles": [],
+    "liens": [
+      "a-propos",
+      "mentions-legales"
+    ]
+  },
+  {
     "id": "voyants",
     "type": "voyant",
     "theme": "alertes-et-codes",
