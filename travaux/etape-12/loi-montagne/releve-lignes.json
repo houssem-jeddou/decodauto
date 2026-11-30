@@ -379,6 +379,212 @@
           "lu_en_entier": true
         }
       ]
+    },
+    {
+      "lot": 4,
+      "recu_le": "2026-11-30",
+      "note": "Départements « aucune commune » : copies de la Sécurité routière lues en entier ; pages de la préfecture pas encore relevées (champ 5 « page à trouver », champ 3 « liste SR seulement »).",
+      "lignes": [
+        {
+          "departement": "Corrèze",
+          "numero": "19",
+          "arrete": {
+            "numero": null,
+            "date": "2021-10-06",
+            "intitule": "portant sur la réglementation [des communes du Massif central pour la mise en œuvre du décret n° 2020-1264]",
+            "duree": "permanent ; sans numéro imprimé ; signé à Tulle"
+          },
+          "modifications": "liste SR seulement (indice) ; page de la préfecture pas encore relevée",
+          "perimetre": "aucune",
+          "perimetre_precision": "aucune commune (art. 1)",
+          "page": null,
+          "page_note": "page à trouver",
+          "pdf": [
+            "https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/19-ap.pdf"
+          ],
+          "pdf_note": "copie publiée par la Sécurité routière, scannée",
+          "extrait": "Aucune commune du département de la Corrèze n'est soumise à l'obligation d'équipement de certains véhicules en période hivernale (...)",
+          "lu_le": "2026-11-30T18:40",
+          "lu_en_entier": true
+        },
+        {
+          "departement": "Côte-d'Or",
+          "numero": "21",
+          "arrete": {
+            "numero": "1318",
+            "date": "2021-10-04",
+            "intitule": "relatif à l'obligation d'équipement de certains véhicules en période hivernale",
+            "duree": "permanent ; Dijon"
+          },
+          "modifications": "liste SR seulement (indice) ; page de la préfecture pas encore relevée",
+          "perimetre": "aucune",
+          "perimetre_precision": "aucune commune (art. 1)",
+          "page": null,
+          "page_note": "page à trouver",
+          "pdf": [
+            "https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/21-ap.pdf"
+          ],
+          "pdf_note": "copie publiée par la Sécurité routière, scannée",
+          "extrait": "Aucune commune du département de la Côte-d'Or n'est soumise à l'obligation d'équipement de certains véhicules en période hivernale (...)",
+          "lu_le": "2026-11-30T18:40",
+          "lu_en_entier": true
+        },
+        {
+          "departement": "Creuse",
+          "numero": "23",
+          "arrete": {
+            "numero": null,
+            "date": "2021-09-20",
+            "intitule": null,
+            "duree": "permanent ; sans numéro imprimé ; signé à Guéret (tampon lu sur l'image)"
+          },
+          "modifications": "liste SR seulement (indice) ; page de la préfecture pas encore relevée",
+          "perimetre": "aucune",
+          "perimetre_precision": "aucune commune (art. 1)",
+          "page": null,
+          "page_note": "page à trouver",
+          "pdf": [
+            "https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/23-ap.pdf"
+          ],
+          "pdf_note": "copie publiée par la Sécurité routière, scannée",
+          "extrait": "Aucune commune du département de la Creuse n'est soumise à l'obligation d'équipement de certains véhicules en période hivernale (...)",
+          "lu_le": "2026-11-30T18:40",
+          "lu_en_entier": true
+        },
+        {
+          "departement": "Gard",
+          "numero": "30",
+          "arrete": {
+            "numero": "2021-09-23-074",
+            "date": "2021-09-23",
+            "intitule": "portant sur l'obligation de détenir des équipements spéciaux",
+            "duree": "permanent ; l'art. 2 prévoit des mesures selon les circonstances locales"
+          },
+          "modifications": "liste SR seulement (indice) ; page de la préfecture pas encore relevée",
+          "perimetre": "aucune",
+          "perimetre_precision": "aucune commune (art. 1)",
+          "page": null,
+          "page_note": "page à trouver",
+          "pdf": [
+            "https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/30-ap.pdf"
+          ],
+          "pdf_note": "copie publiée par la Sécurité routière, scannée",
+          "extrait": "l'obligation générale de détenir des équipements spéciaux en période hivernale ne s'appliquera sur aucune des 84 communes du Gard appartenant au périmètre du Massif Central",
+          "lu_le": "2026-11-30T18:40",
+          "lu_en_entier": true
+        },
+        {
+          "departement": "Lot",
+          "numero": "46",
+          "arrete": {
+            "numero": "E-2021-277",
+            "date": null,
+            "intitule": null,
+            "duree": "permanent ; numéro manuscrit, lu sur l'image",
+            "date_note": "date de signature non lue sur la copie"
+          },
+          "modifications": "liste SR seulement (indice) ; page de la préfecture pas encore relevée",
+          "perimetre": "aucune",
+          "perimetre_precision": "aucune commune (art. 1)",
+          "page": null,
+          "page_note": "page à trouver",
+          "pdf": [
+            "https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/46-ap.pdf"
+          ],
+          "pdf_note": "copie publiée par la Sécurité routière, scannée",
+          "extrait": "Aucune commune du département du Lot n'est soumise à l'obligation d'équipement de certains véhicules en période hivernale (...)",
+          "lu_le": "2026-11-30T18:40",
+          "lu_en_entier": true
+        },
+        {
+          "departement": "Nièvre",
+          "numero": "58",
+          "arrete": {
+            "numero": null,
+            "date": "2021-09-28",
+            "intitule": "portant sur l'obligation d'équipement de certains véhicules en période hivernale",
+            "duree": "permanent ; sans numéro imprimé ; signé à Nevers (tampon lu sur l'image)"
+          },
+          "modifications": "liste SR seulement (indice) ; page de la préfecture pas encore relevée",
+          "perimetre": "aucune",
+          "perimetre_precision": "aucune commune (art. 1)",
+          "page": null,
+          "page_note": "page à trouver",
+          "pdf": [
+            "https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/58-ap.pdf"
+          ],
+          "pdf_note": "copie publiée par la Sécurité routière, scannée",
+          "extrait": "Aucune commune du département de la Nièvre n'est soumise à l'obligation d'équipement des véhicules en période hivernale (...)",
+          "lu_le": "2026-11-30T18:40",
+          "lu_en_entier": true
+        },
+        {
+          "departement": "Saône-et-Loire",
+          "numero": "71",
+          "arrete": {
+            "numero": "71-2021-09-13-00005",
+            "date": "2021-09-13",
+            "intitule": null,
+            "duree": "permanent ; l'OCR lit « 2024 » dans le numéro, impossible pour une copie publiée en décembre 2021"
+          },
+          "modifications": "liste SR seulement (indice) ; page de la préfecture pas encore relevée",
+          "perimetre": "aucune",
+          "perimetre_precision": "aucune commune (art. 1)",
+          "page": null,
+          "page_note": "page à trouver",
+          "pdf": [
+            "https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/71-ap.pdf"
+          ],
+          "pdf_note": "copie publiée par la Sécurité routière, scannée",
+          "extrait": "Aucune commune du département de Saône-et-Loire n'est soumise à l'obligation d'équipement des véhicules en période hivernale (...)",
+          "lu_le": "2026-11-30T18:40",
+          "lu_en_entier": true
+        },
+        {
+          "departement": "Tarn-et-Garonne",
+          "numero": "82",
+          "arrete": {
+            "numero": "82-2021-…",
+            "date": "2021-09-28",
+            "intitule": null,
+            "duree": "permanent ; numéro et date laissés en blanc dans l'en-tête de la copie ; signé à Montauban"
+          },
+          "modifications": "liste SR seulement (indice) ; page de la préfecture pas encore relevée",
+          "perimetre": "aucune",
+          "perimetre_precision": "aucune commune (art. 1)",
+          "page": null,
+          "page_note": "page à trouver",
+          "pdf": [
+            "https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/82-ap.pdf"
+          ],
+          "pdf_note": "copie publiée par la Sécurité routière, scannée",
+          "extrait": "aucune commune du département de Tarn-et-Garonne n'est soumise à l'obligation d'équipement de certains véhicules en période hivernale (...)",
+          "lu_le": "2026-11-30T18:40",
+          "lu_en_entier": true
+        },
+        {
+          "departement": "Haute-Vienne",
+          "numero": "87",
+          "arrete": {
+            "numero": null,
+            "date": "2021-09-27",
+            "intitule": "portant sur la réglementation [des communes du Massif central]",
+            "duree": "permanent ; sans numéro imprimé ; signé à Limoges (tampon lu sur l'image)"
+          },
+          "modifications": "liste SR seulement (indice) ; page de la préfecture pas encore relevée",
+          "perimetre": "aucune",
+          "perimetre_precision": "aucune commune (art. 1)",
+          "page": null,
+          "page_note": "page à trouver",
+          "pdf": [
+            "https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/87-ap.pdf"
+          ],
+          "pdf_note": "copie publiée par la Sécurité routière, scannée",
+          "extrait": "Aucune commune du département de la Haute-Vienne n'est soumise à l'obligation d'équipement de certains véhicules en période hivernale (...)",
+          "lu_le": "2026-11-30T18:40",
+          "lu_en_entier": true
+        }
+      ]
     }
   ]
 }

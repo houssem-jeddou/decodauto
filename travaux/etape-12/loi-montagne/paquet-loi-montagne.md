@@ -58,6 +58,27 @@ Adresses des PDF lus (préfecture ou copie de la Sécurité routière) : `releve
 | Hautes-Pyrénées (65) | AP n° 65-2021-09-28-0000? (dernier chiffre mal lu ; 00004 selon le recueil 65-2021-223) du 28/09/2021, permanent | page mise à jour le 07/01/2026, **sans lien vers un arrêté** (« 55 communes ») ; liste SR : cet arrêté | communes et voies listées (art. 1er), nombre non écrit | « L'obligation de port des équipements hivernaux (...) est applicable aux véhicules à quatre roues et plus circulant sur les communes et les voies listées » | « Les équipements hivernaux » | 30/11, 18 h 20 |
 | Pyrénées-Orientales (66) | AP n° DDTM/SER/2021278-0001 du 05/10/2021, valable chaque année à partir de 2021 | modifié par l'AP n° DDTM/SER/2021291-0001 du 18/10/2021 (art. 3 : voies d'Olette exclues, zone à partir du croisement RN 116 et RD 4, RD 68 entre Llivia et Puigcerda exclue) ; piste « 2026-273-0001 » introuvable : **à vérifier** | communes listées en annexe 1, plus les routes qui y donnent accès, nombre non écrit | « L'équipement de certains véhicules en période hivernale est obligatoire pour les communes listées en annexe 1 du présent arrêté, ainsi que toutes les routes (...) » | **à trouver** | 30/11, 18 h 25 |
 
+### 1.4 bis Lot 4, départements « aucune commune » (reçu le 30/11/2026) : 9 départements lus en entier
+
+Copies publiées par la Sécurité routière (`https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/NN-ap.pdf`,
+NN = numéro du département), scannées, lues en entier le 30/11 à 18 h 40. Pour tous : aucune commune (art. 1),
+permanent ; **page de la préfecture à trouver** ; vérification : liste SR seulement (indice).
+
+| Dép. | Arrêté | Extrait (art. 1) | Remarque |
+|---|---|---|---|
+| Corrèze (19) | sans numéro imprimé, Tulle, 06/10/2021 | « Aucune commune du département de la Corrèze n'est soumise à l'obligation d'équipement de certains véhicules en période hivernale (...) » | — |
+| Côte-d'Or (21) | AP n° 1318, Dijon, 04/10/2021 | « Aucune commune du département de la Côte-d'Or n'est soumise à l'obligation d'équipement de certains véhicules en période hivernale (...) » | — |
+| Creuse (23) | sans numéro imprimé, Guéret, 20/09/2021 (tampon) | « Aucune commune du département de la Creuse n'est soumise à l'obligation d'équipement de certains véhicules en période hivernale (...) » | — |
+| Gard (30) | AP n° 2021-09-23-074 du 23/09/2021 | « l'obligation générale de détenir des équipements spéciaux en période hivernale ne s'appliquera sur aucune des 84 communes du Gard appartenant au périmètre du Massif Central » | l'art. 2 prévoit des mesures selon les circonstances locales |
+| Lot (46) | AP n° E-2021-277 (manuscrit) | « Aucune commune du département du Lot n'est soumise à l'obligation d'équipement de certains véhicules en période hivernale (...) » | **date de signature non lue** |
+| Nièvre (58) | sans numéro imprimé, Nevers, 28/09/2021 (tampon) | « Aucune commune du département de la Nièvre n'est soumise à l'obligation d'équipement des véhicules en période hivernale (...) » | — |
+| Saône-et-Loire (71) | AP n° 71-2021-09-13-00005 du 13/09/2021 | « Aucune commune du département de Saône-et-Loire n'est soumise à l'obligation d'équipement des véhicules en période hivernale (...) » | l'OCR lit « 2024 » dans le numéro, impossible (copie de décembre 2021) |
+| Tarn-et-Garonne (82) | AP n° « 82-2021- » (numéro et date en blanc dans l'en-tête), Montauban, 28/09/2021 | « aucune commune du département de Tarn-et-Garonne n'est soumise à l'obligation d'équipement de certains véhicules en période hivernale (...) » | numéro incomplet |
+| Haute-Vienne (87) | sans numéro imprimé, Limoges, 27/09/2021 (tampon) | « Aucune commune du département de la Haute-Vienne n'est soumise à l'obligation d'équipement de certains véhicules en période hivernale (...) » | — |
+
+Affichage prévu, quand la page de la préfecture sera trouvée : « Aucune commune » · « Arrêté du JJ/MM/AAAA » ; Gard :
+« Aucune commune (mesures locales possibles) » ; Lot : « Arrêté de 2021 » tant que la date n'est pas lue.
+
 ### 1.5 Comment elles s'afficheraient (à valider)
 
 Lignes publiables (arrêté lu en entier, page de la préfecture datée qui le confirme) :
@@ -79,8 +100,8 @@ Hautes-Pyrénées (65 : communes et voies listées ; arrêté du 28/09/2021).
 
 En « liste en cours », arrêté lu mais **page de la préfecture à trouver** : Alpes-de-Haute-Provence (182 communes,
 27/09/2021), Haute-Garonne (11/10/2021), Pyrénées-Orientales (05/10/2021, modifié le 18/10/2021 ; piste 2026 à
-vérifier), Var (23/09/2021), Vaucluse (9 communes, 17/10/2022). Sans page de la préfecture, ils restent en « liste en
-cours » (Houssem, 30/11).
+vérifier), Var (23/09/2021), Vaucluse (9 communes, 17/10/2022), et les 9 départements « aucune commune » du lot 4
+(19, 21, 23, 30, 46, 58, 71, 82, 87). Sans page de la préfecture, ils restent en « liste en cours » (Houssem, 30/11).
 
 Le lien « Préfecture » mène à la page de la préfecture lue (champ 5), inscrite au registre comme source
 `arrete-prefectoral` (une par département, titre avec le numéro et la date de l'arrêté, `date_consultation` 2026-11-30)
@@ -99,13 +120,23 @@ fait foi. »
    pas ; le dernier chiffre du numéro reste aussi à lire.
 3. **Ariège** : numéro de l'arrêté non imprimé sur la copie (09-2021-10-04-00002 selon le recueil) : il n'est pas
    affiché dans la cellule, mais il entre dans le titre de la source au registre ; à confirmer, ou titre sans numéro.
-4. **Pyrénées-Orientales** : la piste « 2026-273-0001 » (un arrêté de 2026 ?) reste à vérifier quand la page de la
+4. **Lot 4, « aucune commune »** : neuf réponses utiles au lecteur (« pas d'obligation dans mon département »), toutes
+   en attente d'une page de la préfecture. Proposition : relever ces pages en priorité. Points propres : Lot, date de
+   signature à lire ; Tarn-et-Garonne, numéro incomplet sur la copie (sans effet sur la cellule) ; Saône-et-Loire,
+   numéro lu « 2024 » par l'OCR, retenu « 2021 » (à confirmer sur l'image) ; Gard, « mesures locales possibles » (art. 2).
+5. **Phrase d'introduction de la section** (« Selon l'arrêté, l'obligation vaut dans tout le département, dans les
+   communes qu'il liste, ou dans aucune commune ») : les trois cas sont maintenant établis par des arrêtés lus (Savoie,
+   Ain, lot 4). Elle reste à sourcer sur la page : par les lignes du tableau, quand un département « aucune commune » y
+   entre ; sinon, la phrase s'arrête aux deux premiers cas.
+6. **Pyrénées-Orientales** : la piste « 2026-273-0001 » (un arrêté de 2026 ?) reste à vérifier quand la page de la
    préfecture sera trouvée.
 
 ### 1.7 Liste en cours
 
-16 départements relevés sur 48 : 9 publiables, 2 à trancher, 5 sans page de la préfecture. En « liste en cours » : les
-32 non relevés, les 5 sans page et, d'ici la décision, les 2 à trancher. Prochain lot annoncé : Massif central.
+25 départements relevés sur 48 : 9 publiables, 2 à trancher (05, 65), 14 sans page de la préfecture (04, 19, 21, 23,
+30, 31, 46, 58, 66, 71, 82, 83, 84, 87). En « liste en cours » : les 23 non relevés, les 14 sans page et, d'ici la
+décision, les 2 à trancher, soit 39. Prochains lots annoncés : reste du Massif central (Allier, Ardèche, Aveyron, Cantal,
+Hérault, Loire, Haute-Loire, Lozère, Puy-de-Dôme, Rhône, Tarn, Yonne), puis le Nord-Est et la Corse.
 
 ## 2. Panneau B26 (P3b)
 
