@@ -108,7 +108,7 @@ Figé le 22/10/2026 après trois revues indépendantes. Source : base « Perso_C
 | Hors cible, local, enseigne | 115 | 983 392 | Deux-roues, agricole, poids lourds, recherche d'un centre ou d'une enseigne, requêtes génériques des réseaux. |
 | Achat générique (pièces, pneus) | 238 | 641 164 | Requêtes d'achat tenues par les e-commerçants (dimensions de pneus, marques, « batterie voiture »). |
 | Après le lot 1 (à réévaluer) | 507 | 612 408 | Ancien lot 2, retiré le 22/10/2026 pour se concentrer sur un seul lot. Le bloc d'origine est indiqué dans la colonne Précision de l'onglet Mots-clés. |
-| Frais kilométriques | 18 | 170 640 | Hors thème (fiscalité) et saisonnier : décision en décembre 2026. |
+| Frais kilométriques | 18 | 170 640 | Hors thème (fiscalité) et saisonnier : hors périmètre, décision de Houssem du 01/12/2026. |
 | Filtres, bougies, éclairage | 44 | 167 480 | Achat pur. |
 | Valises et lecteurs OBD | 142 | 124 504 | Comparatif retiré : pas de test réel possible. |
 | Prix des prestations et enseignes | 95 | 86 900 | – |
