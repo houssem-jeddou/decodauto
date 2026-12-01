@@ -1,7 +1,8 @@
 # Demande de changement n° 48 : IndexNow direct (envoi des adresses nouvelles ou modifiées après chaque déploiement)
 
 Écrite par Claude le 01/12/2026, étape 12, sur la demande de Houssem du 01/12 (« IndexNow direct »).
-**Statut : brouillon, proposé. Rien n'est appliqué avant l'accord explicite de Houssem.**
+**Statut : acceptée par Houssem le 01/12/2026 à 18 h 58** (réponses mot pour mot au §7) ; appliquée par la même pull
+request (PR #129).
 Format de `docs/03` : élément concerné · changement proposé · raison (données) · impact sur ce qui est validé · tests à
 relancer.
 
@@ -78,8 +79,8 @@ Console reste la voie pour Google.
 4. **Contrôles** :
    - **INDEXNOW-CONFIG** : la clé respecte le format (8 à 128 caractères, `[a-zA-Z0-9-]`) ; la construction échoue
      sinon ;
-   - **INDEXNOW-CLE** : `dist/<clé>.txt` existe avec exactement la clé, et `public/` ne contient aucun fichier `.txt`
-     autre que `robots.txt` ;
+   - **INDEXNOW-CLE** : `dist/<clé>.txt` existe avec exactement la clé, et la racine de `public/` ne contient aucun
+     fichier `.txt` autre que `robots.txt` (les sous-dossiers, comme la licence de la police, ne sont pas visés) ;
    - **PROD-INDEXNOW-CLE**, dans la vérification de la production : `https://decodauto.com/<clé>.txt` répond 200, en
      `text/plain`, avec exactement la clé (fins de ligne ignorées). C'est une erreur, comme les autres contrôles PROD-*.
 
@@ -229,16 +230,24 @@ C'est un geste de Houssem dans Cloudflare, ou de Claude sur sa demande.
 - **Envoi depuis un Worker Cloudflare** : contraire au choix « fichiers statiques uniquement, aucun script Worker »
   (`wrangler.json`).
 
-## 7. Lignes de validation proposées
+## 7. Décisions de Houssem (01/12/2026, 18 h 58)
 
-| # | Point | Recommandation |
+Réponses mot pour mot, données sur les questions du chat de pilotage :
+- demande n° 48 (envoi par la CI après chaque mise en ligne, clé publique, échec non bloquant repris au passage suivant,
+  premier envoi complet une fois à la main, `docs/03` remis à jour dans la même PR) : « J'accepte (Recommandé) ». Cette
+  réponse vaut pour D1, D2, D4 et D6 ;
+- Crawler Hints désactivé après le premier envoi réussi et visible dans Bing : « Oui, après vérification (Recommandé) »
+  (D3) ;
+- adresses retirées qui redirigent en 301 : « Oui, les envoyer (Recommandé) » (D5).
+
+| # | Point | Décision |
 |---|---|---|
-| D1 | Accepter la demande : clé et fichier à la racine, envoi des seules adresses nouvelles ou modifiées depuis le dernier envoi réussi, après chaque déploiement, en mode indexable, sans bloquer | Accepter |
-| D2 | Premier envoi de toutes les adresses par le lancement manuel « tout envoyer », une fois, après la fusion | Oui |
-| D3 | Désactiver Crawler Hints après la vérification du premier envoi | Oui |
-| D4 | L'avertissement INDEXNOW-ENVOI ne fait pas passer la CI au rouge ; PROD-INDEXNOW-CLE, oui | Oui |
-| D5 | Adresses retirées du plan, qui redirigent en 301 : les envoyer aussi. La documentation vise les adresses « added, updated, or deleted », et la FAQ dit de soumettre les adresses redirigées | Envoyer aussi les adresses retirées du plan, qui redirigent en 301 |
-| D6 | `docs/03` : la ligne de l'étape 7 et la mise à jour annoncée par le paquet 7.6 n'y sont pas | À trancher par Houssem |
+| D1 | Clé et fichier à la racine, envoi des seules adresses nouvelles, modifiées ou retirées depuis le dernier envoi réussi, après chaque déploiement, en mode indexable, sans bloquer | Acceptée |
+| D2 | Premier envoi de toutes les adresses par le lancement manuel « tout envoyer », une fois, après la fusion | Acceptée |
+| D3 | Désactiver Crawler Hints après la vérification du premier envoi | Acceptée, après vérification |
+| D4 | L'avertissement INDEXNOW-ENVOI ne fait pas passer la CI au rouge ; PROD-INDEXNOW-CLE, oui | Acceptée |
+| D5 | Envoyer aussi les adresses retirées du plan, qui redirigent en 301 | Acceptée |
+| D6 | `docs/03`, ligne de l'étape 7, mise à jour dans cette PR (v23) | Acceptée |
 
 ## 8. Ce qui n'est pas vérifié
 
