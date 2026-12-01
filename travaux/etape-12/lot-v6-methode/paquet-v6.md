@@ -73,3 +73,7 @@ Verdict : **acceptable**. Aucun bloquant ni important ; 3 mineurs, corrigés : c
 |---|---|---|
 | V1 | La phrase « après » (§1), avec la liste et le décompte calculés depuis la base voyants (six marques de quatre groupes ; Fiat 500, 500L, Panda et Punto, et Seat Leon, hors de la liste) | Valider |
 | V2 | Fusion de la PR, une fois sa CI verte | Oui |
+
+## 9. Validation de Houssem (01/12/2026, 11 h 01)
+
+Réponses mot pour mot : V1 « Je valide (Recommandé) » ; V2 « Oui, à CI verte (Recommandé) ». Empreinte de la charte inchangée : rien à poser.
