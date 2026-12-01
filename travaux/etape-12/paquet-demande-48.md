@@ -45,6 +45,10 @@ La demande a eu sa revue (« acceptable après corrections », tout corrigé), p
 **Non relu** : les corrections de la revue de l'application, ni celles du 01/12 au soir (attribution des lectures, §2 et
 §8, D5, aucun nouvel essai sur 429).
 
+## Décision de fusion
+
+Houssem, le 01/12/2026 vers 21 h 36, mot pour mot : « Oui, à CI verte (Recommandé) ».
+
 ## Après la fusion (D2, D3)
 
 1. Vérifier le premier déploiement : PROD-INDEXNOW-CLE vert, et un job « indexnow » qui avertit « aucun dernier envoi de
