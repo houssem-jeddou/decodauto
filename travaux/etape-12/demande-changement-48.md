@@ -31,9 +31,10 @@ Console reste la voie pour Google.
 
 ## 2. Raison (données)
 
-- **Constat de Houssem du 01/12/2026** dans Bing Webmaster Tools (son compte) :
+- **Constat du chat de pilotage (Claude) du 01/12/2026** dans Bing Webmaster Tools, compte de Houssem :
   - la rubrique IndexNow est vide (page « Get Started ») : rien n'a été reçu de Crawler Hints depuis le 13/11 ;
-  - le plan du site n'a été lu par Bing que le 12/11 (4 adresses) ; Houssem l'a soumis de nouveau le 01/12 à 18 h 14.
+  - le plan du site n'a été lu par Bing que le 12/11 (4 adresses). Le chat de pilotage l'a soumis de nouveau le 01/12,
+    sur l'accord de Houssem de 18 h 14.
 - **Soumissions manuelles** dans le compte Bing de Houssem, avec le quota de 100 adresses par jour :
   - 16 adresses le 15/11 ;
   - 12 adresses le 01/12 à 17 h 36, par le chat de pilotage (Journal, décision du 01/12 vers 17 h 13).
@@ -41,16 +42,24 @@ Console reste la voie pour Google.
   par un geste manuel. Le plan du site en ligne compte 41 adresses (`https://decodauto.com/sitemap.xml`, lu le 01/12)
   et change à chaque lot.
 - **Google ne figure pas parmi les moteurs participants**. La FAQ d'IndexNow (https://www.indexnow.org/faq, lue par
-  Houssem le 01/12/2026) en donne la liste : Amazon, Bing, Naver, Seznam.cz, Yandex, Yep. La Search Console (plan du
+  le chat de pilotage le 01/12/2026) en donne la liste : Amazon, Bing, Naver, Seznam.cz, Yandex, Yep. La Search Console (plan du
   site, demandes d'indexation) reste la voie pour Google : IndexNow ne remplace rien, il s'ajoute pour ces moteurs.
-- **Ce que dit le protocole**, d'après https://www.indexnow.org/documentation, lu par Houssem le 01/12/2026. Claude n'a
-  pas pu relire la page : l'hôte est refusé par le réseau de son environnement (voir §8).
+- **Ce que dit le protocole**, d'après https://www.indexnow.org/documentation et https://www.indexnow.org/faq, lues par
+  le chat de pilotage (Claude) le 01/12/2026, relues vers 19 h. La session qui écrit cette demande n'a pas pu les lire :
+  l'hôte est refusé par le réseau de son environnement.
   - Une clé de 8 à 128 caractères : lettres `a-z`, `A-Z`, chiffres et tiret. Elle est publique par conception : ce
     n'est pas un secret.
-  - Un fichier texte à la racine du site, qui contient la clé.
-  - Un envoi groupé en POST JSON vers `https://api.indexnow.org/indexnow`, avec `host`, `key`, `keyLocation` et
-    `urlList` ; 10 000 adresses au plus.
-  - Réponses : 200 ou 202 attendus ; 403 clé non valide ; 422 adresse hors de l'hôte ; 429 trop de requêtes.
+  - Un fichier de clé en texte UTF-8, à la racine du site, qui contient la clé.
+  - Un envoi groupé en POST JSON vers `https://api.indexnow.org/indexnow`, en-tête
+    `Content-Type: application/json; charset=utf-8`, avec `host`, `key`, `keyLocation` et `urlList` ; 10 000 adresses
+    au plus.
+  - Réponses : 200, adresse reçue ; 202, adresse reçue, validation de la clé en attente ; 403, clé non valide ; 422,
+    adresse hors de l'hôte ; 429, trop de requêtes.
+  - Adresses à envoyer : celles « added, updated, or deleted » (documentation). Les adresses redirigées aussi (« Yes. You
+    should submit redirected URLs », FAQ), et les pages en 404 ou en 410 sont acceptées.
+  - Aucune limite publiée. Attendre au moins 5 minutes entre deux envois d'une même adresse, ne pas renvoyer plusieurs
+    fois par jour une adresse inchangée, et attendre au moins 10 minutes après un 429.
+  - Une soumission ne garantit ni l'exploration ni l'indexation.
   - Les adresses reçues sont partagées entre les moteurs participants.
 
 ## 3. Changement proposé
@@ -91,7 +100,8 @@ Règles du calcul, dans une fonction pure et testée, qui reprend `lireUrlsDuPla
 - adresse absente du dernier plan envoyé : envoyée ;
 - adresse présente des deux côtés avec un `lastmod` différent : envoyée. Le `lastmod` ne bouge que pour une vraie
   modification du contenu (règle 14 de `docs/03`, contrôles DATE-*), le signal est donc fiable ;
-- adresse retirée du plan : par la règle 14, elle redirige en 301. Ne pas l'envoyer (option D5 du §7) ;
+- adresse retirée du plan : par la règle 14, elle redirige en 301. Elle est envoyée, comme le demande la FAQ pour les
+  adresses redirigées (option D5 du §7) ;
 - **aucun dernier envoi retrouvé** (premier passage, artefact expiré au-delà de 90 jours) : rien n'est envoyé
   automatiquement ; un avertissement demande le lancement manuel « tout envoyer ».
 
@@ -122,11 +132,13 @@ Règles du calcul, dans une fonction pure et testée, qui reprend `lireUrlsDuPla
     compte 41) ;
   - aucun envoi si la liste est vide.
 - **Lecture de la réponse** :
-  - 200 ou 202 : « IndexNow : N adresse(s) envoyée(s), réponse 200 », suivi de la liste, dans le journal du job et son
+  - 200 (reçu) ou 202 (reçu, validation de la clé en attente) : « IndexNow : N adresse(s) envoyée(s), réponse 200 », suivi de la liste, dans le journal du job et son
     résumé (`$GITHUB_STEP_SUMMARY`) ; l'artefact `indexnow-dernier-envoi` est mis à jour ;
   - 400 (requête mal formée), 403, 422, 429 ou autre : un avertissement `::warning title=INDEXNOW-ENVOI::` avec le code
     et son sens, aussi dans le résumé ; l'artefact n'est pas mis à jour ;
-  - délai de lecture de 30 secondes, et un seul nouvel essai sur 429 ou erreur réseau ;
+  - délai de lecture de 30 secondes, et un seul nouvel essai sur une erreur réseau ;
+  - **aucun nouvel essai immédiat sur 429** : la documentation demande d'attendre au moins 10 minutes. Le job laisse un
+    avertissement, et les adresses repartent au passage suivant ;
   - `timeout-minutes: 10` pour le job.
 - **Sans bloquer** :
   - le job tourne après le déploiement et ne peut pas l'empêcher ;
@@ -136,7 +148,8 @@ Règles du calcul, dans une fonction pure et testée, qui reprend `lireUrlsDuPla
 - **Qui lit les avertissements** : GitHub n'envoie aucune notification pour un avertissement. D'où trois relais :
   - Claude lit le résumé du job `indexnow` après chaque fusion, comme il vérifie déjà la production, et le note au
     journal ;
-  - Houssem lit la rubrique IndexNow de Bing à J+7 de l'application, puis à chaque relevé de la Search Console ;
+  - la rubrique IndexNow de Bing est lue à J+7 de l'application, puis à chaque relevé de la Search Console, dans le
+    compte de Houssem (par le chat de pilotage, ou par Houssem) ;
   - un échec est de toute façon repris au passage suivant (§3.2).
 - **Première étape du job** : « Exécuteur hébergé par GitHub », comme dans chaque job (contrôle EXECUTEUR-HEBERGE,
   demande n° 29).
@@ -202,15 +215,16 @@ C'est un geste de Houssem dans Cloudflare, ou de Claude sur sa demande.
   - `npm run production` après le premier déploiement ;
   - la CI complète de `main` ;
   - le lancement manuel « tout envoyer », une fois ;
-  - lecture de la rubrique IndexNow de Bing par Houssem, à J+7.
+  - lecture de la rubrique IndexNow de Bing, dans le compte de Houssem, à J+7.
 
 ## 6. Options écartées
 
 - **Garder Crawler Hints seul** : aucun envoi constaté en 18 jours, et rien dans la CI pour le voir.
 - **Comparer avec le plan du site en ligne avant le déploiement** (première version de ce brouillon) : un envoi échoué
   perdait les adresses pour de bon, et il fallait un pas de plus dans le job de déploiement.
-- **Envoyer toutes les adresses à chaque déploiement** : cela va contre l'esprit du protocole, qui est de signaler ce
-  qui change, et expose davantage au code 429.
+- **Envoyer toutes les adresses à chaque déploiement** : la FAQ demande de ne pas renvoyer plusieurs fois par jour une
+  adresse inchangée, et cela exposerait davantage au code 429. Pour la même raison, le lancement manuel « tout envoyer »
+  ne se fait qu'une fois, pas plusieurs fois par jour.
 - **Clé dans un secret GitHub** : inutile, la clé est publique par conception.
 - **Envoi depuis un Worker Cloudflare** : contraire au choix « fichiers statiques uniquement, aucun script Worker »
   (`wrangler.json`).
@@ -223,20 +237,21 @@ C'est un geste de Houssem dans Cloudflare, ou de Claude sur sa demande.
 | D2 | Premier envoi de toutes les adresses par le lancement manuel « tout envoyer », une fois, après la fusion | Oui |
 | D3 | Désactiver Crawler Hints après la vérification du premier envoi | Oui |
 | D4 | L'avertissement INDEXNOW-ENVOI ne fait pas passer la CI au rouge ; PROD-INDEXNOW-CLE, oui | Oui |
-| D5 | Adresses retirées du plan, qui redirigent en 301 : ne pas les envoyer. Option : les envoyer, si la documentation d'IndexNow le recommande pour les contenus supprimés ou déplacés (à lire, §8) | Ne pas les envoyer, sauf si la documentation le recommande |
+| D5 | Adresses retirées du plan, qui redirigent en 301 : les envoyer aussi. La documentation vise les adresses « added, updated, or deleted », et la FAQ dit de soumettre les adresses redirigées | Envoyer aussi les adresses retirées du plan, qui redirigent en 301 |
 | D6 | `docs/03` : la ligne de l'étape 7 et la mise à jour annoncée par le paquet 7.6 n'y sont pas | À trancher par Houssem |
 
-## 8. Ce qui n'est pas vérifié par Claude
+## 8. Ce qui n'est pas vérifié
 
-- **Documentation d'IndexNow** : https://www.indexnow.org/documentation et https://www.indexnow.org/faq n'ont pas pu
-  être lues depuis l'environnement de Claude le 01/12. Ces hôtes sont refusés par le réseau, comme
-  `api.indexnow.org`, `www.bing.com` et la documentation de Cloudflare. Les règles du §2 viennent de la lecture de
-  Houssem du 01/12. À confirmer sur la page avant l'application :
-  - le type de contenu du fichier de clé ;
-  - l'en-tête `Content-Type` exact ;
-  - le sens précis du code 202 ;
-  - la recommandation sur les adresses supprimées ou redirigées (D5) ;
-  - la limite de fréquence.
+- **Documentation d'IndexNow** : vérifiée par le chat de pilotage (Claude) le 01/12/2026 vers 19 h, sur
+  https://www.indexnow.org/documentation et https://www.indexnow.org/faq. Les règles sont reprises au §2 :
+  - type du fichier de clé ;
+  - en-tête ;
+  - sens du 202 ;
+  - adresses supprimées et redirigées ;
+  - délais.
+
+  La session qui écrit cette demande n'a pas pu lire ces pages : hôtes refusés par le réseau de son environnement, comme
+  `api.indexnow.org`, `www.bing.com` et la documentation de Cloudflare.
 - **Pourquoi Crawler Hints n'a rien envoyé** : la raison n'est pas connue. Les conditions ont été acceptées par Houssem
   le 13/11 (archive 04h). La porte 9 du premier lot notait déjà des notifications « non garanties pour un site servi par
   Workers » (`travaux/etape-9/porte-9-lot-1.md`).
@@ -269,4 +284,8 @@ Les mineurs sont corrigés aussi :
 - attribution des soumissions manuelles ;
 - résumé pour décider.
 
-**Non relu** : ces corrections.
+**Non relu** : ces corrections, ni celles du 01/12 au soir :
+- attribution des lectures d'indexnow.org et des constats dans Bing au chat de pilotage, dans le compte de Houssem ;
+- §2 et §8 complétés par la relecture de la documentation vers 19 h ;
+- D5, qui recommande maintenant d'envoyer les adresses redirigées ;
+- aucun nouvel essai immédiat sur 429.
