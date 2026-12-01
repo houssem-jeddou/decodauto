@@ -497,6 +497,7 @@ jobs:
         env:
           DIST: dist
           DERNIER_ENVOI: indexnow-dernier-envoi/sitemap.xml
+          LECTURE_DERNIER_ENVOI: ${{ steps.dernier.outputs.lecture }}
           ENVOYER_TOUT: ${{ github.event_name == 'workflow_dispatch' && inputs.envoyer_tout && 'true' || 'false' }}
           SORTIE: indexnow-sortie
       - name: Garder le dernier envoi réussi
@@ -507,3 +508,5 @@ jobs:
           path: indexnow-sortie
           if-no-files-found: error
           retention-days: 90
+          # Relance du job dans le même passage : le nouvel artefact remplace le précédent du même nom.
+          overwrite: true

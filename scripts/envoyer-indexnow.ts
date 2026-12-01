@@ -2,7 +2,7 @@
 // déploiement et la vérification de la production. Aucun secret : la clé est publique. Ne fait jamais échouer la CI (un
 // échec laisse un avertissement INDEXNOW-ENVOI, et les adresses repartent au passage suivant).
 // Variables : DIST (dossier déployé, « dist » par défaut), DERNIER_ENVOI (fichier du dernier plan envoyé avec succès, s'il
-// existe), ENVOYER_TOUT (« true » : lancement manuel « tout envoyer »), SORTIE (dossier où écrire le plan à garder comme
+// existe), LECTURE_DERNIER_ENVOI (« echec » : la liste des artefacts n'a pas pu être lue), ENVOYER_TOUT (« true » : lancement manuel « tout envoyer »), SORTIE (dossier où écrire le plan à garder comme
 // dernier envoi réussi, téléversé ensuite comme artefact).
 import { appendFile, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -30,6 +30,7 @@ const resultat = await envoyerIndexnow({
   cle: configIndexnow().cle,
   planDeploye: await readFile(join(dist, FICHIER_PLAN_DU_SITE), 'utf8'),
   dernierEnvoi: await lireFichier(env['DERNIER_ENVOI']),
+  referenceIllisible: env['LECTURE_DERNIER_ENVOI'] === 'echec',
   lirePlanEnLigne: async () => {
     try {
       const r = await fetch(`${URL_SITE}/${FICHIER_PLAN_DU_SITE}?indexnow=${Date.now()}`, { signal: AbortSignal.timeout(30_000), headers: { 'user-agent': 'decodauto-indexnow' } });

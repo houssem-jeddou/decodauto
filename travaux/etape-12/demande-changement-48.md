@@ -92,6 +92,11 @@ La liste compare deux plans du site :
   garde-fou retrouve le dernier déploiement (`scripts/lib/garde-fou.ts`) ;
 - **le plan du site en ligne**, lu après le déploiement, quand il est égal à `dist/sitemap.xml` (voir §3.3).
 
+Le job ne retient que l'artefact produit sur la branche `main` du dépôt lui-même, jamais celui d'une pull request venue
+d'un fork (dépôt public : même nom et même branche « main » possibles), et lit toutes les pages de la liste des
+artefacts. Quand il n'y a rien à envoyer, le plan en ligne est aussi gardé comme dernier envoi : rien n'est perdu, et
+l'artefact ne expire pas ; `date.txt` donne alors la date d'un passage sans envoi.
+
 Un envoi qui échoue ne met pas l'artefact à jour : les adresses en attente repartent au passage suivant. Une page
 modifiée n'est donc jamais perdue parce qu'un envoi a échoué, que la vérification de la production a été rouge, ou que
 les jobs ont été relancés.
@@ -126,7 +131,10 @@ Règles du calcul, dans une fonction pure et testée, qui reprend `lireUrlsDuPla
   `config/indexation.json`. Sinon le job écrit « mode non indexable : rien envoyé » et s'arrête sans erreur.
 - **Propagation de Cloudflare** : avant l'envoi, le job lit le plan du site en ligne jusqu'à ce qu'il soit égal à
   `dist/sitemap.xml`, à raison de 4 essais espacés de 60 secondes. Sans égalité, il n'envoie rien et prévient ; les
-  adresses restent en attente. En lancement manuel, la référence est le plan du site en ligne.
+  adresses restent en attente. En lancement manuel aussi : si le dernier commit de `main` n'est pas encore en ligne,
+  rien n'est envoyé.
+- **Liste des artefacts illisible** (API de GitHub) : rien n'est envoyé, et l'avertissement demande de relancer à la
+  main **sans** « tout envoyer », pour ne pas renvoyer tout le plan sans raison.
 - **Requête** :
   - `POST https://api.indexnow.org/indexnow`, en-tête `Content-Type: application/json; charset=utf-8` ;
   - corps `{ "host", "key", "keyLocation", "urlList" }`, avec 10 000 adresses au plus, en un seul envoi (le plan en
@@ -293,7 +301,18 @@ Les mineurs sont corrigés aussi :
 - attribution des soumissions manuelles ;
 - résumé pour décider.
 
-**Non relu** : ces corrections, ni celles du 01/12 au soir :
+**Revue de l'application** (commit 8a23890, une seule revue) : **acceptable après corrections**, rien de bloquant.
+- 2 constats importants, corrigés :
+  - l'artefact de référence pouvait venir d'une pull request d'un fork : il est maintenant filtré par le dépôt de tête, et
+    les adresses sont normalisées (`URL.href`, https et hôte du site seulement) avant le journal et l'envoi ;
+  - des trous dans les tests du câblage : `envoyer_tout`, `run-id`, condition de `garder`, PROD-INDEXNOW-CLE branché dans
+    la vérification de la production.
+- Mineurs corrigés : rien n'est envoyé au-delà de 10 000 adresses ; liste des artefacts illisible distinguée ; toutes les
+  pages de la liste lues ; `overwrite: true` pour une relance ; artefact gardé sans envoi et mode manuel documentés.
+- Accepté tel quel : un délai dépassé sur l'envoi est traité comme une erreur réseau, avec un nouvel essai (double envoi
+  possible, sans effet nuisible).
+
+**Non relu** : les corrections de cette revue, ni celles du 01/12 au soir :
 - attribution des lectures d'indexnow.org et des constats dans Bing au chat de pilotage, dans le compte de Houssem ;
 - §2 et §8 complétés par la relecture de la documentation vers 19 h ;
 - D5, qui recommande maintenant d'envoyer les adresses redirigées ;

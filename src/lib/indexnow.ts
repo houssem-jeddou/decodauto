@@ -54,10 +54,14 @@ export function corpsEnvoi(cle: string, adresses: readonly string[]): { host: st
   if (adresses.length === 0) throw new Error('IndexNow : aucune adresse à envoyer');
   if (adresses.length > ADRESSES_PAR_ENVOI_MAX) throw new Error(`IndexNow : ${adresses.length} adresses, au plus ${ADRESSES_PAR_ENVOI_MAX} par envoi`);
   const hote = new URL(URL_SITE).host;
-  for (const a of adresses) {
-    if (new URL(a).host !== hote) throw new Error(`IndexNow : adresse hors de l'hôte ${hote} : ${a}`);
-  }
-  return { host: hote, key: cle, keyLocation: `${URL_SITE}${adresseFichierCle(cle)}`, urlList: [...adresses] };
+  // Chaque adresse est remise sous sa forme normalisée (URL.href : sans retour à la ligne ni caractère de contrôle), sur
+  // le seul hôte du site, en https.
+  const urlList = adresses.map((a) => {
+    const u = new URL(a);
+    if (u.host !== hote || u.protocol !== 'https:') throw new Error(`IndexNow : adresse hors de ${URL_SITE} : ${JSON.stringify(a)}`);
+    return u.href;
+  });
+  return { host: hote, key: cle, keyLocation: `${URL_SITE}${adresseFichierCle(cle)}`, urlList };
 }
 
 /** Résultat du calcul des adresses à envoyer. */

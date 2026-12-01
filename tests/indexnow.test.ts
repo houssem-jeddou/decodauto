@@ -156,7 +156,10 @@ describe('corps de l’envoi et lecture des réponses', () => {
       keyLocation: 'https://decodauto.com/abcdef0123456789.txt',
       urlList: ['https://decodauto.com/a/'],
     });
-    assert.throws(() => corpsEnvoi('abcdef0123456789', ['https://autre.example/a/']), /hors de l'hôte/);
+    assert.throws(() => corpsEnvoi('abcdef0123456789', ['https://autre.example/a/']), /hors de/);
+    assert.throws(() => corpsEnvoi('abcdef0123456789', ['http://decodauto.com/a/']), /hors de/);
+    // Une adresse avec un retour à la ligne (commande de workflow injectée) repart normalisée, sans le retour à la ligne.
+    assert.deepEqual(corpsEnvoi('abcdef0123456789', ['https://decodauto.com/a\n::notice::x']).urlList, ['https://decodauto.com/a::notice::x']);
     assert.throws(() => corpsEnvoi('abcdef0123456789', []), /aucune adresse/);
     assert.throws(() => corpsEnvoi('abcdef0123456789', Array.from({ length: 10_001 }, (_, i) => `https://decodauto.com/${i}/`)), /au plus 10000/);
     assert.equal(ADRESSE_API_INDEXNOW, 'https://api.indexnow.org/indexnow');
@@ -252,11 +255,26 @@ describe('envoi après une mise en ligne (scripts/lib/envoi-indexnow.ts)', () =>
     assert.deepEqual([r3.envoye, rien.envois.length, r3.planAGarder], [false, 0, apres]);
   });
 
-  test('dernier envoi : l’artefact le plus récent, non expiré, produit sur main', () => {
-    const artefact = (id: number, cree: string, extra: Record<string, unknown> = {}) => ({ name: 'indexnow-dernier-envoi', expired: false, created_at: cree, workflow_run: { id, head_branch: 'main' }, ...extra });
+  test('liste des artefacts illisible : avertissement propre, rien envoyé ; plus de 10 000 adresses : rien envoyé', async () => {
+    const illisible = options({ dernierEnvoi: undefined, referenceIllisible: true });
+    const r = await envoyerIndexnow(illisible.o);
+    assert.deepEqual([r.envoye, illisible.envois.length], [false, 0]);
+    assert.match(r.avertissements[0] ?? '', /illisible/);
+    assert.doesNotMatch(r.avertissements[0] ?? '', /envoyer_tout »$/);
+    const gros = plan(Array.from({ length: 10_001 }, (_, i): [string, string] => [`/p${i}/`, '2026-12-01']));
+    const trop = options({ dernierEnvoi: undefined, toutEnvoyer: true, planDeploye: gros, enLigne: [gros] });
+    const r2 = await envoyerIndexnow(trop.o);
+    assert.deepEqual([r2.envoye, trop.envois.length], [false, 0]);
+  });
+
+  test('dernier envoi : l’artefact le plus récent, non expiré, produit sur main du dépôt lui-même (jamais d’un fork)', () => {
+    const artefact = (id: number, cree: string, extra: Record<string, unknown> = {}) => ({ name: 'indexnow-dernier-envoi', expired: false, created_at: cree, workflow_run: { id, head_branch: 'main', repository_id: 7, head_repository_id: 7 }, ...extra });
+    // Pull request venue de la branche « main » d'un fork : même nom, head_branch « main », mais dépôt de tête différent.
+    assert.equal(passageDuDernierEnvoi([artefact(1, '2026-12-01T10:00:00Z'), artefact(9, '2026-12-05T10:00:00Z', { workflow_run: { id: 9, head_branch: 'main', repository_id: 7, head_repository_id: 99 } })]), 1);
+    assert.equal(passageDuDernierEnvoi([artefact(9, '2026-12-05T10:00:00Z', { workflow_run: { id: 9, head_branch: 'main' } })]), undefined);
     assert.equal(passageDuDernierEnvoi([artefact(1, '2026-12-01T10:00:00Z'), artefact(2, '2026-12-02T10:00:00Z')]), 2);
     assert.equal(passageDuDernierEnvoi([artefact(1, '2026-12-01T10:00:00Z'), artefact(2, '2026-12-02T10:00:00Z', { expired: true })]), 1);
-    assert.equal(passageDuDernierEnvoi([artefact(3, '2026-12-03T10:00:00Z', { workflow_run: { id: 3, head_branch: 'autre' } }), artefact(1, '2026-12-01T10:00:00Z', { name: 'site-verifie' })]), undefined);
+    assert.equal(passageDuDernierEnvoi([artefact(3, '2026-12-03T10:00:00Z', { workflow_run: { id: 3, head_branch: 'autre', repository_id: 7, head_repository_id: 7 } }), artefact(1, '2026-12-01T10:00:00Z', { name: 'site-verifie' })]), undefined);
     assert.equal(passageDuDernierEnvoi([]), undefined);
   });
 });
@@ -275,7 +293,22 @@ describe('job « indexnow » de la CI', () => {
     assert.ok(!/secrets\./.test(job), 'aucun secret');
     assert.match(job, /retention-days: 90/);
     assert.match(workflow, /workflow_dispatch:\n    inputs:\n      envoyer_tout:\n/);
+    // Câblage : « tout envoyer » seulement sur un lancement manuel coché ; artefact téléchargé depuis le passage retrouvé ;
+    // gardé seulement quand le script le demande ; lecture illisible transmise.
+    assert.match(job, /ENVOYER_TOUT: \$\{\{ github\.event_name == 'workflow_dispatch' && inputs\.envoyer_tout && 'true' \|\| 'false' \}\}/);
+    assert.match(job, /if: \$\{\{ steps\.dernier\.outputs\.passage != '' \}\}/);
+    assert.match(job, /run-id: \$\{\{ steps\.dernier\.outputs\.passage \}\}/);
+    assert.match(job, /LECTURE_DERNIER_ENVOI: \$\{\{ steps\.dernier\.outputs\.lecture \}\}/);
+    assert.match(job, /if: \$\{\{ steps\.envoi\.outputs\.garder == 'true' \}\}\n        uses: actions\/upload-artifact@/);
+    assert.match(job, /overwrite: true/);
     // Les valeurs passent par env, jamais par ${{ }} dans un run.
     for (const ligne of job.split('\n').filter((l) => l.trim().startsWith('run:'))) assert.ok(!ligne.includes('${{'), ligne);
+  });
+});
+
+describe('vérification de la production : PROD-INDEXNOW-CLE branché', () => {
+  test('scripts/verifier-production.ts passe la configuration IndexNow du dépôt', async () => {
+    const script = await readFile(join(racine, 'scripts/verifier-production.ts'), 'utf8');
+    assert.match(script, /verifierProduction\(\{[^}]*indexnow: configIndexnow\(\)[^}]*\}\)/);
   });
 });
