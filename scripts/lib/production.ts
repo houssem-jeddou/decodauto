@@ -4,6 +4,7 @@
 import type { Constat } from '../../src/lib/controle.ts';
 import { ADRESSE_SIGNALEMENT, APERCU_IMAGE, FICHIER_PLAN_DU_SITE, URL_SITE } from '../../src/lib/site.ts';
 import { ADRESSE_ADS_TXT, NOM_BALISE_ADSENSE, contenusBaliseAdsense, ligneAdsTxt, type ConfigAdsense } from '../../src/lib/adsense.ts';
+import { adresseFichierCle, contenuFichierCle, type ConfigIndexnow } from '../../src/lib/indexnow.ts';
 
 export interface Reponse {
   statut: number;
@@ -103,6 +104,8 @@ export interface OptionsProduction {
   indexable: boolean;
   /** Configuration AdSense du dépôt (demande n° 38) : sans identifiant d'éditeur, ni balise ni ads.txt à vérifier. */
   adsense?: ConfigAdsense | undefined;
+  /** Configuration IndexNow du dépôt (demande n° 48) : le fichier de clé doit être servi en ligne. */
+  indexnow?: ConfigIndexnow | undefined;
 }
 
 export async function verifierProduction(options: OptionsProduction): Promise<Constat[]> {
@@ -178,6 +181,16 @@ export async function verifierProduction(options: OptionsProduction): Promise<Co
     if (ads.statut !== 200) constats.push(erreur('PROD-ADS-TXT', `${URL_SITE}${ADRESSE_ADS_TXT} répond ${decrireReponse(ads)} au lieu de 200`));
     else if (!/^text\/plain\b/i.test(ads.typeContenu ?? '')) constats.push(erreur('PROD-ADS-TXT', `${URL_SITE}${ADRESSE_ADS_TXT} servi en ${ads.typeContenu ?? 'sans type'} : la spécification de l'IAB exige text/plain`));
     else if (normaliser(ads.corps) !== ligneAds) constats.push(erreur('PROD-ADS-TXT', `${URL_SITE}${ADRESSE_ADS_TXT} doit contenir exactement « ${ligneAds} »`));
+  }
+
+  // IndexNow (demande de changement n° 48) : le fichier de clé servi en ligne, en texte, avec exactement la clé du dépôt ;
+  // sinon IndexNow refuse les envois (403). Une erreur, comme les autres contrôles PROD-*.
+  if (options.indexnow !== undefined) {
+    const adresse = `${URL_SITE}${adresseFichierCle(options.indexnow.cle)}`;
+    const cle = await lire(adresse);
+    if (cle.statut !== 200) constats.push(erreur('PROD-INDEXNOW-CLE', `${adresse} répond ${decrireReponse(cle)} au lieu de 200`));
+    else if (!/^text\/plain\b/i.test(cle.typeContenu ?? '')) constats.push(erreur('PROD-INDEXNOW-CLE', `${adresse} servi en ${cle.typeContenu ?? 'sans type'} au lieu de text/plain`));
+    else if (normaliser(cle.corps) !== contenuFichierCle(options.indexnow.cle)) constats.push(erreur('PROD-INDEXNOW-CLE', `${adresse} doit contenir exactement la clé de config/indexnow.json`));
   }
 
   // Plan du site en ligne.

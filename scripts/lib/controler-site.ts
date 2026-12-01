@@ -11,6 +11,7 @@ import { adresseDepuisFichier } from '../../src/lib/site.ts';
 import { FICHIER_LOTS_FORMAT2, FICHIER_VAGUES_OUVERTES, chargerLotsFormat2, chargerVaguesOuvertes, controlerFormatDesVagues, controlerVaguesOuvertes } from './vagues.ts';
 import { controlerFavicon } from './favicon.ts';
 import { controlerAdsense } from './adsense.ts';
+import { controlerIndexnow } from './indexnow.ts';
 import { controlerPartage } from './partage.ts';
 import { controlerImagesEnFichiers } from './images-fichiers.ts';
 import { pagesImagesEnFichiers } from '../../src/lib/images-fichiers.ts';
@@ -210,6 +211,8 @@ export async function controlerSite(options: { racine: string; dist: string; auj
   // AdSense, demande de changement n° 38, temps 1 : balise d'association et ads.txt générés depuis config/adsense.json,
   // aucune publicité affichée (ADSENSE-*).
   constats.push(...(await controlerAdsense(racine, dist)));
+  // IndexNow, demande de changement n° 48 : clé conforme, fichier de clé généré à la racine, rien à la main dans public/ (INDEXNOW-*).
+  constats.push(...(await controlerIndexnow(racine, dist)));
   // Balises et images de partage, lot U3 de l'audit UX/UI (PARTAGE-*) : une image par page éditoriale, celle de la marque
   // ailleurs, aucune sur la 404.
   const idsParAdresse = new Map([...contexte.plan.values()].map((ligne) => [ligne.adresse, ligne.id]));
