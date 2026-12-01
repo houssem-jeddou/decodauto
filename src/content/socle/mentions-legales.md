@@ -6,11 +6,13 @@
 # Clause « Propriété et réutilisation » ajoutée par le lot N3 (demande de changement n° 47, licence CC BY 4.0 des dessins
 # acceptée par Houssem le 30/11/2026), validée par lui le 30/11 vers 13 h 35 (travaux/etape-12/lot-n3-reutiliser/paquet-n3.md).
 # Le texte décrit la mesure d'audience sans traceur (décision 1 du paquet 7.2) : TIERS-RESSOURCE et PROD-TRACEUR le tiennent vrai.
+# Section « Confidentialité » : écarts E2, E3 et E7 du registre des traitements corrigés par le lot « politique de
+# confidentialité » (choix V-B du 01/12/2026 ; travaux/etape-12/registre/), validés par Houssem le 01/12/2026 vers 22 h 58 (travaux/etape-12/politique/paquet-politique.md).
 id: mentions-legales
 title: "Mentions légales et confidentialité"
 description: "Qui édite decodauto.com et ce que le site fait de vos données : aucun compte, aucune publicité, aucun cookie du site, et vos droits."
 libelle_court: Mentions légales et confidentialité
-date_modification: 2026-11-30
+date_modification: 2026-12-01
 date_revue: 2026-11-10
 prochaine_revue: 2027-11-10
 format: 2
@@ -48,17 +50,19 @@ Le site n'en dépose aucun. Cloudflare peut en déposer un dans un cas connu : s
 
 ### Quand vous contactez l'éditeur
 
-Rien ne vous oblige à écrire ni à téléphoner : le site se lit sans cela. Ne mettez dans votre message que ce qui est utile. Le numéro de téléphone des mentions légales est publié parce que la loi l'exige ; si vous l'appelez ou lui écrivez, l'éditeur n'utilise votre numéro et votre message que pour vous répondre, et les traite comme un courriel (durée comprise) ; votre opérateur reçoit les données de l'appel.
+Rien ne vous oblige à écrire ni à téléphoner : le site se lit sans cela. Ne mettez dans votre message que ce qui est utile. Le numéro de téléphone des mentions légales est publié parce que la loi l'exige ; si vous l'appelez ou lui écrivez, l'éditeur n'utilise votre numéro et votre message que pour vous répondre, et les traite comme un courriel (durée comprise).
 
 - **Données** : votre adresse ou votre numéro, votre nom si vous le donnez, le contenu de votre message.
-- **Pourquoi** : corriger une page et vous répondre.
-- **Base légale** : l'intérêt légitime de l'éditeur à corriger son site et à répondre aux lecteurs.
-- **Qui les reçoit** : OVHcloud, qui redirige le courriel, et Google, qui héberge la boîte de réception de Houssem Jeddou. Personne d'autre.
+- **Pourquoi** : corriger une page, vous répondre et traiter vos demandes sur vos droits (voir « Vos droits »).
+- **Base légale** : l'intérêt légitime de l'éditeur à corriger son site et à répondre aux lecteurs. Pour une demande sur vos droits : une obligation légale (articles 12 à 22 du règlement général sur la protection des données, RGPD).
+- **Qui les reçoit** : OVHcloud, qui redirige le courriel, et Google, qui héberge la boîte de réception de Houssem Jeddou. Pour un appel ou un message au téléphone, les opérateurs téléphoniques de l'appel. Personne d'autre.
 - **Durée** : 12 mois après la dernière réponse, sauf si vous demandez l'effacement avant.
 
 ### Hors de l'Union européenne
 
-Cloudflare et Google sont établis aux États-Unis. Ils sont inscrits au Data Privacy Framework, le cadre de protection des données entre l'Union européenne et les États-Unis, que la Commission européenne a reconnu comme suffisant par sa décision d'adéquation du 10 juillet 2023. Houssem Jeddou lit les messages depuis la Tunisie, pays qui n'a pas de décision d'adéquation de la Commission européenne.
+Cloudflare et Google sont établis aux États-Unis. Ils sont inscrits au Data Privacy Framework, le cadre de protection des données entre l'Union européenne et les États-Unis, que la Commission européenne a reconnu comme suffisant par sa décision d'adéquation du 10 juillet 2023.
+
+Houssem Jeddou lit les messages depuis la Tunisie. Il y consulte aussi les statistiques de Cloudflare, adresses IP les plus fréquentes comprises. La Tunisie n'a pas de décision d'adéquation de la Commission européenne.
 
 ### Vos droits
 
@@ -72,7 +76,7 @@ Aucune décision entièrement automatisée ayant un effet important pour vous n'
 
 ### Votre droit d'opposition
 
-Ces traitements reposent sur l'intérêt légitime de l'éditeur. Vous pouvez donc vous y opposer à tout moment, pour des raisons tenant à votre situation particulière, en écrivant à {{contact}}.
+Ces traitements reposent sur l'intérêt légitime de l'éditeur, sauf la réponse à vos demandes sur vos droits, qu'impose la loi. Vous pouvez donc vous y opposer à tout moment, pour des raisons tenant à votre situation particulière, en écrivant à {{contact}}.
 
 ### Publicité
 

@@ -1,0 +1,74 @@
+{
+ "avant-375": {
+  "hautZone": 3131,
+  "basZone": 4096,
+  "hautSection": 1642,
+  "basSection": 4864,
+  "police": "Outfit",
+  "debordement": false,
+  "hauteurPage": 5254
+ },
+ "avant-375-secours": {
+  "hautZone": 3131,
+  "basZone": 4096,
+  "hautSection": 1642,
+  "basSection": 4864,
+  "police": "secours",
+  "debordement": false,
+  "hauteurPage": 5254
+ },
+ "avant-1366": {
+  "hautZone": 2057,
+  "basZone": 2600,
+  "hautSection": 1139,
+  "basSection": 3120,
+  "police": "Outfit",
+  "debordement": false,
+  "hauteurPage": 3375
+ },
+ "avant-1366-secours": {
+  "hautZone": 2057,
+  "basZone": 2600,
+  "hautSection": 1139,
+  "basSection": 3120,
+  "police": "secours",
+  "debordement": false,
+  "hauteurPage": 3375
+ },
+ "apres-375": {
+  "hautZone": 3131,
+  "basZone": 4281,
+  "hautSection": 1642,
+  "basSection": 5098,
+  "police": "Outfit",
+  "debordement": false,
+  "hauteurPage": 5488
+ },
+ "apres-375-secours": {
+  "hautZone": 3131,
+  "basZone": 4281,
+  "hautSection": 1642,
+  "basSection": 5098,
+  "police": "secours",
+  "debordement": false,
+  "hauteurPage": 5488
+ },
+ "apres-1366": {
+  "hautZone": 2057,
+  "basZone": 2735,
+  "hautSection": 1139,
+  "basSection": 3255,
+  "police": "Outfit",
+  "debordement": false,
+  "hauteurPage": 3510
+ },
+ "apres-1366-secours": {
+  "hautZone": 2057,
+  "basZone": 2735,
+  "hautSection": 1139,
+  "basSection": 3255,
+  "police": "secours",
+  "debordement": false,
+  "hauteurPage": 3510
+ }
+}
