@@ -7,11 +7,14 @@ du projet et marque « à vérifier » ce qu'ils ne prouvent pas.
 
 ## 1. Ce que contient le registre
 
-- **Pourquoi il est dû** : la dispense de l'article 30, paragraphe 5 (moins de 250 personnes) ne vaut pas pour un
-  traitement non occasionnel ; or les journaux de Cloudflare sont continus (paquet 7.2 ; demande n° 38, §3).
+- **Pourquoi il est dû** : lecture retenue par Houssem le 01/12 : la dispense de l'article 30, paragraphe 5 (moins de
+  250 employés) ne vaut pas pour un traitement non occasionnel, or les journaux de Cloudflare sont continus (paquet 7.2 ;
+  demande n° 38, §3, qui disait l'exception « déjà fragile »). **Écart signalé (V15)** : le même mot fonde l'exception de
+  l'article 27 retenue le 11/11 et reconfirmée le 18/11 (T1-a) ; si le traitement n'est pas occasionnel, le représentant
+  serait dû dès aujourd'hui, et non au seul temps 2.
 - **Responsable, représentant et délégué**, communs aux fiches (point a) :
   - le responsable est Houssem Jeddou ; ses coordonnées sont celles des mentions légales, données par renvoi et non recopiées ;
-  - le représentant est un champ vide, « [à compléter à sa désignation] », sans aucune donnée de la personne pressentie ;
+  - le représentant est un champ vide, « [à compléter à sa désignation] », sans aucune donnée personnelle de qui que ce soit ;
   - aucun délégué n'est désigné.
 - **Quatre fiches**, chacune avec les points b) à g) de l'article 30, paragraphe 1, et la source de chaque fait :
   1. le service des pages et les journaux techniques de Cloudflare (en vigueur) ;
@@ -21,7 +24,7 @@ du projet et marque « à vérifier » ce qu'ils ne prouvent pas.
 - **Traitements examinés et non inscrits** : le temps 1 d'AdSense, le dépôt GitHub et les outils de travail de l'éditeur.
 - **Tenue** : revue à chaque changement et à la revue annuelle de la politique ; tout traitement nouveau entre au registre avant sa mise en ligne.
 
-## 2. Faits à vérifier (14), repris du registre
+## 2. Faits à vérifier (17), repris du registre
 
 | # | Fait | Source à lire |
 |---|---|---|
@@ -39,30 +42,42 @@ du projet et marque « à vérifier » ce qu'ils ne prouvent pas.
 | V12 | Publicité : rôle de l'éditeur (Fashion ID) face au « responsable indépendant » de Google | Aide AdSense 9007347 ; « Controller-Controller Data Protection Terms » ; professionnel |
 | V13 | Publicité : données collectées par Google, durée des cookies et du choix de consentement | Règles des éditeurs (10437794) ; réglages du message dans AdSense |
 | V14 | Entité de Google qui contracte avec un éditeur établi en Tunisie | Conditions d'AdSense dans le compte |
+| V15 | « Occasionnel » : registre dû (article 30) et exception de l'article 27 retenue le 11/11 (T1-a) : la même lecture pour les deux ? | Lignes directrices 3/2018 du CEPD ; professionnel ; décision de Houssem |
+| V16 | Statistiques fondées sur l'adresse IP : consentement (article 82 de la loi Informatique et Libertés) ou non ? | Lignes directrices 2/2023 du CEPD ; CNIL ; professionnel |
+| V17 | Rôle d'Anthropic : Claude a vu les statistiques de Cloudflare (adresses IP comprises) le 09/11 ; règle d'usage | Conditions et politique de confidentialité d'Anthropic ; décision de Houssem |
 
-## 3. Écarts avec la politique en ligne (5), aucun changement fait sur le site
+## 3. Écarts avec la politique en ligne (6, plus une action à venir), aucun changement fait sur le site
 
 | # | Écart |
 |---|---|
-| E1 | Aucun représentant nommé dans la politique : à ajouter à sa désignation, en même temps qu'au registre. |
+| E1 | Pas un écart aujourd'hui (aucun représentant désigné) : à ajouter à la politique à sa désignation, en même temps qu'au registre. |
 | E2 | Les statistiques (avec les adresses IP les plus fréquentes) sont consultées depuis la Tunisie, ce que la politique ne dit que pour les messages. |
 | E3 | La politique ne nomme pas l'opérateur de la ligne de l'éditeur pour les appels. |
 | E4 | Le rôle de Cloudflare et de Google (sous-traitants ou non) n'est établi ni dans la politique ni dans le registre (V1, V10). |
 | E5 | La base du transfert vers la Tunisie n'est pas dite ; seule l'absence de décision d'adéquation l'est (V8). |
+| E6 | La politique ne nomme pas Anthropic, alors que Claude a vu les statistiques de Cloudflare (adresses IP comprises) le 09/11 (V17). |
+| E7 | Les demandes d'exercice des droits arrivent à l'adresse de contact ; cette finalité, fondée sur une obligation légale, n'est pas citée dans la section « Quand vous contactez l'éditeur ». |
 
-Recommandation : corriger E1 à E3 et E5 dans une seule pull request de la politique, après les vérifications. Un texte publié change, il repasse donc par la validation de Houssem. E4 reste au registre.
+Recommandation : corriger E2, E3, E5, E6 et E7 dans une seule pull request de la politique, après les vérifications. Un texte publié change, il repasse donc par la validation de Houssem. E1 suit la désignation du représentant ; E4 reste au registre.
 
 ## 4. Contrôles
 
-Aucun fichier du site ni de contrôle n'est modifié. `npm run schemas`, `npm test`, `npm run build` et `npm run liens` : voir le §6, une fois la CI passée.
+Aucun fichier du site ni de contrôle n'est modifié : deux documents dans `travaux/etape-12/registre/`. Contrôles locaux du 01/12 : `npm run schemas` vert ; `npm test` : 949 réussis, 0 échec ; `npm run build` : 0 erreur bloquante (5 alertes antérieures au lot) ; `npm run liens` : 0 problème.
 
 ## 5. Revue indépendante (une seule)
 
-(à compléter après la revue)
+Verdict : **acceptable après corrections**, rien de bloquant. 4 importants, tous corrigés :
+- le représentant était présenté comme choisi : il est maintenant attribué à la décision de Houssem du 01/12, le journal le notant encore comme ouvert ;
+- « registre dû » était affirmé comme certain : il est maintenant présenté comme la lecture prudente retenue par Houssem, avec l'écart avec T1-a (V15) ;
+- Claude a vu les statistiques de Cloudflare le 09/11 : c'est dit dans le registre, avec l'écart E6 et le fait à vérifier V17 ;
+- la base légale des statistiques n'était pas établie : elle est marquée à faire qualifier (V16).
+
+9 mineurs corrigés : paraphrase de l'article 30, paragraphe 5, alignée sur le texte ; E1 présenté comme une action à venir ; finalité « droits » sortie et écart E7 ajouté ; double authentification de Cloudflare constatée par l'API le 14/11 ; Google LLC et OVHcloud en France ramenés à « à vérifier » ; règle de la décision 8 formulée comme une règle ; fiche 4 ramenée à ce que dit la demande n° 38 ; date d'entrée en vigueur de la fiche 1 ; renvoi du §4 du paquet. Le seul mineur gardé tel quel : les coordonnées du responsable restent données par renvoi à `src/lib/editeur.ts`, pour garder une seule source ; l'exemplaire remis les reprend. **Non relu** : ces corrections.
 
 ## 6. À valider par Houssem
 
 | # | Point | Recommandation |
 |---|---|---|
-| V-A | Le registre, version 1, comme base à compléter des vérifications V1 à V14 | Valider |
-| V-B | La correction de la politique (E1, E2, E3, E5) par un lot à part, après les vérifications | Oui |
+| V-A | Le registre, version 1, comme base à compléter des vérifications V1 à V17 | Valider |
+| V-C | V15 : faut-il revoir dès maintenant la décision T1-a (représentant), puisque le registre retient « non occasionnel » ? | Le trancher avec le mandat en préparation (R1) ; avis d'un professionnel si possible |
+| V-B | La correction de la politique (E2, E3, E5, E6, E7) par un lot à part, après les vérifications | Oui |
