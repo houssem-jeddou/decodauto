@@ -95,7 +95,7 @@ La liste compare deux plans du site :
 Le job ne retient que l'artefact produit sur la branche `main` du dépôt lui-même, jamais celui d'une pull request venue
 d'un fork (dépôt public : même nom et même branche « main » possibles), et lit toutes les pages de la liste des
 artefacts. Quand il n'y a rien à envoyer, le plan en ligne est aussi gardé comme dernier envoi : rien n'est perdu, et
-l'artefact ne expire pas ; `date.txt` donne alors la date d'un passage sans envoi.
+l'artefact n'expire pas ; `date.txt` donne alors la date d'un passage sans envoi.
 
 Un envoi qui échoue ne met pas l'artefact à jour : les adresses en attente repartent au passage suivant. Une page
 modifiée n'est donc jamais perdue parce qu'un envoi a échoué, que la vérification de la production a été rouge, ou que
