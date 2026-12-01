@@ -329,7 +329,7 @@ describe('page de démonstration (tests/demo/voyant-huile.md, vraies données)',
   });
 
   test('section « Méthode » : ancre #methode, définitions en tableau avec en-têtes', () => {
-    const html = sectionMethodeHtml(sectionMethode([...demo.contexte.sources.values()]));
+    const html = sectionMethodeHtml(sectionMethode([...demo.contexte.sources.values()], [...demo.contexte.voyants.values()]));
     assert.match(html, /id="methode"/);
     assert.match(html, /<th scope="col">Terme<\/th>/);
     assert.match(html, /<th scope="row">/);

@@ -182,7 +182,7 @@ describe('format 2 : pages code défaut et pneus et obligations (F1.3b)', () => 
 
 describe('format 2 : socle et page 404 (F1.3b)', () => {
   const lire = async (fichier: string) => schemasPage.socle.parse(lireFrontmatter(await readFile(join(racine, fichier), 'utf8'))) as PageSaisie<'socle'>;
-  const methode = sectionMethodeHtml(sectionMethode([...site.sources.values()]));
+  const methode = sectionMethodeHtml(sectionMethode([...site.sources.values()], [...site.voyants.values()]));
 
   test('« à propos » : tête de page nuit (mention en tête, H1), texte sur fond clair, fiche de l\'auteur et « Méthode » en cartes ; ni encadré, ni illustration, ni emplacement ; contrôles verts', async () => {
     const page = { ...(await lire('src/content/socle/a-propos.md')), format: 2 as const };

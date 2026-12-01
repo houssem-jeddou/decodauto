@@ -9,7 +9,7 @@ import { join } from 'node:path';
 import { argv, exit, stdout } from 'node:process';
 import { empreinteCharte, empreintePage, empreinteTexteDeCout, empreinteVoyant, type EncadreValide, type TexteDeCoutValide, type VoyantValide } from '../src/lib/empreinte.ts';
 import { DOSSIER_PICTOGRAMMES } from '../src/lib/controle.ts';
-import { REGISTRE_EMPREINTE, textesAffiches } from '../src/lib/charte.ts';
+import { BASE_EMPREINTE, REGISTRE_EMPREINTE, textesAffiches } from '../src/lib/charte.ts';
 import { lireFrontmatter } from './lib/charger.ts';
 import { plageValidee, resoudreCout, type PieceCout } from '../src/lib/cout.ts';
 
@@ -37,7 +37,7 @@ if (premier === '--voyant' && second !== undefined) {
   }
   stdout.write(`${empreinteTexteDeCout(entree)}\n`);
 } else if (premier === '--charte') {
-  stdout.write(`${empreinteCharte(textesAffiches(REGISTRE_EMPREINTE))}\n`);
+  stdout.write(`${empreinteCharte(textesAffiches(REGISTRE_EMPREINTE, BASE_EMPREINTE))}\n`);
 } else if (premier !== undefined) {
   const page = lireFrontmatter(await readFile(premier, 'utf8')) as EncadreValide & { outil?: boolean };
   // La plage du coût se calcule depuis les pièces de data/couts.json : elle entre dans l'empreinte.

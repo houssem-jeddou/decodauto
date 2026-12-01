@@ -9,7 +9,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { describe, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { ANCRE_CONFIDENTIALITE, ANCRE_METHODE, LIBELLE_LIEN_CONFIDENTIALITE, PAGE_CONFIDENTIALITE, PAGE_METHODE, REGISTRE_EMPREINTE, RESPONSABLE_EDITORIAL, sectionMethode } from '../src/lib/charte.ts';
+import { ANCRE_CONFIDENTIALITE, ANCRE_METHODE, LIBELLE_LIEN_CONFIDENTIALITE, PAGE_CONFIDENTIALITE, PAGE_METHODE, BASE_EMPREINTE, REGISTRE_EMPREINTE, RESPONSABLE_EDITORIAL, sectionMethode } from '../src/lib/charte.ts';
 import { lienConfidentialite, sectionMethodeHtml } from '../src/lib/composants.ts';
 import { controlerHtmlSocle } from '../src/lib/controle.ts';
 import { pied } from '../src/lib/gabarit.ts';
@@ -236,7 +236,7 @@ const contenuAPropos = versionFormat1(await readFile(join(racine, cheminAPropos)
 const brutAPropos = lireFrontmatter(contenuAPropos) as Record<string, unknown>;
 const aPropos = soclePageSchema.parse(brutAPropos);
 const corpsAPropos = separerFrontmatter(contenuAPropos).corps;
-const methodeHtml = sectionMethodeHtml(sectionMethode(REGISTRE_EMPREINTE));
+const methodeHtml = sectionMethodeHtml(sectionMethode(REGISTRE_EMPREINTE, BASE_EMPREINTE));
 const pageAPropos = pageSocle(aPropos, corpsHtml(corpsAPropos), methodeHtml);
 
 describe('page « à propos » : fiche auteur et section « Méthode »', () => {

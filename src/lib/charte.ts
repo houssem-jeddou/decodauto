@@ -19,11 +19,11 @@ import {
 //    règle 11, docs/08 §3 règle 9) ;
 //  - la signature et les dates ;
 //  - la section « Méthode » de la page « à propos ».
-// Les parties qui dépendent des données (notices lues, nombre de marques et de groupes, libellés des verdicts, des
+// Les parties qui dépendent des données (notices citées par la base voyants, nombre de marques et de groupes, libellés des verdicts, des
 // urgences et des tranches de coût) sont calculées depuis leurs sources de vérité. Les règles de rédaction sont
 // écrites dans la charte (docs/10_charte_editoriale.md), dont la section 7 est générée d'ici (npm run charte:vue).
 // Toute modification de ces textes est validée par Houssem : leur empreinte (empreinteCharte, sur le registre fixe
-// REGISTRE_EMPREINTE) est copiée dans data/charte-validation.json après sa validation, et un test la vérifie.
+// REGISTRE_EMPREINTE et sa base BASE_EMPREINTE) est copiée dans data/charte-validation.json après sa validation, et un test la vérifie.
 // Module sans dépendance à l'exécution.
 // ---------------------------------------------------------------------------------------------
 
@@ -123,6 +123,7 @@ export const EXPRESSIONS_INTERDITES: readonly RegExp[] = [
 
 /** Une notice du registre, réduite à ce que la section méthode affiche. */
 export interface NoticeLue {
+  id: string;
   titre: string;
   categorie: string;
   marque?: string | undefined;
@@ -161,9 +162,22 @@ export function enumerer(elements: readonly string[]): string {
 /** Nom court d'une notice : le titre du registre avant « — » (« Peugeot 208 — Guide d'utilisation » → « Peugeot 208 »). */
 export const nomCourtNotice = (titre: string): string => (titre.split(' — ')[0] ?? titre).trim();
 
-/** Notices du registre (data/sources.json) lues pour les verdicts, triées par nom. */
-export function noticesLues(registre: readonly NoticeLue[]): { noms: string[]; marques: number; groupes: number } {
-  const notices = registre.filter((s) => s.categorie === 'notice-constructeur').sort((a, b) => a.titre.localeCompare(b.titre, 'fr'));
+/** Une ligne de la base voyants (data/voyants.json), réduite aux sources qu'elle cite. */
+export interface LigneCitante {
+  citations: readonly { source: string }[];
+}
+
+/**
+ * Notices du registre (data/sources.json) citées par au moins une ligne de la base voyants, triées par nom : la liste
+ * « Notices citées aujourd’hui » et le nombre de marques et de groupes de la section « Méthode » (petit lot V6 du paquet
+ * P1, décision de Houssem du 30/11/2026 à 16 h 10). Une notice qui ne sert qu'à d'autres pages (les notices Fiat des
+ * pages d'huile, par exemple) n'y entre pas.
+ */
+export function noticesLues(registre: readonly NoticeLue[], base: readonly LigneCitante[]): { noms: string[]; marques: number; groupes: number } {
+  const citees = new Set(base.flatMap((l) => l.citations.map((c) => c.source)));
+  const notices = registre
+    .filter((s) => s.categorie === 'notice-constructeur' && citees.has(s.id))
+    .sort((a, b) => a.titre.localeCompare(b.titre, 'fr'));
   const marques = new Set(notices.flatMap((n) => (n.marque === undefined ? [] : [n.marque])));
   const groupes = new Set(MARQUES_REFERENCE.filter((m) => marques.has(m.id)).map((m) => m.groupe));
   return { noms: notices.map((n) => nomCourtNotice(n.titre)), marques: marques.size, groupes: groupes.size };
@@ -215,11 +229,15 @@ export const PART_CITEE_MAX = 1 / 3;
 export const NOTICE_FAIT_FOI = 'La notice de votre propre voiture fait foi pour votre véhicule : si elle donne une consigne différente, suivez-la.';
 
 /**
- * Section « Méthode » de la page « à propos » (docs/03 règle 11). `registre` : data/sources.json (les notices
- * lues y sont prises, jamais recopiées).
+ * Section « Méthode » de la page « à propos » (docs/03 règle 11). `registre` : data/sources.json ; `base` : data/voyants.json
+ * (les notices citées par la base y sont prises, jamais recopiées).
  */
-export function sectionMethode(registre: readonly NoticeLue[], regle: RegleMarquesMethode = { marquesMin: MARQUES_MIN, groupesMin: GROUPES_MIN }): SectionMethode {
-  const notices = noticesLues(registre);
+export function sectionMethode(
+  registre: readonly NoticeLue[],
+  base: readonly LigneCitante[],
+  regle: RegleMarquesMethode = { marquesMin: MARQUES_MIN, groupesMin: GROUPES_MIN },
+): SectionMethode {
+  const notices = noticesLues(registre, base);
   const sourcesVerdict = categoriesQuiFixentUnVerdict().map((c) => LIBELLES_SOURCES_VERDICT[c] ?? c);
   const verdicts = [...VERDICTS].reverse().map((v) => ({ terme: GRILLE_VERDICTS[v].libelle, sens: GRILLE_VERDICTS[v].definition }));
   const urgences = [...URGENCES].reverse().map((u) => ({ terme: GRILLE_URGENCES[u].libelle, sens: GRILLE_URGENCES[u].definition }));
@@ -316,14 +334,17 @@ export function sectionMethode(registre: readonly NoticeLue[], regle: RegleMarqu
  * groupes (deux de Renault Group, une de Stellantis).
  */
 export const REGISTRE_EMPREINTE: readonly NoticeLue[] = [
-  { titre: 'Renault Modèle A — Notice', categorie: 'notice-constructeur', marque: 'renault' },
-  { titre: 'Dacia Modèle B — Notice', categorie: 'notice-constructeur', marque: 'dacia' },
-  { titre: 'Peugeot Modèle C — Notice', categorie: 'notice-constructeur', marque: 'peugeot' },
+  { id: 'notice-a', titre: 'Renault Modèle A — Notice', categorie: 'notice-constructeur', marque: 'renault' },
+  { id: 'notice-b', titre: 'Dacia Modèle B — Notice', categorie: 'notice-constructeur', marque: 'dacia' },
+  { id: 'notice-c', titre: 'Peugeot Modèle C — Notice', categorie: 'notice-constructeur', marque: 'peugeot' },
 ];
 
+/** Base fixe qui va avec REGISTRE_EMPREINTE : une ligne qui cite ses trois notices. */
+export const BASE_EMPREINTE: readonly LigneCitante[] = [{ citations: REGISTRE_EMPREINTE.map((n) => ({ source: n.id })) }];
+
 /** Tous les textes affichés par la charte, dans l'ordre : ce que Houssem valide et que l'empreinte verrouille. */
-export function textesAffiches(registre: readonly NoticeLue[]): string[] {
-  const section = sectionMethode(registre);
+export function textesAffiches(registre: readonly NoticeLue[], base: readonly LigneCitante[]): string[] {
+  const section = sectionMethode(registre, base);
   return [
     MENTION_EN_TETE,
     signature(new Date('2000-01-01T00:00:00Z'), new Date('2000-01-01T00:00:00Z')),
