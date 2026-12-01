@@ -23,7 +23,7 @@ import {
 // urgences et des tranches de coût) sont calculées depuis leurs sources de vérité. Les règles de rédaction sont
 // écrites dans la charte (docs/10_charte_editoriale.md), dont la section 7 est générée d'ici (npm run charte:vue).
 // Toute modification de ces textes est validée par Houssem : leur empreinte (empreinteCharte, sur le registre fixe
-// REGISTRE_EMPREINTE) est copiée dans data/charte-validation.json après sa validation, et un test la vérifie.
+// REGISTRE_EMPREINTE et sa base BASE_EMPREINTE) est copiée dans data/charte-validation.json après sa validation, et un test la vérifie.
 // Module sans dépendance à l'exécution.
 // ---------------------------------------------------------------------------------------------
 

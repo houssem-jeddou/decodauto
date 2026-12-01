@@ -16,7 +16,7 @@ calculée depuis la base voyants), rien dans ce lot ». Lot lancé par Houssem l
 
 Seules la liste et le décompte changent : ils sont calculés, et les mots écrits de la phrase restent les mêmes. Le second paragraphe (« Chaque voyant de la base du site s’appuie sur au moins trois marques de deux groupes différents… ») ne change pas.
 
-**À noter : Seat Leon sort aussi de la liste.** Sa notice n’est citée par aucune ligne de la base voyants : elle sert à une ligne saisie de la page « voyant frein » (`src/content/voyant/voyant-frein.md`). Elle figurait dans la liste avant la PR #120, car la liste reprenait alors tout le registre. La règle demandée (« depuis les notices citées par les lignes de la base voyants ») l’exclut. Recommandation : garder cette règle. La phrase présente les notices « lues et comparées » pour les voyants, et la phrase qui suit parle de la base. Ajouter les lignes saisies des pages voyants changerait ce que compte la phrase.
+**À noter : Seat Leon sort aussi de la liste.** Sa notice n’est citée par aucune ligne de la base voyants : elle sert à une ligne saisie de la page « voyant frein » (`src/content/voyant/voyant-frein.md`). Elle figure dans la liste en ligne (depuis le 15/11), qui reprend tout le registre jusqu’à ce lot. La règle demandée (« depuis les notices citées par les lignes de la base voyants ») l’exclut. Recommandation : garder cette règle. La phrase présente les notices « lues et comparées » pour les voyants, et la phrase qui suit parle de la base. Ajouter les lignes saisies des pages voyants changerait ce que compte la phrase.
 
 ## 2. Ce qui change dans le code
 
@@ -55,6 +55,7 @@ Aucun ne reprend la liste ni le décompte calculés. Recherche dans `src/`, `doc
 | 1366 × 800 | de secours | 1366 | 704 × 268 |
 
 - Aucun débordement, et la même phrase s’affiche dans les quatre cas.
+- Captures « police chargée » et « de secours » identiques au bit près : la partie capturée (titre h3 et paragraphes) n’utilise que la police du texte (`--police-texte`) ; Outfit ne sert qu’aux grands titres (`--police-titre`, `src/styles/charte-b.css`). Ce n’est pas une erreur de l’outil.
 - La partie est plus courte qu’avant : la liste perd cinq noms.
 - Au téléphone, « Dacia Sandero / 3 » se coupe en fin de ligne. C’est la typographie commune, déjà notée aux idées reportées (espace insécable devant un nombre), et elle n’est pas traitée ici.
 
@@ -64,7 +65,7 @@ Aucun ne reprend la liste ni le décompte calculés. Recherche dans `src/`, `doc
 
 ## 7. Revue indépendante (une seule)
 
-(à compléter après la revue)
+Verdict : **acceptable**. Aucun bloquant ni important ; 3 mineurs, corrigés : captures identiques en police chargée et de secours expliquées (§5) ; phrase sur Seat Leon précisée (§1) ; commentaire de l’empreinte dans `src/lib/charte.ts` complété (`BASE_EMPREINTE`). La revue a vérifié par elle-même le calcul (recompte depuis les données), les appels, le test par mutation (3 échecs), l’égalité de la phrase « avant » avec la production, l’empreinte inchangée et `npm test`. Non relu : ces trois corrections, de documentation seulement.
 
 ## 8. À valider par Houssem
 
