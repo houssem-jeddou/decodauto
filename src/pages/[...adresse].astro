@@ -70,7 +70,7 @@ export async function getStaticPaths() {
           titre: page.title,
           description: page.description,
           format: page.format ?? 1,
-          html: pageSocle(page, entree.rendered?.html ?? '', page.id === PAGE_METHODE ? sectionMethodeHtml(sectionMethode([...contexte.sources.values()])) : undefined),
+          html: pageSocle(page, entree.rendered?.html ?? '', page.id === PAGE_METHODE ? sectionMethodeHtml(sectionMethode([...contexte.sources.values()], [...contexte.voyants.values()])) : undefined),
           donneesStructurees: page.id === PAGE_METHODE ? scriptsAPropos(auteurs, ligne.adresse) : [],
           // Partage (lot U3) : l'image de la marque pour les pages du socle.
           partage: partageMarque(),

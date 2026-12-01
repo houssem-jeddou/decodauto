@@ -8,6 +8,7 @@ import { describe, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import {
   ANCRE_METHODE,
+  BASE_EMPREINTE,
   EXPRESSIONS_INTERDITES,
   LIBELLE_LIEN_METHODE,
   LIBELLES_SOURCES_VERDICT,
@@ -20,10 +21,12 @@ import {
   categoriesQuiFixentUnVerdict,
   enLettres,
   enumerer,
+  nomCourtNotice,
   noticesLues,
   sectionMethode,
   signature,
   textesAffiches,
+  type LigneCitante,
   type NoticeLue,
   type SectionMethode,
 } from '../src/lib/charte.ts';
@@ -44,13 +47,15 @@ const texteDe = (section: SectionMethode): string =>
 
 describe('charte éditoriale (étape 6.2)', async () => {
   const registre = await lireJson<NoticeLue[]>('data/sources.json');
+  const base = await lireJson<LigneCitante[]>('data/voyants.json');
+  const citeesParLaBase = new Set(base.flatMap((l) => l.citations.map((c) => c.source)));
   const plan = await lireJson<{ id: string; type: string; adresse: string }[]>('data/plan-du-site.json');
-  const section = sectionMethode(registre);
+  const section = sectionMethode(registre, base);
   const texteMethode = texteDe(section);
 
   test('la charte est à jour : textes affichés générés depuis le code et le registre (npm run charte:vue)', async () => {
     const doc = await readFile(join(racine, FICHIER_CHARTE), 'utf8');
-    assert.equal(insererVueCharte(doc, genererVueCharte(registre)), doc);
+    assert.equal(insererVueCharte(doc, genererVueCharte(registre, base)), doc);
   });
 
   test('mention en tête : courte, dit l’IA et le responsable, sans prétendre que chaque phrase est vérifiée', () => {
@@ -119,9 +124,9 @@ describe('charte éditoriale (étape 6.2)', async () => {
     assert.deepEqual(bloc?.liste, attendues.map((c) => LIBELLES_SOURCES_VERDICT[c]));
   });
 
-  test('notices lues : toutes celles du registre, aucune autre ; nombre de marques et de groupes calculé', () => {
-    const notices = registre.filter((s) => s.categorie === 'notice-constructeur');
-    const lues = noticesLues(registre);
+  test('notices lues : toutes celles du registre citées par la base voyants, aucune autre ; nombre de marques et de groupes calculé', () => {
+    const notices = registre.filter((s) => s.categorie === 'notice-constructeur' && citeesParLaBase.has(s.id));
+    const lues = noticesLues(registre, base);
     assert.equal(lues.noms.length, notices.length);
     assert.ok(lues.noms.length >= MARQUES_MIN);
     assert.ok(texteMethode.includes(enumerer(lues.noms)));
@@ -131,14 +136,29 @@ describe('charte éditoriale (étape 6.2)', async () => {
 
   test('un registre sans notice Toyota : la méthode le dit aussitôt, sans retouche à la main', () => {
     const sansToyota = registre.filter((s) => s.marque !== 'toyota');
-    const lues = noticesLues(registre);
-    const texte = texteDe(sectionMethode(sansToyota));
+    const lues = noticesLues(registre, base);
+    const texte = texteDe(sectionMethode(sansToyota, base));
     assert.doesNotMatch(texte, /Toyota/);
     assert.ok(texte.includes(`soit ${enLettres(lues.marques - 1)} marques de ${enLettres(lues.groupes - 1)} groupes`));
   });
 
+  test('V6 : une notice du registre absente de la base voyants (notices Fiat des pages d’huile…) n’entre jamais dans la liste ni dans le décompte', () => {
+    const horsBase = registre.filter((s) => s.categorie === 'notice-constructeur' && !citeesParLaBase.has(s.id));
+    // Le registre réel en compte (les notices Fiat de la PR #120) : sans elles, le test ne prouverait rien.
+    assert.ok(horsBase.some((s) => s.marque === 'fiat'), 'aucune notice Fiat hors de la base dans le registre');
+    const lues = noticesLues(registre, base);
+    for (const s of horsBase) assert.ok(!lues.noms.includes(nomCourtNotice(s.titre)), `${s.id} entre dans la liste « Méthode »`);
+    assert.doesNotMatch(texteMethode, /Fiat/);
+    // Registre fixe : une notice ajoutée sans ligne de la base qui la cite ne change ni la liste ni le décompte.
+    const avecFiat: NoticeLue[] = [...REGISTRE_EMPREINTE, { id: 'notice-d', titre: 'Fiat Modèle D — Notice', categorie: 'notice-constructeur', marque: 'fiat' }];
+    assert.equal(texteDe(sectionMethode(avecFiat, BASE_EMPREINTE)), texteDe(sectionMethode(REGISTRE_EMPREINTE, BASE_EMPREINTE)));
+    // Dès qu'une ligne de la base la cite, elle y entre.
+    const texte = texteDe(sectionMethode(avecFiat, [...BASE_EMPREINTE, { citations: [{ source: 'notice-d' }] }]));
+    assert.ok(texte.includes('Notices citées aujourd’hui : Dacia Modèle B, Fiat Modèle D, Peugeot Modèle C et Renault Modèle A, soit quatre marques de deux groupes.'));
+  });
+
   test('la règle du nombre de marques vient des paramètres, jamais d’un texte figé', () => {
-    const texte = texteDe(sectionMethode(registre, { marquesMin: 4, groupesMin: 3 }));
+    const texte = texteDe(sectionMethode(registre, base, { marquesMin: 4, groupesMin: 3 }));
     assert.ok(texte.includes('au moins quatre marques de trois groupes'));
     assert.ok(!texte.includes(`au moins ${enLettres(MARQUES_MIN)} marques de ${enLettres(GROUPES_MIN)} groupes`));
   });
@@ -161,13 +181,13 @@ describe('charte éditoriale (étape 6.2)', async () => {
   });
 
   test('recompte indépendant : registre fixe de trois notices (deux de Renault Group, une de Stellantis)', () => {
-    const texte = texteDe(sectionMethode(REGISTRE_EMPREINTE));
+    const texte = texteDe(sectionMethode(REGISTRE_EMPREINTE, BASE_EMPREINTE));
     assert.ok(texte.includes('Notices citées aujourd’hui : Dacia Modèle B, Peugeot Modèle C et Renault Modèle A, soit trois marques de deux groupes.'));
   });
 
   test('empreinte des textes affichés : CHARTE-VALIDATION-ABSENTE (alerte) avant la validation de Houssem, CHARTE-EMPREINTE (erreur) si un texte validé change', async (t) => {
     const { validation } = await lireJson<{ validation: string | null }>('data/charte-validation.json');
-    const calculee = empreinteCharte(textesAffiches(REGISTRE_EMPREINTE));
+    const calculee = empreinteCharte(textesAffiches(REGISTRE_EMPREINTE, BASE_EMPREINTE));
     if (validation === null) {
       t.diagnostic(`CHARTE-VALIDATION-ABSENTE : textes de la charte non encore validés par Houssem (empreinte proposée ${calculee})`);
       return;
@@ -176,15 +196,15 @@ describe('charte éditoriale (étape 6.2)', async () => {
   });
 
   test('l’empreinte change avec le sens d’un texte, pas avec une coquille de ponctuation ou de casse', () => {
-    const textes = textesAffiches(REGISTRE_EMPREINTE);
+    const textes = textesAffiches(REGISTRE_EMPREINTE, BASE_EMPREINTE);
     const reference = empreinteCharte(textes);
     const i = textes.indexOf(MENTION_EN_TETE);
     const avec = (texte: string): string[] => textes.map((x, j) => (j === i ? texte : x));
     assert.equal(empreinteCharte(avec(MENTION_EN_TETE.toUpperCase().replace(',', ' ;'))), reference);
     assert.notEqual(empreinteCharte(avec(MENTION_EN_TETE.replace('rédigé', 'relu'))), reference);
     // Ajouter une notice au vrai registre ne change pas l'empreinte : elle est calculée sur le registre fixe.
-    assert.equal(empreinteCharte(textesAffiches(REGISTRE_EMPREINTE)), reference);
-    assert.ok(textesAffiches(registre).join('\n') !== textes.join('\n'));
+    assert.equal(empreinteCharte(textesAffiches(REGISTRE_EMPREINTE, BASE_EMPREINTE)), reference);
+    assert.ok(textesAffiches(registre, base).join('\n') !== textes.join('\n'));
   });
 
   test('énumération et nombres en lettres', () => {

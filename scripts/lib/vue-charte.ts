@@ -1,8 +1,8 @@
 // Parties générées de la charte éditoriale (docs/10_charte_editoriale.md) : la mention en tête de page, la ligne de
 // transparence, la signature et la section « Méthode » de la page « à propos », tirées de src/lib/charte.ts et des
-// données (registre des sources). Elles sont écrites entre deux marqueurs ; le reste de la charte est écrit à la
+// données (registre des sources et base voyants). Elles sont écrites entre deux marqueurs ; le reste de la charte est écrit à la
 // main. Un test vérifie que la charte est à jour. Module sans dépendance à l'exécution.
-import { LIGNE_TRANSPARENCE, MENTION_EN_TETE, sectionMethode, signature, type NoticeLue } from '../../src/lib/charte.ts';
+import { LIGNE_TRANSPARENCE, MENTION_EN_TETE, sectionMethode, signature, type LigneCitante, type NoticeLue } from '../../src/lib/charte.ts';
 
 /** Chemin de la charte, depuis la racine du dépôt. */
 export const FICHIER_CHARTE = 'docs/10_charte_editoriale.md';
@@ -18,7 +18,7 @@ const EXEMPLE_SIGNATURE = signature(new Date('2026-11-02T00:00:00Z'), new Date('
 
 const cellule = (texte: string): string => texte.replaceAll('|', '\\|');
 
-export function genererVueCharte(registre: readonly NoticeLue[]): Record<Bloc, string> {
+export function genererVueCharte(registre: readonly NoticeLue[], base: readonly LigneCitante[]): Record<Bloc, string> {
   const transparence = [
     '| Texte | Où | Texte affiché |',
     '|---|---|---|',
@@ -26,7 +26,7 @@ export function genererVueCharte(registre: readonly NoticeLue[]): Record<Bloc, s
     `| Signature (exemple de dates) | Pages éditoriales, juste après l'encadré de décision | ${cellule(EXEMPLE_SIGNATURE)} |`,
     `| Ligne de transparence | Pages éditoriales, sous la signature | ${cellule(LIGNE_TRANSPARENCE.texte)} [${LIGNE_TRANSPARENCE.libelleLien}] |`,
   ].join('\n');
-  const section = sectionMethode(registre);
+  const section = sectionMethode(registre, base);
   const lignes = [`### ${section.titre} (ancre \`#${section.ancre}\`)`, '', section.introduction];
   for (const bloc of section.blocs) {
     lignes.push('', `#### ${bloc.titre}`);
