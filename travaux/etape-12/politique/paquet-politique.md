@@ -55,9 +55,15 @@ qualifier (V8, E5).
 - **E2 avant V8** : le registre proposait de corriger E2 après la qualification du transfert (V8) ; la consigne du lot le
   fait maintenant. La phrase ne dit qu'un fait (la consultation depuis la Tunisie) ; la base du transfert reste ouverte (E5).
 - **Journal** : il annonce le lot V-B pour E2, E3, E5 et E7. E5 attend un professionnel : à aligner au prochain journal.
-- **V9 et V17** : le registre les dit « décidés par Houssem », le journal du 01/12 les classe parmi les choix du chat de
-  pilotage. Non changé dans ce lot (hors périmètre) ; à aligner avec le prochain journal.
+- **V9 et V17** : le registre les disait « décidés par Houssem » ; ce sont des choix du chat de pilotage du 01/12,
+  validés par Houssem avec la version 1.1 (18 h 58). Registre corrigé dans ce lot après la validation, sans nouvelle revue
+  (consigne du chat de pilotage du 01/12 au soir).
 
 ## 5. Question à Houssem
 **Valides-tu les changements 1 à 7 et le registre 1.2 ?** Recommandation : **« Je valide »**, puis fusion à CI verte.
 Autres réponses : corriger une phrase (laquelle), ou retirer la phrase 6.
+
+## 6. Décision de Houssem
+Le 01/12/2026 vers 22 h 58, mot pour mot, sur la question du chat de pilotage qui reprenait ce paquet (changements 1 à 6
+et la date, revue « acceptable après corrections », captures à 375 et 1366 montrées) : **« Je valide (Recommandé) »**.
+Fusion à CI verte.

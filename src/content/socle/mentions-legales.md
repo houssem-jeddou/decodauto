@@ -7,7 +7,7 @@
 # acceptée par Houssem le 30/11/2026), validée par lui le 30/11 vers 13 h 35 (travaux/etape-12/lot-n3-reutiliser/paquet-n3.md).
 # Le texte décrit la mesure d'audience sans traceur (décision 1 du paquet 7.2) : TIERS-RESSOURCE et PROD-TRACEUR le tiennent vrai.
 # Section « Confidentialité » : écarts E2, E3 et E7 du registre des traitements corrigés par le lot « politique de
-# confidentialité » (choix V-B du 01/12/2026 ; travaux/etape-12/registre/), à valider par Houssem (travaux/etape-12/politique/paquet-politique.md).
+# confidentialité » (choix V-B du 01/12/2026 ; travaux/etape-12/registre/), validés par Houssem le 01/12/2026 vers 22 h 58 (travaux/etape-12/politique/paquet-politique.md).
 id: mentions-legales
 title: "Mentions légales et confidentialité"
 description: "Qui édite decodauto.com et ce que le site fait de vos données : aucun compte, aucune publicité, aucun cookie du site, et vos droits."
