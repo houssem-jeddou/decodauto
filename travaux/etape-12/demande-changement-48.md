@@ -28,8 +28,9 @@ relancer.
     de Houssem.
 - **Effet** : Bing et les autres moteurs qui reçoivent IndexNow ne sont prévenus ni des pages nouvelles ni des pages
   modifiées, sauf geste manuel de Houssem. Le plan du site en ligne compte 41 adresses (`https://decodauto.com/sitemap.xml`, lu le 01/12) et change à chaque lot.
-- **Google n'utilise pas IndexNow** : la Search Console (plan du site, demandes d'indexation) reste la voie pour Google.
-  IndexNow ne remplace rien, il s'ajoute pour Bing et les moteurs participants.
+- **Google ne figure pas parmi les moteurs participants**. Liste de la FAQ d'IndexNow (https://www.indexnow.org/faq, lue
+  par Houssem le 01/12/2026) : Amazon, Bing, Naver, Seznam.cz, Yandex, Yep. La Search Console (plan du site, demandes
+  d'indexation) reste la voie pour Google : IndexNow ne remplace rien, il s'ajoute pour ces moteurs.
 - **Ce que dit le protocole**, d'après https://www.indexnow.org/documentation, lu par Houssem le 01/12/2026 (Claude n'a
   pas pu relire la page : l'hôte est refusé par le réseau de son environnement, voir §8) :
   - une clé de 8 à 128 caractères, lettres `a-z`, `A-Z`, chiffres et tiret ; elle est publique par conception, ce n'est
@@ -171,7 +172,7 @@ l'envoi vérifié), le garde-fou `origine-main` et les conditions du déploiemen
 
 ## 8. Ce qui n'est pas vérifié par Claude
 
-- La page https://www.indexnow.org/documentation n'a pas pu être lue depuis l'environnement de Claude le 01/12 : l'hôte
+- Les pages https://www.indexnow.org/documentation et https://www.indexnow.org/faq n'ont pas pu être lues depuis l'environnement de Claude le 01/12 : l'hôte
   est refusé par le réseau, comme `api.indexnow.org`, `www.bing.com` et la documentation de Cloudflare. Les règles du §2
   viennent de la lecture de Houssem du 01/12. Points à confirmer sur la page avant l'application :
   - type de contenu du fichier de clé ;
