@@ -5,159 +5,213 @@
 Format de `docs/03` : élément concerné · changement proposé · raison (données) · impact sur ce qui est validé · tests à
 relancer.
 
+**En bref, pour décider.** Aujourd'hui, Bing et les autres moteurs qui utilisent IndexNow ne sont prévenus d'une page
+nouvelle ou modifiée que si Houssem la soumet à la main. La proposition : après chaque mise en ligne, la CI leur envoie
+elle-même la liste des adresses nouvelles ou modifiées. Tout ce qui part est déjà public : des adresses du site et une
+clé publique, aucune donnée de lecteur. Si l'envoi échoue, rien n'est cassé sur le site : les adresses en attente
+repartent au passage suivant, et un bouton manuel permet de relancer l'envoi. Google n'est pas concerné ; la Search
+Console reste la voie pour Google.
+
 ## 1. Éléments concernés (validés ou figés)
 
-- **Étape 7, livrable 7.6** (validé le 10/11/2026 à 15 h 20) : workflow de déploiement `.github/workflows/ci.yml`
-  (jobs `deploiement` et `production`), garde-fou `origine-main`. IndexNow y avait été « reporté à la mise en ligne »
-  (Journal, archive 04g ; archive 04n : « IndexNow (acceptation par Houssem des conditions de Cloudflare) »).
+- **Étape 7, livrable 7.6** (validé le 10/11/2026 à 15 h 20) : workflow `.github/workflows/ci.yml` (jobs `deploiement`
+  et `production`, déclenchement `workflow_dispatch`), garde-fou `origine-main`. À la validation, IndexNow a été « reporté
+  à la mise en ligne » (Journal, archive 04g ; archive 04n).
+- **`docs/03`**, ligne de l'étape 7 : « Réglages Cloudflare : … IndexNow pour Bing ». Le paquet 7.6 (§7) annonçait
+  IndexNow parmi les préalables de la mise en ligne, mais cette mise à jour n'apparaît ni à l'étape 7 ni à l'étape 9 de
+  `docs/03`. **Retard de `docs/` signalé à Houssem**, que cette demande ne tranche pas.
 - **Vérification de la production** (`scripts/verifier-production.ts`, `scripts/lib/production.ts`, contrôles PROD-*
   de `CONTROLES.md`).
-- **Non-indexation à double clé** (`src/lib/indexation.ts`, variable `SITE_INDEXABLE` et drapeau
-  `config/indexation.json`) : réutilisée telle quelle, non modifiée.
+- **Non-indexation à double clé** (`src/lib/indexation.ts`, variable `SITE_INDEXABLE` posée au niveau du workflow et
+  drapeau `config/indexation.json`) : réutilisée telle quelle.
 - **Fichiers servis à la racine** : comme `/ads.txt` (demande n° 38), le fichier de clé est écrit à la construction,
   jamais dans `public/`.
-- **Réglage Cloudflare « Crawler Hints »** : actif depuis le 13/11 (Journal, « Bing Webmaster Tools »).
+- **Réglage Cloudflare « Crawler Hints »** : activé par Houssem le 13/11 à 10 h 39, conditions acceptées par lui
+  (Journal, archive 04h).
 
 ## 2. Raison (données)
 
 - **Constat de Houssem du 01/12/2026** dans Bing Webmaster Tools (son compte) :
-  - la rubrique IndexNow est vide (page « Get Started ») : rien n'a été reçu des Crawler Hints de Cloudflare depuis le
-    13/11 ;
-  - le plan du site n'a été lu par Bing que le 12/11 (4 adresses) ; Houssem l'a soumis de nouveau le 01/12 à 18 h 14 ;
-  - 12 adresses ont été soumises à la main à 17 h 36, avec le quota de 100 adresses par jour de l'outil et la connexion
-    de Houssem.
-- **Effet** : Bing et les autres moteurs qui reçoivent IndexNow ne sont prévenus ni des pages nouvelles ni des pages
-  modifiées, sauf geste manuel de Houssem. Le plan du site en ligne compte 41 adresses (`https://decodauto.com/sitemap.xml`, lu le 01/12) et change à chaque lot.
-- **Google ne figure pas parmi les moteurs participants**. Liste de la FAQ d'IndexNow (https://www.indexnow.org/faq, lue
-  par Houssem le 01/12/2026) : Amazon, Bing, Naver, Seznam.cz, Yandex, Yep. La Search Console (plan du site, demandes
-  d'indexation) reste la voie pour Google : IndexNow ne remplace rien, il s'ajoute pour ces moteurs.
-- **Ce que dit le protocole**, d'après https://www.indexnow.org/documentation, lu par Houssem le 01/12/2026 (Claude n'a
-  pas pu relire la page : l'hôte est refusé par le réseau de son environnement, voir §8) :
-  - une clé de 8 à 128 caractères, lettres `a-z`, `A-Z`, chiffres et tiret ; elle est publique par conception, ce n'est
-    pas un secret ;
-  - un fichier texte à la racine du site, qui contient la clé ;
-  - un envoi groupé en POST JSON vers `https://api.indexnow.org/indexnow`, avec `host`, `key`, `keyLocation` et
-    `urlList`, 10 000 adresses au plus ;
-  - réponses : 200 ou 202 attendus ; 403 clé non valide ; 422 adresse hors de l'hôte ; 429 trop de requêtes ;
-  - les adresses reçues sont partagées entre les moteurs participants.
+  - la rubrique IndexNow est vide (page « Get Started ») : rien n'a été reçu de Crawler Hints depuis le 13/11 ;
+  - le plan du site n'a été lu par Bing que le 12/11 (4 adresses) ; Houssem l'a soumis de nouveau le 01/12 à 18 h 14.
+- **Soumissions manuelles** dans le compte Bing de Houssem, avec le quota de 100 adresses par jour :
+  - 16 adresses le 15/11 ;
+  - 12 adresses le 01/12 à 17 h 36, par le chat de pilotage (Journal, décision du 01/12 vers 17 h 13).
+- **Effet** : Bing et les autres moteurs qui reçoivent IndexNow ne sont prévenus des pages nouvelles ou modifiées que
+  par un geste manuel. Le plan du site en ligne compte 41 adresses (`https://decodauto.com/sitemap.xml`, lu le 01/12)
+  et change à chaque lot.
+- **Google ne figure pas parmi les moteurs participants**. La FAQ d'IndexNow (https://www.indexnow.org/faq, lue par
+  Houssem le 01/12/2026) en donne la liste : Amazon, Bing, Naver, Seznam.cz, Yandex, Yep. La Search Console (plan du
+  site, demandes d'indexation) reste la voie pour Google : IndexNow ne remplace rien, il s'ajoute pour ces moteurs.
+- **Ce que dit le protocole**, d'après https://www.indexnow.org/documentation, lu par Houssem le 01/12/2026. Claude n'a
+  pas pu relire la page : l'hôte est refusé par le réseau de son environnement (voir §8).
+  - Une clé de 8 à 128 caractères : lettres `a-z`, `A-Z`, chiffres et tiret. Elle est publique par conception : ce
+    n'est pas un secret.
+  - Un fichier texte à la racine du site, qui contient la clé.
+  - Un envoi groupé en POST JSON vers `https://api.indexnow.org/indexnow`, avec `host`, `key`, `keyLocation` et
+    `urlList` ; 10 000 adresses au plus.
+  - Réponses : 200 ou 202 attendus ; 403 clé non valide ; 422 adresse hors de l'hôte ; 429 trop de requêtes.
+  - Les adresses reçues sont partagées entre les moteurs participants.
 
 ## 3. Changement proposé
 
 ### 3.1 La clé et son fichier
 
 1. **Une source de vérité** : `config/indexnow.json`, `{ "cle": "<clé>" }`, avec son schéma. La clé fait 32 caractères
-   tirés au hasard (`crypto.randomBytes(16)` en hexadécimal) une fois, à l'application de la demande. Elle est publique :
-   aucun secret GitHub, aucune variable.
-2. **Écrit à la construction, jamais à la main** : `/<clé>.txt` à la racine de `dist`, contenu exactement la clé
+   tirés au hasard (`crypto.randomBytes(16)` en hexadécimal), une seule fois, à l'application de la demande. Elle est
+   publique : aucun secret GitHub, aucune variable. **Elle ne change que par une demande de changement** : un test
+   compare son empreinte à une valeur figée.
+2. **Écrit à la construction, jamais à la main** : `/<clé>.txt` à la racine de `dist`, avec exactement la clé
    (`scripts/integration-indexnow.ts`, sur le modèle de `scripts/integration-adsense.ts`). Le fichier est servi dans les
-   deux modes d'indexation : il ne fait rien tant que rien n'est envoyé.
-3. **Contrôles** :
-   - **INDEXNOW-CONFIG** : la clé respecte le format (8 à 128 caractères, `[a-zA-Z0-9-]`), et la construction échoue
+   deux modes d'indexation : il ne sert à rien tant que rien n'est envoyé.
+3. **`host` et `keyLocation` tirés de `URL_SITE`** (`src/lib/site.ts`), jamais écrits à la main (règle 3 de
+   `docs/03`). Toute adresse envoyée vient du plan du site, donc de cet hôte, ce qui écarte le code 422.
+4. **Contrôles** :
+   - **INDEXNOW-CONFIG** : la clé respecte le format (8 à 128 caractères, `[a-zA-Z0-9-]`) ; la construction échoue
      sinon ;
-   - **INDEXNOW-CLE** : `dist/<clé>.txt` existe avec exactement la clé, et aucun autre fichier de clé n'est écrit dans
-     `public/` ;
+   - **INDEXNOW-CLE** : `dist/<clé>.txt` existe avec exactement la clé, et `public/` ne contient aucun fichier `.txt`
+     autre que `robots.txt` ;
    - **PROD-INDEXNOW-CLE**, dans la vérification de la production : `https://decodauto.com/<clé>.txt` répond 200, en
-     `text/plain`, avec exactement la clé (fins de ligne ignorées). Erreur comme les autres contrôles PROD-*.
+     `text/plain`, avec exactement la clé (fins de ligne ignorées). C'est une erreur, comme les autres contrôles PROD-*.
 
-### 3.2 Quelles adresses envoyer
+### 3.2 Quelles adresses envoyer : depuis le dernier envoi réussi
 
-Seulement les adresses **nouvelles** ou dont le **`lastmod` a changé**, calculées en comparant deux plans du site :
-- **avant** : `https://decodauto.com/sitemap.xml`, lu en ligne au début du job de déploiement, juste avant
-  `wrangler deploy` (c'est ce que les moteurs ont pu voir jusque-là) ;
-- **après** : `dist/sitemap.xml`, le plan du site du dossier déployé (`lastmod` = la date « Mis à jour le » de la page,
-  livrable 7.5a).
+La liste compare deux plans du site :
+- **le dernier plan envoyé avec succès**. Le job `indexnow` le garde comme artefact (`indexnow-dernier-envoi`, plan du
+  site envoyé et date) après chaque réponse 200 ou 202, et le retrouve au passage suivant par l'API de GitHub, comme le
+  garde-fou retrouve le dernier déploiement (`scripts/lib/garde-fou.ts`) ;
+- **le plan du site en ligne**, lu après le déploiement, quand il est égal à `dist/sitemap.xml` (voir §3.3).
 
-Règles du calcul (fonction pure, testée) :
-- adresse absente de l'ancien plan : envoyée ;
+Un envoi qui échoue ne met pas l'artefact à jour : les adresses en attente repartent au passage suivant. Une page
+modifiée n'est donc jamais perdue parce qu'un envoi a échoué, que la vérification de la production a été rouge, ou que
+les jobs ont été relancés.
+
+Règles du calcul, dans une fonction pure et testée, qui reprend `lireUrlsDuPlanDuSite`, `lireLastmodDuPlanDuSite` et
+`planDuSiteBienForme` de `src/lib/site.ts` :
+- adresse absente du dernier plan envoyé : envoyée ;
 - adresse présente des deux côtés avec un `lastmod` différent : envoyée. Le `lastmod` ne bouge que pour une vraie
   modification du contenu (règle 14 de `docs/03`, contrôles DATE-*), le signal est donc fiable ;
-- l'accueil, qui n'a pas de `lastmod`, n'est envoyé que s'il est nouveau ;
-- une adresse retirée du plan n'est pas envoyée. Par la règle 14, elle redirige en 301 et la redirection est déjà
-  contrôlée ;
-- si l'ancien plan ne se lit pas (réseau, XML mal formé), **rien n'est envoyé** et un avertissement le dit : on n'envoie
-  pas tout le site par défaut.
+- adresse retirée du plan : par la règle 14, elle redirige en 301. Ne pas l'envoyer (option D5 du §7) ;
+- **aucun dernier envoi retrouvé** (premier passage, artefact expiré au-delà de 90 jours) : rien n'est envoyé
+  automatiquement ; un avertissement demande le lancement manuel « tout envoyer ».
 
-**Premier envoi** : le jour de l'application, l'ancien plan contient déjà toutes les adresses (41 au 01/12). Un déclenchement manuel du
-workflow (`workflow_dispatch`, option « tout envoyer », sur `main` seulement) envoie une fois toutes les adresses du plan
-en ligne. Houssem le lance après la fusion, ou Claude sur sa demande.
+**Limites acceptées** :
+- `lastmod` est à la journée : une deuxième modification de la même page le même jour ne repart pas ;
+- l'accueil n'a pas de `lastmod` : il n'est envoyé que s'il est nouveau, alors que sa liste de pages change à chaque
+  page ajoutée. La page ajoutée, elle, est envoyée.
 
 ### 3.3 L'envoi
 
-- **Où** : un job `indexnow` après le job `production` (`needs: [deploiement, production]`), seulement si le déploiement
-  et la vérification de la production ont réussi. Les adresses à envoyer passent du job de déploiement au job `indexnow`
-  par une sortie du job (ou un artefact), calculée avant `wrangler deploy`.
-- **Condition** : mode indexable seulement, c'est-à-dire les deux clés de `src/lib/indexation.ts` : `SITE_INDEXABLE` vaut
-  `true` **et** `config/indexation.json` vaut `{ "indexable": true }`. Sinon le job écrit « mode non indexable : rien
-  envoyé » et s'arrête.
-- **Requête** : `POST https://api.indexnow.org/indexnow`, en-tête `Content-Type: application/json; charset=utf-8`, corps
-  `{ "host": "decodauto.com", "key": "<clé>", "keyLocation": "https://decodauto.com/<clé>.txt", "urlList": [ … ] }` ;
-  10 000 adresses au plus, en un seul envoi (le plan en compte 41) ; aucun envoi si la liste est vide.
-- **Résultat** :
-  - 200 ou 202 : « IndexNow : N adresse(s) envoyée(s), réponse 200 », suivi de la liste des adresses, dans le journal
-    du job ;
-  - 403, 422, 429 ou autre : un avertissement GitHub (`::warning title=INDEXNOW-ENVOI::`) avec le code et son sens ;
-  - délai de 30 secondes et un seul nouvel essai sur 429 ou erreur réseau.
-- **Sans bloquer le déploiement** : le job tourne après le déploiement et ne peut donc pas l'empêcher. Il est
-  `continue-on-error: true` : un refus d'IndexNow reste visible en avertissement sans faire passer la CI de `main` au
-  rouge. Le fichier de clé, lui, est une vraie erreur s'il manque en ligne (PROD-INDEXNOW-CLE).
-- **Aucun secret, aucune donnée de lecteur** : seules des adresses publiques du site et une clé publique partent vers
-  IndexNow. La politique de confidentialité et le registre des traitements ne changent pas. TIERS-RESSOURCE n'est pas
-  concerné : rien n'est ajouté aux pages.
-- **Première étape du job** : « Exécuteur hébergé par GitHub », comme chaque job (contrôle EXECUTEUR-HEBERGE, demande
-  n° 29).
+**Le job de déploiement n'est pas modifié.** Tout se passe dans un job `indexnow` ajouté après `production`.
+
+- **Quand il tourne** (condition écrite noir sur blanc, `if: ${{ !cancelled() && … }}`) :
+  - (a) sur un push sur `main`, quand `deploiement` et `production` ont réussi ;
+  - (b) sur un lancement manuel (`workflow_dispatch`) depuis `main`, quand `production` a réussi. Une entrée
+    `envoyer_tout` (case à cocher, décochée par défaut) s'ajoute au `workflow_dispatch`. Décochée, le job envoie ce qui
+    attend depuis le dernier envoi réussi : c'est la reprise. Cochée, il envoie tout le plan du site en ligne : c'est le
+    premier envoi, ou la reprise après l'expiration de l'artefact ;
+  - jamais sur `schedule`, ni sur une pull request, ni sur une autre branche.
+- **Condition d'indexation** : les deux clés de `src/lib/indexation.ts` doivent valoir `true`, soit `SITE_INDEXABLE` et
+  `config/indexation.json`. Sinon le job écrit « mode non indexable : rien envoyé » et s'arrête sans erreur.
+- **Propagation de Cloudflare** : avant l'envoi, le job lit le plan du site en ligne jusqu'à ce qu'il soit égal à
+  `dist/sitemap.xml`, à raison de 4 essais espacés de 60 secondes. Sans égalité, il n'envoie rien et prévient ; les
+  adresses restent en attente. En lancement manuel, la référence est le plan du site en ligne.
+- **Requête** :
+  - `POST https://api.indexnow.org/indexnow`, en-tête `Content-Type: application/json; charset=utf-8` ;
+  - corps `{ "host", "key", "keyLocation", "urlList" }`, avec 10 000 adresses au plus, en un seul envoi (le plan en
+    compte 41) ;
+  - aucun envoi si la liste est vide.
+- **Lecture de la réponse** :
+  - 200 ou 202 : « IndexNow : N adresse(s) envoyée(s), réponse 200 », suivi de la liste, dans le journal du job et son
+    résumé (`$GITHUB_STEP_SUMMARY`) ; l'artefact `indexnow-dernier-envoi` est mis à jour ;
+  - 400 (requête mal formée), 403, 422, 429 ou autre : un avertissement `::warning title=INDEXNOW-ENVOI::` avec le code
+    et son sens, aussi dans le résumé ; l'artefact n'est pas mis à jour ;
+  - délai de lecture de 30 secondes, et un seul nouvel essai sur 429 ou erreur réseau ;
+  - `timeout-minutes: 10` pour le job.
+- **Sans bloquer** :
+  - le job tourne après le déploiement et ne peut pas l'empêcher ;
+  - il est en `continue-on-error: true` : un refus d'IndexNow reste un avertissement, sans faire passer au rouge la CI
+    de `main` ;
+  - le fichier de clé, lui, est une vraie erreur s'il manque en ligne (PROD-INDEXNOW-CLE, dans `production`).
+- **Qui lit les avertissements** : GitHub n'envoie aucune notification pour un avertissement. D'où trois relais :
+  - Claude lit le résumé du job `indexnow` après chaque fusion, comme il vérifie déjà la production, et le note au
+    journal ;
+  - Houssem lit la rubrique IndexNow de Bing à J+7 de l'application, puis à chaque relevé de la Search Console ;
+  - un échec est de toute façon repris au passage suivant (§3.2).
+- **Première étape du job** : « Exécuteur hébergé par GitHub », comme dans chaque job (contrôle EXECUTEUR-HEBERGE,
+  demande n° 29).
+- **Passage des données** : rien ne passe du job de déploiement au job `indexnow`. Ce dernier lit `dist` depuis
+  l'artefact `site-verifie` et le dernier envoi depuis l'artefact `indexnow-dernier-envoi`. Les valeurs passent aux
+  scripts par `env:`, jamais par `${{ }}` dans `run:`.
 
 ### 3.4 Crawler Hints de Cloudflare
 
 Recommandation : **le désactiver** dans Cloudflare une fois l'envoi direct vérifié, c'est-à-dire après une première
-réponse 200 ou 202 et l'apparition des adresses dans la rubrique IndexNow de Bing. Rien n'en est arrivé en 18 jours, et
-une seule source d'envoi, sous notre clé et visible dans la CI, se suit mieux. C'est un geste de Houssem dans Cloudflare,
-ou de Claude sur sa demande.
+réponse 200 ou 202 et l'apparition des adresses dans la rubrique IndexNow de Bing.
+- Rien n'en est arrivé en 18 jours.
+- Une seule source d'envoi, sous notre clé et visible dans la CI, se suit mieux.
+
+C'est un geste de Houssem dans Cloudflare, ou de Claude sur sa demande.
 
 ### 3.5 Ce qui ne change pas
 
-La Search Console pour Google, le plan du site et `robots.txt`, la soumission manuelle dans Bing (inutile une fois
-l'envoi vérifié), le garde-fou `origine-main` et les conditions du déploiement.
+- la Search Console pour Google, le plan du site et `robots.txt` ;
+- le job de déploiement, ses conditions et le garde-fou `origine-main`, qui retrouve le dernier déploiement par le nom
+  du job de déploiement, nom inchangé ;
+- la soumission manuelle dans Bing, inutile une fois l'envoi vérifié ;
+- la politique de confidentialité : rien n'est ajouté aux pages, et seules des adresses publiques et une clé publique
+  partent. TIERS-RESSOURCE n'est pas concerné ;
+- le registre des traitements (lot en cours, PR #127) : aucun traitement de données personnelles à ajouter.
 
 ## 4. Impact sur ce qui est validé
 
 - **Étape 7 (livrable 7.6)** :
-  - le workflow gagne un calcul de liste dans le job `deploiement`, avant `wrangler deploy` ; si la lecture échoue, la
-    liste reste vide et le déploiement continue ;
-  - il gagne aussi un job `indexnow` après `production`, et une option manuelle « tout envoyer ».
-  - Les conditions du déploiement ne changent pas : contrôles, Lighthouse, secrets, `origine-main`.
-  - Le garde-fou ne change pas.
+  - le workflow gagne un job `indexnow` après `production` et une entrée `envoyer_tout` au `workflow_dispatch` ;
+  - le job de déploiement, les conditions du déploiement (contrôles, Lighthouse, secrets, `origine-main`) et le
+    garde-fou ne changent pas.
 - **Vérification de la production** : un contrôle de plus, PROD-INDEXNOW-CLE.
-- **`CONTROLES.md`** : INDEXNOW-CONFIG, INDEXNOW-CLE, PROD-INDEXNOW-CLE, et l'avertissement INDEXNOW-ENVOI.
+- **`CONTROLES.md`** : INDEXNOW-CONFIG, INDEXNOW-CLE, PROD-INDEXNOW-CLE, l'avertissement INDEXNOW-ENVOI et le test de
+  la clé figée.
 - **`CLAUDE.md`** (section « Technique ») : un paragraphe IndexNow.
-- **`docs/03`** : la ligne de l'étape 7 cite IndexNow « reporté à la mise en ligne ». Elle est à mettre à jour avec la
-  copie `docs/`, après l'accord de Houssem.
-- **Pages, contenus, plan du site, politique de confidentialité, registre des traitements** : inchangés.
-- **Toutes les adresses envoyées** sont déjà publiques dans `sitemap.xml`.
+- **`docs/03`** : ligne de l'étape 7 (« IndexNow pour Bing ») à préciser avec la copie `docs/`, après l'accord de
+  Houssem. Le retard signalé au §1 est à trancher par lui.
+- **Inchangés** : pages, contenus, plan du site, politique de confidentialité et registre des traitements. Toutes les
+  adresses envoyées sont déjà publiques dans `sitemap.xml`.
 
 ## 5. Tests à relancer et à ajouter
 
 - **Nouveaux** (`tests/indexnow.test.ts`) :
-  - format de la clé (valides et refusées) ;
+  - format de la clé, valides et refusées ;
+  - empreinte figée de la clé ;
   - fichier écrit à la construction ;
-  - calcul de la liste : adresse nouvelle, `lastmod` changé, `lastmod` inchangé, adresse retirée, accueil, ancien plan
-    illisible ;
-  - corps JSON exact ;
-  - lecture de chaque code de réponse ;
-  - aucun envoi en mode non indexable, avec les quatre combinaisons de la double clé ;
+  - critère de `public/` ;
+  - calcul de la liste : adresse nouvelle, `lastmod` changé, `lastmod` inchangé, adresse retirée, accueil, aucun
+    dernier envoi, plan illisible ;
+  - corps JSON exact, avec `host` et `keyLocation` tirés de `URL_SITE` ;
+  - lecture de chaque code (200, 202, 400, 403, 422, 429) ;
+  - artefact mis à jour seulement sur 200 ou 202 ;
+  - aucun envoi en mode non indexable, dans les quatre combinaisons de la double clé ;
+  - attente de l'égalité des plans du site ;
   - PROD-INDEXNOW-CLE, sur des réponses simulées.
+- **`tests/depot-public.test.ts`** : la liste figée des jobs gagne `indexnow`, et sa première étape doit être
+  EXECUTEUR-HEBERGE.
+- **Tests du workflow** : conditions du job (push, lancement manuel, `schedule`) et `continue-on-error`.
 - **À relancer** :
-  - `npm run schemas`, `npm test` (dont EXECUTEUR-HEBERGE sur le nouveau job), `npm run build`, `npm run liens` ;
+  - `npm run schemas`, `npm test`, `npm run build`, `npm run liens` ;
   - `npm run verifier:modes` ;
   - `npm run production` après le premier déploiement ;
-  - la CI complète de `main`, pour le premier envoi réel ;
-  - lecture de la rubrique IndexNow de Bing par Houssem, quelques jours après.
+  - la CI complète de `main` ;
+  - le lancement manuel « tout envoyer », une fois ;
+  - lecture de la rubrique IndexNow de Bing par Houssem, à J+7.
 
 ## 6. Options écartées
 
 - **Garder Crawler Hints seul** : aucun envoi constaté en 18 jours, et rien dans la CI pour le voir.
-- **Envoyer toutes les adresses à chaque déploiement** : envoyer des adresses inchangées va à l'encontre de l'esprit du
-  protocole (signaler ce qui change) et expose davantage au code 429.
-- **Clé dans un secret GitHub** : inutile, la clé est publique par conception (fichier servi à la racine).
+- **Comparer avec le plan du site en ligne avant le déploiement** (première version de ce brouillon) : un envoi échoué
+  perdait les adresses pour de bon, et il fallait un pas de plus dans le job de déploiement.
+- **Envoyer toutes les adresses à chaque déploiement** : cela va contre l'esprit du protocole, qui est de signaler ce
+  qui change, et expose davantage au code 429.
+- **Clé dans un secret GitHub** : inutile, la clé est publique par conception.
 - **Envoi depuis un Worker Cloudflare** : contraire au choix « fichiers statiques uniquement, aucun script Worker »
   (`wrangler.json`).
 
@@ -165,21 +219,54 @@ l'envoi vérifié), le garde-fou `origine-main` et les conditions du déploiemen
 
 | # | Point | Recommandation |
 |---|---|---|
-| D1 | Accepter la demande : clé et fichier à la racine, envoi des seules adresses nouvelles ou modifiées après chaque déploiement réussi, en mode indexable, sans bloquer | Accepter |
-| D2 | Premier envoi de toutes les adresses par déclenchement manuel, une fois, après la fusion | Oui |
+| D1 | Accepter la demande : clé et fichier à la racine, envoi des seules adresses nouvelles ou modifiées depuis le dernier envoi réussi, après chaque déploiement, en mode indexable, sans bloquer | Accepter |
+| D2 | Premier envoi de toutes les adresses par le lancement manuel « tout envoyer », une fois, après la fusion | Oui |
 | D3 | Désactiver Crawler Hints après la vérification du premier envoi | Oui |
 | D4 | L'avertissement INDEXNOW-ENVOI ne fait pas passer la CI au rouge ; PROD-INDEXNOW-CLE, oui | Oui |
+| D5 | Adresses retirées du plan, qui redirigent en 301 : ne pas les envoyer. Option : les envoyer, si la documentation d'IndexNow le recommande pour les contenus supprimés ou déplacés (à lire, §8) | Ne pas les envoyer, sauf si la documentation le recommande |
+| D6 | `docs/03` : la ligne de l'étape 7 et la mise à jour annoncée par le paquet 7.6 n'y sont pas | À trancher par Houssem |
 
 ## 8. Ce qui n'est pas vérifié par Claude
 
-- Les pages https://www.indexnow.org/documentation et https://www.indexnow.org/faq n'ont pas pu être lues depuis l'environnement de Claude le 01/12 : l'hôte
-  est refusé par le réseau, comme `api.indexnow.org`, `www.bing.com` et la documentation de Cloudflare. Les règles du §2
-  viennent de la lecture de Houssem du 01/12. Points à confirmer sur la page avant l'application :
-  - type de contenu du fichier de clé ;
-  - en-tête `Content-Type` exact attendu ;
-  - sens précis du code 202 ;
-  - recommandation sur les adresses supprimées ou redirigées ;
-  - limite de fréquence.
-- La raison pour laquelle Crawler Hints n'a rien envoyé n'est pas connue : réglage, conditions de Cloudflare non
-  acceptées (archive 04n) ou fonctionnement propre à Cloudflare.
-- La réponse réelle d'`api.indexnow.org` depuis les serveurs de GitHub ne se voit qu'au premier envoi.
+- **Documentation d'IndexNow** : https://www.indexnow.org/documentation et https://www.indexnow.org/faq n'ont pas pu
+  être lues depuis l'environnement de Claude le 01/12. Ces hôtes sont refusés par le réseau, comme
+  `api.indexnow.org`, `www.bing.com` et la documentation de Cloudflare. Les règles du §2 viennent de la lecture de
+  Houssem du 01/12. À confirmer sur la page avant l'application :
+  - le type de contenu du fichier de clé ;
+  - l'en-tête `Content-Type` exact ;
+  - le sens précis du code 202 ;
+  - la recommandation sur les adresses supprimées ou redirigées (D5) ;
+  - la limite de fréquence.
+- **Pourquoi Crawler Hints n'a rien envoyé** : la raison n'est pas connue. Les conditions ont été acceptées par Houssem
+  le 13/11 (archive 04h). La porte 9 du premier lot notait déjà des notifications « non garanties pour un site servi par
+  Workers » (`travaux/etape-9/porte-9-lot-1.md`).
+- **Fonctionnement de GitHub** : la réponse réelle d'`api.indexnow.org` depuis les serveurs de GitHub ne se voit qu'au
+  premier envoi. Restent aussi à vérifier à l'application : le comportement exact d'un job en `continue-on-error` qui
+  échoue, et la lecture de l'artefact d'un passage précédent par l'API.
+
+## 9. Revue indépendante (une seule)
+
+Verdict : **acceptable après corrections**, rien de bloquant. 8 constats importants, tous corrigés :
+- les conditions du job et le lancement manuel sont écrits (`if`, `inputs`, `schedule` exclu) ;
+- la perte d'adresses après un envoi échoué est évitée : la référence est maintenant le dernier envoi réussi, et non le
+  site en ligne ;
+- aucun pas n'est ajouté au job de déploiement ;
+- le job attend l'égalité des plans du site (propagation de Cloudflare) ;
+- les adresses retirées passent en option D5, à trancher avec la documentation ;
+- la citation de `docs/03` est corrigée, et son retard est signalé (D6) ;
+- l'hypothèse sur Crawler Hints est corrigée : les conditions ont été acceptées le 13/11 ;
+- l'alerte est assurée par le résumé du job, la lecture par Claude et la rubrique de Bing.
+
+Les mineurs sont corrigés aussi :
+- liste des jobs du test du dépôt public ;
+- fonctions existantes réutilisées et `URL_SITE` ;
+- passage par `env:` ;
+- limites du `lastmod` et de l'accueil ;
+- code 400 ;
+- clé figée par un test ;
+- critère de `public/` ;
+- registre des traitements ;
+- attribution des soumissions manuelles ;
+- résumé pour décider.
+
+**Non relu** : ces corrections.
