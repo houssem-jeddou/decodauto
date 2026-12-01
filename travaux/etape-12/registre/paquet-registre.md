@@ -84,11 +84,14 @@ Décisions du 01/12/2026 (notées aussi sur la PR #127) :
   - V17 et E6 : Claude ne lit plus les statistiques de Cloudflare par adresse IP, et la politique n'a donc pas à nommer
     Anthropic ;
   - V-B : un lot à part pour la politique, après les vérifications.
+- **V10 / E8**, 18 h 36, mot pour mot : « Garder Gmail ». L'absence de contrat de sous-traitance avec Google pour la
+  boîte est un écart connu et accepté, sans changement de la politique.
+- **Représentant**, 18 h 36 : « Déjà envoyé ». La note et le projet de mandat sont partis au contact de Houssem en
+  France, et la réponse est attendue. Aucune donnée de cette personne dans le dépôt.
 
 | # | Point | Recommandation |
 |---|---|---|
 | V-A | Le registre, version 1.1 | Valider |
-| D1 | Boîte de réception sans contrat de sous-traitance (E8, V10) : la garder en le sachant, ou passer à une boîte couverte par un contrat (Google Workspace, ou messagerie d'OVHcloud) | Décision de Houssem |
 
 ## 7. Version 1.1 (01/12/2026, soir) : **non relue**
 
@@ -99,7 +102,8 @@ La revue indépendante a porté sur la version 1. Tout ce qui suit a changé apr
   - **restent** : V4 (durée des journaux chez Cloudflare), V7 pour Bing, V11 pour le lieu de la redirection ;
   - **pour un professionnel** : V8, V12, V15 (tranché par T1-b, la trace est gardée), V16 ;
   - **au lot d'affichage** : V13, V14 ;
-- un écart nouveau, **E8** : pas de contrat de sous-traitance pour la boîte Gmail, d'où la décision D1 ;
+- un écart nouveau, **E8** : pas de contrat de sous-traitance pour la boîte Gmail. Décidé par Houssem le 01/12 à 18 h 36
+  (« Garder Gmail ») : écart connu et accepté ;
 - E4 et E6 ont changé d'état ; E3 a sa formule décidée.
 
 Le lot de la politique (V-B) reprendra E2, E3, E5 et E7. E6 est clos ; E1 attend la désignation du représentant.
