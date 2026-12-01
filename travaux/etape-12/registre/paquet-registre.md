@@ -74,10 +74,32 @@ Verdict : **acceptable après corrections**, rien de bloquant. 4 importants, tou
 
 9 mineurs corrigés : paraphrase de l'article 30, paragraphe 5, alignée sur le texte ; E1 présenté comme une action à venir ; finalité « droits » sortie et écart E7 ajouté ; double authentification de Cloudflare constatée par l'API le 14/11 ; Google LLC et OVHcloud en France ramenés à « à vérifier » ; règle de la décision 8 formulée comme une règle ; fiche 4 ramenée à ce que dit la demande n° 38 ; date d'entrée en vigueur de la fiche 1 ; renvoi du §4 du paquet. Le seul mineur gardé tel quel : les coordonnées du responsable restent données par renvoi à `src/lib/editeur.ts`, pour garder une seule source ; l'exemplaire remis les reprend. **Non relu** : ces corrections.
 
-## 6. À valider par Houssem
+## 6. Décisions de Houssem et à valider
+
+Décisions du 01/12/2026 (notées aussi sur la PR #127) :
+- **V-C / V15**, vers 18 h 19, mot pour mot : « Oui, T1-b (Recommandé) ». L'exception de T1-a ne tient plus : la
+  personne de confiance en France est désignée dès qu'elle accepte, sans attendre la publicité.
+- **Choix entre options** :
+  - V9 et E3 : formule générique « les opérateurs téléphoniques de l'appel » ;
+  - V17 et E6 : Claude ne lit plus les statistiques de Cloudflare par adresse IP, et la politique n'a donc pas à nommer
+    Anthropic ;
+  - V-B : un lot à part pour la politique, après les vérifications.
 
 | # | Point | Recommandation |
 |---|---|---|
-| V-A | Le registre, version 1, comme base à compléter des vérifications V1 à V17 | Valider |
-| V-C | V15 : faut-il revoir dès maintenant la décision T1-a (représentant), puisque le registre retient « non occasionnel » ? | Le trancher avec le mandat en préparation (R1) ; avis d'un professionnel si possible |
-| V-B | La correction de la politique (E2, E3, E5, E6, E7) par un lot à part, après les vérifications | Oui |
+| V-A | Le registre, version 1.1 | Valider |
+| D1 | Boîte de réception sans contrat de sous-traitance (E8, V10) : la garder en le sachant, ou passer à une boîte couverte par un contrat (Google Workspace, ou messagerie d'OVHcloud) | Décision de Houssem |
+
+## 7. Version 1.1 (01/12/2026, soir) : **non relue**
+
+La revue indépendante a porté sur la version 1. Tout ce qui suit a changé après elle et n'est pas relu :
+- les décisions du §6 reportées dans le registre ;
+- les vérifications de Houssem du 01/12, citées avec leur adresse :
+  - **levés** : V1, V2, V3, V5, V6, V10 ; V7 pour Google ; V11 pour le contrat ;
+  - **restent** : V4 (durée des journaux chez Cloudflare), V7 pour Bing, V11 pour le lieu de la redirection ;
+  - **pour un professionnel** : V8, V12, V15 (tranché par T1-b, la trace est gardée), V16 ;
+  - **au lot d'affichage** : V13, V14 ;
+- un écart nouveau, **E8** : pas de contrat de sous-traitance pour la boîte Gmail, d'où la décision D1 ;
+- E4 et E6 ont changé d'état ; E3 a sa formule décidée.
+
+Le lot de la politique (V-B) reprendra E2, E3, E5 et E7. E6 est clos ; E1 attend la désignation du représentant.
