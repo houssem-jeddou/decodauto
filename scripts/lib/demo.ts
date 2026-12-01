@@ -86,7 +86,7 @@ export async function construireDemo(racine: string, aujourdhui: Date): Promise<
     titre: 'À propos : méthode (démonstration)',
     description: 'Section « Méthode » de la page « à propos », démonstration.',
     adresse: contexte.plan.get('a-propos')?.adresse ?? '/a-propos/',
-    contenu: `<h1>À propos</h1>${sectionMethodeHtml(sectionMethode([...contexte.sources.values()]))}`,
+    contenu: `<h1>À propos</h1>${sectionMethodeHtml(sectionMethode([...contexte.sources.values()], [...contexte.voyants.values()]))}`,
     css,
   });
   return { contexte, constatsDonnees, site, brut, page, html, htmlMethode };

@@ -1,0 +1,38 @@
+[
+ {
+  "w": 375,
+  "police": "chargée",
+  "largeurPage": 375,
+  "partie": "343×541",
+  "phrase": "Notices citées aujourd’hui : Citroën C3, Dacia Sandero 3, Peugeot 208, Renault Clio 5 phase 2, Seat Ibiza et Toyota Yaris, soit six marques de quatre groupes.",
+  "policesChargees": [
+   "Outfit"
+  ]
+ },
+ {
+  "w": 375,
+  "police": "secours",
+  "largeurPage": 375,
+  "partie": "343×541",
+  "phrase": "Notices citées aujourd’hui : Citroën C3, Dacia Sandero 3, Peugeot 208, Renault Clio 5 phase 2, Seat Ibiza et Toyota Yaris, soit six marques de quatre groupes.",
+  "policesChargees": []
+ },
+ {
+  "w": 1366,
+  "police": "chargée",
+  "largeurPage": 1366,
+  "partie": "704×268",
+  "phrase": "Notices citées aujourd’hui : Citroën C3, Dacia Sandero 3, Peugeot 208, Renault Clio 5 phase 2, Seat Ibiza et Toyota Yaris, soit six marques de quatre groupes.",
+  "policesChargees": [
+   "Outfit"
+  ]
+ },
+ {
+  "w": 1366,
+  "police": "secours",
+  "largeurPage": 1366,
+  "partie": "704×268",
+  "phrase": "Notices citées aujourd’hui : Citroën C3, Dacia Sandero 3, Peugeot 208, Renault Clio 5 phase 2, Seat Ibiza et Toyota Yaris, soit six marques de quatre groupes.",
+  "policesChargees": []
+ }
+]
