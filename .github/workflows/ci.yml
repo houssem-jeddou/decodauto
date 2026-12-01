@@ -9,8 +9,14 @@ on:
   schedule:
     - cron: '17 6 * * 1'
   # Lancement à la demande (onglet Actions) : contrôles, et vérification de la production sur main seulement (demande
-  # de changement n° 26) ; jamais de déploiement.
+  # de changement n° 26) ; jamais de déploiement. Sur main, il relance aussi l'envoi IndexNow de ce qui attend depuis le
+  # dernier envoi réussi, ou de tout le plan du site avec « envoyer_tout » (premier envoi, demande de changement n° 48).
   workflow_dispatch:
+    inputs:
+      envoyer_tout:
+        description: "IndexNow : envoyer toutes les adresses du plan du site (premier envoi ; une fois, jamais plusieurs fois par jour)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -437,3 +443,70 @@ jobs:
         # --information ne s'applique plus en CI depuis la demande n° 26 (le job ne tourne que sur main) : gardé comme
         # garde-fou, si le job venait à tourner ailleurs.
         run: node scripts/verifier-production.ts ${{ (github.event_name == 'pull_request' || github.ref != 'refs/heads/main') && '--information' || '' }} ${{ (github.event_name == 'push' && github.ref == 'refs/heads/main') && '--apres-deploiement' || '' }}
+
+  indexnow:
+    name: IndexNow (adresses nouvelles, modifiées ou retirées)
+    # Demande de changement n° 48 (acceptée par Houssem le 01/12/2026 à 18 h 58) : après une mise en ligne vérifiée (push sur
+    # main : déploiement et production réussis) ou sur un lancement manuel depuis main (production réussie), envoie à IndexNow
+    # les adresses nouvelles, modifiées (lastmod) ou retirées du plan du site depuis le dernier envoi réussi, gardé comme
+    # artefact. Jamais sur le contrôle du lundi. Mode indexable seulement (double clé). Ne bloque rien et ne fait pas passer
+    # la CI au rouge : un échec laisse un avertissement INDEXNOW-ENVOI dans le résumé du job, et les adresses repartent au
+    # passage suivant. Le job de déploiement et le garde-fou (livrable 7.6) ne changent pas.
+    needs: [deploiement, production]
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && needs.production.result == 'success' && ((github.event_name == 'push' && needs.deploiement.result == 'success') || github.event_name == 'workflow_dispatch') }}
+    continue-on-error: true
+    runs-on: ${{ github.event.repository.private == true && vars.CI_RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      # Dépôt public (demande de changement n° 29) : aucun exécuteur auto-hébergé. Première étape de chaque job, contrôlée
+      # par tests/depot-public.test.ts (EXECUTEUR-HEBERGE) ; une visibilité non lue compte comme publique.
+      - name: Exécuteur hébergé par GitHub (dépôt public, demande de changement n° 29)
+        if: ${{ runner.environment != 'github-hosted' && github.event.repository.private != true }}
+        run: |
+          echo "::error title=EXECUTEUR-HEBERGE::Ce job tourne sur un exécuteur auto-hébergé alors que le dépôt est public (demande de changement n° 29) : supprimer la variable CI_RUNNER du dépôt."
+          exit 1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+      # Le dossier qui a passé les contrôles (et qui est déployé sur un push) : son plan du site sert à attendre la propagation.
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: site-verifie
+          path: dist
+      # Aucune dépendance : les scripts n'utilisent que Node et l'API GitHub. Aucun secret : la clé IndexNow est publique.
+      - name: Dernier envoi réussi
+        id: dernier
+        run: node scripts/dernier-envoi-indexnow.ts
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Récupérer le dernier envoi réussi
+        if: ${{ steps.dernier.outputs.passage != '' }}
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: indexnow-dernier-envoi
+          path: indexnow-dernier-envoi
+          run-id: ${{ steps.dernier.outputs.passage }}
+          github-token: ${{ github.token }}
+      - name: Envoyer à IndexNow
+        id: envoi
+        run: node scripts/envoyer-indexnow.ts
+        env:
+          DIST: dist
+          DERNIER_ENVOI: indexnow-dernier-envoi/sitemap.xml
+          LECTURE_DERNIER_ENVOI: ${{ steps.dernier.outputs.lecture }}
+          ENVOYER_TOUT: ${{ github.event_name == 'workflow_dispatch' && inputs.envoyer_tout && 'true' || 'false' }}
+          SORTIE: indexnow-sortie
+      - name: Garder le dernier envoi réussi
+        if: ${{ steps.envoi.outputs.garder == 'true' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: indexnow-dernier-envoi
+          path: indexnow-sortie
+          if-no-files-found: error
+          retention-days: 90
+          # Relance du job dans le même passage : le nouvel artefact remplace le précédent du même nom.
+          overwrite: true
