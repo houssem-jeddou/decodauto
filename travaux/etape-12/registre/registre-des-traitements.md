@@ -1,6 +1,6 @@
 # Registre des activités de traitement de decodauto.com (RGPD, article 30, paragraphe 1)
 
-**Version 1.1 du 01/12/2026 (soir), brouillon : non validé par Houssem.** Préparé par Claude sur la décision de Houssem
+**Version 1.1 du 01/12/2026 (soir), validée par Houssem le 01/12/2026 à 18 h 58 (« Je valide et fusionne (Recommandé) »).** Préparé par Claude sur la décision de Houssem
 du 01/12/2026 (vers 17 h 13) : « Registre des traitements (Recommandé) ». La version 1 a eu sa revue indépendante ; la
 version 1.1 reporte les décisions de Houssem du 01/12 (vers 18 h 19) et ses vérifications du jour : **non relue**
 (historique en fin de document). Claude n'est pas juriste : ce registre reprend ce

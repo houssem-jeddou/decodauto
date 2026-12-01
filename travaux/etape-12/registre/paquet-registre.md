@@ -91,7 +91,7 @@ Décisions du 01/12/2026 (notées aussi sur la PR #127) :
 
 | # | Point | Recommandation |
 |---|---|---|
-| V-A | Le registre, version 1.1 | Valider |
+| V-A | Le registre, version 1.1 | **Validé par Houssem le 01/12/2026 (18 h 58), mot pour mot : « Je valide et fusionne (Recommandé) »** |
 
 ## 7. Version 1.1 (01/12/2026, soir) : **non relue**
 
