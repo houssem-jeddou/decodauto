@@ -115,3 +115,23 @@ l'étiquette, ou un autre document du constructeur, pour donner une pression par
 | A3 | Hella, liste OBD-II en français et en anglais : les trois codes | Notices |
 | A4 | Seulement des renvois (accès réservé, accessoires, fusibles, figure Fiat 500) | Emplacement écrit en toutes lettres |
 | A5 | Lieu des pressions pour 10 notices ; tableaux chez Fiat seulement | Valeurs pour Peugeot, Citroën, Renault, Dacia, Seat (étiquette seule) ; Yaris non lue |
+
+## A2 bis : lot 4b (P0380, P1351)
+
+Relevé complémentaire du 02/12/2026 (soir), mêmes sources : les dix notices déjà téléchargées et Hella (liste OBD-II,
+TechWorld par le moteur de recherche limité à hella.com).
+
+**P0380 (Renault, Dacia), voyant allumé avec le code** : **rien trouvé**.
+- Notices Renault Clio 5 et Dacia Sandero 3 : aucun code cité ; le témoin de préchauffage y est décrit sans code.
+- Hella, liste OBD-II (français) : P0380 « Circuit bougie de préchauffage/chauffage A Dysfonctionnement », sans voyant.
+  https://www.hella.com/hotsecdocs/OBDII/dtc_db/codelists/fr_p-codes.htm (anglais : « Glow Plug/Heater Circuit A Malfunction »)
+- Hella TechWorld : aucune fiche par modèle qui cite P0380.
+- Voisin, sans code : une sonde de température des gaz défaillante peut faire clignoter le témoin de préchauffage (Hella, « Checking the exhaust gas temperature sensor »).
+  https://www.hella.com/techworld/us/technical/sensors-and-actuators/checking-the-exhaust-gas-temperature-sensor/
+
+**P1351 (Peugeot, Citroën), voyant et sens du code** : **rien trouvé**.
+- Notices Peugeot 208 et Citroën C3 : aucun code cité.
+- Hella, liste OBD-II (français et anglais) : P1351 absent (code propre au constructeur, hors de la liste générique).
+- Hella TechWorld : aucune fiche Peugeot ou Citroën qui cite P1351.
+
+Le lot 4b reste sans source admise : l'exception est gardée.
