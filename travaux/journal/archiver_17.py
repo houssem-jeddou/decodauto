@@ -3,7 +3,9 @@
 nouvelle archive 04zf, sans réécrire une ligne, les décisions du 02/12 de 10 h 41 à 11 h 10 avec leurs « Fait : »
 (appel AdSense envoyé, journal #134 fusionné et copié ; l'état est repris dans la décision ouverte « Compte AdSense »),
 les revues de l'étude du lot 2 et de l'appel AdSense, et deux points de « Reporté après la mise en ligne » clos par la
-protection de `main` (posée le 16/11 : GitHub Pro, compte GitHub séparé pour Claude), pour faire place au journal du
+protection de `main` (posée le 16/11 : GitHub Pro, compte GitHub séparé pour Claude) et trois idées reportées closes (frais kilométriques,
+décidés ; `lastmod` du plan du site, fait au livrable 7.5a ; `fetch-depth`, sans objet : `date_modification` est saisie
+dans la page), pour faire place au journal du
 02/12 (après-midi) sous 45 000 caractères.
 Usage : python3 travaux/journal/archiver_17.py <journal d'origine> <dossier de sortie>
 Vérification : python3 travaux/journal/verifier.py <journal d'origine> <dossier de sortie>"""
@@ -45,6 +47,11 @@ reportes = [
     ligne("- **GitHub Pro et branche `main` protégée**"),
     ligne("- **Compte GitHub séparé pour Claude**"),
 ]
+idees = [
+    ligne("- Frais kilométriques : hors périmètre, décision de Houssem du 01/12/2026"),
+    ligne("- Étape 7 : `fetch-depth: 0` dans la CI"),
+    ligne("- Étape 8 : `lastmod` dans `sitemap.xml`"),
+]
 archive = [
     "# Archives du journal : décisions et revues du 02/12 (matin), points reportés clos (déplacés du journal le 02/12/2026 au soir, sans réécriture : script `travaux/journal/archiver_17.py`, vérifié par `travaux/journal/verifier.py`)",
     "",
@@ -57,10 +64,13 @@ archive = [
     "## « Reporté après la mise en ligne » : deux points clos par la protection de `main` (posée le 16/11, constatée par l'API)",
     *reportes,
     "",
+    "## Idées reportées closes (frais kilométriques décidés ; `lastmod` fait au livrable 7.5a ; `fetch-depth` sans objet)",
+    *idees,
+    "",
 ]
-for l in decisions + revues + reportes:
+for l in decisions + revues + reportes + idees:
     lignes.remove(l)
-index = "- `04zf_archives_decisions_et_revues_du_02_12_matin.md` : déplacés du journal le 02/12/2026 au soir, sans réécriture : les décisions du 02/12 de 10 h 41 à 11 h 10 et leurs suites (appel AdSense, journal #134), les revues de l'étude du lot 2 et de l'appel AdSense, et deux points de « Reporté après la mise en ligne » clos par la protection de `main` (GitHub Pro, compte GitHub séparé pour Claude)."
+index = "- `04zf_archives_decisions_et_revues_du_02_12_matin.md` : déplacés du journal le 02/12/2026 au soir, sans réécriture : les décisions du 02/12 de 10 h 41 à 11 h 10 et leurs suites (appel AdSense, journal #134), les revues de l'étude du lot 2 et de l'appel AdSense, et deux points de « Reporté après la mise en ligne » clos par la protection de `main` (GitHub Pro, compte GitHub séparé pour Claude), et trois idées reportées closes."
 derniere = max(i for i, l in enumerate(lignes) if l.startswith("- `04"))
 lignes.insert(derniere + 1, index)
 sortie.mkdir(parents=True, exist_ok=True)

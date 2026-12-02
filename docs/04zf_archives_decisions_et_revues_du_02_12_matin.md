@@ -20,3 +20,8 @@
 ## « Reporté après la mise en ligne » : deux points clos par la protection de `main` (posée le 16/11, constatée par l'API)
 - **GitHub Pro et branche `main` protégée** (pull request obligatoire, contrôles exigés, aucun contournement). Payant, sans équivalent gratuit sur un dépôt privé (ni branches protégées, ni rulesets). Risque : un commit poussé directement sur `main` peut être déployé sans la validation de Houssem. D'ici là : règle « toute modification passe par une pull request » et garde-fou de la CI (étape 7), qui couvre l'accident, pas un compte compromis, et que peut retirer qui pousse sur `main`. Depuis le 15/11 (dépôt public), la protection est gratuite : acceptée avec la demande n° 29 le 15/11 (22 h 57), à poser aux réglages du §3.
 - **Compte GitHub séparé pour Claude** (les permissions de l'application ont été mises à jour par Houssem le 13/11) : écarté le 23/10 parce que la protection de `main` suffisait ; rouvert tant que `main` n'est pas protégée.
+
+## Idées reportées closes (frais kilométriques décidés ; `lastmod` fait au livrable 7.5a ; `fetch-depth` sans objet)
+- Frais kilométriques : hors périmètre, décision de Houssem du 01/12/2026 (10 h 46, « Rester hors périmètre ») ; `docs/02` aligné.
+- Étape 7 : `fetch-depth: 0` dans la CI si `date_modification` est tirée de l'historique Git.
+- Étape 8 : `lastmod` dans `sitemap.xml`, tiré de `date_modification` des pages éditoriales (revue du lot 7.1).
