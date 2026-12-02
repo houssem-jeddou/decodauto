@@ -1,0 +1,148 @@
+grappe,nom,mot_cle,volume_fourchette,volume_indicatif,bloc,intention_06
+G1,"Codes défaut, un code par page",p0401,1k–10k,3160,Après le lot 1 (à réévaluer),"Signification (voyant, code)"
+G1,"Codes défaut, un code par page",audi p0234,100–1k,316,Après le lot 1 (à réévaluer),"Signification (voyant, code)"
+G1,"Codes défaut, un code par page",audi p0401,100–1k,316,Après le lot 1 (à réévaluer),"Signification (voyant, code)"
+G1,"Codes défaut, un code par page",bmw p0101,100–1k,316,Après le lot 1 (à réévaluer),"Signification (voyant, code)"
+G1,"Codes défaut, un code par page",citroen p0100,100–1k,316,Après le lot 1 (à réévaluer),"Signification (voyant, code)"
+G1,"Codes défaut, un code par page",citroen p0234,100–1k,316,Après le lot 1 (à réévaluer),"Signification (voyant, code)"
+G1,"Codes défaut, un code par page",citroen p0300,100–1k,316,Après le lot 1 (à réévaluer),"Signification (voyant, code)"
+G1,"Codes défaut, un code par page",citroen p0401,100–1k,316,Après le lot 1 (à réévaluer),"Signification (voyant, code)"
+G1,"Codes défaut, un code par page",code defaut p0234,100–1k,316,Après le lot 1 (à réévaluer),"Signification (voyant, code)"
+G1,"Codes défaut, un code par page",code defaut p0401,100–1k,316,Après le lot 1 (à réévaluer),"Signification (voyant, code)"
+G1,"Codes défaut, un code par page",code defaut p242f,100–1k,316,Après le lot 1 (à réévaluer),"Signification (voyant, code)"
+G1,"Codes défaut, un code par page",code défaut p0171,100–1k,316,Après le lot 1 (à réévaluer),"Signification (voyant, code)"
+G1,"Codes défaut, un code par page",code défaut p0300,100–1k,316,Après le lot 1 (à réévaluer),"Signification (voyant, code)"
+G1,"Codes défaut, un code par page",dtc p2002 renault,100–1k,316,Après le lot 1 (à réévaluer),"Signification (voyant, code)"
+G1,"Codes défaut, un code par page",fiat p0300,100–1k,316,Après le lot 1 (à réévaluer),"Signification (voyant, code)"
+G1,"Codes défaut, un code par page",nissan p2002,100–1k,316,Après le lot 1 (à réévaluer),"Signification (voyant, code)"
+G1,"Codes défaut, un code par page",opel p0171,100–1k,316,Après le lot 1 (à réévaluer),"Signification (voyant, code)"
+G1,"Codes défaut, un code par page",p0100,100–1k,316,Après le lot 1 (à réévaluer),"Signification (voyant, code)"
+G1,"Codes défaut, un code par page",p0100 citroen,100–1k,316,Après le lot 1 (à réévaluer),"Signification (voyant, code)"
+G1,"Codes défaut, un code par page",p0100 peugeot,100–1k,316,Après le lot 1 (à réévaluer),"Signification (voyant, code)"
+G1,"Codes défaut, un code par page",p0100 peugeot 1.6 hdi,100–1k,316,Après le lot 1 (à réévaluer),"Signification (voyant, code)"
+G1,"Codes défaut, un code par page",p0100 renault,100–1k,316,Après le lot 1 (à réévaluer),"Signification (voyant, code)"
+G1,"Codes défaut, un code par page",p0101,100–1k,316,Après le lot 1 (à réévaluer),"Signification (voyant, code)"
+G1,"Codes défaut, un code par page",p0101 mercedes,100–1k,316,Après le lot 1 (à réévaluer),"Signification (voyant, code)"
+G1,"Codes défaut, un code par page",p0101 renault,100–1k,316,Après le lot 1 (à réévaluer),"Signification (voyant, code)"
+G1,"Codes défaut, un code par page",p0101 renault 1.5 dci,100–1k,316,Après le lot 1 (à réévaluer),"Signification (voyant, code)"
+G1,"Codes défaut, un code par page",p0101 vw,100–1k,316,Après le lot 1 (à réévaluer),"Signification (voyant, code)"
+G1,"Codes défaut, un code par page",p0171,100–1k,316,Après le lot 1 (à réévaluer),"Signification (voyant, code)"
+G1,"Codes défaut, un code par page",p0171 opel,100–1k,316,Après le lot 1 (à réévaluer),"Signification (voyant, code)"
+G1,"Codes défaut, un code par page",p0171 opel corsa,100–1k,316,Après le lot 1 (à réévaluer),"Signification (voyant, code)"
+G1,"Codes défaut, un code par page",p0171 peugeot,100–1k,316,Après le lot 1 (à réévaluer),"Signification (voyant, code)"
+G1,"Codes défaut, un code par page",p0171 vw,100–1k,316,Après le lot 1 (à réévaluer),"Signification (voyant, code)"
+G1,"Codes défaut, un code par page",p0234,100–1k,316,Après le lot 1 (à réévaluer),"Signification (voyant, code)"
+G1,"Codes défaut, un code par page",p0234 citroen,100–1k,316,Après le lot 1 (à réévaluer),"Signification (voyant, code)"
+G1,"Codes défaut, un code par page",p0234 peugeot,100–1k,316,Après le lot 1 (à réévaluer),"Signification (voyant, code)"
+G1,"Codes défaut, un code par page",p0234 peugeot 1.6 hdi,100–1k,316,Après le lot 1 (à réévaluer),"Signification (voyant, code)"
+G1,"Codes défaut, un code par page",p0234 volkswagen,100–1k,316,Après le lot 1 (à réévaluer),"Signification (voyant, code)"
+G1,"Codes défaut, un code par page",p0300,100–1k,316,Après le lot 1 (à réévaluer),"Signification (voyant, code)"
+G1,"Codes défaut, un code par page",p0300 opel,100–1k,316,Après le lot 1 (à réévaluer),"Signification (voyant, code)"
+G1,"Codes défaut, un code par page",p0300 peugeot,100–1k,316,Après le lot 1 (à réévaluer),"Signification (voyant, code)"
+G1,"Codes défaut, un code par page",p0300 renault,100–1k,316,Après le lot 1 (à réévaluer),"Signification (voyant, code)"
+G1,"Codes défaut, un code par page",p0401 audi,100–1k,316,Après le lot 1 (à réévaluer),"Signification (voyant, code)"
+G1,"Codes défaut, un code par page",p0401 bmw,100–1k,316,Après le lot 1 (à réévaluer),"Signification (voyant, code)"
+G1,"Codes défaut, un code par page",p0401 citroen,100–1k,316,Après le lot 1 (à réévaluer),"Signification (voyant, code)"
+G1,"Codes défaut, un code par page",p0401 mercedes,100–1k,316,Après le lot 1 (à réévaluer),"Signification (voyant, code)"
+G1,"Codes défaut, un code par page",p0401 peugeot,100–1k,316,Après le lot 1 (à réévaluer),"Signification (voyant, code)"
+G1,"Codes défaut, un code par page",p0401 peugeot 1.6 hdi,100–1k,316,Après le lot 1 (à réévaluer),"Signification (voyant, code)"
+G1,"Codes défaut, un code par page",p0401 vw,100–1k,316,Après le lot 1 (à réévaluer),"Signification (voyant, code)"
+G1,"Codes défaut, un code par page",p0402,100–1k,316,Après le lot 1 (à réévaluer),"Signification (voyant, code)"
+G1,"Codes défaut, un code par page",p0402 citroen,100–1k,316,Après le lot 1 (à réévaluer),"Signification (voyant, code)"
+G1,"Codes défaut, un code par page",p0402 peugeot,100–1k,316,Après le lot 1 (à réévaluer),"Signification (voyant, code)"
+G1,"Codes défaut, un code par page",p0402 peugeot 1.6 hdi,100–1k,316,Après le lot 1 (à réévaluer),"Signification (voyant, code)"
+G1,"Codes défaut, un code par page",p2002,100–1k,316,Après le lot 1 (à réévaluer),"Signification (voyant, code)"
+G1,"Codes défaut, un code par page",p2002 audi,100–1k,316,Après le lot 1 (à réévaluer),"Signification (voyant, code)"
+G1,"Codes défaut, un code par page",p2002 ford,100–1k,316,Après le lot 1 (à réévaluer),"Signification (voyant, code)"
+G1,"Codes défaut, un code par page",p2002 peugeot,100–1k,316,Après le lot 1 (à réévaluer),"Signification (voyant, code)"
+G1,"Codes défaut, un code par page",p2002 renault,100–1k,316,Après le lot 1 (à réévaluer),"Signification (voyant, code)"
+G1,"Codes défaut, un code par page",p2002 toyota,100–1k,316,Après le lot 1 (à réévaluer),"Signification (voyant, code)"
+G1,"Codes défaut, un code par page",p2002 volkswagen,100–1k,316,Après le lot 1 (à réévaluer),"Signification (voyant, code)"
+G1,"Codes défaut, un code par page",peugeot p0100,100–1k,316,Après le lot 1 (à réévaluer),"Signification (voyant, code)"
+G1,"Codes défaut, un code par page",peugeot p0234,100–1k,316,Après le lot 1 (à réévaluer),"Signification (voyant, code)"
+G1,"Codes défaut, un code par page",peugeot p0402,100–1k,316,Après le lot 1 (à réévaluer),"Signification (voyant, code)"
+G1,"Codes défaut, un code par page",volkswagen p0234,100–1k,316,Après le lot 1 (à réévaluer),"Signification (voyant, code)"
+G2,"Codes défaut, requêtes générales",code défaut,1k–10k,3160,Après le lot 1 (à réévaluer),"Signification (voyant, code)"
+G2,"Codes défaut, requêtes générales",prise diag,1k–10k,3160,Après le lot 1 (à réévaluer),"Signification (voyant, code)"
+G2,"Codes défaut, requêtes générales",diag voiture,1k–10k,3160,Après le lot 1 (à réévaluer),"Signification (voyant, code)"
+G2,"Codes défaut, requêtes générales",diagnostic pour voiture,1k–10k,3160,Après le lot 1 (à réévaluer),"Signification (voyant, code)"
+G3,Contrôle technique : quand le faire,controle technique voiture neuve,1k–10k,3160,Après le lot 1 (à réévaluer),Information générale
+G3,Contrôle technique : quand le faire,controle technique tous les combien,1k–10k,3160,Après le lot 1 (à réévaluer),Prix et coût
+G3,Contrôle technique : quand le faire,premier controle technique,1k–10k,3160,Après le lot 1 (à réévaluer),Information générale
+G4,"Liquide de frein : changer, purge",purge frein,1k–10k,3160,Après le lot 1 (à réévaluer),Tutoriel (faire soi-même)
+G4,"Liquide de frein : changer, purge",purger liquide de frein,1k–10k,3160,Après le lot 1 (à réévaluer),Tutoriel (faire soi-même)
+G4,"Liquide de frein : changer, purge",changer liquide de frein,1k–10k,3160,Après le lot 1 (à réévaluer),Tutoriel (faire soi-même)
+G4,"Liquide de frein : changer, purge",purge liquide frein,100–1k,316,Après le lot 1 (à réévaluer),Tutoriel (faire soi-même)
+G4,"Liquide de frein : changer, purge",vidange liquide de frein,100–1k,316,Après le lot 1 (à réévaluer),Tutoriel (faire soi-même)
+G4,"Liquide de frein : changer, purge",purge de frein,100–1k,316,Après le lot 1 (à réévaluer),Tutoriel (faire soi-même)
+G4,"Liquide de frein : changer, purge",purge circuit de frein,100–1k,316,Après le lot 1 (à réévaluer),Tutoriel (faire soi-même)
+G4,"Liquide de frein : changer, purge",purge de frein voiture,100–1k,316,Après le lot 1 (à réévaluer),Tutoriel (faire soi-même)
+G4,"Liquide de frein : changer, purge",purge frein voiture,100–1k,316,Après le lot 1 (à réévaluer),Tutoriel (faire soi-même)
+G4,"Liquide de frein : changer, purge",changer le liquide de frein voiture,100–1k,316,Après le lot 1 (à réévaluer),Tutoriel (faire soi-même)
+G5,Vérifier l'huile moteur,controle huile moteur,100–1k,316,Après le lot 1 (à réévaluer),Tutoriel (faire soi-même)
+G5,Vérifier l'huile moteur,verifier huile moteur,100–1k,316,Après le lot 1 (à réévaluer),Tutoriel (faire soi-même)
+G5,Vérifier l'huile moteur,verifier huile voiture,100–1k,316,Après le lot 1 (à réévaluer),Tutoriel (faire soi-même)
+G5,Vérifier l'huile moteur,verifier l huile moteur,100–1k,316,Après le lot 1 (à réévaluer),Tutoriel (faire soi-même)
+G5,Vérifier l'huile moteur,vérification huile moteur,100–1k,316,Après le lot 1 (à réévaluer),Tutoriel (faire soi-même)
+G6,Recharger la batterie avec un chargeur,recharger une batterie de voiture avec chargeur,100–1k,316,Après le lot 1 (à réévaluer),Tutoriel (faire soi-même)
+G6,Recharger la batterie avec un chargeur,charger batterie avec chargeur,100–1k,316,Après le lot 1 (à réévaluer),Tutoriel (faire soi-même)
+G6,Recharger la batterie avec un chargeur,recharger batterie voiture avec chargeur,100–1k,316,Après le lot 1 (à réévaluer),Tutoriel (faire soi-même)
+G6,Recharger la batterie avec un chargeur,branchement chargeur batterie voiture,100–1k,316,Après le lot 1 (à réévaluer),Tutoriel (faire soi-même)
+G7,AdBlue : à quoi il sert,a quoi sert adblue,1k–10k,3160,Après le lot 1 (à réévaluer),Information générale
+G8,Pression des pneus par modèle,peugeot 208 pression pneu,1k–10k,3160,Après le lot 1 (à réévaluer),Information générale
+G8,Pression des pneus par modèle,fiat 500 pression pneu,1k–10k,3160,Après le lot 1 (à réévaluer),Information générale
+G8,Pression des pneus par modèle,pression pneu clio 4,1k–10k,3160,Après le lot 1 (à réévaluer),Information générale
+G8,Pression des pneus par modèle,pression des pneu toyota yaris,1k–10k,3160,Après le lot 1 (à réévaluer),Information générale
+G8,Pression des pneus par modèle,pression pneu toyota yaris,1k–10k,3160,Après le lot 1 (à réévaluer),Information générale
+G8,Pression des pneus par modèle,toyota yaris pneu pression,1k–10k,3160,Après le lot 1 (à réévaluer),Information générale
+G8,Pression des pneus par modèle,toyota yaris pression des pneus,1k–10k,3160,Après le lot 1 (à réévaluer),Information générale
+G8,Pression des pneus par modèle,pression pneu c3,100–1k,316,Après le lot 1 (à réévaluer),Information générale
+G8,Pression des pneus par modèle,pression pneu 208,100–1k,316,Après le lot 1 (à réévaluer),Information générale
+G8,Pression des pneus par modèle,citroen c3 pression pneu,100–1k,316,Après le lot 1 (à réévaluer),Information générale
+G8,Pression des pneus par modèle,clio 4 pression pneu,100–1k,316,Après le lot 1 (à réévaluer),Information générale
+G8,Pression des pneus par modèle,pression des pneu citroen c3,100–1k,316,Après le lot 1 (à réévaluer),Information générale
+G8,Pression des pneus par modèle,pression des pneu clio 4,100–1k,316,Après le lot 1 (à réévaluer),Information générale
+G8,Pression des pneus par modèle,pression pneu c3 aircross,100–1k,316,Après le lot 1 (à réévaluer),Information générale
+G8,Pression des pneus par modèle,pression pneu citroen c3,100–1k,316,Après le lot 1 (à réévaluer),Information générale
+G8,Pression des pneus par modèle,pression pneu clio 4 1.5 dci 90,100–1k,316,Après le lot 1 (à réévaluer),Information générale
+G8,Pression des pneus par modèle,pression pneu dacia sandero,100–1k,316,Après le lot 1 (à réévaluer),Information générale
+G9,"Voiture qui tremble, volant qui vibre",voiture qui tremble au freinage,100–1k,316,Après le lot 1 (à réévaluer),Symptôme ou panne
+G9,"Voiture qui tremble, volant qui vibre",volant tremble,100–1k,316,Après le lot 1 (à réévaluer),Symptôme ou panne
+G9,"Voiture qui tremble, volant qui vibre",ma voiture tremble quand je roule,100–1k,316,Après le lot 1 (à réévaluer),Symptôme ou panne
+G9,"Voiture qui tremble, volant qui vibre",moteur qui tremble,100–1k,316,Après le lot 1 (à réévaluer),Symptôme ou panne
+G9,"Voiture qui tremble, volant qui vibre",voiture qui tremble,100–1k,316,Après le lot 1 (à réévaluer),Symptôme ou panne
+G9,"Voiture qui tremble, volant qui vibre",voiture qui tremble au démarrage,100–1k,316,Après le lot 1 (à réévaluer),Symptôme ou panne
+G9,"Voiture qui tremble, volant qui vibre",voiture qui tremble au freinage à haute vitesse,100–1k,316,Après le lot 1 (à réévaluer),Symptôme ou panne
+G9,"Voiture qui tremble, volant qui vibre",voiture qui tremble en roulant,100–1k,316,Après le lot 1 (à réévaluer),Symptôme ou panne
+G9,"Voiture qui tremble, volant qui vibre",voiture qui tremble à l arret,100–1k,316,Après le lot 1 (à réévaluer),Symptôme ou panne
+G9,"Voiture qui tremble, volant qui vibre",voiture qui vibre,100–1k,316,Après le lot 1 (à réévaluer),Symptôme ou panne
+G9,"Voiture qui tremble, volant qui vibre",voiture qui vibre en roulant,100–1k,316,Après le lot 1 (à réévaluer),Symptôme ou panne
+G9,"Voiture qui tremble, volant qui vibre",voiture tremble,100–1k,316,Après le lot 1 (à réévaluer),Symptôme ou panne
+G9,"Voiture qui tremble, volant qui vibre",volant qui tremble en roulant,100–1k,316,Après le lot 1 (à réévaluer),Symptôme ou panne
+G9,"Voiture qui tremble, volant qui vibre",volant qui tremble à 130,100–1k,316,Après le lot 1 (à réévaluer),Symptôme ou panne
+G9,"Voiture qui tremble, volant qui vibre",volant qui tremble à faible vitesse,100–1k,316,Après le lot 1 (à réévaluer),Symptôme ou panne
+G9,"Voiture qui tremble, volant qui vibre",volant qui vibre,100–1k,316,Après le lot 1 (à réévaluer),Symptôme ou panne
+G10,Embrayage qui patine,embrayage patine,100–1k,316,Après le lot 1 (à réévaluer),Symptôme ou panne
+G10,Embrayage qui patine,embrayage qui patine,100–1k,316,Après le lot 1 (à réévaluer),Symptôme ou panne
+G10,Embrayage qui patine,embrayage neuf qui patine,100–1k,316,Après le lot 1 (à réévaluer),Symptôme ou panne
+G10,Embrayage qui patine,embrayage qui patine à l accélération,100–1k,316,Après le lot 1 (à réévaluer),Symptôme ou panne
+G11,Bruit de courroie,bruit courroie de distribution,100–1k,316,Après le lot 1 (à réévaluer),Symptôme ou panne
+G11,Bruit de courroie,bruit courroie alternateur,100–1k,316,Après le lot 1 (à réévaluer),Symptôme ou panne
+G11,Bruit de courroie,bruit courroie alternateur à froid,100–1k,316,Après le lot 1 (à réévaluer),Symptôme ou panne
+G11,Bruit de courroie,courroie accessoire bruit,100–1k,316,Après le lot 1 (à réévaluer),Symptôme ou panne
+G11,Bruit de courroie,courroie alternateur bruit,100–1k,316,Après le lot 1 (à réévaluer),Symptôme ou panne
+G12,Message « antipollution à contrôler »,antipollution à contrôler,1k–10k,3160,"Démarches (carte grise, cote, assurance, malus)",Information générale
+G13,"Boîte de vitesses : problème, passage",problème boîte de vitesse,100–1k,316,Fiabilité par modèle,Symptôme ou panne
+G13,"Boîte de vitesses : problème, passage",boite de vitesse automatique bloquée sur p,100–1k,316,Fiabilité par modèle,Fiabilité d'un modèle
+G13,"Boîte de vitesses : problème, passage",défaut boîte de vitesse automatique,100–1k,316,Fiabilité par modèle,Fiabilité d'un modèle
+G13,"Boîte de vitesses : problème, passage",probleme boite de vitesse automatique,100–1k,316,Fiabilité par modèle,Symptôme ou panne
+G13,"Boîte de vitesses : problème, passage",problème de boite de vitesse automatique,100–1k,316,Fiabilité par modèle,Symptôme ou panne
+G13,"Boîte de vitesses : problème, passage",problème passage de vitesse boite automatique,100–1k,316,Fiabilité par modèle,Symptôme ou panne
+G13,"Boîte de vitesses : problème, passage",problème passage de vitesse boîte automatique,100–1k,316,Fiabilité par modèle,Symptôme ou panne
+G14,Lignes mal étiquetées vers une page existante,problème adblue peugeot,100–1k,316,Après le lot 1 (à réévaluer),Symptôme ou panne
+G14,Lignes mal étiquetées vers une page existante,contre visite controle technique autre centre,100–1k,316,Après le lot 1 (à réévaluer),Démarche administrative
+G14,Lignes mal étiquetées vers une page existante,contre visite autre centre,100–1k,316,Après le lot 1 (à réévaluer),Démarche administrative
+G14,Lignes mal étiquetées vers une page existante,contre visite dans un autre centre,100–1k,316,Après le lot 1 (à réévaluer),Démarche administrative
+G14,Lignes mal étiquetées vers une page existante,peut on faire la contre visite dans un autre centre,100–1k,316,Après le lot 1 (à réévaluer),Démarche administrative
+G14,Lignes mal étiquetées vers une page existante,peut on faire une contre visite dans un autre centre,100–1k,316,Après le lot 1 (à réévaluer),Démarche administrative
+G14,Lignes mal étiquetées vers une page existante,voyant adblue combien de km,100–1k,316,Prix des prestations et enseignes,Prix et coût
