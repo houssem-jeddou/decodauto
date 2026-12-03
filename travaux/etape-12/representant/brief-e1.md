@@ -66,6 +66,16 @@ Branche `etape-12/representant-e1`, une pull request en brouillon vers `main`.
    l'éditeur) ; E1 corrigé par ce lot. Nouveaux points à noter sans les trancher : la boîte Gmail du représentant
    sans contrat de sous-traitance (comme E8) et la durée de conservation des messages dans cette boîte (12 mois, comme
    la politique : à convenir avec le représentant).
+   Ajout du 03/12 (même version du registre) : une fiche « Messages de présentation du site » pour la campagne de
+   notoriété N1 de l'audit n° 2, lancée par Houssem le 03/12 : il écrit lui-même, depuis sa boîte Gmail, à des
+   adresses génériques d'organismes (offices de tourisme, médias, associations, clubs), sans fichier acheté ; données :
+   ces adresses, le nom d'une personne qui répond si elle le donne, le contenu des échanges ; finalité : présenter une
+   page utile à leurs lecteurs ou adhérents ; base : intérêt légitime (message en rapport avec l'activité du
+   destinataire, droit d'opposition dans chaque message, d'après la CNIL) ; destinataire : Google (Gmail) ; durée :
+   12 mois après le dernier échange, sauf la liste des oppositions, gardée 3 ans (recommandation de la CNIL) ; tableau
+   de suivi tenu hors dépôt. Aucune adresse ni aucun nom dans le dépôt. La politique n'est pas modifiée pour cela :
+   chaque message dit qui écrit, pourquoi, et comment ne plus être contacté (le signaler dans le paquet si la revue
+   juge qu'il faut aussi une ligne dans la politique).
 5. **Contrôles et tests** : tests du script d'insertion (échappement, un seul marqueur, marqueur ailleurs, secret
    absent ou invalide, valeur jamais écrite dans la sortie), schéma de la configuration, rendu de la page avec les
    deux marqueurs ; `CONTROLES.md` à jour. Valeurs de test fictives seulement (« Prénom Nom »).
