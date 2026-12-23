@@ -60,7 +60,9 @@ import { constatsAccueil, constatsHauteurReservee, constatsLienConfidentialite, 
 import { schemasPage, type PageEditoriale } from '../src/schemas/pages.ts';
 
 const racine = join(dirname(fileURLToPath(import.meta.url)), '..');
-const MOTEUR = 'src/content/voyant/voyant-moteur.md';
+// La page « voyant moteur » du site est au format 3 depuis la demande de changement n° 49 : ces tests portent sur sa dernière
+// version au format 2, gardée telle quelle (page de test, jamais publiée).
+const MOTEUR = 'tests/pages-format2/voyant-moteur.md';
 const ADBLUE = 'src/content/voyant/voyant-adblue.md';
 const AUJOURDHUI = await dateDesDonnees(racine, ['data/sources.json', 'data/couts.json', MOTEUR, ADBLUE]);
 const regles = (constats: readonly { regle: string; gravite: string }[]): string[] => constats.filter((c) => c.gravite === 'erreur').map((c) => c.regle).sort();

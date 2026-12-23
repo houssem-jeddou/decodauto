@@ -296,6 +296,7 @@ describe('FEUILLE-FORMAT : la feuille du format de la page, seule et en ligne (d
   test('accepté : une feuille en ligne au marqueur du format de la page', () => {
     assert.deepEqual(codesFeuille(page('1', '<style>:root{--charte:1;color:red}</style>')), []);
     assert.deepEqual(codesFeuille(page('2', '<style>:root{--charte: 2}</style>')), []);
+    assert.deepEqual(codesFeuille(page('3', '<style>:root{--charte:3}</style>')), []);
   });
 
   test('refusé : format absent, feuille reliée, deux feuilles, aucune, feuille d\'un autre format', () => {
@@ -305,6 +306,8 @@ describe('FEUILLE-FORMAT : la feuille du format de la page, seule et en ligne (d
       ['deux feuilles', page('1', '<style>:root{--charte:1}</style><style>:root{--charte:2}</style>')],
       ['aucune feuille', page('2', '')],
       ['feuille d\'un autre format', page('2', '<style>:root{--charte:1}</style>')],
+      ['page au format 3 avec la feuille du format 2', page('3', '<style>:root{--charte:2}</style>')],
+      ['page au format 2 avec la feuille du format 3', page('2', '<style>:root{--charte:3}</style>')],
     ] as const) assert.ok(codesFeuille(html).includes('FEUILLE-FORMAT'), nom);
   });
 });

@@ -1,10 +1,11 @@
 // Sources secondaires (demande de changement n° 31, acceptée par Houssem le 16/11/2026, section « Registre et contrôles ») :
 //  - SOURCE-SECONDAIRE-NATURE : une source de catégorie « secondaire » porte une nature admise (document-technique,
-//    communication-constructeur, administration) ; un forum, un article de presse ou un blog n'entre pas au registre ;
-//    une autre catégorie ne porte pas de nature ;
-//  - les 26 sources secondaires du registre ont leur nature : 21 documents techniques (Hella 4, Bosch 1, Ross-Tech 2,
-//    bulletins publiés par la NHTSA 12, VARTA 1 au lot B2, MAHLE 1 au lot B4), 3 publications de l'administration (deux réponses
-//    ministérielles, Service-public.fr) et 2 communications du constructeur (lot B1).
+//    communication-constructeur, administration, et releve-de-prix depuis la demande de changement n° 49) ; un forum, un
+//    article de presse ou un blog n'entre pas au registre ; une autre catégorie ne porte pas de nature ;
+//  - les 36 sources secondaires du registre ont leur nature : 26 documents techniques, 5 relevés de prix, 3 publications de
+//    l'administration (deux réponses ministérielles, Service-public.fr) et 2 communications du constructeur (lot B1) ;
+//  - SOURCE-PRIX (demande de changement n° 49) : un relevé de prix ne sert qu'à une fourchette de data/couts.json, jamais à une
+//    panne, à une consigne ni au texte d'une page.
 // COUT-RISQUE-SOURCE renforcé (chaque citation du risque de première main) : pages de test `cout-risque-source-secondaire`
 // et `cout-risque-sans-premiere-main` (tests/fixtures, tests/controle.test.ts).
 import assert from 'node:assert/strict';
@@ -28,22 +29,23 @@ const regles = (brut: unknown): string[] => {
 };
 
 describe('sources secondaires : nature obligatoire (SOURCE-SECONDAIRE-NATURE, demande n° 31)', () => {
-  test('natures admises : document technique, communication d\'un constructeur, administration', () => {
-    assert.deepEqual([...NATURES_SOURCE_SECONDAIRE], ['document-technique', 'communication-constructeur', 'administration']);
+  test('natures admises : document technique, communication d\'un constructeur, administration, relevé de prix (demande n° 49)', () => {
+    assert.deepEqual([...NATURES_SOURCE_SECONDAIRE], ['document-technique', 'communication-constructeur', 'administration', 'releve-de-prix']);
   });
 
-  test('registre : les 29 sources secondaires ont une nature admise (24 documents techniques dont VARTA au lot B2, MAHLE au lot B4, ACEA au lot C5 et deux fiches Hella au lot P4, 3 administration, 2 communications du constructeur, lot B1) ; aucune autre source n\'en a', () => {
+  test('registre : les 36 sources secondaires ont une nature admise (26 documents techniques dont VARTA au lot B2, MAHLE au lot B4, ACEA au lot C5, deux fiches Hella au lot P4 et deux avec la demande n° 49 ; 5 relevés de prix de quatre éditeurs, demande n° 49 ; 3 administration ; 2 communications du constructeur, lot B1) ; aucune autre source n\'en a', () => {
     const secondaires = registre.filter((s) => s.categorie === 'secondaire');
-    assert.equal(secondaires.length, 29);
+    assert.equal(secondaires.length, 36);
     assert.ok(secondaires.every((s) => (NATURES_SOURCE_SECONDAIRE as readonly string[]).includes(s.nature ?? '')), secondaires.filter((s) => s.nature === undefined).map((s) => s.id).join(', '));
     const parNature = (n: string): string[] => secondaires.filter((s) => s.nature === n).map((s) => s.id);
-    assert.equal(parNature('document-technique').length, 24);
+    assert.equal(parNature('document-technique').length, 26);
+    assert.deepEqual(parNature('releve-de-prix').sort(), ['idgarages-prix-catalyseur', 'idgarages-prix-diagnostic', 'leocare-prix-diagnostic', 'mecazen-prix-catalyseur', 'mister-auto-prix-catalyseur']);
     assert.deepEqual(parNature('communication-constructeur').sort(), ['peugeot-puretech-solutions', 'stellantis-puretech-indemnisation-2025']);
     assert.deepEqual(parNature('administration').sort(), ['reponse-ministerielle-an-2023-03-21', 'reponse-ministerielle-senat-2026-02-12', 'service-public-depannage-autoroute']);
-    // Documents techniques : Hella 6 (deux fiches Opel Insignia au lot P4), Bosch 1, Ross-Tech 2, bulletins publiés par la NHTSA 12, VARTA 1 (lot B2), MAHLE 1 (lot B4),
+    // Documents techniques : Hella 8 (deux fiches Opel Insignia au lot P4 ; sonde lambda et vanne EGR, demande n° 49), Bosch 1, Ross-Tech 2, bulletins publiés par la NHTSA 12, VARTA 1 (lot B2), MAHLE 1 (lot B4),
     // ACEA 1 (lot C5 : séquences d'huiles 2023, classes C2, C3 et C4).
     const techniques = secondaires.filter((s) => s.nature === 'document-technique');
-    assert.equal(techniques.filter((s) => /^Hella/.test(s.editeur)).length, 6);
+    assert.equal(techniques.filter((s) => /^Hella/.test(s.editeur)).length, 8);
     assert.equal(techniques.filter((s) => /Bosch/.test(s.editeur)).length, 1);
     assert.equal(techniques.filter((s) => /Ross-Tech/.test(s.editeur)).length, 2);
     assert.equal(techniques.filter((s) => /NHTSA/.test(s.editeur)).length, 12);

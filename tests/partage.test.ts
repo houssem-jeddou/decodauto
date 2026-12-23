@@ -169,6 +169,16 @@ describe('balises de partage', () => {
     assert.deepEqual(verifier(socle, { editoriale: false, illustration: ILLUSTRATION_ACCUEIL.alt }, 'accueil'), ['PARTAGE-ALT', 'PARTAGE-IMAGE']);
   });
 
+  test('format 3 (demande n° 49) : la page peut montrer une photo à la place de son illustration ; l\'image de partage reste celle de l\'illustration qu\'elle déclare', () => {
+    const photo = page({ balises: conformes }).replace('<html>', '<html data-format="3">').replace('</section>', '</section><figure data-photo="voyant-moteur"><img src="/photos/voyant-moteur-800.webp" alt="Une photo" width="800" height="533"></figure>');
+    assert.deepEqual(constatsBalisesPartage(photo, 'f', 'voyant-moteur', alt).constats, []);
+    assert.deepEqual(regles(constatsBalisesPartage(photo, 'f', 'voyant-moteur', 'Autre dessin').constats), ['PARTAGE-ALT']);
+    // Sans illustration déclarée, la page prendrait l'image de la marque : celle de la page est refusée.
+    assert.deepEqual(regles(constatsBalisesPartage(photo, 'f', 'voyant-moteur').constats), ['PARTAGE-ALT', 'PARTAGE-IMAGE']);
+    // Le texte déclaré ne sert qu'au format 3 : ailleurs, c'est l'illustration affichée qui compte.
+    assert.deepEqual(regles(constatsBalisesPartage(page({ balises: conformes }), 'f', 'voyant-moteur', alt).constats), ['PARTAGE-ALT', 'PARTAGE-IMAGE']);
+  });
+
   test('page sans adresse canonique (404) : aucune balise, PARTAGE-404 sinon', () => {
     assert.deepEqual(constatsBalisesPartage(page({ canonical: null, editoriale: false }), '404.html', undefined).constats, []);
     assert.deepEqual(regles(constatsBalisesPartage(page({ canonical: null, editoriale: false, balises: conformes }), '404.html', undefined).constats), ['PARTAGE-404']);

@@ -28,6 +28,8 @@ import {
 import { ID_OUTIL_VOYANTS, controlerLiensDuTexte, controlerStructurePlan, controlerVoyantsDansLePlan, indexerPlan } from './plan.ts';
 import { normaliserRecherche } from './texte.ts';
 import { constatsArbrePlace, constatsParagraphes, controlerFormat2 } from './controle-format2.ts';
+import { constatsTextesFormat3, controlerFormat3, type AttendusFormat3 } from './controle-format3.ts';
+import { sourcesCiteesFormat3 } from './format3.ts';
 import { ECART_COURT_MAX_MOTS, FORMAT2, motsDe, renvoiNotices, type RenvoiNotices } from './format2.ts';
 import { ecartDeLaCarte, lienNoticesDeLaCarte, entreesIndexFormat2, modeleOutilFormat2, outilVoyantsFormat2, texteEntreeIndex } from './outil-format2.ts';
 import {
@@ -43,7 +45,7 @@ import {
   type VoyantBase,
 } from '../schemas/donnees.ts';
 import { CONSIGNE_MOTS_MAX, FOURCHETTE_SOURCES_MIN, FOURCHETTE_VALIDITE_JOURS, GRILLE_COUTS, rangTranche, TRANCHE_MIN_PRISE_EN_CHARGE, type TrancheCout, type TrancheGrille } from '../schemas/cout.ts';
-import { schemasPage, type PageEditoriale } from '../schemas/pages.ts';
+import { schemasPage, type FormatPage, type PageEditoriale } from '../schemas/pages.ts';
 import { plusMois, type Citation } from '../schemas/briques.ts';
 import { photosParPage } from './photos.ts';
 import { GRILLE_URGENCES, GRILLE_VERDICTS, MOTS_REPERES, urgenceAdmise } from '../schemas/grille.ts';
@@ -52,6 +54,7 @@ import {
   GROUPES_MIN,
   MARQUES_MIN,
   MARQUES_REFERENCE,
+  NATURE_RELEVE_DE_PRIX,
   SOURCES_PREMIERE_MAIN,
   rangUrgence,
   rangVerdict,
@@ -125,18 +128,18 @@ const alerte = (regle: string, message: string, fichier?: string): Constat => ({
 
 /**
  * Image de l'article (R7-IMAGE-RECOMMANDEE) : le champ `image` de la page, la photo du registre data/photos.json (demande
- * de changement n° 42), affichée seulement au format 2, ou les images tirées de l'illustration de la page (demande de
+ * de changement n° 42), affichée dès le format 2, ou les images tirées de l'illustration de la page (demande de
  * changement n° 45, src/lib/images-article.ts ; contrôlées dans le site construit par ARTICLE-IMAGE-*). Une page n'a pas les deux : la photo du registre serait l'image du
  * JSON-LD et le champ `image` resterait sans effet (PHOTO-REGISTRE).
  */
 export function constatsImageDeLaPage(
-  page: { id: string; image?: string | undefined; format?: 1 | 2 | undefined; illustration?: unknown },
+  page: { id: string; image?: string | undefined; format?: FormatPage | undefined; illustration?: unknown },
   photos: ReadonlyMap<string, unknown>,
   fichier?: string,
 ): Constat[] {
   const photo = photos.has(page.id);
   if (page.image !== undefined && photo) return [erreur('PHOTO-REGISTRE', "la page a un champ image et une photo au registre data/photos.json : une seule image d'article", fichier)];
-  if (page.image === undefined && !(photo && (page.format ?? 1) === 2) && page.illustration === undefined) return [alerte('R7-IMAGE-RECOMMANDEE', "pas d'image : Google la recommande pour les articles", fichier)];
+  if (page.image === undefined && !(photo && (page.format ?? 1) >= 2) && page.illustration === undefined) return [alerte('R7-IMAGE-RECOMMANDEE', "pas d'image : Google la recommande pour les articles", fichier)];
   return [];
 }
 
@@ -473,7 +476,9 @@ export function construireContexte(
     }
   }
 
-  const couts = lireCouts(donnees.couts, sources, aujourdhui, constats);
+  for (const voyant of voyants.values()) constats.push(...constatsRelevesDePrix(voyant.citations.map((c) => c.source), sources, `voyant « ${voyant.id} »`, FICHIERS.voyants));
+
+  const couts = lireCouts(donnees.couts, sources, aujourdhui, constats, plan);
 
   return {
     contexte: { plan, voyants, sources, auteurs: new Set(donnees.auteurs ?? []), pictogrammes, couts, aujourdhui },
@@ -486,8 +491,8 @@ export function construireContexte(
 /**
  * Lit data/couts.json (demande de changement n° 6) et contrôle :
  *  - les sources (registre) ; une fourchette en euros tirée de FOURCHETTE_SOURCES_MIN sources d'éditeurs différents
- *    (COUT-FOURCHETTE-SOURCES) ; un montant fixé par un texte cite au moins une source de Légifrance
- *    (COUT-MONTANT-SOURCE) ;
+ *    (COUT-FOURCHETTE-SOURCES), réservée au besoin à des pages du plan (COUT-FOURCHETTE-PAGES) ; un montant fixé par un texte
+ *    cite au moins une source de Légifrance (COUT-MONTANT-SOURCE), et jamais un relevé de prix (SOURCE-PRIX) ;
  *  - l'empreinte du texte validé par Houssem : absente, une alerte (R4-MONTANT-VALIDATION-ABSENTE ; une page qui
  *    l'affiche est bloquée) ; différente, une erreur (R4-MONTANT-EMPREINTE) ;
  *  - les dates : un montant ou une prise en charge à revérifier (COUT-A-REVERIFIER), une fourchette relevée il y a
@@ -499,7 +504,7 @@ export function construireContexte(
  *    DEPANNAGE-CONSIGNE-SOURCE : charte §2.2, un geste conseillé ne vient jamais d'une source secondaire),
  *    CONSIGNE_MOTS_MAX mots au plus (DEPANNAGE-CONSIGNE-MOTS).
  */
-function lireCouts(brut: unknown, sources: ReadonlyMap<string, Source>, aujourdhui: Date, constats: Constat[]): DonneesCouts {
+function lireCouts(brut: unknown, sources: ReadonlyMap<string, Source>, aujourdhui: Date, constats: Constat[], plan: ReadonlyMap<string, unknown>): DonneesCouts {
   if (brut === undefined) return COUTS_VIDES;
   const enveloppe = coutsSchema.safeParse(brut);
   if (!enveloppe.success) {
@@ -522,6 +527,8 @@ function lireCouts(brut: unknown, sources: ReadonlyMap<string, Source>, aujourdh
     if (editeurs.size < FOURCHETTE_SOURCES_MIN) {
       constats.push(erreur('COUT-FOURCHETTE-SOURCES', `${etiquette} : il faut au moins ${FOURCHETTE_SOURCES_MIN} sources d'éditeurs différents (trouvé : ${editeurs.size})`, fichier));
     }
+    const horsPlan = (piece.fourchette.pages ?? []).filter((id) => !plan.has(id));
+    if (horsPlan.length > 0) constats.push(erreur('COUT-FOURCHETTE-PAGES', `${etiquette} : réservée à une page absente du plan du site : ${horsPlan.join(', ')}`, fichier));
     if (piece.fourchette.releve_le.getTime() > aujourdhui.getTime()) {
       constats.push(alerte('COUT-DATE-FUTURE', `${etiquette} : date de relevé dans le futur (${piece.fourchette.releve_le.toISOString().slice(0, 10)})`, fichier));
     }
@@ -533,6 +540,7 @@ function lireCouts(brut: unknown, sources: ReadonlyMap<string, Source>, aujourdh
   const controlerTexte = (entree: TexteDeCout, nature: string): void => {
     const etiquette = `${nature} « ${entree.id} »`;
     inconnues(entree.sources, etiquette);
+    constats.push(...constatsRelevesDePrix([...entree.sources, ...(entree.consigne?.sources ?? [])], sources, etiquette, fichier));
     if (entree.validation === undefined) {
       constats.push(alerte('R4-MONTANT-VALIDATION-ABSENTE', `${etiquette} : texte pas encore validé par Houssem (empreinte absente) ; une page qui l'afficherait est bloquée`, fichier));
     } else if (entree.validation !== empreinteTexteDeCout(entree)) {
@@ -711,7 +719,28 @@ function sourcesDeLaPage(page: PageEditoriale): { libelle: string; ids: readonly
   if ('precisions_par_marque' in page) {
     page.precisions_par_marque?.forEach((p, i) => liste.push({ libelle: `precisions_par_marque.${i}.sources`, ids: p.sources }));
   }
+  if (page.format3 !== undefined) {
+    liste.push({ libelle: 'format3.renvois', ids: (page.format3.renvois ?? []).map((r) => r.source) });
+    liste.push({ libelle: 'format3.gestes, temps d\'attente', ids: (page.format3.gestes?.liste ?? []).flatMap((g) => (g.attente ?? []).flatMap((a) => a.renvois.map((r) => r.source))) });
+  }
   return liste;
+}
+
+/** Sources d'une page qui fondent un fait, une consigne ou un risque : toutes, sauf celles des fourchettes de data/couts.json. */
+const sourcesHorsPrix = (page: PageEditoriale): string[] => [
+  ...sourcesDeLaPage(page).flatMap((s) => s.ids),
+  ...page.situations.flatMap((l) => (l.citations ?? []).map((c) => c.source)),
+  ...(page.cout_probable.si_vous_continuez?.citations ?? []).map((c) => c.source),
+];
+
+/**
+ * SOURCE-PRIX (demande de changement n° 49, acceptée le 23/12/2026) : une source de nature « releve-de-prix » (site de
+ * réparation, vente de pièces) ne sert qu'à une fourchette en euros. Aucune panne, aucune consigne, aucun montant fixé par un
+ * texte n'en est tiré.
+ */
+function constatsRelevesDePrix(ids: readonly string[], registre: ReadonlyMap<string, Source>, ou: string, fichier: string): Constat[] {
+  const prix = [...new Set(ids)].filter((id) => registre.get(id)?.nature === NATURE_RELEVE_DE_PRIX);
+  return prix.length === 0 ? [] : [erreur('SOURCE-PRIX', `${ou} cite un relevé de prix ailleurs que dans une fourchette de data/couts.json : ${prix.join(', ')}`, fichier)];
 }
 
 export interface ResultatPage {
@@ -753,8 +782,8 @@ export function controlerPage(entree: EntreePage, ctx: Contexte, html?: string):
       constats.push(erreur('R7-PLAN-TYPE', `le plan du site range « ${socle.id} » dans le type « ${ligne.type} », la page est de type « socle »`, fichier));
     }
     if (html !== undefined) constats.push(...controlerHtmlSocle(socle, html, fichier));
-    // Format 2 (règle 2e, F1.4) : paragraphes de trois phrases au plus, pages du socle comprises.
-    if (html !== undefined && (lecture.data as { format?: number }).format === 2) constats.push(...constatsParagraphes(html, fichier));
+    // Formats 2 et 3 (règle 2e, F1.4) : paragraphes de trois phrases au plus, pages du socle comprises.
+    if (html !== undefined && ((lecture.data as { format?: number }).format ?? 1) >= 2) constats.push(...constatsParagraphes(html, fichier));
     return { constats, id: socle.id };
   }
 
@@ -807,6 +836,8 @@ export function controlerPage(entree: EntreePage, ctx: Contexte, html?: string):
       constats.push(erreur('R3-SOURCE-INCONNUE', `${libelle} : source « ${id} » absente du registre des sources`, fichier));
     }
   }
+  // Un relevé de prix ne sert qu'à une fourchette de data/couts.json : jamais à une page, une consigne ou un risque.
+  constats.push(...constatsRelevesDePrix(sourcesHorsPrix(page), ctx.sources, 'la page', fichier));
   if ('texte_reference' in page) {
     // Le texte de référence (Légifrance, arrêté préfectoral) est une source de première main par nature.
     const { inconnues, premiereMain } = examinerSources([page.texte_reference.source], ctx.sources);
@@ -869,6 +900,9 @@ export function controlerPage(entree: EntreePage, ctx: Contexte, html?: string):
     constats.push(erreur('R4-EMPREINTE', "l'empreinte de validation ne correspond plus à l'encadré de décision (question, lignes de situation, y compris une ligne de la base revalidée depuis, coût probable, y compris une pièce reclassée depuis). Relecture et revalidation par Houssem nécessaires", fichier));
   }
 
+  // Format 3 (demande de changement n° 49) : ses textes face aux niveaux de la base et aux notices citées.
+  if (page.format === 3) constats.push(...constatsTextesFormat3(page, lignes, ctx, fichier));
+
   // R5 : revue dépassée = alerte.
   if (page.prochaine_revue.getTime() < ctx.aujourdhui.getTime()) {
     constats.push(alerte('R5-REVUE-DEPASSEE', `la revue était prévue le ${page.prochaine_revue.toISOString().slice(0, 10)}`, fichier));
@@ -893,7 +927,8 @@ export function controlerPage(entree: EntreePage, ctx: Contexte, html?: string):
   if (html !== undefined) {
     const methode = ctx.plan.get(PAGE_METHODE);
     const attendus: AttendusPage = {
-      sources: [...sourcesDeLaPageCitees(page, lignes, ctx.couts, cout.resolu).keys()].map((id) => {
+      // Format 3 : aussi le témoin STOP et les pages lues pour ses textes (format3.ts, sourcesCiteesFormat3).
+      sources: [...(page.format === 3 && page.format3 !== undefined ? sourcesCiteesFormat3(page, ctx, []) : sourcesDeLaPageCitees(page, lignes, ctx.couts, cout.resolu)).keys()].map((id) => {
         const source = ctx.sources.get(id);
         return { id, titre: source?.titre, consulte: source !== undefined ? dateAffichee(source.date_consultation) : undefined };
       }),
@@ -928,6 +963,9 @@ export function controlerPage(entree: EntreePage, ctx: Contexte, html?: string):
         ...(page.tutoriel !== undefined && { ficheTutoriel: modeleFicheTutoriel(page.tutoriel) }),
         ...('journal_modifications' in page && { historique: page.journal_modifications }),
       },
+      ...(page.format === 3 && {
+        format3: { sources: ctx.sources, voyants: ctx.voyants, couts: ctx.couts, montants: cout.resolu.montants, lienMethode: methode !== undefined ? `${methode.adresse}#${ANCRE_METHODE}` : undefined },
+      }),
     };
     // Page outil voyants (livrable 8.1) : l'outil généré depuis la base, et les sources de toutes ses lignes dans « Sources ».
     if ('outil' in page && page.outil === true) {
@@ -1065,6 +1103,8 @@ export interface AttendusPage {
    * déclare un tutoriel) et historique du dossier (page dossier) attendus ; absents : ces blocs ne doivent pas être affichés.
    */
   fiches?: { fichePanne?: readonly LigneDeFiche[]; ficheTutoriel?: readonly LigneDeFiche[]; historique?: readonly EntreeDuJournal[] } | undefined;
+  /** Format 3 (demande de changement n° 49, controle-format3.ts) : les données dont ses textes et ses niveaux sont tirés. */
+  format3?: AttendusFormat3 | undefined;
 }
 
 /** Position d'une balise portant un attribut dans le HTML brut (commentaires et scripts retirés), ou -1. */
@@ -1112,17 +1152,25 @@ export function controlerComposants(page: PageEditoriale, html: string, fichier:
     }
   }
 
+  constats.push(...constatsSectionSources(html, fichier, attendus.sources));
+  return constats;
+}
+
+/** SOURCES-ABSENTE : la section « Sources » liste toute source citée par la page, avec son titre et sa date de consultation. */
+function constatsSectionSources(html: string, fichier: string, attendues: AttendusPage['sources']): Constat[] {
+  const constats: Constat[] = [];
+  const $ = cheerio.load(html);
   const section = $('[data-sources]');
   if (section.length !== 1) {
     constats.push(erreur('SOURCES-ABSENTE', `la page construite a une section « Sources » (data-sources) ; trouvé : ${section.length}`, fichier));
   } else {
     const affichees = new Map<string, string>(section.find('[data-source-id]').toArray().map((el): [string, string] => [$(el).attr('data-source-id') ?? '', normaliserTexte($(el).text())]));
-    const manquantes = attendus.sources.filter((s) => !affichees.has(s.id)).map((s) => s.id);
+    const manquantes = attendues.filter((s) => !affichees.has(s.id)).map((s) => s.id);
     if (manquantes.length > 0) {
       constats.push(erreur('SOURCES-ABSENTE', `la section « Sources » ne liste pas : ${manquantes.join(', ')} (toute source citée sur la page y figure)`, fichier));
     }
     // Chaque source listée donne son titre et sa date de consultation (charte §4, point 8).
-    const incompletes = attendus.sources.filter((s) => {
+    const incompletes = attendues.filter((s) => {
       const texte = affichees.get(s.id);
       return texte !== undefined && ((s.titre !== undefined && !texte.includes(normaliserTexte(s.titre))) || (s.consulte !== undefined && !texte.includes(normaliserTexte(`consulté le ${s.consulte}`))));
     });
@@ -1217,6 +1265,14 @@ export function controlerHtml(
   // (n'importe quelle autre liste numérotée de la page ne compte pas).
   if (page.tutoriel !== undefined && $('ol[data-tutoriel-etapes] > li').length === 0) {
     constats.push(erreur('R7-TUTORIEL-ETAPES', 'un tutoriel présente ses étapes dans une liste numérotée portant l\'attribut data-tutoriel-etapes (<ol data-tutoriel-etapes>), avec au moins une étape', fichier));
+  }
+
+  // Format 3 (demande de changement n° 49) : la page n'a plus l'encadré, la signature, le tableau des notices ni les fiches des
+  // formats 1 et 2 ; les règles qu'ils portaient (niveau de la base, consigne la plus prudente, mention IA avant toute consigne,
+  // extraits mot pour mot, sécurité avant le tarif) sont contrôlées sur ses propres blocs (controle-format3.ts).
+  if (page.format === 3) {
+    if (attendus?.format3 !== undefined) constats.push(...controlerFormat3(page, html, fichier, lignes, attendus.format3), ...constatsSectionSources(html, fichier, attendus.sources));
+    return constats;
   }
 
   constats.push(...controlerEncadre(page, lignes, html, fichier, textesCout, attendus?.lignes, consignes));

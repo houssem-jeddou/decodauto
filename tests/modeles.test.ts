@@ -33,8 +33,10 @@ import { versionFormat1 } from './format1.ts';
 
 const racine = join(dirname(fileURLToPath(import.meta.url)), '..');
 const fixtures = join(racine, 'tests', 'fixtures');
-// Pages rédigées : dans exemples/ tant qu'elles ne sont pas en ligne, dans src/content après le passage (livrable 8.3.0).
-const EXEMPLE = await pageRedigee(racine, 'voyant', 'voyant-moteur');
+// Page « voyant moteur » : sa dernière version au format 2, gardée telle quelle (la page du site est au format 3 depuis la
+// demande de changement n° 49). Les autres pages rédigées : dans exemples/ tant qu'elles ne sont pas en ligne, dans
+// src/content après le passage (livrable 8.3.0).
+const EXEMPLE = 'tests/pages-format2/voyant-moteur.md';
 const EXEMPLE_CODE = await pageRedigee(racine, 'code-defaut', 'code-p0087');
 const EXEMPLE_PNEUS = await pageRedigee(racine, 'pneus', 'loi-montagne');
 // Données réelles et exemples : la date du contrôle est la plus récente de leurs dates (tests/date-des-donnees.ts).
@@ -338,12 +340,12 @@ describe('modèles panne et dossier (étape 10, partie technique)', () => {
   });
 });
 
-describe("page rédigée « voyant moteur » (exemples/ jusqu'au passage, livrable 8.3.0)", () => {
+describe('page rédigée « voyant moteur », dernière version au format 2 (tests/pages-format2)', () => {
   test('chargerPages (construction de production) ne lit jamais exemples/', async () => {
     const publiees = await chargerPages(racine);
     assert.ok(publiees.every((p) => !p.fichier.startsWith(`${DOSSIER_EXEMPLES}/`)));
     const avecExemples = await chargerPages(racine, ['src/content', DOSSIER_EXEMPLES]);
-    assert.ok(avecExemples.some((p) => p.fichier === EXEMPLE));
+    assert.ok(avecExemples.some((p) => p.fichier === EXEMPLE_CODE));
   });
 
   test('[CI] frontmatter valide ; page construite : sans erreur, hormis l’empreinte de validation tant que Houssem n’a pas validé l’encadré (R4)', async () => {
