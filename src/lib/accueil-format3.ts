@@ -14,9 +14,10 @@ import { ID_OUTIL_VOYANTS } from './plan.ts';
 import { LIBELLES_PICTOGRAMMES } from './pictogrammes.ts';
 import { pictogrammeDecoratif } from './composants.ts';
 import { RESPONSABLE_EDITORIAL, TEXTES_FORMAT3 } from './charte.ts';
-import { LIBELLES_THEMES_COURTS, imgPhotoFormat3, mentionFormat3, motsUnis } from './format3.ts';
-import { THEMES } from '../schemas/listes.ts';
+import { LIBELLES_THEMES_COURTS, ancreCas, imgPhotoFormat3, mentionFormat3, motsUnis } from './format3.ts';
+import { THEMES, rangUrgence, rangVerdict, type Urgence, type Verdict } from '../schemas/listes.ts';
 import type { Photo } from '../schemas/photos.ts';
+import type { PageEditoriale } from '../schemas/pages.ts';
 
 /** Un groupe de voyants de l'accueil : sa couleur, ce qu'elle demande, et ses dessins dans l'ordre d'affichage. */
 export interface GroupeDeVoyants {
@@ -37,7 +38,7 @@ export const GROUPES_ACCUEIL: readonly GroupeDeVoyants[] = [
   {
     couleur: 'orange',
     titre: 'Un voyant orange',
-    consigne: 'Ça dépend duquel. Touchez le vôtre pour savoir si vous pouvez rouler.',
+    consigne: 'Garez-vous dès que c’est sans danger, puis touchez le vôtre pour savoir si vous pouvez rouler.',
     pictogrammes: ['moteur', 'huile-niveau', 'pression-pneus', 'airbag', 'abs', 'esp', 'fap', 'adblue', 'prechauffage', 'direction', 'cle-entretien', 'airbag-passager-off'],
   },
 ];
@@ -111,13 +112,24 @@ export const textesDeLAccueil = (): string[] => [
   TEXTES_ACCUEIL_FORMAT3.quiIndependance,
 ];
 
-type VoyantDeLaBase = { id: string; page: string; pictogramme: string; couleur: string };
+type VoyantDeLaBase = { id: string; page: string; pictogramme: string; couleur: string; verdict: Verdict; urgence: Urgence };
+
+/** Ce que l'accueil lit d'une page construite : son format, et le voyant de chaque situation de son encadré, dans l'ordre. */
+export interface EncadreDePage {
+  format: number;
+  voyants: readonly (string | undefined)[];
+}
+
+export const encadresDesPages = (pages: Iterable<Pick<PageEditoriale, 'id' | 'format' | 'situations'>>): Map<string, EncadreDePage> =>
+  new Map([...pages].map((p) => [p.id, { format: p.format ?? 1, voyants: p.situations.map((s) => ('voyant' in s ? s.voyant : undefined)) }]));
 
 export interface DonneesAccueilFormat3 extends DonneesAccueil {
   voyants: readonly VoyantDeLaBase[];
   plan: ReadonlyMap<string, { adresse: string }>;
   /** Pages construites : identifiant et libellé court. */
   libelles: ReadonlyMap<string, string>;
+  /** Encadré de chaque page construite (encadresDesPages) : où se trouve la consigne d'un voyant. */
+  encadres: ReadonlyMap<string, EncadreDePage>;
   /** Dessins de la base : nom et SVG. */
   pictogrammes: ReadonlyMap<string, string>;
   photos: ReadonlyMap<string, Photo>;
@@ -129,22 +141,30 @@ export interface EntreeDeGroupe {
   dessin: string;
 }
 
+/** La ligne la plus grave d'abord, comme dans l'outil (modeleOutilFormat2) ; à gravité égale, l'ordre de la base. */
+const parGravite = (a: VoyantDeLaBase, b: VoyantDeLaBase): number => rangVerdict(b.verdict) - rangVerdict(a.verdict) || rangUrgence(b.urgence) - rangUrgence(a.urgence);
+
 /**
- * Voyants d'un groupe, avec leur lien : la page du voyant si elle est construite, sinon sa carte dans l'outil (le témoin STOP
- * n'a pas de page à lui). Une paire couleur et dessin de la base absente des groupes, ou l'inverse, est une erreur.
+ * Voyants d'un groupe, avec leur lien : là où se lit la consigne de CE voyant. Sa page, si elle s'ouvre sur lui. Sinon, le
+ * lecteur qui a touché un voyant rouge lirait d'abord la consigne d'un autre, moins prudente parfois : le lien mène à sa
+ * situation dans la page (format 3), ou à sa carte dans l'outil, d'où part le lien vers la page. Le témoin STOP n'a pas de page à
+ * lui : sa carte. Une paire couleur et dessin de la base absente des groupes, ou l'inverse, est une erreur.
  */
-export function voyantsDuGroupe(groupe: GroupeDeVoyants, donnees: Pick<DonneesAccueilFormat3, 'voyants' | 'plan' | 'libelles' | 'pictogrammes'>): EntreeDeGroupe[] {
+export function voyantsDuGroupe(groupe: GroupeDeVoyants, donnees: Pick<DonneesAccueilFormat3, 'voyants' | 'plan' | 'libelles' | 'encadres' | 'pictogrammes'>): EntreeDeGroupe[] {
   const lignes = donnees.voyants.filter((v) => v.couleur === groupe.couleur && !LIGNES_SANS_ENTREE.includes(v.id));
   const oublies = [...new Set(lignes.map((v) => v.pictogramme))].filter((p) => !groupe.pictogrammes.includes(p));
   if (oublies.length > 0) throw new Error(`accueil : voyant(s) ${groupe.couleur}(s) de la base sans place sur l'accueil (GROUPES_ACCUEIL) : ${oublies.join(', ')}`);
   const outil = donnees.libelles.has(ID_OUTIL_VOYANTS) ? donnees.plan.get(ID_OUTIL_VOYANTS)?.adresse : undefined;
   return groupe.pictogrammes.flatMap((pictogramme): EntreeDeGroupe[] => {
-    const siennes = lignes.filter((v) => v.pictogramme === pictogramme);
+    const siennes = lignes.filter((v) => v.pictogramme === pictogramme).sort(parGravite);
     const premiere = siennes[0];
     if (premiere === undefined) throw new Error(`accueil : aucun voyant ${groupe.couleur} « ${pictogramme} » dans la base (GROUPES_ACCUEIL)`);
     if (new Set(siennes.map((v) => v.page)).size > 1) throw new Error(`accueil : le voyant ${groupe.couleur} « ${pictogramme} » mène à plusieurs pages`);
     const page = premiere.page !== ID_OUTIL_VOYANTS && donnees.libelles.has(premiere.page) ? donnees.plan.get(premiere.page)?.adresse : undefined;
-    const adresse = page ?? (outil !== undefined ? `${outil}#${ancreLigneOutil(premiere.id)}` : undefined);
+    const carte = outil !== undefined ? `${outil}#${ancreLigneOutil(premiere.id)}` : undefined;
+    const encadre = donnees.encadres.get(premiere.page);
+    const ouvreLaPage = siennes.some((v) => v.id === encadre?.voyants[0]);
+    const adresse = page === undefined ? carte : ouvreLaPage ? page : encadre?.format === 3 ? `${page}#${ancreCas(premiere.id)}` : (carte ?? page);
     const libelle = LIBELLES_COURTS_VOYANTS[pictogramme] ?? LIBELLES_PICTOGRAMMES[pictogramme];
     const dessin = donnees.pictogrammes.get(pictogramme);
     if (libelle === undefined || dessin === undefined) throw new Error(`accueil : dessin ou libellé absent pour « ${pictogramme} »`);

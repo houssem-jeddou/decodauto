@@ -20,6 +20,9 @@ export type PlaceCas = (typeof PLACES_CAS)[number];
 /** État du voyant auquel répond la consigne d'une voiture ; « STOP » : le témoin STOP (ligne « stop » de la base). */
 export const LIBELLES_CONSIGNE = ['Fixe', 'Clignote', 'Rouge', 'STOP'] as const;
 export type LibelleConsigne = (typeof LIBELLES_CONSIGNE)[number];
+/** Mêmes états pour « Une autre voiture » : sa notice n'est pas lue, elle peut avoir l'un ou l'autre des deux signaux rouges. */
+export const LIBELLES_AUTRE = ['Fixe', 'Clignote', 'Rouge ou STOP'] as const;
+export type LibelleAutre = (typeof LIBELLES_AUTRE)[number];
 
 /** Ce qui s'affiche à la place d'un prix, quand aucun relevé de deux éditeurs ne permet d'en donner un. */
 export const PRIX_SANS_MONTANT = ['selon la voiture', 'selon la panne', 'le plein'] as const;
@@ -43,8 +46,8 @@ export const casSchema = z.strictObject({
   // La phrase affichée en grand : ce qu'il faut faire.
   consigne: texte,
   suite: texte,
-  // Libellé du lien vers le choix de la voiture (page qui a `voitures`).
-  lien_voitures: texte.optional(),
+  // Lien à la fin de la suite, vers une partie de la page : son titre (choix de la voiture, ou titre du texte) et le libellé.
+  lien: z.strictObject({ vers: texte, libelle: texte }).optional(),
 });
 export type Cas = z.infer<typeof casSchema>;
 
@@ -55,11 +58,21 @@ export const voitureSchema = z.strictObject({
   notice: identifiant,
   marque: texte,
   modele: texte,
-  // Pages lues et édition, affichées sous le nom de la voiture (« pages 13 et 15 (édition 01-20) »).
+  // Pages lues, affichées sous le nom de la voiture (« pages 13 et 15 ») ; la génération et l'édition viennent du registre.
   releve: texte,
   consignes: z.array(consigneDeVoitureSchema).min(1),
 });
 export type Voiture = z.infer<typeof voitureSchema>;
+
+/**
+ * « Une autre voiture » : ce que le lecteur doit savoir (sa notice n'est pas lue), la consigne la plus prudente pour chaque
+ * situation de l'encadré, celle de la base, puis quoi faire sans notice.
+ */
+export const autreVoitureSchema = z.strictObject({
+  introduction: texte,
+  consignes: z.array(z.strictObject({ ligne: rangDeLigne, libelle: z.enum(LIBELLES_AUTRE), texte })).min(1),
+  fin: texte,
+});
 
 export const gesteSchema = z.strictObject({
   titre: texte,
@@ -72,7 +85,7 @@ export const gesteSchema = z.strictObject({
 export const format3Schema = z
   .strictObject({
     cas: z.array(casSchema).min(1),
-    voitures: z.strictObject({ titre: texte, introduction: texte, liste: z.array(voitureSchema).min(2).max(VOITURES_MAX), autre: texte }).optional(),
+    voitures: z.strictObject({ titre: texte, introduction: texte, liste: z.array(voitureSchema).min(2).max(VOITURES_MAX), autre: autreVoitureSchema }).optional(),
     gestes: z.strictObject({ titre: texte, materiel: texte, liste: z.array(gesteSchema).min(2) }).optional(),
     lecture: z.strictObject({ titre: texte }).optional(),
     // Phrase sous le tableau des pannes (marqueur {{pannes}}) : d'où viennent les prix.
@@ -91,12 +104,12 @@ export const format3Schema = z
       if (c.place === 'jauge-correct' ? c.ligne !== undefined : c.ligne === undefined) {
         signaler(['cas', i, 'ligne'], c.place === 'jauge-correct' ? 'le cas « correct » de la jauge n\'affiche aucune ligne de l\'encadré' : 'un cas désigne la ligne de l\'encadré qu\'il affiche (« ligne »)');
       }
-      if (c.lien_voitures !== undefined && f.voitures === undefined) signaler(['cas', i, 'lien_voitures'], 'lien vers le choix de la voiture sans « voitures »');
     });
     const jauges = (['jauge-bas', 'jauge-correct', 'jauge-haut'] as const).map((p) => f.cas.filter((c) => c.place === p).length);
     if (f.lecture !== undefined ? jauges.some((n) => n !== 1) : jauges.some((n) => n !== 0)) {
       signaler(['lecture'], 'la lecture de la jauge a son titre (« lecture ») et ses trois cas, une fois chacun : jauge-bas, jauge-correct, jauge-haut');
     }
+    if (f.voitures === undefined && f.cas.some((c) => c.place === 'haut')) signaler(['voitures'], 'une page qui s\'ouvre sur un voyant (cas « haut ») donne la consigne de chaque voiture (« voitures »)');
     const ids = f.voitures?.liste.map((v) => v.id) ?? [];
     if (new Set(ids).size !== ids.length) signaler(['voitures', 'liste'], 'une voiture n\'est donnée qu\'une fois');
   });

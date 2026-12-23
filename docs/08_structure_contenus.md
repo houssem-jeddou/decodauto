@@ -60,10 +60,12 @@ Image de référence : un type de page = une table ; un champ = une colonne ; un
 **Champs du format 3** (demande de changement n° 49, essai sur trois pages ; `src/schemas/format3.ts`) :
 - `format` : 3, réservé aux pages de `config/lots-format3.json` (FORMAT3-LISTE).
 - `format3` (page éditoriale au format 3, obligatoire) : les textes que ce format affiche.
-  - `cas` : une situation de l'encadré chacun, désignée par son rang (`ligne`) : titre, consigne affichée en grand, suite.
+  - `cas` : une situation de l'encadré chacun, désignée par son rang (`ligne`) : titre, consigne affichée en grand, suite, et
+    `lien` facultatif vers une partie de la page (`vers` : son titre ; `libelle`).
     Le verdict, l'urgence et les citations restent ceux de `situations` ;
-  - `voitures` (page voyant) : la consigne de chaque modèle dont la notice est au registre, situation par situation, et
-    celle d'« Une autre voiture », la plus prudente ;
+  - `voitures` (page voyant) : la consigne de chaque modèle dont la notice est au registre, situation par situation
+    (`liste`), et celle d'« Une autre voiture » (`autre` : introduction, une consigne par situation, la plus prudente, puis quoi
+    faire sans notice). La génération du modèle et l'édition de la notice viennent du registre des sources, jamais de la page ;
   - `gestes` et `lecture` (page fluide) : matériel, gestes, temps d'attente par voiture (nommée d'après la notice citée) avec leur page, lecture de la jauge ;
   - `note_prix`, `sommaire`, `ensuite`, `renvois` : phrase sous les prix, libellés du sommaire, libellés d'« À lire
     ensuite », pages lues en plus.

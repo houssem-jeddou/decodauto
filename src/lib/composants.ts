@@ -179,6 +179,13 @@ export function nomCourtSource(source: Pick<SourceDuRegistre, 'titre' | 'categor
   return titre.replace(/\s+relati(?:f|ve|fs|ves)\s.*$/u, '').trim();
 }
 
+/** « Peugeot 208 (2e génération), guide d'utilisation édition 01-20 » ; sans `modele` au registre : « Peugeot 208 ». */
+export function nomCompletNotice(source: Pick<SourceDuRegistre, 'titre' | 'categorie' | 'modele'>): string {
+  const court = nomCourtSource(source);
+  const marque = court.split(' ')[0] ?? court;
+  return source.modele !== undefined ? `${marque} ${source.modele}` : court;
+}
+
 /** Ancre de la partie d'un voyant dans le tableau des notices (livrable 6.4) : l'encadré de décision y renvoie. */
 export const ancreNotices = (voyant: string): string => `${IDENTIFIANTS.notices}-${voyant}`;
 

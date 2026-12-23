@@ -27,6 +27,7 @@ import {
   elementsDesSources,
   filDAriane,
   lienSignalement,
+  nomCompletNotice,
   nomCourtSource,
   pictogrammeDecoratif,
   sourcesDeLaLigne,
@@ -55,6 +56,8 @@ export const ID_GESTES = 'da-gestes';
 export const ID_LECTURE = 'da-lecture';
 /** Montant fixé par un texte qui s'affiche avec sa consigne de sécurité : le dépannage sur autoroute (data/couts.json). */
 export const MONTANT_AUTOROUTE = 'depannage-autoroute';
+/** Ancre d'une situation reprise de la base : l'accueil y mène le lecteur qui a touché ce voyant (src/lib/accueil-format3.ts). */
+export const ancreCas = (voyant: string): string => `da-cas-${voyant}`;
 /** Ligne de la base du témoin STOP : ses citations s'ajoutent quand la consigne d'une voiture porte ce libellé. */
 export const VOYANT_STOP = 'stop';
 
@@ -76,9 +79,11 @@ export const FORMAT3 = {
   piedAPropos: 'Qui écrit, qui vérifie',
   choix: 'Votre voiture',
   autreVoiture: 'Une autre voiture',
-  releve: 'Relevé dans sa notice',
-  colonnesPannes: ['Panne', 'Ce que vous remarquez', 'Prix'],
+  autreGeneration: 'ou une autre génération',
+  releve: 'Relevé dans la notice :',
+  colonnesPannes: ['Panne', 'À savoir', 'Prix'],
   attente: 'Temps d’attente avant de lire la jauge, par voiture',
+  noticesLues: 'Notices lues :',
   sommaire: 'Sur cette page',
   ensuite: 'À lire ensuite',
   extraits: 'Ce que dit chaque notice, mot pour mot',
@@ -215,13 +220,23 @@ interface Contexte {
   cout: CoutResolu;
   /** Cas déjà posés dans la page : chacun l'est une fois, contrôlé à la fin. */
   poses: Set<Cas>;
+  /** Titres du texte rédigé et leur ancre. */
+  titres: ReadonlyMap<string, string>;
 }
 
-function contexte(page: PageEditoriale, site: DonneesSite): Contexte {
+/** Titres de niveau 2 d'un texte, avec leur typographie finale, et leur ancre. */
+const ancresDesTitres = (html: string): Map<string, string> => new Map(titresH2(html).map((t) => [typographier(decoderEntites(t.titreHtml)), t.ancre]));
+
+function contexte(page: PageEditoriale, site: DonneesSite, corpsHtml: string): Contexte {
   const format3 = page.format3 ?? echec(page, 'champ « format3 » absent');
   const { lignes, voyantsInconnus } = resoudreLignes(page.situations, site.voyants);
   if (voyantsInconnus.length > 0) echec(page, `voyant(s) absent(s) de la base : ${voyantsInconnus.join(', ')}`);
-  return { page, site, format3, lignes, cout: coutDeLaPage(page, lignes, site.couts), poses: new Set() };
+  return { page, site, format3, lignes, cout: coutDeLaPage(page, lignes, site.couts), poses: new Set(), titres: ancresDesTitres(corpsHtml) };
+}
+
+/** Ancre d'une partie de la page, d'après son titre : choix de la voiture, ou titre du texte rédigé. */
+function ancreDeLaPartie(c: Contexte, titre: string, titres: ReadonlyMap<string, string> = c.titres): string | undefined {
+  return titre === c.format3.voitures?.titre ? ID_VOITURES : titres.get(typographier(titre));
 }
 
 function ligneDuCas(c: Contexte, cas: Cas): { rang: number; ligne: LigneResolue } | undefined {
@@ -230,12 +245,16 @@ function ligneDuCas(c: Contexte, cas: Cas): { rang: number; ligne: LigneResolue 
   return { rang: cas.ligne, ligne };
 }
 
-/** Attributs d'une situation affichée : son rang, son niveau et le nombre de notices qui la fondent (contrôles FORMAT3-*). */
+/**
+ * Attributs d'une situation affichée : son ancre (voyant de la base), son rang, son niveau et le nombre de notices qui la
+ * fondent (contrôles FORMAT3-*).
+ */
 function attributsDeLigne(c: Contexte, cas: Cas): string {
   const trouvee = ligneDuCas(c, cas);
   if (trouvee === undefined) return '';
   const { notices } = sourcesDeLaLigne(trouvee.ligne.sources, c.site.sources);
-  return ` data-encadre-ligne data-ligne="${trouvee.rang}" data-verdict="${attributHtml(trouvee.ligne.verdict)}" data-urgence="${attributHtml(trouvee.ligne.urgence)}" data-notices="${notices.length}"`;
+  const ancre = trouvee.ligne.voyant !== undefined ? ` id="${attributHtml(ancreCas(trouvee.ligne.voyant))}"` : '';
+  return `${ancre} data-encadre-ligne data-ligne="${trouvee.rang}" data-verdict="${attributHtml(trouvee.ligne.verdict)}" data-urgence="${attributHtml(trouvee.ligne.urgence)}" data-notices="${notices.length}"`;
 }
 
 function lampeDuCas(c: Contexte, cas: Cas): string {
@@ -248,7 +267,7 @@ function lampeDuCas(c: Contexte, cas: Cas): string {
 /** Une situation en liste : l'image (voyant allumé, jauge), le titre, la consigne en grand, la suite. */
 function casHtml(c: Contexte, cas: Cas, balise: 'h2' | 'h3', image: string): string {
   c.poses.add(cas);
-  const lien = cas.lien_voitures !== undefined ? ` <a class="uni" href="#${ID_VOITURES}">${texteHtml(cas.lien_voitures)}</a>` : '';
+  const lien = cas.lien !== undefined ? ` <a class="uni" href="#${attributHtml(ancreDeLaPartie(c, cas.lien.vers) ?? echec(c.page, `cas « ${cas.titre} » : lien vers « ${cas.lien.vers} », aucun titre de ce nom dans la page`))}">${texteHtml(cas.lien.libelle)}</a>` : '';
   return `<li${attributsDeLigne(c, cas)}>${image}<div><${balise}>${texteHtml(cas.titre)}</${balise}><p class="fais">${texteHtml(cas.consigne)}</p><p>${texteHtml(cas.suite)}${lien}</p></div></li>`;
 }
 
@@ -291,21 +310,56 @@ function visuel(c: Contexte, classe: keyof typeof PLACES_PHOTO): string {
 
 const nomVoiture = (v: Pick<Voiture, 'marque' | 'modele'>): string => `${v.marque} ${v.modele}`;
 
+type Notice = Pick<SourceDuRegistre, 'titre' | 'categorie' | 'modele'>;
+
+/** Voiture d'une notice, marque et modèle (« Renault Clio 5 ») : son nom au registre des sources, sans la phase. */
+export const voitureDeLaNotice = (notice: Pick<Notice, 'titre' | 'categorie'>): string => nomCourtSource(notice).replace(/ phase \d+$/, '');
+
 /**
- * Choix de la voiture, sans script : un bouton radio par notice lue, puis « Une autre voiture », et la consigne de chacune.
+ * Génération, phase ou années du modèle dont la notice est lue, tirées du registre des sources : « 2e génération », « phase 2 »,
+ * « depuis le 15/10/2025 », « depuis 2020, non hybride ». Une consigne ne vaut que pour elles (charte éditoriale §2.5).
+ * Chaîne vide si le registre n'en dit rien.
+ */
+export function generationDeLaNotice(notice: Notice): string {
+  const voiture = voitureDeLaNotice(notice);
+  const modele = voiture.slice(voiture.indexOf(' ') + 1);
+  const avantLeDocument = (notice.modele ?? '').split(/,\s*(?=(?:guide|notice|manuel)\b)/i)[0] ?? '';
+  if (!avantLeDocument.startsWith(modele)) return '';
+  return avantLeDocument
+    .slice(modele.length)
+    .replace(/[()]/g, ' ')
+    .replace(/^[\s,]+/, '')
+    .replace(/^(?:véhicules|génération)\s+/i, '')
+    .replace(/^(\d{4}) à aujourd'hui\b/, 'depuis $1')
+    .trim();
+}
+
+/** Ce qui est écrit sous le nom d'une voiture : la notice lue, génération et édition comprises, ses pages, et pour qui elle vaut. */
+export const releveDeLaVoiture = (v: Pick<Voiture, 'releve'>, notice: Notice): string => `${FORMAT3.releve} ${nomCompletNotice(notice)}, ${v.releve}. ${TEXTES_FORMAT3.modele}`;
+
+/**
+ * Choix de la voiture, sans script : un bouton radio par notice lue, avec la génération pour laquelle elle vaut, puis « Une autre
+ * voiture », et la consigne de chacune.
  * La feuille de style affiche la consigne de même rang que le bouton coché ; un navigateur qui ne connaît pas `:has()` les
  * affiche toutes. Les ancres du tableau des notices (liens venus des autres pages) mènent ici.
  */
 function voituresHtml(c: Contexte): string {
   const voitures = c.format3.voitures ?? echec(c.page, 'page voyant sans « voitures »');
   const ancres = c.lignes.flatMap((l) => (l.voyant !== undefined && c.site.voyants.get(l.voyant)?.page === c.page.id ? [`<span id="${attributHtml(ancreNotices(l.voyant))}"></span>`] : []));
-  const bouton = (id: string, libelle: string): string => `<input type="radio" name="da-voiture" id="da-m-${attributHtml(id)}"><label for="da-m-${attributHtml(id)}">${libelle}</label>`;
-  const boutons = [...voitures.liste.map((v) => bouton(v.id, `<b>${texteHtml(v.marque)}</b> ${texteHtml(v.modele)}`)), bouton('autre', `<b>${texteHtml(FORMAT3.autreVoiture)}</b>`)];
-  const consignes = voitures.liste.map((v) => {
-    const lignes = v.consignes.map((k) => `<div data-consigne-ligne="${k.ligne}"><dt>${texteHtml(k.libelle)}</dt><dd>${texteHtml(k.texte ?? TEXTES_FORMAT3.casNonDecrit)}</dd></div>`).join('');
-    return `<div class="consigne" data-voiture="${attributHtml(v.id)}" data-notice="${attributHtml(v.notice)}"><h3>${texteHtml(nomVoiture(v))}</h3><p class="page">${texteHtml(`${FORMAT3.releve}, ${v.releve}. ${TEXTES_FORMAT3.modele}`)}</p><dl>${lignes}</dl></div>`;
-  });
-  const autre = `<div class="consigne" data-voiture="autre"><h3>${texteHtml(FORMAT3.autreVoiture)}</h3><p>${texteHtml(voitures.autre)}</p></div>`;
+  const notice = (v: Voiture): SourceDuRegistre => c.site.sources.get(v.notice) ?? echec(c.page, `voiture « ${nomVoiture(v)} » : notice « ${v.notice} » absente du registre des sources`);
+  const bouton = (id: string, nom: string, precision: string): string =>
+    `<input type="radio" name="da-voiture" id="da-m-${attributHtml(id)}"><label for="da-m-${attributHtml(id)}"><span>${nom}</span> <small>${texteHtml(precision)}</small></label>`;
+  const boutons = [
+    ...voitures.liste.map((v) => bouton(v.id, `<b>${texteHtml(v.marque)}</b> ${texteHtml(v.modele)}`, generationDeLaNotice(notice(v)))),
+    bouton('autre', `<b>${texteHtml(FORMAT3.autreVoiture)}</b>`, FORMAT3.autreGeneration),
+  ];
+  const lignes = (consignes: readonly { ligne: number; libelle: string; texte?: string | undefined }[]): string =>
+    `<dl>${consignes.map((k) => `<div data-consigne-ligne="${k.ligne}"><dt>${texteHtml(k.libelle)}</dt><dd>${texteHtml(k.texte ?? TEXTES_FORMAT3.casNonDecrit)}</dd></div>`).join('')}</dl>`;
+  const consignes = voitures.liste.map(
+    (v) =>
+      `<div class="consigne" data-voiture="${attributHtml(v.id)}" data-notice="${attributHtml(v.notice)}"><h3>${texteHtml(nomVoiture(v))}</h3><p class="page">${texteHtml(releveDeLaVoiture(v, notice(v)))}</p>${lignes(v.consignes)}</div>`,
+  );
+  const autre = `<div class="consigne" data-voiture="autre"><h3>${texteHtml(FORMAT3.autreVoiture)}</h3><p>${texteHtml(voitures.autre.introduction)}</p>${lignes(voitures.autre.consignes)}<p>${texteHtml(voitures.autre.fin)}</p></div>`;
   return `<section class="voiture" id="${ID_VOITURES}" data-voitures>${ancres.join('')}<div class="l"><h2>${texteHtml(voitures.titre)}</h2><p>${texteHtml(voitures.introduction)}</p><div class="choix" role="radiogroup" aria-label="${attributHtml(FORMAT3.choix)}">${boutons.join('')}</div><div class="consignes" aria-live="polite">${consignes.join('')}${autre}</div></div></section>`;
 }
 
@@ -385,11 +439,10 @@ function texteFormat3(c: Contexte, corpsHtml: string, rendu: RenduDuTexte): { ht
  * Il rappelle que le texte est rédigé par une IA : on peut arriver sur la page par un lien qui saute la signature.
  */
 function sommaires(c: Contexte, texte: string): { enTete: string; deCote: string } {
-  const titres = new Map(titresH2(texte).map((t) => [decoderEntites(t.titreHtml), t.ancre]));
+  const titres = ancresDesTitres(texte);
   const entrees = c.format3.sommaire.map((e) => {
-    const horsTexte = c.format3.voitures !== undefined && e.vers === c.format3.voitures.titre;
-    const ancre = horsTexte ? ID_VOITURES : titres.get(typographier(e.vers));
-    return { ancre: ancre ?? echec(c.page, `sommaire : aucun titre « ${e.vers} » dans la page`), libelle: e.libelle, horsTexte };
+    const ancre = ancreDeLaPartie(c, e.vers, titres) ?? echec(c.page, `sommaire : aucun titre « ${e.vers} » dans la page`);
+    return { ancre, libelle: e.libelle, horsTexte: ancre === ID_VOITURES };
   });
   const oublies = [...titres].filter(([, ancre]) => !entrees.some((e) => e.ancre === ancre)).map(([titre]) => titre);
   if (oublies.length > 0) echec(c.page, `sommaire : titre(s) du texte oublié(s) : ${oublies.join(' ; ')}`);
@@ -527,7 +580,7 @@ const filEtTitre = (c: Contexte): { fil: string; h1: string } => ({
 // ---- Page voyant -------------------------------------------------------------------------------------------------------
 
 export function pageVoyantFormat3(page: PageEditoriale, site: DonneesSite, corpsHtml: string, rendu: RenduDuTexte): string {
-  const c = contexte(page, site);
+  const c = contexte(page, site, corpsHtml);
   const { fil, h1 } = filEtTitre(c);
   const premier = site.voyants.get(c.lignes[0]?.voyant ?? '') ?? echec(page, 'la première situation d\'une page voyant est un voyant de la base');
   // La bande a la couleur du voyant ; seul l'orange est dessiné (contraste du titre vérifié sur ce fond).
@@ -572,9 +625,6 @@ export function jauge(haut: number, rang: number): string {
 /** Hauteur de l'huile sur le dessin de chaque lecture : sous MIN, entre les deux, au-dessus de MAX. */
 const HUILE = { 'jauge-bas': 152, 'jauge-correct': 98, 'jauge-haut': 42 } as const;
 
-/** Voiture d'une notice, marque et modèle (« Renault Clio 5 ») : son nom au registre des sources, sans la phase, dite dans « Sources ». */
-export const voitureDeLaNotice = (notice: Pick<SourceDuRegistre, 'titre' | 'categorie'>): string => nomCourtSource(notice).replace(/ phase \d+$/, '');
-
 /** Voitures d'une ligne du temps d'attente : celles des notices citées (« Peugeot 208, Citroën C3 »), charte éditoriale §2.5. */
 export const voituresDesRenvois = (renvois: readonly Renvoi[], sources: ReadonlyMap<string, Pick<SourceDuRegistre, 'titre' | 'categorie'>>): string =>
   renvois
@@ -584,6 +634,19 @@ export const voituresDesRenvois = (renvois: readonly Renvoi[], sources: Readonly
       return voitureDeLaNotice(source);
     })
     .join(', ');
+
+/**
+ * Sous les gestes : les voitures dont la notice est lue, chacune avec sa génération, et ce que fait le lecteur d'une autre
+ * (charte éditoriale §2.5). Les temps d'attente du tableau et les consignes de la page ne valent que pour elles.
+ */
+export function noticesLues(gestes: NonNullable<Format3['gestes']>, sources: ReadonlyMap<string, Notice>): string {
+  const ids = [...new Set(gestes.liste.flatMap((g) => (g.attente ?? []).flatMap((a) => a.renvois.map((r) => r.source))))];
+  const voitures = ids.flatMap((id) => {
+    const notice = sources.get(id);
+    return notice === undefined ? [] : [`${voitureDeLaNotice(notice)} (${generationDeLaNotice(notice)})`];
+  });
+  return `${FORMAT3.noticesLues} ${voitures.join(', ')}. ${TEXTES_FORMAT3.modele}`;
+}
 
 function gestesHtml(c: Contexte): string {
   const gestes = c.format3.gestes ?? echec(c.page, 'page fluide sans « gestes »');
@@ -596,7 +659,7 @@ function gestesHtml(c: Contexte): string {
         : '';
     return `<li><h3>${texteHtml(g.titre)}</h3><p>${texteHtml(g.texte)}</p>${attente}</li>`;
   });
-  return `<div class="l"><h2 class="titre-gestes" id="${ID_GESTES}">${texteHtml(gestes.titre)}</h2><p class="materiel">${texteHtml(gestes.materiel)}</p><ol class="gestes" data-tutoriel-etapes role="list">${liste.join('')}</ol></div>`;
+  return `<div class="l"><h2 class="titre-gestes" id="${ID_GESTES}">${texteHtml(gestes.titre)}</h2><p class="materiel">${texteHtml(gestes.materiel)}</p><ol class="gestes" data-tutoriel-etapes role="list">${liste.join('')}</ol><p class="source" data-notices-lues>${texteHtml(noticesLues(gestes, c.site.sources))}</p></div>`;
 }
 
 function lectureHtml(c: Contexte): string {
@@ -609,7 +672,7 @@ function lectureHtml(c: Contexte): string {
 }
 
 export function pageNiveauFormat3(page: PageEditoriale, site: DonneesSite, corpsHtml: string, rendu: RenduDuTexte): string {
-  const c = contexte(page, site);
+  const c = contexte(page, site, corpsHtml);
   const { fil, h1 } = filEtTitre(c);
   const reponse = page.reponse_directe ?? echec(page, 'réponse directe absente (page informative)');
   const html = [

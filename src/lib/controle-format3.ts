@@ -6,11 +6,14 @@
 //
 // Sur les données de la page (constatsTextesFormat3) :
 //  - FORMAT3-PRUDENCE : une situation dont le niveau est « non » dit de s'arrêter ou de ne pas démarrer, dans la phrase affichée
-//    en grand ; de même la réponse directe d'une page dont la première situation est à « non » ;
+//    en grand ; de même la réponse directe d'une page dont la première situation est à « non » ; le texte affiché d'une situation,
+//    et la phrase d'un cas que la notice ne décrit pas, disent chaque geste que demande l'action validée (GESTES) ;
 //  - FORMAT3-VOITURE : chaque voiture a une consigne par situation, dans l'ordre, avec le libellé de l'état du voyant (fixe,
 //    clignotant, rouge, STOP) ; elle a un texte si et seulement si sa notice est citée pour cette situation ; une notice qui
-//    impose l'arrêt immédiat le dit ; les pages annoncées sont celles des citations ; marque et modèle sont ceux de la notice ;
-//  - FORMAT3-AUTRE : « Une autre voiture » donne la consigne la plus prudente ;
+//    impose l'arrêt immédiat le dit ; les pages annoncées sont celles des citations ; marque et modèle sont ceux de la notice,
+//    dont le registre donne la génération ;
+//  - FORMAT3-AUTRE : « Une autre voiture » a sa consigne pour chaque situation, voyant rouge et STOP compris, avec chaque geste que
+//    demande l'action validée ;
 //  - FORMAT3-PRIX : une panne affiche une fourchette relevée ou les mots prévus à sa place, jamais les deux, jamais un montant écrit
 //    à la main ; la phrase sous le tableau date le relevé (mois du plus ancien).
 // Sur la page construite (controlerFormat3) :
@@ -40,10 +43,14 @@ import {
   ID_VOITURES,
   MONTANT_AUTOROUTE,
   VOYANT_STOP,
+  ancreCas,
   citationsStop,
   decompteDesSources,
   extraitsDeLaPage,
+  generationDeLaNotice,
+  noticesLues,
   prixDeLaCause,
+  releveDeLaVoiture,
   signatureFormat3,
   textesAutoroute,
   voitureDeLaNotice,
@@ -77,6 +84,35 @@ const n = normaliserTexte;
 const ARRET = /(?:^| )(?:arretez vous|ne demarrez pas|arret imperatif)(?: |$)/;
 export const ditDeSArreter = (texte: string): boolean => ARRET.test(n(texte));
 const interdit = (verdict: Verdict): boolean => verdict.startsWith('non');
+
+/**
+ * Gestes que peut demander l'action validée d'une situation, et les mots qui les disent au lecteur (textes normalisés). Un geste
+ * demandé et tu rendrait la consigne affichée moins prudente que celle que Houssem a validée (charte éditoriale §2.1). « Ne
+ * redémarrez pas » couvre les gestes de qui repart : on ne peut pas les appliquer sans redémarrer.
+ */
+export const GESTES: readonly { geste: string; demande: RegExp; dit: RegExp }[] = [
+  { geste: 'arrêtez-vous', demande: /\barretez vous\b/, dit: /\b(?:arretez vous|arret imperatif)\b/ },
+  { geste: 'levez le pied', demande: /\blevez le pied\b/, dit: /\b(?:levez le pied|ne (?:le )?redemarrez pas)\b/ },
+  { geste: 'coupez le moteur', demande: /\bcoupez le moteur\b/, dit: /\bcoupez le (?:moteur|contact)\b/ },
+  { geste: 'ne démarrez pas', demande: /\bne demarrez pas\b/, dit: /\bne demarrez pas\b/ },
+  { geste: 'ne redémarrez pas', demande: /\bne (?:le )?redemarrez pas\b/, dit: /\bne (?:le )?redemarrez pas\b/ },
+  { geste: 'ne repartez pas', demande: /\bne repartez pas\b/, dit: /\bne repartez pas\b/ },
+  { geste: 'ne repartez que si votre notice le permet', demande: /\bne repartez que si\b/, dit: /\b(?:ne repartez que si votre notice le permet|ne (?:le )?redemarrez pas)\b/ },
+  { geste: 'prudemment', demande: /\bprudemment\b/, dit: /\b(?:prudemment|ne (?:le )?redemarrez pas)\b/ },
+  { geste: 'à bas régime', demande: /\bregime moteur\b/, dit: /\b(?:bas regime|ne (?:le )?redemarrez pas)\b/ },
+  { geste: 'allez droit au garage', demande: /\bgarage le plus proche\b|\bjusqu au garage\b/, dit: /\b(?:garage le plus proche|droit au garage|ne (?:le )?redemarrez pas)\b/ },
+  { geste: 'appelez un garage ou l\'assistance', demande: /\bfaites appel\b/, dit: /\b(?:appelez|faites (?:imperativement )?appel)\b/ },
+  { geste: 'vérifiez le niveau', demande: /\bverifiez (?:\S+ ){0,3}le niveau\b/, dit: /\b(?:verifiez|controlez) (?:\S+ ){0,3}le niveau\b/ },
+  { geste: 'ajoutez de l\'huile', demande: /\b(?:completez|faites l appoint)\b/, dit: /\b(?:completez|ajoutez|faites l appoint)\b/ },
+  { geste: 'par petites quantités', demande: /\bpar petites quantites\b/, dit: /\b(?:par petites quantites|peu a la fois)\b/ },
+  { geste: 'relisez la jauge', demande: /\breverifiez\b/, dit: /\b(?:reverifiez|relisez)\b/ },
+  { geste: 'faites vérifier la voiture', demande: /\bfaites (?:verifier|controler)\b/, dit: /\bfaites (?:la )?(?:verifier|controler|voir)\b/ },
+];
+/** Gestes de l'action validée que le texte affiché ne dit pas. */
+export function gestesTus(action: string, affiche: string): string[] {
+  const [demande, dit] = [n(action), n(affiche)];
+  return GESTES.filter((g) => g.demande.test(demande) && !g.dit.test(dit)).map((g) => g.geste);
+}
 /** Montant en euros écrit à la main. */
 const EUROS = /\d[\s\u00a0\u202f]*(?:€|euros?\b)/i;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'] as const;
@@ -107,6 +143,10 @@ export function constatsTextesFormat3(page: PageEditoriale, lignes: readonly Lig
 
 function constatsPrudence(page: PageEditoriale, format3: Format3, lignes: readonly LigneResolue[], fichier: string): ConstatFormat3[] {
   const constats: ConstatFormat3[] = [];
+  const tus = (nom: string, action: string, affiche: string): void => {
+    const gestes = gestesTus(action, affiche);
+    if (gestes.length > 0) constats.push(erreur('FORMAT3-PRUDENCE', `${nom} : l'action validée demande aussi ${gestes.map((g) => `« ${g} »`).join(', ')} ; le texte affiché ne le dit pas : « ${affiche} »`, fichier));
+  };
   lignes.forEach((ligne, i) => {
     const siens = format3.cas.filter((c) => c.ligne === i + 1);
     if (siens.length !== 1) constats.push(erreur('FORMAT3-CAS', `ligne ${i + 1} de l'encadré (« ${ligne.situation.slice(0, 60)} ») : un cas, et un seul, la donne (format3.cas) ; trouvé : ${siens.length}`, fichier));
@@ -114,7 +154,11 @@ function constatsPrudence(page: PageEditoriale, format3: Format3, lignes: readon
       if (interdit(ligne.verdict) && !ditDeSArreter(cas.consigne)) {
         constats.push(erreur('FORMAT3-PRUDENCE', `cas « ${cas.titre} » : le niveau de sa ligne est « ${ligne.verdict} », sa consigne dit de s'arrêter ou de ne pas démarrer ; écrite : « ${cas.consigne} »`, fichier));
       }
+      tus(`cas « ${cas.titre} »`, ligne.action, `${cas.consigne} ${cas.suite}`);
     }
+    // Cas que la notice d'une voiture ne décrit pas : la phrase fixe donne la consigne la plus prudente, celle de cette situation.
+    const nonDecrit = format3.voitures?.liste.filter((v) => v.consignes.some((k) => k.ligne === i + 1 && k.texte === undefined)) ?? [];
+    if (nonDecrit.length > 0) tus(`phrase affichée quand la notice ne décrit pas la situation ${i + 1} (${nonDecrit.map(nomVoiture).join(', ')})`, ligne.action, TEXTES_FORMAT3.casNonDecrit);
   });
   const enTrop = format3.cas.filter((c) => c.ligne !== undefined && c.ligne > lignes.length);
   if (enTrop.length > 0) constats.push(erreur('FORMAT3-CAS', `cas sans ligne dans l'encadré : ${enTrop.map((c) => `« ${c.titre} » (ligne ${c.ligne})`).join(', ')}`, fichier));
@@ -134,6 +178,14 @@ function libelleAdmis(libelle: string, voyant: VoyantBase | undefined, notice: s
   return voyant.couleur === 'rouge' && (voyants.get(VOYANT_STOP)?.citations ?? []).some((c) => c.source === notice);
 }
 
+/** Libellé de l'état du voyant, pour « Une autre voiture ». */
+function libelleAutreAdmis(libelle: string, voyant: VoyantBase | undefined): boolean {
+  if (voyant === undefined) return false;
+  if (libelle === 'Fixe') return /\bfixe\b/i.test(voyant.nom);
+  if (libelle === 'Clignote') return /\bclignotant\b/i.test(voyant.nom);
+  return voyant.couleur === 'rouge';
+}
+
 function constatsVoitures(format3: Format3, lignes: readonly LigneResolue[], donnees: DonneesFormat3, fichier: string): ConstatFormat3[] {
   const { voitures } = format3;
   if (voitures === undefined) return [];
@@ -147,6 +199,7 @@ function constatsVoitures(format3: Format3, lignes: readonly LigneResolue[], don
       continue;
     }
     if (!`${n(nomCourtSource(source))} `.startsWith(`${n(nomVoiture(v))} `)) e(v, `la notice « ${v.notice} » est celle de « ${nomCourtSource(source)} »`);
+    if (generationDeLaNotice(source) === '') e(v, `le registre des sources ne dit pas pour quelle génération ou quelles années vaut « ${v.notice} » (champ « modele ») : la page l'affiche`);
     const rangs = v.consignes.map((k) => k.ligne);
     if (rangs.join(',') !== lignes.map((_l, i) => i + 1).join(',')) e(v, `une consigne par situation de l'encadré, dans l'ordre (lignes 1 à ${lignes.length}) ; trouvé : ${rangs.join(', ')}`);
     const pagesCitees: number[] = [];
@@ -178,8 +231,18 @@ function constatsVoitures(format3: Format3, lignes: readonly LigneResolue[], don
       e(v, `les pages annoncées (« ${v.releve} ») sont celles des citations de sa notice ; annoncées sans être citées : ${jamaisCitees.join(', ') || 'aucune'} ; citées sans être annoncées : ${oubliees.join(', ') || 'aucune'}`);
     }
   }
-  if (lignes.some((l) => interdit(l.verdict)) && !ditDeSArreter(voitures.autre)) {
-    constats.push(erreur('FORMAT3-AUTRE', `« ${FORMAT3.autreVoiture} » : la consigne la plus prudente dit de s'arrêter ou de ne pas démarrer`, fichier));
+  const { autre } = voitures;
+  const a = (message: string): void => void constats.push(erreur('FORMAT3-AUTRE', `« ${FORMAT3.autreVoiture} » : ${message}`, fichier));
+  const rangsAutre = autre.consignes.map((k) => k.ligne);
+  if (rangsAutre.join(',') !== lignes.map((_l, i) => i + 1).join(',')) a(`une consigne par situation de l'encadré, dans l'ordre (lignes 1 à ${lignes.length}) ; trouvé : ${rangsAutre.join(', ')}`);
+  for (const k of autre.consignes) {
+    const ligne = lignes[k.ligne - 1];
+    if (ligne === undefined) continue;
+    const voyant = ligne.voyant !== undefined ? donnees.voyants.get(ligne.voyant) : undefined;
+    if (!libelleAutreAdmis(k.libelle, voyant)) a(`« ${k.libelle} » ne convient pas à la situation ${k.ligne} (« ${voyant?.nom ?? ligne.situation} »)`);
+    if (interdit(ligne.verdict) && !ditDeSArreter(k.texte)) a(`« ${k.libelle} » : la consigne la plus prudente dit de s'arrêter ou de ne pas démarrer ; écrite : « ${k.texte} »`);
+    const gestes = gestesTus(ligne.action, k.texte);
+    if (gestes.length > 0) a(`« ${k.libelle} » : l'action validée demande aussi ${gestes.map((g) => `« ${g} »`).join(', ')} ; écrite : « ${k.texte} »`);
   }
   return constats;
 }
@@ -199,7 +262,7 @@ function constatsPrix(page: PageEditoriale, format3: Format3, donnees: DonneesFo
     ...(format3.voitures?.liste ?? []).flatMap((v) => v.consignes.flatMap((k) => (k.texte !== undefined ? [k.texte] : []))),
     ...(format3.gestes?.liste ?? []).flatMap((g) => [g.titre, g.texte]),
     ...causes.flatMap((c) => [c.cause, c.explication ?? '']),
-    format3.voitures?.autre ?? '',
+    ...(format3.voitures !== undefined ? [format3.voitures.introduction, format3.voitures.autre.introduction, ...format3.voitures.autre.consignes.map((k) => k.texte), format3.voitures.autre.fin] : []),
     format3.note_prix ?? '',
     page.reponse_directe ?? '',
   ].filter((t) => EUROS.test(t));
@@ -284,8 +347,9 @@ export function controlerFormat3(page: PageEditoriale, html: string, fichier: st
       const { notices } = sourcesDeLaLigne(ligne.sources, attendus.sources);
       if (bloc.attr('data-verdict') !== ligne.verdict || bloc.attr('data-urgence') !== ligne.urgence) e('FORMAT3-CAS', `${nom} : data-verdict et data-urgence doivent valoir « ${ligne.verdict} » et « ${ligne.urgence} »`);
       if (bloc.attr('data-notices') !== String(notices.length)) e('FORMAT3-CAS', `${nom} : data-notices doit valoir ${notices.length} (notices de constructeurs citées)`);
+      if (ligne.voyant !== undefined && bloc.attr('id') !== ancreCas(ligne.voyant)) e('FORMAT3-CAS', `${nom} : ancre « ${ancreCas(ligne.voyant)} » (l'accueil y mène)`);
     }
-    const suite = `${cas.suite}${cas.lien_voitures !== undefined ? ` ${cas.lien_voitures}` : ''}`;
+    const suite = `${cas.suite}${cas.lien !== undefined ? ` ${cas.lien.libelle}` : ''}`;
     // Dessin (jauge) mis à part : décoratif, la phrase à côté le dit en mots.
     const ecrit = bloc.find('h2, h3, p').toArray().map((el) => n($(el).text()));
     const hors = bloc.clone();
@@ -293,7 +357,11 @@ export function controlerFormat3(page: PageEditoriale, html: string, fichier: st
     if (ecrit.join('|') !== [cas.titre, cas.consigne, suite].map(n).join('|') || hors.text().trim() !== '') {
       e('FORMAT3-CAS', `${nom} : affiche exactement son titre, sa consigne et sa suite (« ${cas.titre} », « ${cas.consigne} », « ${suite} »)`);
     }
-    if (cas.lien_voitures !== undefined && bloc.find(`a[href="#${ID_VOITURES}"]`).length !== 1) e('FORMAT3-CAS', `${nom} : lien « ${cas.lien_voitures} » vers #${ID_VOITURES}`);
+    if (cas.lien !== undefined) {
+      const { vers, libelle } = cas.lien;
+      const ancre = vers === format3.voitures?.titre ? ID_VOITURES : elements('[data-corps] h2').find((h) => texte(h) === n(vers))?.attr('id');
+      if (ancre === undefined || bloc.find('a').length !== 1 || bloc.find('a').attr('href') !== `#${ancre}`) e('FORMAT3-CAS', `${nom} : lien « ${libelle} » vers la partie « ${vers} »${ancre !== undefined ? ` (#${ancre})` : ', absente de la page'}`);
+    }
   }
 
   // Une consigne de notice ne vaut que pour son modèle (FORMAT3-MODELE, charte éditoriale §2.5) : hors des extraits, des sources,
@@ -347,6 +415,8 @@ export function controlerFormat3(page: PageEditoriale, html: string, fichier: st
     const voulus = format3.gestes.liste.map((g) => [n(g.titre), n(g.texte), (g.attente ?? []).map((a) => n(`${voituresDesRenvois(a.renvois, attendus.sources)}${a.duree}`)).join('|')].join('¶'));
     if ($('ol[data-tutoriel-etapes]').length !== 1 || lus.join('¶¶') !== voulus.join('¶¶')) e('FORMAT3-GESTES', `les gestes sont une liste numérotée (data-tutoriel-etapes), au texte exact de la page, temps d'attente compris ; attendus : ${format3.gestes.liste.length}, trouvés : ${etapes.length}`);
     if (texte($('.materiel')) !== n(format3.gestes.materiel)) e('FORMAT3-GESTES', `le matériel est affiché avant les gestes : « ${format3.gestes.materiel} »`);
+    const lues = noticesLues(format3.gestes, attendus.sources);
+    if (texte($('[data-notices-lues]')) !== n(lues)) e('FORMAT3-GESTES', `sous les gestes, les voitures dont la notice est lue, avec leur génération : « ${lues} »`);
   }
 
   // Tableau des pannes (FORMAT3-PRIX).
@@ -434,13 +504,18 @@ function constatsVoituresAffichees(page: PageEditoriale, format3: Format3, ligne
   }
   const texte = (el: Selection): string => n(el.text());
   if (texte(bloc.find('h2')) !== n(voitures.titre) || !texte(bloc).includes(n(voitures.introduction))) e(`titre et introduction : « ${voitures.titre} », « ${voitures.introduction} »`);
+  const consignesDe = (liste: readonly { libelle: string; texte?: string | undefined }[]): string[] => liste.map((k) => `${k.libelle} ${k.texte ?? TEXTES_FORMAT3.casNonDecrit}`);
   const voulues = [
-    ...voitures.liste.map((v) => ({
-      id: v.id,
-      bouton: nomVoiture(v),
-      textes: [nomVoiture(v), `${FORMAT3.releve}, ${v.releve}. ${TEXTES_FORMAT3.modele}`, ...v.consignes.map((k) => `${k.libelle} ${k.texte ?? TEXTES_FORMAT3.casNonDecrit}`)],
-    })),
-    { id: 'autre', bouton: FORMAT3.autreVoiture as string, textes: [FORMAT3.autreVoiture as string, voitures.autre] },
+    ...voitures.liste.map((v) => {
+      // Notice absente du registre : déjà signalée sur les données de la page.
+      const notice = attendus.sources.get(v.notice) ?? { titre: nomVoiture(v), categorie: 'notice-constructeur' };
+      return { id: v.id, bouton: `${nomVoiture(v)} ${generationDeLaNotice(notice)}`, textes: [nomVoiture(v), releveDeLaVoiture(v, notice), ...consignesDe(v.consignes)] };
+    }),
+    {
+      id: 'autre',
+      bouton: `${FORMAT3.autreVoiture} ${FORMAT3.autreGeneration}`,
+      textes: [FORMAT3.autreVoiture as string, voitures.autre.introduction, ...consignesDe(voitures.autre.consignes), voitures.autre.fin],
+    },
   ];
   // La feuille de style affiche la consigne de même rang que le bouton choisi : mêmes voitures, même ordre, aucun choix imposé.
   const boutons = bloc.find('input[type="radio"]').toArray().map((el) => $(el));

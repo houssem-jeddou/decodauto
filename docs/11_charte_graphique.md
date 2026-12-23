@@ -215,9 +215,9 @@ Contraste du texte : au moins 6 pour 1, calculé sur ces valeurs.
 | Situation | Voyant allumé à gauche ; à droite, l'état, la consigne en grand, la suite. Trois colonnes sur ordinateur. Un voyant qui clignote clignote cinq fois, puis reste allumé ; jamais si le lecteur a demandé moins de mouvement. |
 | Sur l'autoroute | Même ligne, avec le triangle de détresse : consigne de sécurité, puis tarif. |
 | Photo ou illustration | Pleine largeur au téléphone, légende et crédit dessous ; sur ordinateur, légende en bas de l'image. |
-| Choix de la voiture | Cases blanches séparées d'un filet épais, marque et modèle écrits ; la case choisie passe en noir. Sous les cases : la page de la notice, puis la consigne pour chaque état. Sans script ; un navigateur ancien affiche toutes les voitures. |
-| Pannes et prix | Une ligne par panne : nom, signe, prix à droite en police de titre. |
-| Gestes | Liste numérotée, grand chiffre à gauche ; quatre colonnes sur ordinateur. |
+| Choix de la voiture | Cases blanches séparées d'un filet épais : marque et modèle, et dessous, en petit, la génération de la notice lue ; la case choisie passe en noir. Sous les cases : la notice et ses pages, puis la consigne pour chaque état. « Une autre voiture » a les mêmes états que les autres. Sans script ; un navigateur ancien affiche toutes les voitures. |
+| Pannes et prix | Une ligne par panne : nom, ce qu'il faut savoir, prix à droite en police de titre. |
+| Gestes | Liste numérotée, grand chiffre à gauche ; quatre colonnes sur ordinateur. Dessous, en texte secondaire, les notices lues et leur génération. |
 | Lecture de la jauge | Trois dessins de jauge (sous le mini, entre les repères, au-dessus du maxi), chacun avec sa consigne. |
 | « Sur cette page » | Deux colonnes de liens au téléphone ; colonne collante sur ordinateur. |
 | Extraits et « Sources » | Deux lignes à déplier, séparées d'un filet. |

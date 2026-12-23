@@ -12,9 +12,10 @@ import { fileURLToPath } from 'node:url';
 import * as cheerio from 'cheerio';
 import { dateDesDonnees } from './date-des-donnees.ts';
 import { construireContexte, controlerPage, type Constat } from '../src/lib/controle.ts';
-import { ditDeSArreter, pagesDuReleve, pagesDuRenvoi } from '../src/lib/controle-format3.ts';
-import { ID_VOITURES, decompteDesSources, enteteFormat3, extraitsDeLaPage, pagesASuivre, piedFormat3, prixDeLaCause, textesAutoroute } from '../src/lib/format3.ts';
-import { GROUPES_ACCUEIL, SAISON_ACCUEIL, SYMPTOMES_ACCUEIL, TEXTES_ACCUEIL_FORMAT3, VERIFICATIONS_ACCUEIL, accueilFormat3Html, textesDeLAccueil, voyantsDuGroupe } from '../src/lib/accueil-format3.ts';
+import { GESTES, ditDeSArreter, gestesTus, pagesDuReleve, pagesDuRenvoi } from '../src/lib/controle-format3.ts';
+import { ID_VOITURES, ancreCas, decompteDesSources, enteteFormat3, extraitsDeLaPage, generationDeLaNotice, pagesASuivre, piedFormat3, prixDeLaCause, textesAutoroute } from '../src/lib/format3.ts';
+import { GROUPES_ACCUEIL, SAISON_ACCUEIL, SYMPTOMES_ACCUEIL, TEXTES_ACCUEIL_FORMAT3, VERIFICATIONS_ACCUEIL, accueilFormat3Html, encadresDesPages, textesDeLAccueil, voyantsDuGroupe } from '../src/lib/accueil-format3.ts';
+import { ancreLigneOutil } from '../src/lib/outil-voyants.ts';
 import { pagesListees } from '../src/lib/accueil.ts';
 import { resoudreLignes } from '../src/lib/calcul.ts';
 import { EXPRESSIONS_INTERDITES, MENTION_EN_TETE, TEXTES_FORMAT3 } from '../src/lib/charte.ts';
@@ -67,9 +68,9 @@ const MENTIONS = adresse('mentions-legales');
 const regles = (constats: readonly Constat[]): string[] => [...new Set(constats.filter((c) => c.gravite === 'erreur' && c.regle !== 'R4-EMPREINTE').map((c) => c.regle))].sort();
 const erreurs = (constats: readonly Constat[]): string[] => constats.filter((c) => c.gravite === 'erreur' && c.regle !== 'R4-EMPREINTE').map((c) => `${c.regle} : ${c.message}`);
 
-/** Conversion minimale du corps Markdown des deux pages : titres, paragraphes, listes à puces et numérotées, liens. */
+/** Conversion minimale du corps Markdown des deux pages : titres, paragraphes, listes à puces et numérotées, liens, gras. */
 function enHtml(markdown: string): string {
-  const enLigne = (t: string): string => t.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>').replace(/\s*\n\s*/g, ' ');
+  const enLigne = (t: string): string => t.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/\s*\n\s*/g, ' ');
   const ancre = (t: string): string => t.toLowerCase().replace(/[^\p{L}\p{N}\s-]/gu, '').trim().replace(/\s+/g, '-');
   return markdown
     .trim()
@@ -80,7 +81,7 @@ function enHtml(markdown: string): string {
       if (titre !== null) return `<h${titre[1]?.length} id="${ancre(titre[2] ?? '')}">${titre[2]}</h${titre[1]?.length}>`;
       if (texte.startsWith('- ')) return `<ul>${texte.slice(2).split(/\n- /).map((i) => `<li>${enLigne(i)}</li>`).join('')}</ul>`;
       if (/^1\. /.test(texte)) return `<ol>${texte.slice(3).split(/\n\d+\. /).map((i) => `<li>${enLigne(i)}</li>`).join('')}</ol>`;
-      assert.doesNotMatch(texte, /^[*\d#>|]/, `bloc non pris en charge par la conversion minimale : ${texte.slice(0, 40)}`);
+      assert.doesNotMatch(texte, /^(?:\*(?!\*)|[\d#>|])/, `bloc non pris en charge par la conversion minimale : ${texte.slice(0, 40)}`);
       return `<p>${enLigne(texte)}</p>`;
     })
     .join('');
@@ -172,8 +173,20 @@ describe('format 3 : les pages de l\'essai, avec les vraies données (demande de
 
   test('voyant moteur : un bouton par notice lue puis « Une autre voiture », aucun coché ; la phrase fixe là où la notice ne décrit pas le cas', () => {
     const $ = cheerio.load(moteur.html);
-    assert.deepEqual($('[data-voitures] label').toArray().map((el) => $(el).text()), ['Peugeot 208', 'Citroën C3', 'Renault Clio 5', 'Dacia Sandero 3', 'Seat Ibiza', 'Toyota Yaris', 'Une autre voiture']);
+    assert.deepEqual($('[data-voitures] label').toArray().map((el) => $(el).text()), [
+      'Peugeot 208 2e génération',
+      'Citroën C3 3e génération',
+      'Renault Clio 5 phase 2',
+      'Dacia Sandero 3 depuis le 15/10/2025',
+      'Seat Ibiza 5e génération',
+      'Toyota Yaris depuis 2020, non hybride',
+      'Une autre voiture ou une autre génération',
+    ]);
     assert.equal($('[data-voitures] input[checked]').length, 0);
+    // Sous le nom de la voiture : la notice lue, avec sa génération et son édition, puis ses pages (charte §2.5).
+    assert.match($('[data-voiture="peugeot"] .page').text().replace(/\s/g, ' '), /^Relevé dans la notice : Peugeot 208 .*2e génération.*, pages 13 et 15\. Autre modèle ou autre génération \?/);
+    // « Une autre voiture » : une consigne par situation, le voyant rouge et STOP compris.
+    assert.deepEqual($('[data-voiture="autre"] dt').toArray().map((el) => $(el).text()), ['Fixe', 'Clignote', 'Rouge ou STOP']);
     const sansTexte = moteur.page.format3?.voitures?.liste.flatMap((v) => v.consignes.filter((k) => k.texte === undefined).map(() => v.id));
     assert.deepEqual(sansTexte, ['seat', 'toyota']);
     assert.equal($('[data-voitures] dd').filter((_i, el) => $(el).text().replace(/\s+/g, ' ') === TEXTES_FORMAT3.casNonDecrit).length, 2);
@@ -187,7 +200,7 @@ describe('format 3 : les pages de l\'essai, avec les vraies données (demande de
     assert.ok(route.indexOf('gilet') > 0 && route.indexOf('gilet') < route.indexOf('Tarif'), route);
     const prix = Object.fromEntries($('[data-causes] tbody tr').toArray().map((tr) => [$(tr).children('th').text(), $(tr).children('.prix').text().replace(/\s/g, ' ')]));
     assert.match(prix['Catalyseur'] ?? '', /300.*1 000/);
-    assert.match(prix['Lire le code au garage'] ?? '', /100/);
+    assert.match(Object.entries(prix).find(([panne]) => /lire le code au garage/i.test(panne))?.[1] ?? '', /100/);
     assert.equal(prix['Vanne EGR encrassée ou bloquée'], 'selon la voiture');
   });
 
@@ -225,9 +238,30 @@ describe('format 3 : briques', () => {
   test('pages d\'un renvoi et pages annoncées : étendues dépliées, édition ignorée', () => {
     assert.deepEqual(pagesDuRenvoi('p. 15, « Système d\'autodiagnostic moteur » ; renvoi (2) p. 13'), [15, 13]);
     assert.deepEqual(pagesDuRenvoi('p. 292-293, 7.2.4'), [292, 293]);
-    assert.deepEqual(pagesDuReleve('pages 9 à 11 (édition 01-20)'), [9, 10, 11]);
-    assert.deepEqual(pagesDuReleve('pages 125, 137 et 139 (phase 2)'), [125, 137, 139]);
+    assert.deepEqual(pagesDuReleve('pages 9 à 11'), [9, 10, 11]);
+    assert.deepEqual(pagesDuReleve('pages 125, 137 et 139'), [125, 137, 139]);
     assert.deepEqual(pagesDuReleve('page 288 (édition 11/20)'), [288]);
+  });
+
+  test('gestesTus : chaque geste de l\'action validée est dit, en clair ou par un geste plus prudent', () => {
+    const action = 'Levez le pied, puis arrêtez-vous dès que vous pouvez le faire sans danger. Ne repartez que si la notice de votre voiture le permet, en réduisant le régime moteur et jusqu\'au garage le plus proche ; sinon, faites appel à un garage ou à l\'assistance.';
+    assert.deepEqual(gestesTus(action, 'Levez le pied et arrêtez-vous dès que c’est sans danger. Ne repartez que si votre notice le permet, à bas régime et jusqu’au garage le plus proche ; sinon, appelez un garage ou l’assistance.'), []);
+    assert.deepEqual(gestesTus(action, 'Arrêtez-vous, ne redémarrez pas et appelez l’assistance.'), [], 'ne pas redémarrer dispense de dire comment rouler');
+    assert.deepEqual(gestesTus(action, 'Arrêtez-vous dès que c’est sans danger et appelez l’assistance.'), ['levez le pied', 'ne repartez que si votre notice le permet', 'à bas régime', 'allez droit au garage']);
+    assert.deepEqual(gestesTus('Arrêtez-vous, coupez le moteur et ne le redémarrez pas. Faites appel à un garage.', 'Arrêtez-vous et appelez un garage.'), ['coupez le moteur', 'ne redémarrez pas']);
+    assert.deepEqual(gestesTus('Vérifiez sans attendre le niveau d\'huile, et faites l\'appoint.', 'Vérifiez le niveau, puis ajoutez de l’huile.'), []);
+    // Chaque geste demandé par une ligne de la base que montrent les deux pages est reconnu : aucune action n'échappe au contrôle.
+    const actions = [moteur, huile].flatMap((p) => resoudreLignes(p.page.situations, site.voyants).lignes.map((l) => l.action.normalize('NFD').replace(/\p{M}/gu, '').replace(/[’'-]/g, ' ').toLowerCase()));
+    for (const a of actions) assert.ok(GESTES.some((g) => g.demande.test(a)), a);
+  });
+
+  test('génération lue au registre : phase, années ou génération, sans la marque, le modèle ni l\'édition ; vide si le registre n\'en dit rien', () => {
+    const generation = (id: string): string => generationDeLaNotice(site.sources.get(id) ?? assert.fail(id));
+    assert.equal(generation('notice-peugeot-208'), '2e génération');
+    assert.equal(generation('notice-renault-clio-5'), 'phase 2');
+    assert.equal(generation('notice-dacia-sandero-3'), 'depuis le 15/10/2025');
+    assert.equal(generation('notice-toyota-yaris'), 'depuis 2020, non hybride');
+    assert.equal(generationDeLaNotice({ titre: 'Peugeot 208 — Guide d’utilisation', categorie: 'notice-constructeur' }), '');
   });
 
   test('autoroute : titre, geste et tarif tirés de data/couts.json ; un texte sans deux-points, sans consigne ou sans date fait échouer', () => {
@@ -268,6 +302,7 @@ describe('format 3 : briques', () => {
     assert.throws(() => rendre(moteur, (p) => void (p['format3'].ensuite['loi-montagne'] = 'La loi montagne')), /non liée/);
     assert.throws(() => rendre(moteur, (p) => void p['format3'].sommaire.pop()), /oublié/);
     assert.throws(() => rendre(moteur, (p) => void (p['format3'].sommaire[1].vers = 'Un titre absent')), /aucun titre/);
+    assert.throws(() => rendre(huile, (p) => void (p['format3'].cas[0].lien.vers = 'Un titre absent')), /lien vers « Un titre absent »/);
     assert.throws(() => rendre(moteur, (p) => void (p['causes'][1].prix = undefined)), /ni fourchette relevée/);
     assert.throws(() => rendre(moteur, (p) => void (p['format3'] = undefined)), /format3/);
   });
@@ -283,6 +318,13 @@ describe('format 3 : chaque règle refuse une donnée fausse (constatsTextesForm
     refuse(moteur, 'FORMAT3-PRUDENCE', (b) => void (b['format3'].cas[0].consigne = 'Allez au garage rapidement.'));
     refuse(huile, 'FORMAT3-PRUDENCE', (b) => void (b['format3'].cas[0].consigne = 'Ajoutez de l’huile.'));
     refuse(huile, 'FORMAT3-PRUDENCE', (b) => void (b['reponse_directe'] = 'Garez-vous à plat, attendez, puis lisez la jauge entre les deux repères.'));
+  });
+
+  test('FORMAT3-PRUDENCE : un geste de l\'action validée que le lecteur ne lit pas', () => {
+    refuse(moteur, 'FORMAT3-PRUDENCE', (b) => void (b['format3'].cas[0].suite = 'Une Peugeot 208 peut ensuite aller au garage. Avec une autre voiture, appelez un réparateur.'));
+    refuse(moteur, 'FORMAT3-PRUDENCE', (b) => void (b['format3'].cas[2].consigne = 'Arrêtez-vous dès que c’est sans danger et coupez le moteur.'));
+    refuse(huile, 'FORMAT3-PRUDENCE', (b) => void (b['format3'].cas[3].suite = 'Vérifiez le niveau et appelez un garage.'));
+    refuse(huile, 'FORMAT3-PRUDENCE', (b) => void (b['format3'].cas[5].suite = 'Contrôlez le niveau souvent et complétez-le.'));
   });
 
   test('FORMAT3-CAS : une ligne de l\'encadré sans cas, donnée deux fois, ou un cas sans ligne', () => {
@@ -309,22 +351,29 @@ describe('format 3 : chaque règle refuse une donnée fausse (constatsTextesForm
 
   test('FORMAT3-VOITURE : une page annoncée sans être citée, ou citée sans être annoncée', () => {
     refuse(moteur, 'FORMAT3-VOITURE', (b) => void (voiture(b, 'seat')['releve'] = 'pages 288 et 300'));
-    refuse(moteur, 'FORMAT3-VOITURE', (b) => void (voiture(b, 'peugeot')['releve'] = 'page 15 (édition 01-20)'));
+    refuse(moteur, 'FORMAT3-VOITURE', (b) => void (voiture(b, 'peugeot')['releve'] = 'page 15'));
   });
 
-  test('FORMAT3-AUTRE : « Une autre voiture » donne la consigne la plus prudente', () => {
-    refuse(moteur, 'FORMAT3-AUTRE', (b) => void (b['format3'].voitures.autre = 'Ouvrez votre notice à la page des voyants.'));
+  test('FORMAT3-AUTRE : « Une autre voiture » donne la consigne la plus prudente de chaque situation, voyant rouge et STOP compris', () => {
+    const autre = (f: (consignes: Champs[]) => void): void => refuse(moteur, 'FORMAT3-AUTRE', (b) => void f(b['format3'].voitures.autre.consignes));
+    autre((k) => void ((k[0] as Champs)['texte'] = 'Ouvrez votre notice à la page des voyants.'));
+    autre((k) => void ((k[1] as Champs)['texte'] = 'Arrêtez-vous dès que c’est sans danger et appelez un garage.'));
+    autre((k) => void ((k[2] as Champs)['texte'] = 'Arrêtez-vous dès que c’est sans danger et appelez un garage.'));
+    autre((k) => void k.pop());
+    autre((k) => void k.reverse());
+    autre((k) => void ((k[2] as Champs)['libelle'] = 'Fixe'));
   });
 
   test('FORMAT3-PRIX : mots et fourchette à la fois, ni l\'un ni l\'autre, montant écrit à la main, relevé non daté', () => {
     refuse(moteur, 'FORMAT3-PRIX', (b) => void (b['causes'][3].prix = 'selon la voiture'));
     refuse(moteur, 'FORMAT3-PRIX', (b) => void delete b['causes'][1].prix);
     refuse(moteur, 'FORMAT3-PRIX', (b) => void (b['causes'][1].explication = 'La voiture consomme plus. Comptez 150 €.'));
-    refuse(moteur, 'FORMAT3-PRIX', (b) => void (b['format3'].cas[2].suite = 'Un moteur coûte 4 000 euros.'));
+    refuse(moteur, 'FORMAT3-PRIX', (b) => void (b['format3'].cas[2].suite += ' Un moteur coûte 4 000 euros.'));
+    refuse(moteur, 'FORMAT3-PRIX', (b) => void (b['format3'].voitures.autre.fin = 'Comptez 80 € pour lire le code.'));
     refuse(moteur, 'FORMAT3-PRIX', (b) => void (b['format3'].note_prix = 'Montants relevés chez deux éditeurs au moins.'));
   });
 
-  test('schéma (FORMAT3-CHAMP) : cas sans ligne, lien sans voitures, jauge incomplète, voiture en double', () => {
+  test('schéma (FORMAT3-CHAMP) : cas sans ligne, page voyant sans voitures, jauge incomplète, voiture en double', () => {
     refuse(moteur, 'FORMAT3-CHAMP', (b) => void delete b['format3'].cas[0].ligne);
     refuse(moteur, 'FORMAT3-CHAMP', (b) => void delete b['format3'].voitures);
     refuse(huile, 'FORMAT3-CHAMP', (b) => void delete b['format3'].lecture);
@@ -384,6 +433,15 @@ describe('format 3 : chaque règle refuse une page construite fausse (controlerF
     refuse(moteur, 'FORMAT3-CAS', ($) => void $('[data-encadre-ligne] > div').first().append('<span>Pas de panique.</span>'));
   });
 
+  test('FORMAT3-CAS : le lien d\'une situation mène à la bonne partie ; l\'ancre où l\'accueil envoie le lecteur est là', () => {
+    const $ = cheerio.load(moteur.html);
+    assert.equal($('[data-encadre-ligne]').first().find('a').attr('href'), `#${ID_VOITURES}`);
+    assert.equal(cheerio.load(huile.html)('[data-encadre-decision] a').attr('href'), `#${cheerio.load(huile.html)('[data-corps] h2').first().attr('id')}`);
+    refuse(moteur, 'FORMAT3-CAS', (p) => void p('[data-encadre-ligne] a').first().attr('href', '#da-sources'));
+    refuse(huile, 'FORMAT3-CAS', (p) => void p('[data-encadre-decision] a').first().attr('href', '/huile-moteur/'));
+    refuse(moteur, 'FORMAT3-CAS', (p) => void p(`#${ancreCas('moteur-rouge')}`).removeAttr('id'));
+  });
+
   test('FORMAT3-MASQUE : une situation, la signature ou la réponse directe cachée', () => {
     refuse(moteur, 'FORMAT3-MASQUE', ($) => void $('[data-encadre-ligne]').last().attr('hidden', ''));
     refuse(moteur, 'FORMAT3-MASQUE', ($) => void $('[data-encadre-ligne]').last().attr('style', 'display:none'));
@@ -405,6 +463,9 @@ describe('format 3 : chaque règle refuse une page construite fausse (controlerF
     refuse(moteur, 'FORMAT3-VOITURE', ($) => void $('#da-notices-moteur-orange-fixe').remove());
     refuse(moteur, 'FORMAT3-VOITURE', ($) => void $('[data-voiture="toyota"]').attr('data-notice', 'notice-seat-ibiza'));
     refuse(moteur, 'FORMAT3-VOITURE', ($) => void $('label[for="da-m-autre"]').text('Autre'));
+    refuse(moteur, 'FORMAT3-VOITURE', ($) => void $('label[for="da-m-peugeot"] small').remove());
+    refuse(moteur, 'FORMAT3-VOITURE', ($) => void $('[data-voiture="autre"] dl > div').last().remove());
+    refuse(moteur, 'FORMAT3-VOITURE', ($) => void $('[data-voiture="renault"] .page').text('Relevé pages 125, 137 et 139.'));
   });
 
   test('FORMAT3-MODELE : une consigne de notice nomme le modèle, jamais la marque seule ni un modèle sans notice (charte §2.5)', () => {
@@ -423,6 +484,8 @@ describe('format 3 : chaque règle refuse une page construite fausse (controlerF
     refuse(huile, 'FORMAT3-GESTES', ($) => void $('[data-tutoriel-etapes] td').first().text('trois minutes'));
     refuse(huile, 'FORMAT3-GESTES', ($) => void $('[data-tutoriel-etapes] > li').eq(2).remove());
     refuse(huile, 'FORMAT3-GESTES', ($) => void $('.materiel').text('Rien de spécial.'));
+    refuse(huile, 'FORMAT3-GESTES', ($) => void $('[data-notices-lues]').remove());
+    assert.match(cheerio.load(huile.html)('[data-notices-lues]').text().replace(/\s/g, ' '), /^Notices lues : .*2e génération.*phase 2/);
   });
 
   test('FORMAT3-PRIX : un prix changé, une panne retirée, la phrase du relevé perdue', () => {
@@ -549,7 +612,8 @@ describe('format 3 : en-tête, menu et pied (MENU-*, PIED-LIENS)', () => {
 
 describe('format 3 : accueil (src/lib/accueil-format3.ts)', () => {
   const aPropos = { adresse: A_PROPOS, libelle: 'À propos' };
-  const entree = { pages: PAGES_DU_MENU, aPropos, voyants: [...site.voyants.values()], plan: site.plan, libelles, pictogrammes: site.pictogrammes, photos: site.photos ?? new Map() };
+  const encadres = encadresDesPages(pagesEcrites.flatMap((p) => (p.type === 'socle' ? [] : [schemasPage[p.type].parse(p.brut) as PageEditoriale])));
+  const entree = { pages: PAGES_DU_MENU, aPropos, voyants: [...site.voyants.values()], plan: site.plan, libelles, encadres, pictogrammes: site.pictogrammes, photos: site.photos ?? new Map() };
   const html = document(accueilFormat3Html(entree), { title: 'Accueil', description: 'Accueil' }, '/');
   const outil = adresse(ID_OUTIL_VOYANTS);
   const attendu = { pages: PAGES_DU_MENU.map((p) => ({ adresse: p.adresse, theme: p.theme })), outil, aPropos: A_PROPOS };
@@ -587,12 +651,39 @@ describe('format 3 : accueil (src/lib/accueil-format3.ts)', () => {
     assert.equal($('[data-accueil-groupe="orange"] a').first().attr('href'), moteur.adressePage);
   });
 
+  test('un voyant touché mène à SA consigne : la page s\'ouvre sur lui, sinon sa situation dans la page (format 3), sinon sa carte de l\'outil', () => {
+    const href = (couleur: string, pictogramme: string): string => {
+      const g = GROUPES_ACCUEIL.find((q) => q.couleur === couleur) ?? assert.fail(couleur);
+      return voyantsDuGroupe(g, entree)[g.pictogrammes.indexOf(pictogramme)]?.adresse ?? assert.fail(`${couleur} ${pictogramme}`);
+    };
+    // Voyant moteur rouge : la page s'ouvre sur l'orange fixe ; le lien mène au rouge, dont l'ancre est dans la page construite.
+    assert.equal(href('rouge', 'moteur'), `${moteur.adressePage}#${ancreCas('moteur-rouge')}`);
+    assert.equal(cheerio.load(moteur.html)(`#${ancreCas('moteur-rouge')}`).attr('data-verdict'), 'non, arrêt immédiat');
+    // Direction assistée : sa page (format 2) s'ouvre sur l'orange.
+    assert.equal(href('orange', 'direction'), adresse('voyant-direction'));
+    assert.equal(href('rouge', 'direction'), `${outil}#${ancreLigneOutil('direction-rouge')}`);
+    assert.equal(href('rouge', 'huile'), adresse('voyant-huile'));
+    assert.equal(href('orange', 'huile-niveau'), `${outil}#${ancreLigneOutil('huile-niveau')}`);
+    // Règle générale, sur tous les voyants : jamais une page qui s'ouvre sur un autre voyant.
+    for (const g of GROUPES_ACCUEIL) {
+      for (const [i, v] of voyantsDuGroupe(g, entree).entries()) {
+        const siens = entree.voyants.filter((l) => l.couleur === g.couleur && l.pictogramme === g.pictogrammes[i]).map((l) => l.id);
+        const premiere = [...encadres].find(([id]) => adresse(id) === v.adresse)?.[1].voyants[0];
+        assert.ok(v.adresse.includes('#') || (premiere !== undefined && siens.includes(premiere)), `${g.couleur} ${g.pictogrammes[i]} : ${v.adresse}`);
+      }
+    }
+    // Sans l'outil, la page reste la seule adresse possible.
+    const sansOutil = new Map([...libelles].filter(([id]) => id !== ID_OUTIL_VOYANTS));
+    const rouges = GROUPES_ACCUEIL.find((q) => q.couleur === 'rouge') ?? assert.fail();
+    assert.ok(voyantsDuGroupe(rouges, { ...entree, libelles: sansOutil }).some((v) => v.adresse === adresse('voyant-direction')));
+  });
+
   test('un voyant ajouté à la base sans place sur l\'accueil, un groupe qui nomme un dessin absent, un dessin qui mène à deux pages : échec', () => {
     const orange = GROUPES_ACCUEIL.find((g) => g.couleur === 'orange') ?? assert.fail();
-    const nouveau = { ...entree, voyants: [...entree.voyants, { id: 'phare', page: 'voyants', pictogramme: 'phare', couleur: 'orange' }] };
+    const nouveau = { ...entree, voyants: [...entree.voyants, { id: 'phare', page: 'voyants', pictogramme: 'phare', couleur: 'orange', verdict: 'oui' as const, urgence: 'sous quelques jours' as const }] };
     assert.throws(() => voyantsDuGroupe(orange, nouveau), /sans place sur l'accueil/);
     assert.throws(() => voyantsDuGroupe({ ...orange, pictogrammes: [...orange.pictogrammes, 'phare'] }, entree), /aucun voyant orange « phare »/);
-    assert.throws(() => voyantsDuGroupe(orange, { ...entree, voyants: [...entree.voyants, { id: 'moteur-bis', page: 'voyant-fap', pictogramme: 'moteur', couleur: 'orange' }] }), /plusieurs pages/);
+    assert.throws(() => voyantsDuGroupe(orange, { ...entree, voyants: [...entree.voyants, { id: 'moteur-bis', page: 'voyant-fap', pictogramme: 'moteur', couleur: 'orange', verdict: 'oui' as const, urgence: 'sous quelques jours' as const }] }), /plusieurs pages/);
   });
 
   test('aucun lien vers une page qui n\'est pas construite : le bloc ou l\'entrée disparaît', () => {

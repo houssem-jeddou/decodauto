@@ -7,7 +7,7 @@ import { cwd } from 'node:process';
 import Base from '../layouts/Base.astro';
 import { PAGE_METHODE } from '../lib/charte.ts';
 import { DESCRIPTION_ACCUEIL, ILLUSTRATION_ACCUEIL, TITLE_ACCUEIL, accueilFormat2Html, accueilHtml, grilleDesVoyants, pagesListees } from '../lib/accueil.ts';
-import { accueilFormat3Html } from '../lib/accueil-format3.ts';
+import { accueilFormat3Html, encadresDesPages } from '../lib/accueil-format3.ts';
 import { mentionEnTete } from '../lib/composants.ts';
 import { illustrationAccueil, tuile } from '../lib/format2.ts';
 import { demoFormat2Active, lireBrouillonFormat2, pageAvecBrouillon } from '../../scripts/lib/demo-format2.ts';
@@ -24,7 +24,8 @@ const collections = [
   await getCollection('pneus'),
   await getCollection('dossier'),
 ];
-const libelles = new Map(collections.flat().map((entree) => [(entree.data as PageEditoriale).id, (entree.data as PageEditoriale).libelle_court]));
+const editoriales = collections.flat().map((entree) => entree.data as PageEditoriale);
+const libelles = new Map(editoriales.map((page) => [page.id, page.libelle_court]));
 const { site } = await donneesDuSite(cwd(), libelles, new Date());
 // Construction de démonstration du format 2 (DEMO_FORMAT2=1, jamais déployée) : l'accueil passe au format 2 en mémoire.
 const brouillon = demoFormat2Active(process.env) ? await lireBrouillonFormat2(cwd()) : undefined;
@@ -41,7 +42,7 @@ const donneesAccueil = { pages: pagesListees(site.plan, libelles), aPropos: aPro
 // couleur, symptômes, photos du registre.
 const html =
   format === 3
-    ? accueilFormat3Html({ ...donneesAccueil, voyants: [...site.voyants.values()], plan: site.plan, libelles, pictogrammes: site.pictogrammes, photos: site.photos ?? new Map() })
+    ? accueilFormat3Html({ ...donneesAccueil, voyants: [...site.voyants.values()], plan: site.plan, libelles, encadres: encadresDesPages(editoriales), pictogrammes: site.pictogrammes, photos: site.photos ?? new Map() })
     : format === 2
       ? accueilFormat2Html({
           ...donneesAccueil,

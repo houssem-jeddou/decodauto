@@ -55,7 +55,7 @@ import { ANCRE_CONFIDENTIALITE, PAGE_CONFIDENTIALITE, PAGE_METHODE } from './cha
 import { dateAffichee } from './cout.ts';
 import { mentionsLegalesHtml } from './editeur.ts';
 import { ADRESSE_SIGNALEMENT } from './site.ts';
-import { nomCourtSource, type SourceDuRegistre } from './composants.ts';
+import { nomCompletNotice, nomCourtSource, type SourceDuRegistre } from './composants.ts';
 import { GRILLE_VERDICTS } from '../schemas/grille.ts';
 import { ficheCodeHtml, modeleFicheCode, modeleParMarque, parMarqueHtml } from './fiche-code.ts';
 import { ficheTexteHtml, modeleFicheTexte } from './fiche-texte.ts';
@@ -115,13 +115,6 @@ export const MARQUEUR_ARBRE = /<p>\s*\{\{arbre\}\}\s*<\/p>\s*/g;
  * data-tutoriel-etapes (contrôle R7-TUTORIEL-ETAPES : une autre liste numérotée de la page ne compte pas).
  */
 export const MARQUEUR_ETAPES = /<p>\s*\{\{etapes\}\}\s*<\/p>\s*/g;
-
-/** « Peugeot 208 (2e génération), guide d'utilisation édition 01-20 » ; sans `modele` au registre : « Peugeot 208 ». */
-export function nomCompletNotice(source: Pick<SourceDuRegistre, 'titre' | 'categorie' | 'modele'>): string {
-  const court = nomCourtSource(source);
-  const marque = court.split(' ')[0] ?? court;
-  return source.modele !== undefined ? `${marque} ${source.modele}` : court;
-}
 
 /**
  * Marque et modèle d'une notice, sans génération ni édition (format 2, règle 2d) : « Peugeot 208 », « Seat Leon » ; premier
