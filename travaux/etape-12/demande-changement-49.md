@@ -71,8 +71,8 @@ Mesures faites le 23/12/2026 sur les pages en ligne, téléphone de 375 × 667.
 6. **Photo** du voyant moteur : Volkswagen Bora, Wikimedia Commons, CC BY-SA 3.0, licence admise au registre des photos.
 
 **Ce que la construction a changé par rapport aux maquettes**, à relire par Houssem :
-- la C3, dont la notice ne demande pas de s'arrêter quand le voyant clignote, a le même texte que la 208 : « par prudence,
-  faites-le dès que c'est sans danger » ;
+- la 208 et la C3, dont la notice ne demande pas de s'arrêter quand le voyant clignote, ont le même texte, qui commence par
+  l'arrêt : « Par prudence, arrêtez-vous dès que c'est sans danger, même si la notice ne le demande pas » ;
 - voyant STOP d'une Clio 5 ou d'une Sandero 3 : la consigne va jusqu'au bout de la notice, « et appelez un représentant de la
   marque » ;
 - voyant qui clignote sur une autre voiture : « appelez un garage », et non plus « appelez » tout court ;
@@ -80,24 +80,32 @@ Mesures faites le 23/12/2026 sur les pages en ligne, téléphone de 375 × 667.
   (Ibiza, Yaris) ;
 - le voyant d'huile orange dit aussi quand faire contrôler la jauge électrique ;
 - chaque consigne tirée d'une notice nomme le modèle de la voiture, dans le texte comme dans le tableau des temps d'attente
-  (« Peugeot 208 », pas « Peugeot ») : elle ne vaut que pour lui (`docs/10`, §2.5). Un contrôle nouveau le vérifie ;
+  (« Peugeot 208 », pas « Peugeot »), et la page affiche sa génération : elle ne vaut que pour elle (`docs/10`, §2.5). Un
+  contrôle nouveau le vérifie ;
+- « Une autre voiture » a sa consigne pour le voyant fixe, clignotant, et rouge ou STOP, comme les six autres ;
+- depuis l'accueil, un voyant mène à sa consigne à lui : le voyant moteur rouge arrive sur le rouge, pas sur l'orange. Quand la
+  page du voyant s'ouvre sur un autre, le lien mène à sa carte dans l'outil ;
 - « Mieux vaut réparer avant le rendez-vous. » termine la réponse sur le contrôle technique ;
 - la description du voyant moteur, celle que Google peut afficher sous le titre, donne la consigne, les six modèles et les prix
   au lieu de « la notice la plus prudente demande de… » ; celles de l'accueil et du niveau d'huile ne bougent pas ;
 - la phrase sur les pneus d'hiver suit le texte de la loi montagne (« Du 1er novembre au 31 mars ») ;
 - « À lire ensuite » compte deux pages de plus : préchauffage et nettoyage du filtre à particules ;
 - les légendes et les crédits des photos sont complets, le fil d'Ariane est celui du site ;
-- dix autres pages, qui reprennent le voyant moteur, gagnent la Citroën C3 dans leurs notices et leurs sources, sans autre
-  changement.
+- dix autres pages, qui reprennent le voyant moteur, gagnent la Citroën C3 dans leurs notices, leurs sources et leur ligne
+  d'écart entre marques (« Peugeot et Citroën »). Leurs verdicts et leurs consignes ne changent pas, mais cette ligne fait partie
+  de l'encadré que Houssem valide : elles demandent une nouvelle signature.
+
+Les corrections de la revue indépendante du lot (25 constats) sont dans le paquet (`format-3/paquet-format-3.md`, §9).
 
 ## 4. Impact sur ce qui est validé
 
 - **À valider de nouveau par Houssem**, avec les captures : les encadrés du voyant moteur et du niveau d'huile, les trois lignes
-  `moteur-*` de la base, les textes de la charte (§7.1 et §7.2 de `docs/10`), les textes de l'accueil, les deux fourchettes, la
-  photo. Jusque-là, les contrôles R4-EMPREINTE et CHARTE-EMPREINTE restent rouges : c'est leur rôle, et rien n'est contourné.
+  `moteur-*` de la base, la ligne d'écart des dix autres pages qui les reprennent, les textes de la charte (§7.1 et §7.2 de
+  `docs/10`), les textes de l'accueil, les deux fourchettes, la photo. Jusque-là, les contrôles R4-EMPREINTE et CHARTE-EMPREINTE
+  restent rouges : c'est leur rôle, et rien n'est contourné.
 - **Documents** : `docs/03` (règle 11), `docs/08` (champs, ordre, coût), `docs/10` (§2.1 à §2.3, §4, §5.1, §7, §9), `docs/11`
   (partie 7), page « À propos », `CONTROLES.md`, `CLAUDE.md`.
-- **Autres pages** : elles gardent leur format, leurs règles et leurs contrôles.
+- **Autres pages** : elles gardent leur format, leurs règles et leurs contrôles ; dix d'entre elles changent d'une ligne (§3).
 - **Beaucoup moins de texte** : environ 2 450 à 825 mots visibles sur le voyant moteur, 3 040 à 905 sur le niveau d'huile, sans
   rien déplier. Google dit n'avoir aucune longueur préférée, mais un changement aussi net peut faire bouger les positions. C'est
   la raison de l'essai.
