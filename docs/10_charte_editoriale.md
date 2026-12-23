@@ -13,6 +13,7 @@ Précisions validées avec le livrable 7.2 (09/11/2026, 21 h 41) : liens d'une p
 Précisions acceptées le 16/11/2026 (16 h 52) : sources secondaires, une règle par usage pour toutes les pages éditoriales (§2.2, §2.6 ; demande de changement n° 31 ; nouvelle partie « Les codes défaut et les pannes » de la section « Méthode », §7.2, avec la republication d'« à propos ») ; ordre de la page panne (§4, point 7 ; demande n° 32 : mis à jour à la porte F1).
 Précisions validées avec la porte F1 (16/11/2026, 18 h 55) : structure d'une page au format 2, repères et méthode (§4) ; ordre de la page panne (§4, point 7, demande de changement n° 32) ; longueur au format 2 (§3.5). Textes repris mot pour mot du dossier de la porte (`travaux/etape-13/f1/porte-f1.md`, §6.2).
 Précision validée avec le lot N3 (30/11/2026, vers 13 h 35, demande de changement n° 47) : lien vers la licence CC BY 4.0 des dessins sur la page « Réutiliser et citer » (§2.7) ; contrôles ajoutés (§9).
+Précisions acceptées le 23/12/2026 (15 h 49, demande de changement n° 49, essai sur trois pages : accueil, voyant moteur, niveau d'huile) : mots des consignes (§2.1) ; relevés de prix, pour un prix seulement (§2.2, §2.3) ; structure au format 3 (§4) ; place de la mention (§5.1) ; textes affichés (§7.1, §7.2, nouvelle empreinte à valider par Houssem) ; contrôles ajoutés (§9). Les autres pages gardent leurs règles.
 
 ## 0. Ce qui fait foi
 - **Règles de rédaction** (sections 1 à 6 et 8 à 10) : ce document (projet Claude, copie dans `docs/`).
@@ -37,6 +38,7 @@ Précision validée avec le lot N3 (30/11/2026, vers 13 h 35, demande de changem
 - Quand les marques divergent, la page le montre (écart entre marques, tableau « ce que dit la notice de votre marque » des pages voyants, 6.4).
 - **Nombre de notices.** Un voyant de la base s'appuie sur au moins 3 marques de 2 groupes (R8). Une ligne saisie peut reposer sur moins de notices, quand une alerte n'est décrite que dans une ou deux notices : la page le dit (« selon la notice <marque et modèle>, <édition> ») et le composant de l'encadré affiche le nombre de notices sur lequel repose chaque ligne (6.3).
 - **Cas connu** : le témoin d'usure des plaquettes n'est décrit dans aucune des six notices lues (décision D4 de l'étape 5). Sa ligne saisie (page « voyant frein », étape 8) exige d'abord d'ajouter au registre une source de première main qui le décrit.
+- **Au format 3** (demande de changement n° 49, trois pages) : la situation est dite par une consigne à l'impératif, sans l'étiquette de la grille (« Arrêtez-vous dès que c'est sans danger » pour « non, arrêtez-vous immédiatement »). Cette consigne n'est jamais moins prudente que le verdict de la base : une situation à « non » demande de s'arrêter, ou de ne pas démarrer (FORMAT3-PRUDENCE). La consigne d'une voiture vient de sa notice, à la page près, et nomme son modèle ; « Une autre voiture » reçoit toujours la plus prudente (FORMAT3-VOITURE, FORMAT3-AUTRE).
 
 ### 2.2 Faits et chiffres
 - **Tout fait de sécurité et tout chiffre** (pression, distance, délai, quantité, température, montant) a une source au registre, citée sur la page. Pas de source : on ne l'écrit pas, ou on dit qu'on ne sait pas.
@@ -51,12 +53,14 @@ Précision validée avec le lot N3 (30/11/2026, vers 13 h 35, demande de changem
 
   Sont exclus les blogs commerciaux, les pages écrites pour vendre un produit, un appareil ou un service (catalogue, guide de produits), les sites de conseils, les forums et la presse. Un éditeur d'outil de diagnostic vend son logiciel : sa documentation technique reste admise (précisé avec la porte de l'étape 6).
 
+  **Seule exception, le relevé de prix** (demande de changement n° 49) : une page d'un site de réparation ou de vente de pièces peut entrer au registre sous la nature « relevé de prix ». Elle sert à une fourchette de `data/couts.json`, jamais à une panne, un signe, une cause ou une consigne (SOURCE-PRIX).
+
   Une source secondaire ne fixe jamais un verdict, une urgence, une action conseillée au lecteur ni le risque de l'encadré : ils viennent de la base voyants (sur une page code défaut, par la ligne du voyant qui s'allume avec le code) ou d'une source de première main, comme tout geste conseillé. La notice ou le texte de première main est cité d'abord ; en cas de désaccord, la page le dit et la notice fait foi pour son véhicule. Une cause n'est citée que si le document la relie lui-même au symptôme, au code ou au voyant ; la page garde le contexte du document (§2.5) et son degré de certitude, signale une traduction, et dit qu'une liste de causes n'est pas complète. Une situation qu'aucune source de première main ne décrit n'a pas de ligne dans l'encadré : la page le dit et conseille l'avis d'un professionnel. Un risque plus grave décrit par un document secondaire est cité tel quel, sans changer le verdict, et passe au paquet de validation.
 - Une relecture par une IA n'est pas une vérification.
 
 ### 2.3 Coût probable
 - Il vient de l'échelle (tranches de `src/schemas/cout.ts`) et des pièces de `data/couts.json` : jamais une tranche ou un montant écrit à la main dans le texte.
-- Un montant en euros n'apparaît que s'il est fixé par un texte officiel ou tiré d'une fourchette de `data/couts.json` (deux sources d'éditeurs différents, datée) ; jamais le prix d'une enseigne ou d'un garage (règle 5 de 01).
+- Un montant en euros n'apparaît que s'il est fixé par un texte officiel ou tiré d'une fourchette de `data/couts.json` (deux sources d'éditeurs différents, datée) ; jamais le prix d'une enseigne ou d'un garage (règle 5 de 01). Quand les éditeurs relevés ne concordent pas, la page écrit « selon la voiture » ou « selon la panne », sans montant (demande de changement n° 49).
 - Le texte peut expliquer ce qui fait varier le coût (cause, modèle, pièce), sans chiffre inventé, et renvoyer au devis.
 - Un montant cité dans le texte rédigé l'est par sa référence (`{{montant:…}}`, montant déclaré dans le coût de la page), jamais recopié ; de même, un verdict s'y cite par sa référence (`{{verdict:…}}`, ou `{{verdict:ligne-n}}` pour la n-ième ligne de l'encadré) (validé avec le livrable 6.6c).
 
@@ -154,11 +158,30 @@ Repère du verdict : seulement sous un H2 qui pose la question d'une seule ligne
 plusieurs cas n'en a pas. Le texte nomme la marque et le modèle ; ni « Verdict retenu », ni « consigne retenue », ni
 édition, ni page écrite à la main : les références vont dans « Sources » par `{{cite:…}}` (règle 2d, FORMAT2-METHODE).
 
+**Au format 3** (demande de changement n° 49, essai sur trois pages ; charte graphique §7) : fil d'Ariane, H1, puis une seule
+ligne qui tient lieu de mention en tête, de signature et de ligne de transparence, avant toute consigne. La suite dépend de la
+page :
+- **voyant** : les situations, une consigne chacune, dite une fois ; le dépannage sur autoroute, sa consigne de sécurité avant
+  son tarif ; le visuel ; le choix de la voiture, où l'on touche son modèle ; le texte, avec le tableau des pannes, de leurs
+  signes et de leur prix ; les pages à lire ensuite ; les extraits des notices, repliés ; « Sources », repliée ;
+- **niveau d'huile** : la réponse directe, le visuel, les gestes, la lecture de la jauge (qui porte les situations), le texte,
+  puis la même fin ;
+- **accueil** : les voyants rouges, les voyants orange, les symptômes, la saison, ce qu'on vérifie soi-même, les codes, qui
+  fait le site, toutes les pages.
+
+Aucune question des lecteurs n'est retirée. Le texte parle de la voiture ; les notices se nomment là où leur consigne change
+la réponse.
+
 ## 5. Transparence
 ### 5.1 Mention en tête et ligne de transparence
 - **Où** :
   - la **mention en tête**, courte, sur toutes les pages, avant le H1 ;
   - la **ligne de transparence**, complète, sur chaque page éditoriale, une fois, juste après l'encadré et la signature, avant le corps.
+  - **au format 3** (demande de changement n° 49, trois pages) : une seule ligne, juste sous le H1 et avant toute consigne. Elle
+    commence par la même phrase, dit ce que Houssem vérifie, donne la date et mène à la méthode (MENTION-IA-POSITION,
+    FORMAT3-SIGNATURE). Elle est rappelée dans « Sur cette page » et en pied de page. Le code de bonnes pratiques européen sur
+    les contenus générés par IA (facultatif, version finale du 10/06/2026, mesure 1.2.2, point f, lu le 23/12/2026) la place en
+    haut du texte, près du titre. C'est notre lecture, pas un avis juridique.
 - **Pourquoi deux textes** :
   - **Règlement européen sur l'IA, article 50.**
     - Il s'applique depuis le 02/08/2026. Le report publié au Journal officiel le 24/07/2026 ne touche que le marquage technique dû par les fournisseurs d'IA (50(2)), et seulement pour les systèmes mis sur le marché avant le 02/08/2026 (jusqu'au 02/12/2026).
@@ -211,6 +234,12 @@ plusieurs cas n'en a pas. Le texte nomme la marque et le modèle ; ni « Verdict
 | Mention en tête | Toutes les pages, avant le H1 | Texte rédigé par une IA, sous la responsabilité de Houssem Jeddou |
 | Signature (exemple de dates) | Pages éditoriales, juste après l'encadré de décision | Responsable éditorial : Houssem Jeddou · Mis à jour le 02/11/2026 · Revu le 02/11/2026 |
 | Ligne de transparence | Pages éditoriales, sous la signature | Texte rédigé par une IA. Verdicts tirés des notices des constructeurs ou de sources officielles, citées sur cette page ; verdicts et décision en haut de page vérifiés par Houssem Jeddou. [Méthode] |
+| Format 3 : signature (exemple de date) | Pages éditoriales de l'essai, juste sous le H1, avant toute consigne | Texte rédigé par une IA, sous la responsabilité de Houssem Jeddou, qui vérifie les consignes de conduite dans les notices. Mis à jour le 02/11/2026. [Comment ?] |
+| Format 3 : signature de l'accueil | Accueil, juste sous le H1 | Texte rédigé par une IA, sous la responsabilité de Houssem Jeddou, qui vérifie les consignes de conduite dans les notices des constructeurs. [Comment ?] |
+| Format 3 : rappel | Dans « Sur cette page » | Texte rédigé par une IA. [Qui vérifie ?] |
+| Format 3 : pied de page | Les trois pages de l'essai | Textes rédigés par une IA, sous la responsabilité de Houssem Jeddou. decodauto ne vend ni pièces, ni diagnostic, ni rendez-vous. Aucun cookie. |
+| Format 3 : autre modèle | Sous les consignes de chaque voiture | Autre modèle ? Votre notice fait foi. |
+| Format 3 : cas absent de la notice | À la place de la consigne d'une voiture | Ce cas n’est pas décrit dans les pages relevées. Arrêtez-vous dès que c’est sans danger et appelez l’assistance. |
 <!-- vue-charte:transparence:fin -->
 
 Depuis la demande de changement n° 46 (acceptée le 26/11/2026 par Claude (chat de pilotage) sur la délégation de Houssem du 25/11 à 23 h 58, lot B1 de l'audit n° 2), la ligne de transparence se termine par « Méthode · Signaler une erreur » : le même lien de signalement que le pied de page, pré-rempli avec l'adresse de la page, pour qu'un lecteur qui doute de la décision trouve où le dire sans descendre en bas de page ; le texte de la ligne ne change pas (contrôle SIGNALER-ERREUR-TRANSPARENCE).
@@ -258,7 +287,7 @@ Chaque document ne vaut que pour les modèles, les moteurs et le marché qu’il
 
 #### Ce que veulent dire les verdicts
 
-Les verdicts sont toujours formulés avec les mêmes mots :
+Les verdicts sont formulés avec les mêmes mots, ou traduits en une consigne qui n’est jamais moins prudente :
 
 | Terme | Ce que cela veut dire |
 |---|---|
@@ -294,7 +323,7 @@ Le coût est donné en cinq tranches qui disent la nature de la dépense, de la 
 
 Un montant en euros n’est donné que dans deux cas : s’il est fixé par un texte officiel (une amende, le tarif réglementé du dépannage sur autoroute), ou comme ordre de grandeur relevé dans au moins deux sources publiques indépendantes. Chaque montant est daté et revérifié.
 
-Le tarif d’un garage ou d’une enseigne n’est jamais cité : pour un prix précis, demandez un devis.
+Pour un ordre de grandeur, des prix publiés par des sites de réparation ou de vente de pièces peuvent être relevés. Ils servent à cela et à rien d’autre : ni panne ni consigne n’en est tirée, et aucun prix n’est donné comme celui d’un garage en particulier. Pour un prix précis, demandez un devis.
 
 #### Ce que ces pages ne remplacent pas
 
@@ -348,6 +377,7 @@ Une revue dépassée donne une alerte et fait échouer le contrôle du lundi (R5
 - **Ajouté en 8.1** (modèle de l'outil voyants, validé le 04/11) : outil généré depuis la base (lignes, libellés écrits, liens, index des dessins, filtre, contenu sans JavaScript : OUTIL-*) ; textes fixes de l'outil dans l'empreinte de la page outil ; références sous chaque ligne hors de la part citée. À la recette : filtre dans Safari et Firefox, lecteur d'écran, rendu sur un vrai téléphone.
 - **Ajouté en 7.2** (socle et politique de confidentialité, validé le 09/11) : meta description et dates de revue du socle (R7-HTML-DESCRIPTION, DATES-REVUE-DELAI, R5) ; lien vers la politique sur toutes les pages dès qu'elle est construite, et sa section unique (CONFIDENTIALITE-*) ; aucun script ni ressource d'un autre site dans le site construit, pages et feuilles de style (TIERS-RESSOURCE) ; ni script injecté ni cookie sur la page servie (PROD-TRACEUR, PROD-COOKIE). À la recette : réglages du compte Cloudflare après chaque changement ; cookie possible d'une vérification de sécurité de Cloudflare.
 - **Ajouté avec le lot N3** (page « Réutiliser et citer », validé le 30/11/2026) : liens vers d'autres sites des pages du socle limités à leur liste fermée (R7-LIEN-EXTERNE-SOCLE) ; lien « Réutiliser » du pied de page, présent si et seulement si la page est construite (PIED-LIENS).
+- **Ajouté avec la demande de changement n° 49** (format 3, essai sur trois pages ; à valider avec le lot) : liste des pages au format 3, ordre de la page, signature avant toute consigne, consigne jamais moins prudente que le verdict, consigne de chaque voiture tirée d'une citation de la base, modèle toujours nommé avec la marque (2.5), prix à deux éditeurs au moins, relevé de prix jamais cité pour une panne ni une consigne (FORMAT3-*, SOURCE-PRIX, COUT-FOURCHETTE-PAGES ; premier écran et débordements : FORMAT3-MESURES).
 - **Recette** (passée par Claude page par page, puis relue par l'agent indépendant avec le lot) :
   - ton et vocabulaire (section 3) ;
   - aucune phrase sans source ni utilité (1 et 2.2) ;

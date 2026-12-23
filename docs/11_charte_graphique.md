@@ -24,6 +24,8 @@
 
 **Version 12, 30/11/2026.** Lot loi montagne de l'audit n° 2 (P3 et P3b, PR n° 122) : deux variantes validées par Houssem le 30/11/2026 (16 h 10, « Les deux, légende B26 revue », sur maquettes et captures) : le tableau compact (`{{tableau:compact}}`, tableau des départements de la page loi montagne ; rangée « Tableaux du texte ») et le panneau dans le texte (`{{panneau:<fichier>|<texte alternatif>}}`, carte sombre de l'illustration en ligne ; rangée « Illustration »). Conception : `travaux/etape-12/loi-montagne/conception.md`.
 
+**Version 13, 23/12/2026.** Essai « plus naturel » sur trois pages : accueil, voyant moteur, niveau d'huile (demande de changement n° 49, acceptée par Houssem le 23/12 à 15 h 49). Nouvelle partie 7 ; feuille `src/styles/charte-c.css`. Les parties 1 à 5 restent la règle de toutes les autres pages. La mise en ligne de l'essai, puis son extension ou son retrait, sont des décisions de Houssem.
+
 **Ce qui fait foi** : les styles du dépôt (`src/styles/charte-b.css`, variables et composants), mis en œuvre au lot F1
 (porte du 16/11/2026). Une variante de composant passe par la charte : ce document et les styles. Jamais de style isolé
 dans une page.
@@ -164,3 +166,75 @@ Chaque page et chaque composant ajoutés sont d'abord pensés pour être visuell
 3. **Vérification visuelle** des captures à 375 × 667 et 1366 × 800, avec la police chargée et la police de secours : alignements, espacements, hiérarchie, débordements, contrastes, et accord avec les pages déjà en ligne.
 4. **Revue indépendante** du rendu avec le reste du livrable ; captures présentées à Houssem avec le livrable.
 5. **La charte se met à jour d'abord** : un composant ou une variante entre dans ce document et dans les styles, jamais en style isolé.
+
+## 7. Charte de l'essai « plus naturel » (demande de changement n° 49, trois pages)
+Maquettes acceptées le 23/12/2026, puis mises en œuvre dans `src/styles/charte-c.css`, qui fait foi pour ces pages. L'idée :
+une page qui parle de la voiture, calme, sans cartes ni étiquettes. De la piste B, elle garde l'essentiel : le voyant allumé
+sur fond sombre, comme dans la voiture.
+
+### 7.1 Principes
+1. **Du blanc, des filets et des mots.** Ni carte, ni ombre, ni pastille, ni dégradé. Un filet épais ouvre une liste, un filet
+   fin sépare ses lignes.
+2. **Un seul élément sombre : le voyant allumé.** Il n'apparaît que là où il aide à reconnaître celui de la voiture.
+3. **Une vraie photo d'abord.** L'illustration reste quand aucune photo libre n'est acceptée.
+4. **La consigne en grand, une fois.** Une phrase à l'impératif, en police de titre ; la suite en texte courant.
+5. **Jamais la couleur seule.** L'état du voyant est toujours écrit (« fixe », « qui clignote », « rouge »).
+
+### 7.2 Couleurs
+Contraste du texte : au moins 6 pour 1, calculé sur ces valeurs.
+
+| Rôle | Valeur |
+|---|---|
+| Fond de page | `#ffffff` |
+| Texte, filets épais, voiture choisie | `#16181b` |
+| Texte secondaire (signature, sources, légendes) | `#555a61` |
+| Filet fin | `#d3d6da` |
+| Bloc en retrait (choix de la voiture, lecture de la jauge, qui fait le site) | `#f3f4f4` |
+| Bande du titre d'un voyant orange | `#ffa31a`, texte `#16181b` |
+| Liens et contour de focus | `#0b5cad` ; focus blanc sur l'écran des voyants |
+| Écran des voyants (tuile, liste de l'accueil) | `#0b0d10` |
+| Voyant allumé : orange, rouge | `#ffa31a`, `#ff5148` |
+
+### 7.3 Typographie
+- **Titres et consignes** : Barlow Condensed, 600 et 700. **Texte** : Source Sans 3, 400, 600 et 700. Licences OFL servies à
+  côté des fichiers (`public/polices/`), environ 92 Ko en tout. Aucune ressource d'un autre site.
+- **Chargement** : `font-display: swap`, avec des polices de repli ajustées à la même largeur, pour que la page ne bouge pas.
+  Si la note de vitesse baisse, le texte repasse à la police du téléphone (demande n° 49, partie 5.6).
+- **Tailles au téléphone, puis dès 60 rem** : texte 1,0625 puis 1,125 rem ; H1 2,05 puis 3,5 rem ; H2 1,9 puis 2,35 rem ; H3 1,4
+  puis 1,55 rem ; consigne d'une situation 1,5 puis 1,85 rem. H1 de l'accueil : 2,6 puis 4,6 rem.
+- **Paliers** : 40 rem (tablette, photos moins hautes) et 60 rem (ordinateur, colonnes).
+
+### 7.4 Composants
+
+| Composant | Rendu |
+|---|---|
+| En-tête | Blanc, sur une ligne. Au téléphone : nom du site, lien « Voyants » toujours visible, « Menu » en volets. Sur ordinateur : un bouton par thème. Mêmes pages que l'accueil. |
+| Signature | Sous le H1, avant toute consigne, en texte secondaire (contenu : charte éditoriale §5.1). |
+| Haut d'une page voyant | Bande à la couleur du voyant : fil d'Ariane et H1, avec le dessin du voyant au téléphone. Sur ordinateur, la photo est à droite de la bande. |
+| Situation | Voyant allumé à gauche ; à droite, l'état, la consigne en grand, la suite. Trois colonnes sur ordinateur. Un voyant qui clignote clignote cinq fois, puis reste allumé ; jamais si le lecteur a demandé moins de mouvement. |
+| Sur l'autoroute | Même ligne, avec le triangle de détresse : consigne de sécurité, puis tarif. |
+| Photo ou illustration | Pleine largeur au téléphone, légende et crédit dessous ; sur ordinateur, légende en bas de l'image. |
+| Choix de la voiture | Cases blanches séparées d'un filet épais, marque et modèle écrits ; la case choisie passe en noir. Sous les cases : la page de la notice, puis la consigne pour chaque état. Sans script ; un navigateur ancien affiche toutes les voitures. |
+| Pannes et prix | Une ligne par panne : nom, signe, prix à droite en police de titre. |
+| Gestes | Liste numérotée, grand chiffre à gauche ; quatre colonnes sur ordinateur. |
+| Lecture de la jauge | Trois dessins de jauge (sous le mini, entre les repères, au-dessus du maxi), chacun avec sa consigne. |
+| « Sur cette page » | Deux colonnes de liens au téléphone ; colonne collante sur ordinateur. |
+| Extraits et « Sources » | Deux lignes à déplier, séparées d'un filet. |
+| Accueil | H1 en très grand ; liste des voyants sur écran sombre, rouges puis orange ; symptômes en grandes lignes ; photos de ce qu'on vérifie soi-même ; codes en grand ; toutes les pages par thème. |
+| Pied de page | Filet épais, liens sur une ligne, puis la mention et l'indépendance du site. |
+| Version imprimable | Menus, sommaires et choix de la voiture masqués ; toutes les consignes, les extraits et les sources affichés ; adresse de la page à la fin. |
+| Couleurs forcées de Windows | La tuile du voyant garde un contour ; la voiture choisie prend la couleur de sélection. |
+
+### 7.5 Règles de format
+Les règles 2e (paragraphes courts, étapes numérotées, tableaux), 2g (« Sources » repliée), 2h (sommaire au-delà de six écrans)
+et 2j (aucune question retirée, part citée d'un tiers au plus) s'appliquent telles quelles, comme l'interdiction d'une image
+générée présentée comme une photo.
+- **2a** : la signature et la première situation tiennent dans le premier écran (375 × 667). Sur une page informative, c'est la
+  réponse directe, qui dit déjà quand ne pas démarrer ; les situations viennent après les gestes.
+- **2b, 2d, 2f** : le choix de la voiture et les extraits repliés remplacent la ligne d'écart, les repères et le tableau des
+  notices.
+- **2i** : le visuel suit les situations (voyant) ou la réponse directe (niveau d'huile).
+- **2k** : l'accueil sépare les voyants rouges des voyants orange.
+- **2l** : une seule ligne, sous le H1 et avant toute consigne.
+
+Contrôles : FORMAT3-* et FORMAT3-MESURES (`CONTROLES.md`).
