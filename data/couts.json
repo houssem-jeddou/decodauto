@@ -263,7 +263,19 @@
     {
       "id": "catalyseur",
       "libelle": "Catalyseur",
-      "tranche": "organe"
+      "tranche": "organe",
+      "fourchette": {
+        "valeur": "300-1000",
+        "sources": [
+          "idgarages-prix-catalyseur",
+          "mister-auto-prix-catalyseur",
+          "mecazen-prix-catalyseur"
+        ],
+        "releve_le": "2026-12-23",
+        "pages": [
+          "voyant-moteur"
+        ]
+      }
     },
     {
       "id": "filtre-a-particules",
@@ -329,6 +341,22 @@
       "id": "carburant-et-reamorcage",
       "libelle": "Carburant et réamorçage",
       "tranche": "geste"
+    },
+    {
+      "id": "lecture-du-code",
+      "libelle": "Lecture du code défaut au garage",
+      "tranche": "entretien",
+      "fourchette": {
+        "valeur": "moins-de-100",
+        "sources": [
+          "idgarages-prix-diagnostic",
+          "leocare-prix-diagnostic"
+        ],
+        "releve_le": "2026-12-23",
+        "pages": [
+          "voyant-moteur"
+        ]
+      }
     }
   ],
   "montants": [

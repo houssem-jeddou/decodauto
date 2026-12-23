@@ -20,6 +20,14 @@
         "demande": "Se rendre rapidement dans le réseau ou un atelier qualifié"
       },
       {
+        "source": "notice-citroen-c3",
+        "emplacement": "p. 11, « Témoins de couleur orange », Système d'autodiagnostic moteur ; renvoi (3) p. 9",
+        "extrait": "Fixe. Le système d'antipollution est défaillant. Le témoin doit s'éteindre au démarrage du moteur. Effectuer (3) rapidement. […] Fixes. Une défaillance mineure du moteur est détectée. Effectuer (3). […] (3) : Se rendre dans le réseau CITROËN ou dans un atelier qualifié.",
+        "verdict": "oui avec précautions",
+        "urgence": "sous quelques jours",
+        "demande": "Se rendre rapidement dans le réseau ou un atelier qualifié"
+      },
+      {
         "source": "notice-seat-ibiza",
         "emplacement": "p. 288, « Gestion du moteur et système d'épuration des gaz d'échappement », Témoins",
         "extrait": "Témoin allumé. Dysfonctionnement du système de contrôle des gaz d'échappement. Levez le pied de l'accélérateur et roulez prudemment jusqu'à l'atelier spécialisé le plus proche pour y faire contrôler le moteur.",
@@ -72,6 +80,14 @@
         "source": "notice-peugeot-208",
         "emplacement": "p. 15, « Système d'autodiagnostic moteur » ; renvoi (2) p. 13",
         "extrait": "Clignotant. Le système du contrôle moteur est défaillant. Risque de destruction du catalyseur. Effectuer impérativement (2). […] (2) : Faire appel au réseau PEUGEOT ou à un atelier qualifié.",
+        "verdict": "non, arrêt dès que possible",
+        "urgence": "immédiate",
+        "demande": "Faire impérativement appel au réseau (catalyseur menacé)"
+      },
+      {
+        "source": "notice-citroen-c3",
+        "emplacement": "p. 11, « Témoins de couleur orange », Système d'autodiagnostic moteur ; renvoi (2) p. 9",
+        "extrait": "Clignotant. Le système du contrôle moteur est défaillant. Risque de destruction du catalyseur. Effectuer impérativement (2). […] (2) : Faire appel au réseau CITROËN ou à un atelier qualifié.",
         "verdict": "non, arrêt dès que possible",
         "urgence": "immédiate",
         "demande": "Faire impérativement appel au réseau (catalyseur menacé)"
@@ -176,6 +192,14 @@
         "source": "notice-peugeot-208",
         "emplacement": "p. 13, « Témoins de couleur rouge », Système d'autodiagnostic moteur ; renvois (1) et (2) p. 13",
         "extrait": "Système d'autodiagnostic moteur (Essence ou Diesel) Fixes. Une défaillance majeure du moteur est détectée. Effectuer (1), puis (2). […] (1) : L'arrêt du véhicule est impératif. Stationner dans les meilleures conditions de sécurité et couper le contact. (2) : Faire appel au réseau PEUGEOT ou à un atelier qualifié.",
+        "verdict": "non, arrêt immédiat",
+        "urgence": "immédiate",
+        "demande": "S’arrêter impérativement, couper le contact, appeler le réseau"
+      },
+      {
+        "source": "notice-citroen-c3",
+        "emplacement": "p. 10, « Témoins de couleur rouge », Système d'autodiagnostic moteur ; renvois (1) et (2) p. 9",
+        "extrait": "Système d'autodiagnostic moteur (Essence ou Diesel) Fixes. Une défaillance majeure du moteur est détectée. Effectuer (1), puis (2). […] (1) : L'arrêt du véhicule est impératif. Stationner dans les meilleures conditions de sécurité et couper le contact. (2) : Faire appel au réseau CITROËN ou à un atelier qualifié.",
         "verdict": "non, arrêt immédiat",
         "urgence": "immédiate",
         "demande": "S’arrêter impérativement, couper le contact, appeler le réseau"
