@@ -178,7 +178,17 @@ Google juge bon un délai de 2,5 s au plus ([LCP](https://web.dev/articles/lcp))
 
 ## 9. Contrôles
 
-@@CONTROLES@@
+État au 23/12/2026, avec la photo. « Attendu » : ce qui restera rouge jusqu'à la validation, et rien d'autre.
+
+| Contrôle | Résultat |
+|---|---|
+| `npm run schemas`, `npx astro check` | 0 erreur |
+| `npm run build`, contrôle compris | 42 pages construites. Attendu : 5 erreurs R4-EMPREINTE (les trois lignes `moteur-*` et les deux encadrés). 6 alertes, sur des pages et des montants que l'essai ne touche pas |
+| `npm test` | 1 038 tests, 1 028 passent. Attendu : les 10 autres lisent les mêmes empreintes, ou celle de la charte |
+| Validation simulée dans une copie jetable | 0 erreur ; 1 038 tests sur 1 038 ; les quatre modes d'indexation, la recette des exemples et la démonstration du format 2 passent |
+| `npm run liens` | 42 pages, 4 967 liens internes, 0 problème |
+| Indexation durable, comparée à `main` | 0 erreur : 40 pages publiées avant, 40 après ; adresses, title et H1 inchangés |
+| Lighthouse, débordements, premiers écrans | voir §8 |
 
 ## 10. Revue indépendante
 
