@@ -39,7 +39,7 @@ describe('sources secondaires : nature obligatoire (SOURCE-SECONDAIRE-NATURE, de
     assert.ok(secondaires.every((s) => (NATURES_SOURCE_SECONDAIRE as readonly string[]).includes(s.nature ?? '')), secondaires.filter((s) => s.nature === undefined).map((s) => s.id).join(', '));
     const parNature = (n: string): string[] => secondaires.filter((s) => s.nature === n).map((s) => s.id);
     assert.equal(parNature('document-technique').length, 26);
-    assert.deepEqual(parNature('releve-de-prix').sort(), ['idgarages-prix-catalyseur', 'idgarages-prix-diagnostic', 'leocare-prix-diagnostic', 'mecazen-prix-catalyseur', 'mister-auto-prix-catalyseur']);
+    assert.deepEqual(parNature('releve-de-prix').sort(), ['idgarages-prix-catalyseur', 'idgarages-prix-diagnostic', 'mecazen-prix-catalyseur', 'mecazen-prix-diagnostic', 'mister-auto-prix-catalyseur']);
     assert.deepEqual(parNature('communication-constructeur').sort(), ['peugeot-puretech-solutions', 'stellantis-puretech-indemnisation-2025']);
     assert.deepEqual(parNature('administration').sort(), ['reponse-ministerielle-an-2023-03-21', 'reponse-ministerielle-senat-2026-02-12', 'service-public-depannage-autoroute']);
     // Documents techniques : Hella 8 (deux fiches Opel Insignia au lot P4 ; sonde lambda et vanne EGR, demande n° 49), Bosch 1, Ross-Tech 2, bulletins publiés par la NHTSA 12, VARTA 1 (lot B2), MAHLE 1 (lot B4),

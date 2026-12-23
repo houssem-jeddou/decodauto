@@ -966,12 +966,12 @@
     "date_consultation": "2026-12-23"
   },
   {
-    "id": "leocare-prix-diagnostic",
-    "titre": "Leocare — Prix d'un diagnostic automobile",
-    "editeur": "Leocare",
+    "id": "mecazen-prix-diagnostic",
+    "titre": "mecazen — Prix d'un diagnostic électronique",
+    "editeur": "mecazen",
     "categorie": "secondaire",
     "nature": "releve-de-prix",
-    "url": "https://memo.leocare.eu/fr/diagnostic-auto-sinistre/",
+    "url": "https://mecazen.fr/reparation-mecanique/diagnostic-electronique-automobile",
     "date_consultation": "2026-12-23"
   },
   {

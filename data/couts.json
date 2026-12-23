@@ -350,7 +350,7 @@
         "valeur": "moins-de-100",
         "sources": [
           "idgarages-prix-diagnostic",
-          "leocare-prix-diagnostic"
+          "mecazen-prix-diagnostic"
         ],
         "releve_le": "2026-12-23",
         "pages": [

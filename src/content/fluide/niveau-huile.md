@@ -134,7 +134,10 @@ format3:
       ligne: 1
       titre: "Trop bas : sous le MIN"
       consigne: "Ne démarrez pas. Ajoutez d'abord de l'huile."
-      suite: "Rouler avec trop peu d'huile peut abîmer le moteur. La notice d'une Peugeot 208 ou d'une Citroën C3 interdit de démarrer ; celle d'une Seat Ibiza ou d'une Toyota Yaris demande d'en rajouter."
+      suite: "Versez-en peu à la fois, puis relisez la jauge. Rouler avec trop peu d'huile peut abîmer le moteur. La notice d'une Peugeot 208 ou d'une Citroën C3 interdit de démarrer ; celle d'une Seat Ibiza ou d'une Toyota Yaris demande d'en rajouter."
+      lien:
+        vers: Rajouter de l'huile moteur
+        libelle: Comment en rajouter
     - place: jauge-correct
       titre: "Correct : entre les deux"
       consigne: C'est bon.
@@ -152,19 +155,19 @@ format3:
     - place: voyant
       ligne: 4
       titre: Voyant d'huile orange
-      consigne: "Vérifiez le niveau sans attendre, puis faites l'appoint."
-      suite: "On peut rouler prudemment, sauf si l'huile est sous le MIN. Si l'alerte reste alors que le niveau est bon, ou si le voyant clignote sur une Seat Ibiza, faites contrôler la jauge électrique au garage."
+      consigne: "Vérifiez le niveau sans attendre. S'il en manque, ajoutez de l'huile."
+      suite: "On peut rouler prudemment, sauf si l'huile est sous le MIN. Si l'alerte reste alors que le niveau est bon, faites contrôler la jauge électrique au garage."
     - place: question
       ligne: 3
-      titre: Ma voiture consomme de l'huile, c'est grave ?
+      titre: "Pourquoi ma voiture consomme de l'huile ? Est-ce grave ?"
       consigne: "Un peu, c'est normal. Mais faites-la voir au-delà d'un demi-litre aux 1 000 km, ou si le niveau baisse sans arrêt."
-      suite: "C'est la limite donnée pour les Renault Clio 5 et Dacia Sandero 3, une fois le rodage passé. Un moteur neuf, une remorque ou beaucoup de bouchons en font consommer davantage, dit la notice de la Toyota Yaris. En attendant, contrôlez le niveau souvent."
+      suite: "C'est la limite donnée pour les Renault Clio 5 et Dacia Sandero 3, une fois le rodage passé. Un moteur neuf, une remorque ou beaucoup de bouchons en font consommer davantage, dit la notice de la Toyota Yaris. En attendant le garage, contrôlez le niveau souvent et complétez-le ; sous le MIN, ne démarrez pas."
   gestes:
     titre: Vérifier le niveau en quatre gestes
     materiel: "Il vous faut un chiffon propre qui ne peluche pas. Pour un appoint, un entonnoir et l'huile que demande votre voiture."
     liste:
       - titre: Garez-vous à plat, coupez le moteur, attendez
-        texte: Le temps d'attente dépend de la voiture.
+        texte: "Le temps d'attente dépend de la voiture. La vôtre n'est pas dans la liste ? Suivez votre notice."
         attente:
           - duree: 30 minutes
             renvois:
@@ -187,13 +190,13 @@ format3:
               - source: notice-toyota-yaris
                 page: p. 247
       - titre: Sortez la jauge et essuyez-la
-        texte: "Vous ne la trouvez pas ? Son emplacement est sur le schéma du moteur, dans votre notice."
+        texte: "Attention : sous le capot, certaines pièces sont brûlantes, et le ventilateur peut démarrer même contact coupé. Vous ne trouvez pas la jauge ? Votre notice montre son emplacement, sur le schéma du moteur."
       - titre: Remettez-la jusqu'au fond, puis ressortez-la
         texte: C'est cette deuxième lecture qui compte.
       - titre: Regardez où l'huile s'arrête
         texte: "Entre MIN et MAX, c'est bon. Sinon, voyez juste en dessous."
   lecture:
-    titre: Où s'arrête l'huile ?
+    titre: Quel est le bon niveau d'huile moteur ?
   sommaire:
     - vers: Rajouter de l'huile moteur
       libelle: Rajouter de l'huile
@@ -209,6 +212,8 @@ format3:
   renvois:
     - source: notice-toyota-yaris
       page: p. 247
+    - source: notice-citroen-c3
+      page: p. 112
 illustration:
   fichier: niveau-huile-jauge
   alt: "Sous le capot, le bouchon de remplissage et la poignée de la jauge ; à droite, la jauge sortie, le niveau d'huile lu entre les repères MAXI et MINI"
@@ -279,6 +284,10 @@ Un appoint ne coûte que le prix de l'huile. Un moteur abîmé par le manque d'h
 
 {{voyants}}
 
+**Renault Clio 5 ou Dacia Sandero 3.** Arrêtez-vous et coupez le moteur, même si le voyant rouge ne s'allume qu'en virage ou au freinage : le niveau est trop bas, ajoutez de l'huile. S'il tarde à s'éteindre, ou reste allumé quand vous accélérez, ne repartez pas et appelez un représentant de la marque ({{cite:notice-renault-clio-5|p. 386}} ; {{cite:notice-dacia-sandero-3|p. 348-349}}).
+
+**Seat Ibiza.** Le voyant jaune qui clignote signale un capteur de niveau en panne. Faites-le réviser dans un atelier spécialisé et, d'ici là, contrôlez le niveau à chaque passage à la pompe ({{cite:notice-seat-ibiza|p. 294}}).
+
 [Tout sur le voyant d'huile](/voyants/huile/)
 
 ## Vous vous demandez aussi
@@ -293,10 +302,10 @@ Tous les 5 000 km sur une Peugeot 208 ou une Citroën C3. Après chaque plein et
 
 ### Ma voiture a une jauge électrique
 
-Le niveau s'affiche au tableau de bord quand vous mettez le contact. Si elle signale un manque sur une Peugeot 208, confirmez-le à la jauge manuelle. Après un appoint, l'affichage n'est juste qu'au bout de 30 minutes ({{cite:notice-peugeot-208|p. 20}}).
+Le niveau s'affiche au tableau de bord quand vous mettez le contact. Sur une Peugeot 208 ou une Citroën C3, il n'est juste que voiture à plat, moteur arrêté depuis plus de 30 minutes, même après un appoint. Si elle signale un manque, confirmez-le à la jauge manuelle ({{cite:notice-peugeot-208|p. 20 et 166}} ; {{cite:notice-citroen-c3|p. 16 et 113}}).
 
 {{cas:3}}
 
 ### Le niveau d'huile monte tout seul ?
 
-Cela arrive avec des trajets courts par temps froid : du carburant ou de l'humidité se mêle à l'huile. Sur une Toyota Yaris, mesurez alors moteur chaud ({{cite:notice-toyota-yaris|p. 248-249}}).
+Sur une Toyota Yaris, cela arrive quand le moteur ne chauffe pas assez : trajets courts, basse vitesse ou temps froid. Du carburant ou de l'humidité se mêle alors à l'huile ; mesurez moteur chaud ({{cite:notice-toyota-yaris|p. 248-249}}). Au-dessus du MAX, ne démarrez pas.

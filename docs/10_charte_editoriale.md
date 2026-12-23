@@ -38,7 +38,7 @@ Précisions acceptées le 23/12/2026 (15 h 49, demande de changement n° 49, ess
 - Quand les marques divergent, la page le montre (écart entre marques, tableau « ce que dit la notice de votre marque » des pages voyants, 6.4).
 - **Nombre de notices.** Un voyant de la base s'appuie sur au moins 3 marques de 2 groupes (R8). Une ligne saisie peut reposer sur moins de notices, quand une alerte n'est décrite que dans une ou deux notices : la page le dit (« selon la notice <marque et modèle>, <édition> ») et le composant de l'encadré affiche le nombre de notices sur lequel repose chaque ligne (6.3).
 - **Cas connu** : le témoin d'usure des plaquettes n'est décrit dans aucune des six notices lues (décision D4 de l'étape 5). Sa ligne saisie (page « voyant frein », étape 8) exige d'abord d'ajouter au registre une source de première main qui le décrit.
-- **Au format 3** (demande de changement n° 49, trois pages) : la situation est dite par une consigne à l'impératif, sans l'étiquette de la grille (« Arrêtez-vous dès que c'est sans danger » pour « non, arrêtez-vous immédiatement »). Cette consigne n'est jamais moins prudente que le verdict de la base : une situation à « non » demande de s'arrêter, ou de ne pas démarrer (FORMAT3-PRUDENCE). La consigne d'une voiture vient de sa notice, à la page près, et nomme son modèle ; « Une autre voiture » reçoit toujours la plus prudente (FORMAT3-VOITURE, FORMAT3-AUTRE).
+- **Au format 3** (demande de changement n° 49, trois pages) : la situation est dite par une consigne à l'impératif, sans l'étiquette de la grille (« Arrêtez-vous dès que c'est sans danger » pour « non, arrêtez-vous immédiatement »). Cette consigne n'est jamais moins prudente que le verdict de la base : une situation à « non » demande de s'arrêter, ou de ne pas démarrer, et chaque geste de l'action validée est dit au lecteur (FORMAT3-PRUDENCE). La consigne d'une voiture vient de sa notice, à la page près, et nomme son modèle et sa génération ; « Une autre voiture » reçoit la plus prudente pour chaque situation, voyant rouge et STOP compris (FORMAT3-VOITURE, FORMAT3-AUTRE). Une prudence ajoutée à la consigne d'une notice se présente comme telle (« Par prudence, … même si la notice ne le demande pas »).
 
 ### 2.2 Faits et chiffres
 - **Tout fait de sécurité et tout chiffre** (pression, distance, délai, quantité, température, montant) a une source au registre, citée sur la page. Pas de source : on ne l'écrit pas, ou on dit qu'on ne sait pas.
@@ -238,8 +238,8 @@ la réponse.
 | Format 3 : signature de l'accueil | Accueil, juste sous le H1 | Texte rédigé par une IA, sous la responsabilité de Houssem Jeddou, qui vérifie les consignes de conduite dans les notices des constructeurs. [Comment ?] |
 | Format 3 : rappel | Dans « Sur cette page » | Texte rédigé par une IA. [Qui vérifie ?] |
 | Format 3 : pied de page | Les trois pages de l'essai | Textes rédigés par une IA, sous la responsabilité de Houssem Jeddou. decodauto ne vend ni pièces, ni diagnostic, ni rendez-vous. Aucun cookie. |
-| Format 3 : autre modèle | Sous les consignes de chaque voiture | Autre modèle ? Votre notice fait foi. |
-| Format 3 : cas absent de la notice | À la place de la consigne d'une voiture | Ce cas n’est pas décrit dans les pages relevées. Arrêtez-vous dès que c’est sans danger et appelez l’assistance. |
+| Format 3 : autre modèle | Sous les consignes de chaque voiture | Autre modèle ou autre génération ? Votre notice fait foi. |
+| Format 3 : cas absent de la notice | À la place de la consigne d'une voiture | Ce cas n’est pas décrit dans les pages relevées. Arrêtez-vous dès que c’est sans danger, coupez le moteur, ne redémarrez pas et appelez un garage ou l’assistance. |
 <!-- vue-charte:transparence:fin -->
 
 Depuis la demande de changement n° 46 (acceptée le 26/11/2026 par Claude (chat de pilotage) sur la délégation de Houssem du 25/11 à 23 h 58, lot B1 de l'audit n° 2), la ligne de transparence se termine par « Méthode · Signaler une erreur » : le même lien de signalement que le pied de page, pré-rempli avec l'adresse de la page, pour qu'un lecteur qui doute de la décision trouve où le dire sans descendre en bas de page ; le texte de la ligne ne change pas (contrôle SIGNALER-ERREUR-TRANSPARENCE).
@@ -250,13 +250,13 @@ Le lien « Méthode » mène à l'ancre `#methode` de la page « à propos ». C
 <!-- vue-charte:methode:debut (généré par npm run charte:vue : ne pas modifier à la main) -->
 ### Méthode (ancre `#methode`)
 
-Votre voiture vous alerte : voyant, code défaut, symptôme ou obligation. Chaque page commence par la décision : pouvez-vous rouler, avec quelle urgence, ce que cela risque de coûter et quoi faire. Voici comment ces réponses sont établies.
+Votre voiture vous alerte : voyant, code défaut, symptôme ou obligation. Chaque page commence par la décision : pouvez-vous rouler, et que faire. Elle dit aussi ce que cela risque de coûter. Voici comment ces réponses sont établies.
 
 #### Qui écrit et qui vérifie
 
 Le site est édité par Houssem Jeddou, qui en porte la responsabilité éditoriale. Les textes sont rédigés par une intelligence artificielle (Claude, d’Anthropic), à partir d’un plan, des questions que posent les conducteurs et des sources citées sur chaque page. L’IA lit les sources, propose pour chaque consigne de notice un niveau selon une grille fixe, et rédige. Aucun verdict n’est publié sans la validation de Houssem Jeddou.
 
-Houssem Jeddou vérifie lui-même chaque verdict, ainsi que la décision affichée en haut de chaque page (question, verdicts, urgence, action, coût probable), avant sa publication. Avant la publication de chaque lot de pages, il valide aussi, sur leurs sources, les faits de sécurité et les chiffres qu’elles contiennent ; toute correction qui les touche repasse par lui.
+Houssem Jeddou vérifie lui-même chaque verdict et chaque consigne de conduite, ainsi que les coûts et les prix affichés, avant leur publication. Avant la publication de chaque lot de pages, il valide aussi, sur leurs sources, les faits de sécurité et les chiffres qu’elles contiennent ; toute correction qui les touche repasse par lui.
 
 Le site n’est pas relu par un mécanicien et ne répare pas de voitures : sa fiabilité repose sur les sources citées et sur cette vérification.
 
@@ -298,7 +298,7 @@ Les verdicts sont formulés avec les mêmes mots, ou traduits en une consigne qu
 
 #### Ce que veulent dire les urgences
 
-L’urgence dit quand agir :
+L’urgence dit quand agir. Sur la plupart des pages, elle est écrite à côté du verdict ; ailleurs, la consigne la contient :
 
 | Terme | Ce que cela veut dire |
 |---|---|
@@ -309,7 +309,7 @@ L’urgence dit quand agir :
 
 #### Le coût probable
 
-Le coût est donné en cinq tranches qui disent la nature de la dépense, de la plus légère à la plus lourde. Ce classement suit la lourdeur habituelle de l’intervention, pas un prix : un entretien peut coûter plus qu’une petite réparation.
+Le coût est donné en cinq tranches qui disent la nature de la dépense, de la plus légère à la plus lourde, ou panne par panne, avec un prix quand il est connu. Le classement en tranches suit la lourdeur habituelle de l’intervention, pas un prix : un entretien peut coûter plus qu’une petite réparation.
 
 | Terme | Ce que cela veut dire |
 |---|---|
@@ -377,7 +377,7 @@ Une revue dépassée donne une alerte et fait échouer le contrôle du lundi (R5
 - **Ajouté en 8.1** (modèle de l'outil voyants, validé le 04/11) : outil généré depuis la base (lignes, libellés écrits, liens, index des dessins, filtre, contenu sans JavaScript : OUTIL-*) ; textes fixes de l'outil dans l'empreinte de la page outil ; références sous chaque ligne hors de la part citée. À la recette : filtre dans Safari et Firefox, lecteur d'écran, rendu sur un vrai téléphone.
 - **Ajouté en 7.2** (socle et politique de confidentialité, validé le 09/11) : meta description et dates de revue du socle (R7-HTML-DESCRIPTION, DATES-REVUE-DELAI, R5) ; lien vers la politique sur toutes les pages dès qu'elle est construite, et sa section unique (CONFIDENTIALITE-*) ; aucun script ni ressource d'un autre site dans le site construit, pages et feuilles de style (TIERS-RESSOURCE) ; ni script injecté ni cookie sur la page servie (PROD-TRACEUR, PROD-COOKIE). À la recette : réglages du compte Cloudflare après chaque changement ; cookie possible d'une vérification de sécurité de Cloudflare.
 - **Ajouté avec le lot N3** (page « Réutiliser et citer », validé le 30/11/2026) : liens vers d'autres sites des pages du socle limités à leur liste fermée (R7-LIEN-EXTERNE-SOCLE) ; lien « Réutiliser » du pied de page, présent si et seulement si la page est construite (PIED-LIENS).
-- **Ajouté avec la demande de changement n° 49** (format 3, essai sur trois pages ; à valider avec le lot) : liste des pages au format 3, ordre de la page, signature avant toute consigne, consigne jamais moins prudente que le verdict, consigne de chaque voiture tirée d'une citation de la base, modèle toujours nommé avec la marque (2.5), prix à deux éditeurs au moins, relevé de prix jamais cité pour une panne ni une consigne (FORMAT3-*, SOURCE-PRIX, COUT-FOURCHETTE-PAGES ; premier écran et débordements : FORMAT3-MESURES).
+- **Ajouté avec la demande de changement n° 49** (format 3, essai sur trois pages ; à valider avec le lot) : liste des pages au format 3, ordre de la page, signature avant toute consigne, consigne jamais moins prudente que le verdict et qui dit chaque geste de l'action validée, consigne de chaque voiture tirée d'une citation de la base, modèle toujours nommé avec la marque et génération affichée (2.5), prix à deux éditeurs au moins, relevé de prix jamais cité pour une panne ni une consigne (FORMAT3-*, SOURCE-PRIX, COUT-FOURCHETTE-PAGES ; premier écran et débordements : FORMAT3-MESURES).
 - **Recette** (passée par Claude page par page, puis relue par l'agent indépendant avec le lot) :
   - ton et vocabulaire (section 3) ;
   - aucune phrase sans source ni utilité (1 et 2.2) ;

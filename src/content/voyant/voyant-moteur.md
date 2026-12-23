@@ -53,27 +53,27 @@ prochaine_revue: 2027-11-14
 # avec les faits du texte (paquet travaux/etape-6/paquet-6.6a-voyant-moteur.md).
 validation: 54e8768ab36caaa2c13783854552511c88bf259ca633b23f8ccf5d2587582e08
 causes:
-  - cause: Lire le code au garage
-    explication: "C'est la première étape. Un diagnostic complet coûte plus cher : demandez le prix avant."
+  - cause: "D'abord : lire le code au garage"
+    explication: "C'est la première étape. Un diagnostic plus poussé peut coûter davantage : demandez le prix avant."
     pieces:
       - lecture-du-code
   - cause: Sonde lambda, ou son câblage
-    explication: "La voiture consomme plus, ou manque de puissance."
+    explication: "Elle mesure l'oxygène dans les gaz d'échappement. En panne, la voiture consomme plus ou manque de puissance."
     pieces:
       - sonde-lambda
       - faisceau-et-connecteurs
     prix: selon la voiture
   - cause: Vanne EGR encrassée ou bloquée
-    explication: "Ralenti irrégulier, manque de puissance, fumée noire sur un diesel."
+    explication: "Elle renvoie une partie des gaz d'échappement dans le moteur. Bloquée, elle donne un ralenti irrégulier, un manque de puissance ou, sur un diesel, de la fumée noire."
     pieces:
       - vanne-egr
     prix: selon la voiture
   - cause: Catalyseur
-    explication: "Le risque, si vous roulez avec le voyant qui clignote. Sur certaines voitures, c'est plus cher."
+    explication: "Il nettoie les gaz d'échappement. C'est lui qui risque de casser si vous roulez avec le voyant qui clignote. Sur certaines voitures, c'est plus cher."
     pieces:
       - catalyseur
   - cause: Réservoir complètement vide
-    explication: "Sur certaines Toyota Yaris. Une fois le plein fait, le voyant s'éteint après quelques trajets."
+    explication: "Sur certaines Toyota Yaris. Une fois le plein fait, le voyant s'éteint après plusieurs trajets ; sinon, contactez un réparateur dès que possible."
     pieces:
       - carburant-et-reamorcage
     prix: le plein
@@ -90,57 +90,59 @@ format3:
       ligne: 1
       titre: Voyant orange fixe
       consigne: "Arrêtez-vous dès que c'est sans danger. La suite dépend de votre voiture."
-      suite: "Une Peugeot 208, Citroën C3, Renault Clio 5, Dacia Sandero 3 ou Seat Ibiza peut ensuite aller au garage, sans attendre. Avec une Toyota Yaris, appelez un réparateur."
-      lien_voitures: Choisir ma voiture
+      suite: "Ne repartez que si votre notice le permet, prudemment et droit au garage ; sinon, appelez un garage ou l'assistance. Sur les six notices lues ici, seule celle de la Toyota Yaris ne le permet pas."
+      lien:
+        vers: Peut-on rouler avec le voyant moteur allumé ?
+        libelle: Choisir ma voiture
     - place: haut
       ligne: 2
       titre: Voyant orange qui clignote
       consigne: "Levez le pied et arrêtez-vous dès que c'est sans danger."
-      suite: "Le catalyseur peut être détruit. Une Renault Clio 5, Dacia Sandero 3 ou Seat Ibiza peut ensuite rejoindre un garage, sans forcer. Avec une autre voiture, appelez un garage."
+      suite: "Le catalyseur peut être détruit. Ne repartez que si votre notice le permet, à bas régime et jusqu'au garage le plus proche ; sinon, appelez un garage ou l'assistance. Sur les six notices lues ici, celles des Renault Clio 5, Dacia Sandero 3 et Seat Ibiza le permettent."
     - place: haut
       ligne: 3
       titre: Voyant rouge, ou STOP affiché
       consigne: "Arrêtez-vous dès que c'est sans danger, coupez le moteur, ne redémarrez pas."
-      suite: "Appelez un garage ou l'assistance. Même consigne avec « Risque casse moteur »."
+      suite: "Appelez un garage ou l'assistance. Même consigne si la voiture affiche « Risque casse moteur »."
   voitures:
     titre: Peut-on rouler avec le voyant moteur allumé ?
-    introduction: Ça dépend de la voiture. Touchez la vôtre.
+    introduction: "D'abord, arrêtez-vous dès que c'est sans danger. La suite dépend de la voiture : touchez la vôtre."
     liste:
       - id: peugeot
         notice: notice-peugeot-208
         marque: Peugeot
         modele: "208"
-        releve: pages 13 et 15 (édition 01-20)
+        releve: pages 13 et 15
         consignes:
           - ligne: 1
             libelle: Fixe
             texte: Allez rapidement dans le réseau Peugeot ou un atelier qualifié.
           - ligne: 2
             libelle: Clignote
-            texte: "Faites appel au réseau Peugeot ou à un atelier qualifié : le catalyseur risque d'être détruit. La notice ne dit pas de s'arrêter ; par prudence, faites-le dès que c'est sans danger."
+            texte: "Par prudence, arrêtez-vous dès que c'est sans danger, même si la notice ne le demande pas : le catalyseur risque d'être détruit. Puis faites impérativement appel au réseau Peugeot ou à un atelier qualifié."
           - ligne: 3
             libelle: Rouge
-            texte: "Arrêt impératif. Garez-vous en sécurité, coupez le contact et appelez le réseau Peugeot ou un atelier."
+            texte: "Arrêt impératif. Garez-vous en sécurité, coupez le contact et appelez le réseau Peugeot ou un atelier qualifié."
       - id: citroen
         notice: notice-citroen-c3
         marque: Citroën
         modele: C3
-        releve: pages 9 à 11 (édition 01-20)
+        releve: pages 9 à 11
         consignes:
           - ligne: 1
             libelle: Fixe
             texte: Allez rapidement dans le réseau Citroën ou un atelier qualifié.
           - ligne: 2
             libelle: Clignote
-            texte: "Faites appel au réseau Citroën ou à un atelier qualifié : le catalyseur risque d'être détruit. La notice ne dit pas de s'arrêter ; par prudence, faites-le dès que c'est sans danger."
+            texte: "Par prudence, arrêtez-vous dès que c'est sans danger, même si la notice ne le demande pas : le catalyseur risque d'être détruit. Puis faites impérativement appel au réseau Citroën ou à un atelier qualifié."
           - ligne: 3
             libelle: Rouge
-            texte: "Arrêt impératif. Garez-vous en sécurité, coupez le contact et appelez le réseau Citroën ou un atelier."
+            texte: "Arrêt impératif. Garez-vous en sécurité, coupez le contact et appelez le réseau Citroën ou un atelier qualifié."
       - id: renault
         notice: notice-renault-clio-5
         marque: Renault
         modele: Clio 5
-        releve: pages 125, 137 et 139 (phase 2)
+        releve: pages 125, 137 et 139
         consignes:
           - ligne: 1
             libelle: Fixe
@@ -170,7 +172,7 @@ format3:
         notice: notice-seat-ibiza
         marque: Seat
         modele: Ibiza
-        releve: page 288 (édition 11/20)
+        releve: page 288
         consignes:
           - ligne: 1
             libelle: Fixe
@@ -194,7 +196,19 @@ format3:
             texte: Arrêtez-vous immédiatement dans un endroit sûr et contactez un réparateur Toyota ou un autre réparateur qualifié.
           - ligne: 3
             libelle: Rouge
-    autre: "Sa notice n'est pas encore relevée ici. Prenez la consigne la plus prudente : arrêtez-vous dès que c'est sans danger, que le voyant soit fixe ou qu'il clignote. Puis ouvrez votre notice à la page des voyants : elle seule dit si vous pouvez rejoindre un garage. Pas de notice sous la main ? Appelez un garage ou l'assistance avant de repartir."
+    autre:
+      introduction: "Une 308, une 3008, une C4, une DS3, une Clio 4, une Mégane, une 208 plus ancienne : leur notice n'est pas encore relevée ici. Voici la consigne la plus prudente."
+      consignes:
+        - ligne: 1
+          libelle: Fixe
+          texte: "Arrêtez-vous dès que c'est sans danger. Ne repartez que si votre notice le permet, prudemment et droit au garage ; sinon, appelez un garage ou l'assistance."
+        - ligne: 2
+          libelle: Clignote
+          texte: "Levez le pied et arrêtez-vous dès que c'est sans danger. Ne repartez que si votre notice le permet, à bas régime et jusqu'au garage le plus proche ; sinon, appelez un garage ou l'assistance."
+        - ligne: 3
+          libelle: Rouge ou STOP
+          texte: "Arrêtez-vous dès que c'est sans danger, coupez le moteur, ne redémarrez pas. Appelez un garage ou l'assistance."
+      fin: "Pas de notice sous la main ? Appelez un garage ou l'assistance avant de repartir."
   note_prix: "Montants relevés en décembre 2026 chez deux éditeurs au moins, pièce et main-d'œuvre comprises. « Selon la voiture » : les prix publiés varient trop pour donner un chiffre, demandez un devis. D'autres pannes sont possibles, comme un câble abîmé."
   sommaire:
     - vers: Peut-on rouler avec le voyant moteur allumé ?
@@ -226,7 +240,9 @@ illustration:
 
 ## Ce que le voyant veut dire
 
-L'ordinateur de la voiture a repéré un défaut du moteur ou de l'antipollution. Il l'a noté sous forme de code, comme [P0420](/codes-defaut/p0420/), [P0299](/codes-defaut/p0299/) ou [P0087](/codes-defaut/p0087/). Le voyant ne dit pas quelle pièce est en cause : c'est ce code, lu au garage, qui met sur la piste.
+L'ordinateur de la voiture a repéré un défaut du moteur ou de la dépollution, c'est-à-dire de ce qui nettoie les gaz d'échappement. Il l'a noté sous forme de code, comme [P0420](/codes-defaut/p0420/), [P0299](/codes-defaut/p0299/) ou [P0087](/codes-defaut/p0087/). Le voyant ne dit pas quelle pièce est en cause : c'est ce code, lu au garage, qui met sur la piste.
+
+Selon la voiture, on l'appelle aussi voyant antipollution, voyant de dysfonctionnement ou voyant OBD ({{cite:notice-renault-clio-5|p. 139}} ; {{cite:notice-toyota-yaris|p. 293}} ; {{cite:arrete-1991-06-18-controle-technique|annexe I, points 8.2.12 et 8.2.22}}). Orange ou jaune, c'est le même ({{cite:notice-seat-ibiza|p. 93-94}}).
 
 S'il s'allume au démarrage puis s'éteint, c'est normal ({{cite:notice-renault-clio-5|p. 139}} ; {{cite:notice-dacia-sandero-3|p. 113}} ; {{cite:notice-peugeot-208|p. 15}} ; {{cite:notice-citroen-c3|p. 11}}).
 
@@ -242,9 +258,11 @@ S'il s'allume au démarrage puis s'éteint, c'est normal ({{cite:notice-renault-
 
 ## Vous vous demandez aussi
 
-### Combien de kilomètres avec le voyant moteur allumé ?
+### Combien de km peut-on faire avec le voyant moteur allumé ?
 
-Aucune des six notices ne donne de distance. Selon la voiture, elles disent de s'arrêter, ou d'aller au garage sans attendre.
+Pour le voyant moteur seul, aucune des six notices ne donne de distance. Selon la voiture, elles disent de s'arrêter, ou d'aller au garage sans attendre.
+
+Sur un diesel, si le [voyant AdBlue](/voyants/adblue/) s'allume aussi, des kilomètres peuvent s'afficher. Ce n'est pas une distance permise : à zéro, le moteur ne redémarre plus ({{cite:notice-peugeot-208|p. 15-16}} ; {{cite:notice-renault-clio-5|p. 166-167}} ; {{cite:notice-dacia-sandero-3|p. 138-139}} ; {{cite:notice-seat-ibiza|p. 286}}).
 
 ### La voiture roule normalement, je peux attendre ?
 
@@ -260,10 +278,12 @@ En réparant la panne. Aucune des six notices ne donne de manipulation pour l'é
 
 ### « Antipollution à contrôler », « Défaut moteur » ou « Système antipollution défaillant »
 
-Voyant orange : c'est la même alerte, en toutes lettres, et la même consigne. Avec une Renault Clio 5, passez au garage au plus tôt, en conduisant avec ménagement ; avec une Peugeot 208 ou une Citroën C3, allez-y rapidement ({{cite:notice-renault-clio-5|p. 124}} ; {{cite:notice-peugeot-208|p. 13 et p. 15}} ; {{cite:notice-citroen-c3|p. 9-11}}). Voyant rouge ou STOP : arrêtez-vous dès que c'est sans danger et coupez le moteur.
+Arrêtez-vous dès que c'est sans danger : c'est la même alerte que le voyant orange, écrite en toutes lettres. Ensuite, avec une Renault Clio 5, passez au garage au plus tôt, en conduisant avec ménagement ; avec une Peugeot 208 ou une Citroën C3, allez-y rapidement ({{cite:notice-renault-clio-5|p. 124}} ; {{cite:notice-peugeot-208|p. 13 et p. 15}} ; {{cite:notice-citroen-c3|p. 9-11}}).
+
+Le voyant est rouge, ou STOP s'affiche ? Coupez aussi le moteur, ne redémarrez pas et appelez un garage ou l'assistance.
 
 ### Contrôle technique avec le voyant moteur allumé : ça passe ?
 
-Tout dépend de ce que le contrôleur lit dans l'ordinateur de la voiture. Une simple anomalie compte comme défaillance mineure ({{cite:arrete-1991-06-18-controle-technique|annexe I, points 8.2.12 et 8.2.22}}). Un dysfonctionnement important impose une [contre-visite](/contre-visite-controle-technique/) dans les deux mois ({{cite:arrete-1991-06-18-controle-technique|article 7}}).
+Tout dépend de ce que le contrôleur lit dans l'ordinateur de la voiture (le système OBD). Une simple anomalie compte comme défaillance mineure ({{cite:arrete-1991-06-18-controle-technique|annexe I, points 8.2.12 et 8.2.22}}). Un dysfonctionnement important impose une [contre-visite](/contre-visite-controle-technique/) dans les deux mois ({{cite:arrete-1991-06-18-controle-technique|article 7}}).
 
 Mieux vaut réparer avant le rendez-vous.
