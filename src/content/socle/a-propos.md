@@ -4,11 +4,13 @@
 # ajoutée par le modèle, jamais recopiée ici). Passée de exemples/ à src/content par la pull request du premier lot, la
 # première (travaux/etape-8/regle-de-passage.md), puisque toutes les autres pages renvoient vers sa section « Méthode ».
 # Texte validé par Houssem le 10/11/2026 (livrable 7.3) : la fiche dit ce qu'il accepte de publier sur lui.
+# 23/12/2026 (demande de changement n° 49) : place de la mention sur l'IA (« en haut de chaque page ») et deux phrases de la
+# section « Méthode », à valider avec le lot.
 id: a-propos
 title: "À propos de decodauto.com"
 description: "Qui édite decodauto.com, ce que le site est et n'est pas, et comment les verdicts « rouler ou non » sont établis et vérifiés."
 libelle_court: À propos
-date_modification: 2026-11-15
+date_modification: 2026-12-23
 date_revue: 2026-11-10
 prochaine_revue: 2027-11-10
 auteurs:
@@ -32,7 +34,7 @@ Le site n'est pas un atelier : il ne remplace ni la notice de votre voiture, ni 
 
 ## Qui écrit, qui vérifie
 
-Les textes sont rédigés par une intelligence artificielle, sous la responsabilité de l'éditeur du site, présenté plus bas. Chaque page commence par une mention qui le dit.
+Les textes sont rédigés par une intelligence artificielle, sous la responsabilité de l'éditeur du site, présenté plus bas. Une mention le dit en haut de chaque page.
 
 L'éditeur vérifie lui-même chaque verdict et la décision affichée en haut de chaque page avant sa publication. La section « Méthode » ci-dessous détaille ce qui est vérifié et comment.
 
