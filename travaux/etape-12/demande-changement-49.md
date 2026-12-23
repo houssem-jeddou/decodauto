@@ -98,12 +98,13 @@ Mesures faites le 23/12/2026 sur les pages en ligne, téléphone de 375 × 667.
 - **Documents** : `docs/03` (règle 11), `docs/08` (champs, ordre, coût), `docs/10` (§2.1 à §2.3, §4, §5.1, §7, §9), `docs/11`
   (partie 7), page « À propos », `CONTROLES.md`, `CLAUDE.md`.
 - **Autres pages** : elles gardent leur format, leurs règles et leurs contrôles.
-- **Beaucoup moins de texte** : environ 2 450 à 770 mots visibles sur le voyant moteur, 3 040 à 790 sur le niveau d'huile, sans
+- **Beaucoup moins de texte** : environ 2 450 à 825 mots visibles sur le voyant moteur, 3 040 à 905 sur le niveau d'huile, sans
   rien déplier. Google dit n'avoir aucune longueur préférée, mais un changement aussi net peut faire bouger les positions. C'est
   la raison de l'essai.
 - **Deux styles pendant l'essai** : trois pages claires, les autres sombres.
-- **Polices** : environ 92 Ko au premier passage, contre 14. Si la note de vitesse baisse ou si la page bouge au chargement, le
-  texte repasse à la police du téléphone.
+- **Polices** : trois fichiers, environ 54 Ko au premier passage, contre un de 14 Ko. Mesuré en local : note de 100 et premier
+  affichage inchangés au téléphone (paquet, §8). Si la note baisse ou si la page bouge au chargement, le texte repasse à la
+  police du téléphone.
 
 **L'essai, une fois en ligne** : mêmes pages comparées dans la Search Console à 14 puis 28 jours, avec le relevé du 23/12
 (`suivi-search-console/releve-23-12.md`) comme point de départ. Page par page et non recherche par recherche : Google masque

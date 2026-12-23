@@ -119,7 +119,21 @@ relevées. Arrêtez-vous dès que c'est sans danger et appelez l'assistance. »
 
 ## 6. La photo du voyant
 
-@@PHOTO@@
+| | |
+|---|---|
+| Fichier | [« Vw engine check »](https://commons.wikimedia.org/wiki/File:Vw_engine_check.jpg), Wikimedia Commons, 4 000 × 3 000 px, daté du 14/10/2011 |
+| Auteur, licence | Wikiuser100000, CC BY-SA 3.0 (licence admise au registre par cette demande) |
+| Recadrage | 2 577 × 1 718 px, à partir de 444 px du bord gauche et de 406 px du haut : le voyant moteur allumé avec le mot CHECK, les graduations bleues, l'aiguille rouge. Écartés : l'afficheur du compteur, la mention « mph » et un voyant de freinage rouge |
+| Vérifié sur l'image | Aucun kilométrage, aucune plaque, aucun visage, aucun reflet ni lieu reconnaissable, y compris dans les parties sombres une fois éclaircies |
+| Légende et crédit affichés | « Voyant moteur d'une Volkswagen Bora. Photo : « Vw engine check », Wikiuser100000, CC BY-SA 3.0, recadrée. » |
+| Texte alternatif | « Tableau de bord dans le noir : le voyant moteur orange allumé, avec le mot CHECK, entre les graduations bleues du compteur et l'aiguille rouge » |
+| Fichiers servis | 480, 800 et 1 200 px de large : environ 8, 14 et 22 Ko, sans métadonnées |
+
+La photo prend la place du dessin, comme sur les maquettes ; le dessin reste dans le dépôt pour un retour arrière. Dans les données
+destinées à Google, l'image de l'article est désormais cette photo : les trois images tirées du dessin
+(`/images-article/voyant-moteur-…png`) ne sont plus servies. L'image de partage ne change pas.
+
+@@ORIGINAL@@
 
 ## 7. Ce que l'essai change ailleurs
 
@@ -131,7 +145,36 @@ relevées. Arrêtez-vous dès que c'est sans danger et appelez l'assistance. »
 
 ## 8. Captures et mesures
 
-@@MESURES@@
+**Captures** à 375 × 667 et 1366 × 800, dans `travaux/etape-12/format-3/captures/` : premier écran avec la police du site puis avec
+la police de secours, page entière, menu ouvert ; pour le voyant moteur, la Peugeot 208 choisie, « Une autre voiture » et les
+extraits dépliés. Elles se refont par `outils/capturer.cjs`.
+
+| Au téléphone (375 × 667 px) | Page en ligne | Essai |
+|---|---|---|
+| Voyant moteur, longueur | 18,5 écrans | 8,2 écrans |
+| Voyant moteur, mots visibles sans rien déplier | 2 451 | 825 |
+| Voyant moteur, cartes et étiquettes | 68 | 0 |
+| Voyant moteur, première situation lue en entier à | 520 px | 560 px (580 px avec la police de secours), dans le premier écran |
+| Voyant moteur, haut du visuel | 2 025 px | 1 213 px, au deuxième écran |
+| Niveau d'huile, longueur | 21,5 écrans | 8,6 écrans |
+| Niveau d'huile, mots visibles sans rien déplier | 3 040 | 905 |
+| Niveau d'huile, réponse lue en entier à | 467 px | 496 px (516 px avec la police de secours), dans le premier écran |
+| Niveau d'huile, premier geste | 4 902 px, huitième écran | 996 px, deuxième écran |
+| Accueil, longueur | 4,7 écrans | 6,7 écrans : symptômes, photos et rappel de saison en plus |
+| Accueil, mots visibles | 298 | 466 |
+
+Aucun débordement à 320, 375 et 1366 px, avec les deux polices ; bandeau d'une seule rangée de 320 à 1366 px. Contraste des textes :
+6,05 au moins (4,5 exigé).
+
+| Vitesse (Lighthouse en local, médiane de trois passages) | Page en ligne, téléphone | Essai, téléphone | Essai, ordinateur |
+|---|---|---|---|
+| Performance, accessibilité, bonnes pratiques | 100 · 100 · 100 | 100 · 100 · 100 | 100 · 100 · 100 |
+| Premier affichage : accueil, voyant moteur, niveau d'huile | 0,75 · 0,90 · 0,90 s | 0,91 · 0,90 · 0,90 s | 0,25 · 0,25 · 0,24 s |
+| Plus grand élément : accueil, voyant moteur, niveau d'huile | 0,90 · 1,05 · 1,05 s | 1,43 · 1,43 · 1,50 s | 0,33 · 0,36 · 0,36 s |
+| Décalage de la page au chargement | 0 | 0 | 0,005 au plus |
+
+Le plus grand élément arrive environ une demi-seconde plus tard qu'aujourd'hui au téléphone, à cause des polices et des photos.
+Google juge bon un délai de 2,5 s au plus ([LCP](https://web.dev/articles/lcp)).
 
 ## 9. Contrôles
 
@@ -143,7 +186,15 @@ relevées. Arrêtez-vous dès que c'est sans danger et appelez l'assistance. »
 
 ## 11. Points ouverts
 
-@@OUVERTS@@
+1. **Niveau d'huile : la page qui a le plus à perdre.** Elle porte 6 des 16 clics du site en 28 jours, et ses positions montent. Mais
+   c'est aussi la seule des trois qui reçoit assez de visites pour apprendre quelque chose. Recommandation : publier les trois, et
+   suivre celle-là à 14 puis 28 jours, avec le retour arrière prêt.
+2. **Vrai téléphone** : pages vérifiées dans Chrome seulement. Un aperçu est à essayer sur le téléphone de Houssem avant la mise en
+   ligne.
+3. **Dates** : « Mis à jour le 23/12/2026 » devient la date de publication à la fusion (trois pages et « À propos »).
+4. **Déjà en retard avant cet essai** : le montant « aucune amende » de la loi montagne, vérifié le 10/11/2026, est à revérifier
+   tous les 30 jours (alerte COUT-A-REVERIFIER). Sans lien avec ces pages ; à traiter à part.
+5. **Deux styles** : pendant l'essai, trois pages claires et les autres sombres. Un visiteur qui passe de l'une à l'autre le voit.
 
 ## 12. Validation
 
