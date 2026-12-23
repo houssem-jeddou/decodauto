@@ -129,7 +129,8 @@ export type VoyantBase = z.infer<typeof voyantBaseSchema>;
 /**
  * Données du coût probable (data/couts.json, demande de changement n° 6 ; structure dans src/schemas/cout.ts) :
  *  - `pieces` : liste fermée des pièces et opérations, avec leur tranche ; une fourchette en euros facultative,
- *    tirée d'au moins FOURCHETTE_SOURCES_MIN sources d'éditeurs différents, datée (`releve_le`) ;
+ *    tirée d'au moins FOURCHETTE_SOURCES_MIN sources d'éditeurs différents, datée (`releve_le`) ; `pages`, si elle est
+ *    donnée, la réserve à ces pages (essai de la demande de changement n° 49) ;
  *  - `montants` : montants fixés par un texte officiel (au moins une source de Légifrance), datés et revérifiés ;
  *    `automatique` : affiché de lui-même sur les pages concernées (verdict d'arrêt pour le dépannage) ;
  *    `consigne` : consigne de sécurité affichée sous le montant (demande de changement n° 39 : dépannage sur autoroute),
@@ -147,6 +148,8 @@ export const pieceSchema = z.strictObject({
       valeur: z.enum(FOURCHETTES_EUROS),
       sources: z.array(identifiant).min(FOURCHETTE_SOURCES_MIN),
       releve_le: dateIso,
+      // Pages qui affichent la fourchette, si elle ne vaut pas encore pour toutes (demande de changement n° 49).
+      pages: z.array(identifiant).min(1).optional(),
     })
     .optional(),
 });

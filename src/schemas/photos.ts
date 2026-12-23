@@ -15,15 +15,17 @@ import { identifiant, texte } from './briques.ts';
 /** Licences admises (Creative Commons, attribution exigée) et leur adresse, telle que la donne Commons (`LicenseUrl`). */
 export const LICENCES_PHOTOS = {
   'CC BY 3.0': 'https://creativecommons.org/licenses/by/3.0',
+  'CC BY-SA 3.0': 'https://creativecommons.org/licenses/by-sa/3.0',
   'CC BY-SA 4.0': 'https://creativecommons.org/licenses/by-sa/4.0',
 } as const;
 export type LicencePhoto = keyof typeof LICENCES_PHOTOS;
 
 /**
  * Nature de ce que montre la photo : un organe de la voiture (petit titre « Sur une vraie voiture », légende suivie de la
- * phrase sur l'emplacement qui varie) ou la route (petit titre « Sur la route », sans cette phrase).
+ * phrase sur l'emplacement qui varie), la route (petit titre « Sur la route ») ou un voyant allumé (petit titre « Sur un vrai
+ * tableau de bord »), sans cette phrase pour ces deux dernières.
  */
-export const NATURES_PHOTO = ['organe', 'route'] as const;
+export const NATURES_PHOTO = ['organe', 'route', 'tableau-de-bord'] as const;
 
 /** Largeur minimale de la zone gardée de l'original, en pixels (consigne du lot U4 : 1 600 px au moins après recadrage). */
 export const LARGEUR_SOURCE_MIN = 1600;

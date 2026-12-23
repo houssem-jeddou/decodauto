@@ -1,0 +1,103 @@
+import { z } from 'astro/zod';
+import { identifiant, texte } from './briques.ts';
+
+// ---------------------------------------------------------------------------------------------
+// Format 3 (demande de changement n° 49, acceptée par Houssem le 23/12/2026 pour trois pages : accueil, voyant moteur,
+// niveau d'huile). Champ unique `format3` d'une page éditoriale : les textes que ce format affiche et qui portent une
+// consigne. Rien n'y fixe un niveau : chaque cas désigne une ligne de l'encadré (`situations`), dont le verdict, l'urgence
+// et les citations viennent de la base voyants ou de la page ; les contrôles FORMAT3-* (src/lib/controle-format3.ts)
+// comparent les textes à ces niveaux. L'objet entier entre dans l'empreinte validée par Houssem (src/lib/empreinte.ts).
+// ---------------------------------------------------------------------------------------------
+
+/**
+ * Où un cas s'affiche : `haut`, sous le titre (page voyant) ; `jauge-bas`, `jauge-correct` et `jauge-haut`, les trois
+ * lectures de la jauge (page fluide) ; `voyant`, la partie sur les voyants liés (marqueur {{voyants}}) ; `question`, une
+ * question des lecteurs, son titre et sa réponse (marqueur {{cas:<ligne>}}).
+ */
+export const PLACES_CAS = ['haut', 'jauge-bas', 'jauge-correct', 'jauge-haut', 'voyant', 'question'] as const;
+export type PlaceCas = (typeof PLACES_CAS)[number];
+
+/** État du voyant auquel répond la consigne d'une voiture ; « STOP » : le témoin STOP (ligne « stop » de la base). */
+export const LIBELLES_CONSIGNE = ['Fixe', 'Clignote', 'Rouge', 'STOP'] as const;
+export type LibelleConsigne = (typeof LIBELLES_CONSIGNE)[number];
+
+/** Ce qui s'affiche à la place d'un prix, quand aucun relevé de deux éditeurs ne permet d'en donner un. */
+export const PRIX_SANS_MONTANT = ['selon la voiture', 'selon la panne', 'le plein'] as const;
+export type PrixSansMontant = (typeof PRIX_SANS_MONTANT)[number];
+
+/** Voitures au plus sur une page : la feuille de style n'affiche que les dix premiers choix, « Une autre voiture » compris. */
+export const VOITURES_MAX = 9;
+
+/** Rang d'une ligne de l'encadré (`situations`), à partir de 1. */
+const rangDeLigne = z.number().int().min(1);
+
+/** Page d'une source lue pour un texte de ce format, ajoutée à « Sources ». */
+export const renvoiSchema = z.strictObject({ source: identifiant, page: texte });
+export type Renvoi = z.infer<typeof renvoiSchema>;
+
+export const casSchema = z.strictObject({
+  place: z.enum(PLACES_CAS),
+  // Ligne de l'encadré que le cas affiche ; absente seulement du cas « correct » de la jauge, qui n'alerte de rien.
+  ligne: rangDeLigne.optional(),
+  titre: texte,
+  // La phrase affichée en grand : ce qu'il faut faire.
+  consigne: texte,
+  suite: texte,
+  // Libellé du lien vers le choix de la voiture (page qui a `voitures`).
+  lien_voitures: texte.optional(),
+});
+export type Cas = z.infer<typeof casSchema>;
+
+/** Consigne d'une voiture ; sans `texte`, la notice ne décrit pas ce cas et la page affiche la phrase fixe prévue. */
+export const consigneDeVoitureSchema = z.strictObject({ ligne: rangDeLigne, libelle: z.enum(LIBELLES_CONSIGNE), texte: texte.optional() });
+export const voitureSchema = z.strictObject({
+  id: identifiant,
+  notice: identifiant,
+  marque: texte,
+  modele: texte,
+  // Pages lues et édition, affichées sous le nom de la voiture (« pages 13 et 15 (édition 01-20) »).
+  releve: texte,
+  consignes: z.array(consigneDeVoitureSchema).min(1),
+});
+export type Voiture = z.infer<typeof voitureSchema>;
+
+export const gesteSchema = z.strictObject({
+  titre: texte,
+  texte,
+  // Temps d'attente par voiture : l'élément unique « tableau » d'une page fluide au format 3. Les voitures sont celles des
+  // notices citées (`renvois`) : leur nom vient du registre des sources, jamais écrit ici.
+  attente: z.array(z.strictObject({ duree: texte, renvois: z.array(renvoiSchema).min(1) })).min(1).optional(),
+});
+
+export const format3Schema = z
+  .strictObject({
+    cas: z.array(casSchema).min(1),
+    voitures: z.strictObject({ titre: texte, introduction: texte, liste: z.array(voitureSchema).min(2).max(VOITURES_MAX), autre: texte }).optional(),
+    gestes: z.strictObject({ titre: texte, materiel: texte, liste: z.array(gesteSchema).min(2) }).optional(),
+    lecture: z.strictObject({ titre: texte }).optional(),
+    // Phrase sous le tableau des pannes (marqueur {{pannes}}) : d'où viennent les prix.
+    note_prix: texte.optional(),
+    // Sommaire « Sur cette page » : titre de la section (H2), libellé court affiché.
+    sommaire: z.array(z.strictObject({ vers: texte, libelle: texte })).min(1),
+    // « À lire ensuite » : libellé, dans les mots du lecteur, de chaque page liée dans le plan et construite.
+    ensuite: z.record(identifiant, texte),
+    renvois: z.array(renvoiSchema).min(1).optional(),
+  })
+  .superRefine((f, ctx) => {
+    const signaler = (chemin: (string | number)[], message: string): void => {
+      ctx.addIssue({ code: 'custom', path: chemin, message, params: { regle: 'FORMAT3-CHAMP' } });
+    };
+    f.cas.forEach((c, i) => {
+      if (c.place === 'jauge-correct' ? c.ligne !== undefined : c.ligne === undefined) {
+        signaler(['cas', i, 'ligne'], c.place === 'jauge-correct' ? 'le cas « correct » de la jauge n\'affiche aucune ligne de l\'encadré' : 'un cas désigne la ligne de l\'encadré qu\'il affiche (« ligne »)');
+      }
+      if (c.lien_voitures !== undefined && f.voitures === undefined) signaler(['cas', i, 'lien_voitures'], 'lien vers le choix de la voiture sans « voitures »');
+    });
+    const jauges = (['jauge-bas', 'jauge-correct', 'jauge-haut'] as const).map((p) => f.cas.filter((c) => c.place === p).length);
+    if (f.lecture !== undefined ? jauges.some((n) => n !== 1) : jauges.some((n) => n !== 0)) {
+      signaler(['lecture'], 'la lecture de la jauge a son titre (« lecture ») et ses trois cas, une fois chacun : jauge-bas, jauge-correct, jauge-haut');
+    }
+    const ids = f.voitures?.liste.map((v) => v.id) ?? [];
+    if (new Set(ids).size !== ids.length) signaler(['voitures', 'liste'], 'une voiture n\'est donnée qu\'une fois');
+  });
+export type Format3 = z.infer<typeof format3Schema>;

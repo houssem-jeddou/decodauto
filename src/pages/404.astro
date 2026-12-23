@@ -10,7 +10,9 @@ import pictogrammeBouton from '../pictogrammes/moteur.svg?raw';
 // La page 404 suit le format de l'accueil (demande de changement n° 30, lot F1 ; travaux/etape-13/f1/conception.md, §1) ;
 // dans la démonstration du format 2 (DEMO_FORMAT2=1, jamais déployée), celui que le brouillon donne à l'accueil.
 const brouillon = demoFormat2Active(process.env) ? await lireBrouillonFormat2(cwd()) : undefined;
-const format = brouillon?.accueil?.format ?? (await getCollection('socle')).map((entree) => entree.data as PageSaisie<'socle'>).find((page) => page.id === 'accueil')?.format ?? 1;
+// L'accueil au format 3 (demande de changement n° 49, essai limité à trois pages) la laisse au format 2.
+const formatAccueil = brouillon?.accueil?.format ?? (await getCollection('socle')).map((entree) => entree.data as PageSaisie<'socle'>).find((page) => page.id === 'accueil')?.format ?? 1;
+const format = formatAccueil === 3 ? 2 : formatAccueil;
 // Format 2 (src/lib/page-404.ts, F1.3b) : bouton « Trouver mon voyant » vers la page outil, seulement si elle est construite.
 const outilConstruit = format === 2 && (await getCollection('voyant')).some((page) => (page.data as { outil?: boolean }).outil === true);
 const adresseOutil = outilConstruit ? (await getEntry('plan-du-site', ID_OUTIL_VOYANTS))?.data.adresse : undefined;

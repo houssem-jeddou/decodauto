@@ -84,6 +84,27 @@ export const LIGNE_TRANSPARENCE = {
   libelleLien: LIBELLE_LIEN_METHODE,
 } as const;
 
+/**
+ * Textes du format 3 (demande de changement n° 49, acceptée par Houssem le 23/12/2026 pour trois pages) qui portent un
+ * engagement de transparence ou une consigne ; les autres libellés du format sont dans src/lib/format3.ts.
+ *  - `signature` et `signatureAccueil` : suite de la mention en tête, sous le H1 et avant toute consigne. Elles réunissent la
+ *    mention, la signature et la ligne de transparence : qui écrit, qui répond du texte, ce qu'il vérifie, et sur quoi ;
+ *  - `rappel` : dans « Sur cette page », pour le lecteur arrivé par un lien qui saute la signature ;
+ *  - `modele` : une consigne ne vaut que pour la voiture de la notice lue (charte §2.5) ;
+ *  - `casNonDecrit` : la notice lue ne décrit pas ce cas. La phrase le dit et donne la consigne la plus prudente, sans rien
+ *    attribuer à la notice.
+ */
+export const TEXTES_FORMAT3 = {
+  signature: ', qui vérifie les consignes de conduite dans les notices.',
+  signatureAccueil: ', qui vérifie les consignes de conduite dans les notices des constructeurs.',
+  lienSignature: 'Comment ?',
+  rappel: 'Texte rédigé par une IA.',
+  lienRappel: 'Qui vérifie ?',
+  pied: `Textes rédigés par une IA, sous la responsabilité de ${RESPONSABLE_EDITORIAL}. decodauto ne vend ni pièces, ni diagnostic, ni rendez-vous. Aucun cookie.`,
+  modele: 'Autre modèle ? Votre notice fait foi.',
+  casNonDecrit: 'Ce cas n’est pas décrit dans les pages relevées. Arrêtez-vous dès que c’est sans danger et appelez l’assistance.',
+} as const;
+
 /** Date affichée (JJ/MM/AAAA), comme les dates des montants (src/lib/cout.ts). */
 const date = (d: Date): string => d.toISOString().slice(0, 10).split('-').reverse().join('/');
 
@@ -281,7 +302,7 @@ export function sectionMethode(
       },
       {
         titre: 'Ce que veulent dire les verdicts',
-        paragraphes: ['Les verdicts sont toujours formulés avec les mêmes mots :'],
+        paragraphes: ['Les verdicts sont formulés avec les mêmes mots, ou traduits en une consigne qui n’est jamais moins prudente :'],
         definitions: verdicts,
       },
       {
@@ -300,7 +321,7 @@ export function sectionMethode(
         titre: 'Les montants en euros',
         paragraphes: [
           `Un montant en euros n’est donné que dans deux cas : s’il est fixé par un texte officiel (une amende, le tarif réglementé du dépannage sur autoroute), ou comme ordre de grandeur relevé dans au moins ${enLettres(FOURCHETTE_SOURCES_MIN)} sources publiques indépendantes. Chaque montant est daté et revérifié.`,
-          'Le tarif d’un garage ou d’une enseigne n’est jamais cité : pour un prix précis, demandez un devis.',
+          'Pour un ordre de grandeur, des prix publiés par des sites de réparation ou de vente de pièces peuvent être relevés. Ils servent à cela et à rien d’autre : ni panne ni consigne n’en est tirée, et aucun prix n’est donné comme celui d’un garage en particulier. Pour un prix précis, demandez un devis.',
         ],
       },
       {
@@ -350,6 +371,7 @@ export function textesAffiches(registre: readonly NoticeLue[], base: readonly Li
     signature(new Date('2000-01-01T00:00:00Z'), new Date('2000-01-01T00:00:00Z')),
     LIGNE_TRANSPARENCE.texte,
     LIGNE_TRANSPARENCE.libelleLien,
+    ...Object.values(TEXTES_FORMAT3),
     section.titre,
     section.ancre,
     section.introduction,
