@@ -196,8 +196,9 @@ Contraste du texte : au moins 6 pour 1, calculé sur ces valeurs.
 | Voyant allumé : orange, rouge | `#ffa31a`, `#ff5148` |
 
 ### 7.3 Typographie
-- **Titres et consignes** : Barlow Condensed, 600 et 700. **Texte** : Source Sans 3, 400, 600 et 700. Licences OFL servies à
-  côté des fichiers (`public/polices/`), environ 92 Ko en tout. Aucune ressource d'un autre site.
+- **Titres et consignes** : Barlow Condensed, 700. **Texte** : Source Sans 3, 400, et 600 pour tout ce qui est en gras. Trois
+  fichiers, environ 54 Ko en tout, licences OFL servies à côté (`public/polices/`) ; une graisse de plus retarde le premier
+  affichage au téléphone. Aucune ressource d'un autre site.
 - **Chargement** : `font-display: swap`, avec des polices de repli ajustées à la même largeur, pour que la page ne bouge pas.
   Si la note de vitesse baisse, le texte repasse à la police du téléphone (demande n° 49, partie 5.6).
 - **Tailles au téléphone, puis dès 60 rem** : texte 1,0625 puis 1,125 rem ; H1 2,05 puis 3,5 rem ; H2 1,9 puis 2,35 rem ; H3 1,4
