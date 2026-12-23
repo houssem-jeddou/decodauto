@@ -37,7 +37,7 @@ import {
   nomFichierPhoto,
   titrePhoto,
 } from '../../src/lib/photos.ts';
-import { TAILLES_PHOTO_FLUIDE, TAILLES_VUE } from '../../src/lib/format3.ts';
+import { PLACES_PHOTO } from '../../src/lib/format3.ts';
 import type { Photo } from '../../src/schemas/photos.ts';
 
 const erreur = (regle: string, message: string, fichier?: string): Constat => ({ regle, gravite: 'erreur', message, ...(fichier !== undefined && { fichier }) });
@@ -105,8 +105,8 @@ type Element = ReturnType<cheerio.CheerioAPI>;
 const PAGE_ACCUEIL = 'accueil';
 const AU_FORMAT3 = /<html\b[^>]*\sdata-format="3"/;
 
-/** Écarts d'une image de photo : fichiers, places affichées, taille réservée, chargement différé, texte alternatif. */
-function problemesImage(img: Element, photo: Photo, tailles: string | undefined, alt: string): string[] {
+/** Écarts d'une image de photo : fichiers, places affichées, taille réservée, chargement (différé, sauf l'image principale), texte alternatif. */
+function problemesImage(img: Element, photo: Photo, tailles: string | undefined, alt: string, principale = false): string[] {
   const problemes: string[] = [];
   const srcset = LARGEURS_PHOTOS.map((l) => `${adressePhoto(photo.id, l)} ${l}w`).join(', ');
   const largeur = LARGEURS_PHOTOS[LARGEURS_PHOTOS.length - 1] ?? 0;
@@ -114,7 +114,10 @@ function problemesImage(img: Element, photo: Photo, tailles: string | undefined,
   if (img.attr('src') !== adressePhoto(photo.id, LARGEUR_PHOTO_DEFAUT) || img.attr('srcset') !== srcset || (tailles === undefined ? places === '' : places !== tailles)) {
     problemes.push(`image : src ${adressePhoto(photo.id, LARGEUR_PHOTO_DEFAUT)}, srcset « ${srcset} » et sizes${tailles !== undefined ? ` « ${tailles} »` : ''} attendus`);
   }
-  if (img.attr('width') !== String(largeur) || img.attr('height') !== String(hauteurPhoto(largeur)) || img.attr('loading') !== 'lazy' || img.attr('decoding') !== 'async') problemes.push(`image : width="${largeur}" height="${hauteurPhoto(largeur)}" loading="lazy" decoding="async" attendus`);
+  const chargee = img.attr('loading') === (principale ? undefined : 'lazy') && img.attr('fetchpriority') === (principale ? 'high' : undefined);
+  if (img.attr('width') !== String(largeur) || img.attr('height') !== String(hauteurPhoto(largeur)) || !chargee || img.attr('decoding') !== 'async') {
+    problemes.push(`image : width="${largeur}" height="${hauteurPhoto(largeur)}" ${principale ? 'fetchpriority="high" (image principale, jamais différée)' : 'loading="lazy"'} decoding="async" attendus`);
+  }
   if (brut(img.attr('alt') ?? '') !== brut(alt)) problemes.push(`image : texte alternatif ≠ ${alt === '' ? '« » (vignette décorative, son libellé est à côté)' : 'celui du registre'}`);
   return problemes;
 }
@@ -192,8 +195,9 @@ export function constatsPhotoDeLaPage(html: string, fichier: string, photo: Phot
     e('PHOTO-RENDU', "la photo suit l'illustration, dans le bloc du visuel (data-visuel : l'illustration puis la photo, rien d'autre)");
   }
   const img = figure.children('img').first();
+  const place = format3 ? PLACES_PHOTO[figure.is('.vue') ? 'vue' : 'photo'] : { tailles: TAILLES_PHOTO, principale: false };
   if (img.length !== 1) e('PHOTO-RENDU', "l'image est un enfant direct de la figure de la photo");
-  else for (const p of problemesImage(img, photo, !format3 ? TAILLES_PHOTO : figure.is('.vue') ? TAILLES_VUE : TAILLES_PHOTO_FLUIDE, photo.alt)) e('PHOTO-RENDU', p);
+  else for (const p of problemesImage(img, photo, place.tailles, photo.alt, place.principale)) e('PHOTO-RENDU', p);
   if (!format3 && (brut(figure.children('.photo-titre').first().text()) !== affiche(titrePhoto(photo)) || !figure.children().first().is('.photo-titre'))) e('PHOTO-RENDU', `petit titre « ${titrePhoto(photo)} » attendu en tête de la figure`);
   const legende = brut(figure.find('figcaption .photo-legende').first().text());
   if (legende !== affiche(legendePhoto(photo))) e('PHOTO-RENDU', `légende « ${legende} » au lieu de « ${affiche(legendePhoto(photo))} »`);

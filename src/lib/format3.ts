@@ -90,9 +90,15 @@ export const FORMAT3 = {
 /** Au-delà de ce nombre de pages, la liste d'un thème s'affiche en deux colonnes dans le menu d'ordinateur. */
 export const PAGES_UNE_COLONNE = 9;
 
-/** Places de l'écran affichées, `sizes` de la photo : bandeau du voyant (moitié droite sur ordinateur), page fluide. */
-export const TAILLES_VUE = '(min-width: 60rem) 45vw, 100vw';
-export const TAILLES_PHOTO_FLUIDE = '(min-width: 60rem) 26rem, calc(100vw - 2rem)';
+/**
+ * Places de la photo d'une page, par classe de sa figure, avec leur `sizes`. `vue` : bandeau du voyant, moitié droite sur
+ * ordinateur ; au téléphone, elle suit les situations, hors du premier écran, et se charge en différé. `photo` : page fluide,
+ * sous la réponse, dans le premier écran du téléphone ; image principale de la page, chargée la première (IMAGE-CHARGEMENT).
+ */
+export const PLACES_PHOTO = {
+  vue: { tailles: '(min-width: 60rem) 45vw, 100vw', principale: false },
+  photo: { tailles: '(min-width: 60rem) 26rem, calc(100vw - 2rem)', principale: true },
+} as const;
 
 /** Le texte rédigé d'une page, références remplacées (modeles.ts, texteRedige), reçu en paramètre : pas de cycle d'imports. */
 export type RenduDuTexte = (corpsHtml: string) => { html: string; citations: readonly { source: string; emplacement: string }[] };
@@ -257,18 +263,23 @@ const casDePlace = (c: Contexte, place: PlaceCas): Cas[] => c.format3.cas.filter
 
 // ---- Photo ---------------------------------------------------------------------------------------------------
 
-/** Image d'une photo du registre au format 3 : mêmes fichiers que le format 2, place affichée propre à chaque emplacement. */
-export function imgPhotoFormat3(photo: Pick<Photo, 'id' | 'alt'>, tailles: string, decorative = false): string {
+/**
+ * Image d'une photo du registre au format 3 : mêmes fichiers que le format 2, place affichée propre à chaque emplacement.
+ * `principale` : chargée la première ; `vignette` : décorative, son libellé est écrit à côté.
+ */
+export function imgPhotoFormat3(photo: Pick<Photo, 'id' | 'alt'>, tailles: string, role: 'differee' | 'principale' | 'vignette' = 'differee'): string {
   const srcset = LARGEURS_PHOTOS.map((l) => `${adressePhoto(photo.id, l)} ${l}w`).join(', ');
-  const nom = decorative ? 'alt="" role="presentation"' : `alt="${attributHtml(photo.alt)}"`;
-  return `<img src="${attributHtml(adressePhoto(photo.id, LARGEUR_PHOTO_DEFAUT))}" srcset="${attributHtml(srcset)}" sizes="${attributHtml(tailles)}" ${nom} width="${LARGEUR_PHOTO_DONNEES}" height="${hauteurPhoto(LARGEUR_PHOTO_DONNEES)}" loading="lazy" decoding="async">`;
+  const nom = role === 'vignette' ? 'alt="" role="presentation"' : `alt="${attributHtml(photo.alt)}"`;
+  const chargement = role === 'principale' ? 'fetchpriority="high"' : 'loading="lazy"';
+  return `<img src="${attributHtml(adressePhoto(photo.id, LARGEUR_PHOTO_DEFAUT))}" srcset="${attributHtml(srcset)}" sizes="${attributHtml(tailles)}" ${nom} width="${LARGEUR_PHOTO_DONNEES}" height="${hauteurPhoto(LARGEUR_PHOTO_DONNEES)}" ${chargement} decoding="async">`;
 }
 
 /** Visuel de la page : la photo du registre, avec sa légende et son crédit ; sans photo, l'illustration de la page. */
-function visuel(c: Contexte, classe: 'vue' | 'photo', tailles: string): string {
+function visuel(c: Contexte, classe: keyof typeof PLACES_PHOTO): string {
   const photo = c.site.photos?.get(c.page.id);
   if (photo !== undefined) {
-    return `<figure class="${classe}" data-photo="${attributHtml(photo.id)}">${imgPhotoFormat3(photo, tailles)}<figcaption><span class="photo-legende">${texteHtml(legendePhoto(photo))}</span> ${creditPhoto(photo)}</figcaption></figure>`;
+    const { tailles, principale } = PLACES_PHOTO[classe];
+    return `<figure class="${classe}" data-photo="${attributHtml(photo.id)}">${imgPhotoFormat3(photo, tailles, principale ? 'principale' : 'differee')}<figcaption><span class="photo-legende">${texteHtml(legendePhoto(photo))}</span> ${creditPhoto(photo)}</figcaption></figure>`;
   }
   const { illustration } = c.page;
   if (illustration === undefined) return echec(c.page, 'ni photo au registre, ni illustration (règle 2i)');
@@ -529,7 +540,7 @@ export function pageVoyantFormat3(page: PageEditoriale, site: DonneesSite, corps
     `<div class="bande">${fil}${h1}<div class="enseigne">${pictogrammeDecoratif(dessin)}</div></div>`,
     signatureFormat3(page, adresseMethode(site.plan)),
     `<ul class="cas" role="list" data-encadre-decision aria-label="${attributHtml(typographier(page.question_decision))}">${cas.map((k) => casHtml(c, k, 'h2', lampeDuCas(c, k))).join('')}${autorouteHtml(c, 'h2')}</ul>`,
-    visuel(c, 'vue', TAILLES_VUE),
+    visuel(c, 'vue'),
     '</div>',
     voituresHtml(c),
     corpsDePage(c, corpsHtml, rendu),
@@ -602,7 +613,7 @@ export function pageNiveauFormat3(page: PageEditoriale, site: DonneesSite, corps
   const { fil, h1 } = filEtTitre(c);
   const reponse = page.reponse_directe ?? echec(page, 'réponse directe absente (page informative)');
   const html = [
-    `<div class="sans-bande"><div class="l haut-huile">${fil}${h1}${signatureFormat3(page, adresseMethode(site.plan))}<p class="reponse" data-reponse-directe>${texteHtml(reponse)}</p>${visuel(c, 'photo', TAILLES_PHOTO_FLUIDE)}</div></div>`,
+    `<div class="sans-bande"><div class="l haut-huile">${fil}${h1}${signatureFormat3(page, adresseMethode(site.plan))}<p class="reponse" data-reponse-directe>${texteHtml(reponse)}</p>${visuel(c, 'photo')}</div></div>`,
     gestesHtml(c),
     lectureHtml(c),
     corpsDePage(c, corpsHtml, rendu),

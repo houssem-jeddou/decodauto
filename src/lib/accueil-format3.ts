@@ -199,7 +199,7 @@ export function accueilFormat3Html(donnees: DonneesAccueilFormat3): string {
   const verifications = VERIFICATIONS_ACCUEIL.flatMap((v, i) => {
     const href = adresse(v.page);
     const image = photo(v.photoDe);
-    return href === undefined || image === undefined ? [] : [`<li>${lien(href, `${imgPhotoFormat3(image, i === 0 ? TAILLES_VIGNETTE_LARGE : TAILLES_VIGNETTE, true)}<span>${texteHtml(v.libelle)}</span>`)}</li>`];
+    return href === undefined || image === undefined ? [] : [`<li>${lien(href, `${imgPhotoFormat3(image, i === 0 ? TAILLES_VIGNETTE_LARGE : TAILLES_VIGNETTE, 'vignette')}<span>${texteHtml(v.libelle)}</span>`)}</li>`];
   });
 
   // Codes défaut construits, dits par leur seul code (« Code P0420 » : « P0420 »).

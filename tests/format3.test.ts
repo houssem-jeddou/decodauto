@@ -21,7 +21,7 @@ import { EXPRESSIONS_INTERDITES, MENTION_EN_TETE, TEXTES_FORMAT3 } from '../src/
 import { fourchetteAffichee } from '../src/lib/cout.ts';
 import { articleJsonLd, scriptJsonLd } from '../src/lib/donnees-structurees.ts';
 import { creditPhoto, imageDonneesStructurees, legendePhoto, registrePhotos } from '../src/lib/photos.ts';
-import { imgPhotoFormat3, TAILLES_PHOTO_FLUIDE } from '../src/lib/format3.ts';
+import { imgPhotoFormat3, PLACES_PHOTO } from '../src/lib/format3.ts';
 import { modeleDeLaPage, pageNiveauF3, pageVoyantF3 } from '../src/lib/modeles.ts';
 import { PAGE_METHODE } from '../src/lib/charte.ts';
 import { ID_OUTIL_VOYANTS } from '../src/lib/plan.ts';
@@ -478,16 +478,20 @@ describe('format 3 : une photo du registre ou une illustration, une seule', () =
     const figure = $('figure[data-photo]');
     assert.equal(figure.length, 1);
     assert.equal($('figure[data-illustration], [data-visuel], .photo-titre').length, 0);
-    assert.ok(figure.is('.photo') && figure.children('img').attr('sizes') === TAILLES_PHOTO_FLUIDE);
+    assert.ok(figure.is('.photo') && figure.children('img').attr('sizes') === PLACES_PHOTO.photo.tailles);
+    // Dans le premier écran du téléphone : image principale, chargée la première, jamais différée.
+    assert.deepEqual([figure.children('img').attr('fetchpriority'), figure.children('img').attr('loading')], ['high', undefined]);
     assert.equal(figure.find('.photo-legende').text().replace(/\s/g, ' '), cheerio.load(`<p>${legendePhoto(photo)}</p>`)('p').text().replace(/'/g, '’').replace(/\s/g, ' '));
     assert.ok(figure.html()?.includes(cheerio.load(creditPhoto(photo))('body').html() ?? '—'));
-    assert.match(imgPhotoFormat3(photo, '10rem', true), / alt="" role="presentation" /);
+    assert.match(imgPhotoFormat3(photo, '10rem', 'vignette'), / alt="" role="presentation" .* loading="lazy" /);
   });
 
-  test('PHOTO-RENDU, PHOTO-CREDIT et FORMAT3-VISUEL : place affichée fausse, crédit retouché, deux visuels', () => {
+  test('PHOTO-RENDU, PHOTO-CREDIT et FORMAT3-VISUEL : place affichée fausse, image principale différée, crédit retouché, deux visuels', () => {
     const constats = (f: ($: cheerio.CheerioAPI) => void): string[] => regles(construite(huile, modifie(huile.html, f)));
     assert.deepEqual(constats(($) => void $('figure[data-photo] img').attr('sizes', '100vw')), ['PHOTO-RENDU']);
     assert.deepEqual(constats(($) => void $('figure[data-photo] img').attr('alt', 'Une jauge')), ['PHOTO-RENDU']);
+    assert.deepEqual(constats(($) => void $('figure[data-photo] img').attr('loading', 'lazy')), ['PHOTO-RENDU'], 'image principale différée');
+    assert.deepEqual(constats(($) => void $('figure[data-photo] img').removeAttr('fetchpriority').attr('loading', 'lazy')), ['PHOTO-RENDU'], 'image principale différée');
     assert.deepEqual(constats(($) => void $('figure[data-photo] [data-credit-auteur]').attr('href', '/')), ['PHOTO-CREDIT']);
     assert.deepEqual(constats(($) => void $('figure[data-photo]').after('<figure data-illustration><svg role="img" aria-label="Jauge"></svg><figcaption>Où regarder. Illustration decodauto.</figcaption></figure>')), ['FORMAT3-VISUEL', 'PHOTO-RENDU']);
     assert.deepEqual(constats(($) => void $('figure[data-photo]').remove()), ['FORMAT3-VISUEL', 'PHOTO-RENDU']);
