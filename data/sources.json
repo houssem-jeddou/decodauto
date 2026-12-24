@@ -286,6 +286,14 @@
     "date_consultation": "2026-11-10"
   },
   {
+    "id": "code-de-la-route-r411-21-1",
+    "titre": "Code de la route, article R411-21-1 (fermeture d'une route ou interdiction de circuler pour danger)",
+    "editeur": "Légifrance",
+    "categorie": "legifrance",
+    "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000029220526",
+    "date_consultation": "2026-12-24"
+  },
+  {
     "id": "code-de-la-route-r416-19",
     "titre": "Code de la route, article R416-19 (présignalisation d'un véhicule immobilisé sur la chaussée, gilet de haute visibilité)",
     "editeur": "Légifrance",
@@ -300,6 +308,14 @@
     "categorie": "legifrance",
     "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006417259",
     "date_consultation": "2026-11-10"
+  },
+  {
+    "id": "code-de-procedure-penale-r49",
+    "titre": "Code de procédure pénale, article R49 (montant des amendes forfaitaires)",
+    "editeur": "Légifrance",
+    "categorie": "legifrance",
+    "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000041765693",
+    "date_consultation": "2026-12-24"
   },
   {
     "id": "arrete-1967-11-24-signalisation",
@@ -651,12 +667,12 @@
     "date_consultation": "2026-11-30"
   },
   {
-    "id": "securite-routiere-arrete-hautes-alpes-equipements-hivernaux",
-    "titre": "Arrêté du préfet des Hautes-Alpes relatif à l'obligation d'équipement de certains véhicules en période hivernale (arrêté n° 05-2021-10-07-00004 du 07/10/2021), copie publiée par la Sécurité routière",
-    "editeur": "Sécurité routière (securite-routiere.gouv.fr), copie de l'arrêté du préfet",
+    "id": "prefecture-hautes-alpes-equipements-hivernaux",
+    "titre": "Préfecture des Hautes-Alpes — recueil des actes administratifs spécial n° 05-2026-502 (arrêté n° 05-2026-12-17-00006 du 17/12/2026 relatif à l'obligation d'équipement de certains véhicules en période hivernale)",
+    "editeur": "Préfecture des Hautes-Alpes (hautes-alpes.gouv.fr, recueil 05-2026-502)",
     "categorie": "arrete-prefectoral",
-    "url": "https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/05-ap.pdf",
-    "date_consultation": "2026-11-30"
+    "url": "https://www.hautes-alpes.gouv.fr/contenu/telechargement/31507/258741/file/recueil-05-2026-502-recueil-des-actes-administratifs-special.pdf",
+    "date_consultation": "2026-12-24"
   },
   {
     "id": "securite-routiere-arrete-aveyron-equipements-hivernaux",
