@@ -66,7 +66,9 @@ prochaine_revue: 2027-11-03
 # Encadré de décision (question, ligne, coût probable et pièces des causes) validé par Houssem le 03/11/2026 (20 h 06),
 # avec les sources, la fiche, les cas par marque, les faits du texte et les cinq décisions du paquet
 # (travaux/etape-6/paquet-6.6b-code-p0087.md).
-validation: 695527fe95d5516024822ba292d2571c57d8856fe9b91bb7fec677bfbcbefdf0
+# Encadré revalidé par Houssem le 24/12/2026 à 8 h 10 : seule la ligne d'écart du voyant moteur change (Citroën ajoutée, Seat
+#   alignée sur sa notice ; paquet travaux/etape-12/format-3/paquet-format-3.md, §7).
+validation: 08cef64abb394c40da38ba69eff278c575dea883be0c5d9216f4bd68b6410a96
 causes:
   - cause: Pompe à carburant qui ne débite pas assez
     explication: "Pour les voitures du groupe Volkswagen, Ross-Tech demande de contrôler la quantité de carburant fournie par la pompe à carburant."

@@ -3,8 +3,8 @@
 # 14/11/2026 et validé par Houssem le 14/11/2026). Passée de exemples/ à src/content par la pull request du lot 2
 # (règle de passage, travaux/etape-8/regle-de-passage.md). Les lignes de l'encadré viennent de la base voyants validée.
 # Format 3 le 23/12/2026 (essai de la demande de changement n° 49, travaux/etape-12/demande-changement-49.md) : mêmes title,
-# H1, situations et verdicts ; textes, causes et consignes par voiture réécrits : brouillon jamais validé,
-# à valider par Houssem avant la mise en ligne.
+# H1, situations et verdicts ; textes, causes et consignes par voiture réécrits, validés par Houssem le 24/12/2026 à 8 h 10
+# (paquet travaux/etape-12/format-3/paquet-format-3.md).
 id: voyant-moteur
 title: "Voyant moteur orange allumé : peut-on rouler ? Que faire ?"
 h1: "Voyant moteur orange, fixe ou clignotant : que faire ?"
@@ -46,12 +46,13 @@ sources:
 element_unique: tableau
 auteur: houssem-jeddou
 date_publication: 2026-11-03
-date_modification: 2026-12-23
+date_modification: 2026-12-24
 date_revue: 2026-11-14
 prochaine_revue: 2027-11-14
 # Encadré de décision (question, lignes, coût probable et pièces des causes) validé par Houssem le 03/11/2026 (17 h 32),
 # avec les faits du texte (paquet travaux/etape-6/paquet-6.6a-voyant-moteur.md).
-validation: 54e8768ab36caaa2c13783854552511c88bf259ca633b23f8ccf5d2587582e08
+# Encadré revalidé par Houssem le 24/12/2026 à 8 h 10 (paquet travaux/etape-12/format-3/paquet-format-3.md, §1 à §3 : consignes, causes et prix du format 3).
+validation: 30522850ad94eac2a1afb53800894e613c044e8d64fbbb725dc4f03d6657e04a
 causes:
   - cause: "D'abord : lire le code au garage"
     explication: "C'est la première étape. Un diagnostic plus poussé peut coûter davantage : demandez le prix avant."

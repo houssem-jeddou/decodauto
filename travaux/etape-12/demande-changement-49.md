@@ -3,7 +3,7 @@
 Écrite par Claude le 23/12/2026, étape 12, sur la demande de Houssem du même jour : le site « donne l'impression qu'il a été
 généré par l'IA » ; il le veut utile, naturel, simple à comprendre et bien placé dans Google.
 **Statut : acceptée par Houssem le 23/12/2026 à 15 h 49** (heure de Tunis) pour l'accueil, le voyant moteur et le niveau
-d'huile, avec la photo du voyant (réponse mot pour mot au §7). **La mise en ligne est une décision à part**, prise après les
+d'huile, avec la photo du voyant (réponse mot pour mot au §7). **Mise en ligne décidée le 24/12/2026 à 8 h 10**, après les
 captures.
 Format de `docs/03` : élément concerné · changement proposé · raison (données) · impact sur ce qui est validé · tests à
 relancer.
@@ -144,7 +144,9 @@ l'accueil n'en ont aucun : ils ont peu à perdre, et apprendront peu. **Retour a
 
 - 23/12/2026, 15 h 49 (heure de Tunis), à la question « Lancer l'essai du nouveau dessin sur trois pages du site ? » : **« Essai
   sur 3 pages, avec la photo »**.
-- Mise en ligne : à venir, après les captures.
+- 24/12/2026, 8 h 10 (heure de Tunis), à la question « Publier les trois pages de l'essai sur decodauto ? » : **« Oui, publier les
+  trois pages »**, dont la suite annoncée était : « Tu valides le dossier (consignes, prix, textes) : je fusionne et elles passent en
+  ligne. Le voyant moteur garde son dessin jusqu'à ce que tu m'envoies la photo. »
 
 ## 8. Ce qui n'est pas vérifié
 

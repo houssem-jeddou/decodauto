@@ -62,7 +62,7 @@
     ],
     "ecart_marques": "Toyota demande d'arrêter immédiatement le véhicule. Renault et Dacia demandent de consulter au plus tôt un représentant de la marque, Seat de rouler prudemment jusqu'à l'atelier le plus proche, Peugeot et Citroën de s'y rendre rapidement.",
     "ecart_court": "Plus strict : Toyota (arrêt immédiat). Moins stricts : Seat (pied levé, atelier proche), Renault et Dacia (au plus tôt), Peugeot et Citroën (garage rapidement).",
-    "validation": "78a71a2011e956f630b91f9a2c676ce03b30d88a02460db186f6fe37061244e6"
+    "validation": "8f1b55e22975196d8078247dbef0ea924baedab67ea9affcbc9d118846f063b9"
   },
   {
     "id": "moteur-orange-clignotant",
@@ -127,7 +127,7 @@
     ],
     "ecart_marques": "Toyota demande d'arrêter immédiatement le véhicule ; Peugeot et Citroën demandent de faire appel au réseau (risque de destruction du catalyseur) ; Seat signale un risque pour le catalyseur et demande de rouler prudemment jusqu'à l'atelier le plus proche ; Renault et Dacia demandent de réduire le régime moteur et de consulter au plus tôt.",
     "ecart_court": "Plus stricts : Toyota (arrêt immédiat), Peugeot et Citroën (appeler le réseau), Seat (atelier proche). Moins stricts : Renault et Dacia (régime réduit, consulter vite).",
-    "validation": "2d78f4e1e4023f91f7d8892d4ea30beafa52f9eb378090f0f2b9b14b1ed15d0f"
+    "validation": "9b15ab2170c8b76992f171ebd9b82838f1ae41b7a43031163ba53199e03c3761"
   },
   {
     "id": "stop",
@@ -221,7 +221,7 @@
         "demande": "S’arrêter immédiatement, couper le moteur, ne pas redémarrer"
       }
     ],
-    "validation": "67ed5f74a90e1c6a80f7faeaa5565a74380857edc7c4c75020676ed8792217b1"
+    "validation": "4957a138fc616349ce3501a4bb66d13f5ce10ea58bfe3c27331d39739d01e291"
   },
   {
     "id": "huile-pression-rouge",

@@ -50,7 +50,8 @@ date_revue: 2026-11-14
 prochaine_revue: 2027-11-14
 # Encadré de décision (question, lignes, coût probable et pièces des causes) validé par Houssem le 03/11/2026 (17 h 32),
 # avec les faits du texte (paquet travaux/etape-6/paquet-6.6a-voyant-moteur.md).
-validation: 54e8768ab36caaa2c13783854552511c88bf259ca633b23f8ccf5d2587582e08
+# Empreinte reposée après la validation de Houssem du 24/12/2026 à 8 h 10 (lignes du voyant moteur : paquet travaux/etape-12/format-3/paquet-format-3.md, §7).
+validation: c9bd87a507d325b01ee9e82b837be7de7818dc3b5c05d667c2a178081a8f13a6
 causes:
   - cause: Défaut du système antipollution
     explication: "Pour le voyant orange fixe, les notices Peugeot 208, Seat Ibiza, Renault Clio 5 phase 2 et Dacia Sandero 3 désignent le système qui contrôle les gaz d'échappement ; la notice Peugeot 208 cite aussi une défaillance mineure du moteur. Elles ne nomment pas de pièce : elles demandent de consulter un réparateur ou le réseau de la marque."

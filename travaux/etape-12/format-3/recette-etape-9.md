@@ -1,17 +1,17 @@
-# Format 3 : liste de recette de l'étape 9, passée avant la réponse de Houssem
+# Format 3 : liste de recette de l'étape 9
 
 Liste : `docs/03`, étape 9 (SEO, mobile, accessibilité, juridique, liens) et règle 15. Passée le 23/12/2026 sur la version
 présentée à Houssem (`9694992`), construite en mode production (`SITE_INDEXABLE=true npx astro build --outDir dist-recette`).
 Pages concernées : accueil, voyant moteur, niveau d'huile ; « À propos » (trois formulations) et les dix pages qui affichent une ligne
 de la base sur le voyant moteur. Les 28 autres pages sont identiques, octet par octet, à celles de `main`.
 
-Cette recette ne vaut pas validation. Après la réponse de Houssem, seules les dates du jour et les empreintes changent ; les points
-marqués « à refaire » sont alors repassés avant la fusion.
+Repassée le 24/12/2026, après la validation de Houssem, pour ce qui a changé depuis : les dates du jour et les empreintes. Le reste (mise
+en page, clavier, liens) n'a pas bougé.
 
 | Point | Résultat | Preuve |
 |---|---|---|
 | SEO : title et H1 inchangés, un seul H1, meta description de 155 caractères au plus et unique, canonical absolue, `lang="fr"`, aucune page en noindex en mode production | oui, sur les 41 pages à adresse canonique ; descriptions des trois pages : 149, 149 et 152 caractères | `outils/recette-statique.py` |
-| SEO : mêmes adresses avant et après, toutes dans `sitemap.xml` ; `lastmod` changé seulement pour les trois pages et « À propos » (l'accueil n'en porte pas) | oui ; **à refaire** avec la date de publication | `outils/recette-statique.py` |
+| SEO : mêmes adresses avant et après, toutes dans `sitemap.xml` ; `lastmod` changé seulement pour les trois pages et « À propos » (l'accueil n'en porte pas) | oui : 24/12/2026 sur le voyant moteur, le niveau d'huile et « À propos », dans la page, dans le plan du site et dans les données structurées | `outils/recette-statique.py` |
 | SEO : données structurées lisibles, mêmes types (WebSite, Article et BreadcrumbList, Person) | oui | `outils/recette-statique.py` |
 | Mobile : aucun débordement à 320, 375 et 1366 px ; première situation dans le premier écran | oui, avec les deux polices | paquet, §8 ; job « Recette des exemples » de la CI : 252 mesures, 0 erreur |
 | Accessibilité : Lighthouse 100 sur les trois pages ; contraste d'au moins 6,05 | oui | paquet, §8 ; même job de la CI, page du voyant moteur comprise |

@@ -5,6 +5,9 @@ domaine `decodauto.com`). Aucun clic d'action sur le compte (ni demande d'indexa
 la demande de changement n° 49 (accueil, voyant moteur, niveau d'huile). Règle 14 c : ces chiffres servent à prioriser le
 travail, pas à réécrire un title ou un H1.
 
+**Mise en ligne de l'essai : 24/12/2026** (pull request n° 137). À relever de la même façon le 07/01/2027 (14 jours), puis le
+21/01/2027 (28 jours), page par page.
+
 ## 1. Performances, 28 derniers jours (24/11 au 21/12/2026, type Web)
 - Totaux : **16 clics, 3 463 impressions**, CTR moyen 0,5 %, position moyenne 38,7 ; 622 requêtes, 31 pages.
 - Relevé du 30/11 (01/11 au 28/11) : 1 clic, 430 impressions, position 46,8, 132 requêtes, 24 pages.

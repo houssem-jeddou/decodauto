@@ -1,9 +1,11 @@
-# Paquet du format 3 : accueil, voyant moteur, niveau d'huile (brouillon, jamais validé)
+# Paquet du format 3 : accueil, voyant moteur, niveau d'huile (validé par Houssem le 24/12/2026)
 
 Préparé par Claude le 23/12/2026, étape 12, branche `etape-12/demande-49-essai`. Application de la demande de changement n° 49,
 acceptée par Houssem le 23/12/2026 à 15 h 49 (heure de Tunis) pour ces trois pages, avec la photo du voyant.
-**À valider par Houssem**, avec les captures, avant toute fusion. Rien n'est fusionné ni publié. Tant qu'il n'a pas validé, quinze
-empreintes (R4-EMPREINTE) et celle de la charte (CHARTE-EMPREINTE) restent en échec : c'est leur rôle.
+**Validé par Houssem le 24/12/2026 à 8 h 10** (heure de Tunis), en un choix : « Oui, publier les trois pages », dont la suite annoncée
+était : « Tu valides le dossier (consignes, prix, textes) : je fusionne et elles passent en ligne. Le voyant moteur garde son dessin
+jusqu'à ce que tu m'envoies la photo. » Les empreintes du §12 ont été copiées après cette réponse. Les §1 à §11 gardent le texte sur
+lequel il a répondu, avec une note ajoutée au §9 ; sur les pages, seule la date « Mis à jour le » passe au 24/12/2026.
 
 Pourquoi, ce qui change et ce qui ne change pas : `travaux/etape-12/demande-changement-49.md`. Règles du format : `docs/08`,
 `docs/10` (§4, « Au format 3 »), `docs/11` (partie 7), `CONTROLES.md` (« Format 3 des pages »).
@@ -275,6 +277,10 @@ Google juge bon un délai de 2,5 s au plus ([LCP](https://web.dev/articles/lcp))
 | Adresses des commits | toutes en « noreply » |
 | Lighthouse, débordements, premiers écrans | voir §8 |
 
+**Après la validation, le 24/12/2026** (empreintes copiées, dates du jour) : `npm run schemas` 0 erreur ; `npm run build` 0 erreur
+bloquante et les mêmes 6 alertes ; `npm test` 1 043 tests sur 1 043 ; `npm run liens` 4 968 liens, 0 problème ; indexation durable
+0 erreur. Recette de l'étape 9 : `recette-etape-9.md`.
+
 ## 10. Revue indépendante
 
 Une seule revue, le 23/12/2026, par un agent qui n'a pas écrit les pages, sur le diff complet et les captures : **« à corriger »**,
@@ -319,28 +325,28 @@ européennes sur les textes rédigés par une IA. Seule la notice de la C3 a ét
 
 ## 12. Validation
 
-Une seule réponse suffit : elle vaut pour les encadrés des deux pages, les trois lignes `moteur-*` de la base (Citroën C3 ajoutée), la
-ligne d'écart des dix autres pages, les textes communs et ceux de l'accueil, les deux fourchettes de prix et la photo. Les
-empreintes sont copiées après cette réponse, jamais avant.
+Une seule réponse a suffi : elle vaut pour les encadrés des deux pages, les trois lignes `moteur-*` de la base (Citroën C3 ajoutée), la
+ligne d'écart des dix autres pages, les textes communs et ceux de l'accueil, les deux fourchettes de prix et la photo (à
+ajouter quand l'original sera là). Les empreintes ont été copiées après cette réponse.
 
-| Élément | Empreinte à copier | Décision de Houssem |
+| Élément | Empreinte copiée | Houssem, 24/12, 8 h 10 |
 |---|---|---|
-| Base voyants, voyant moteur orange fixe | `8f1b55e22975196d8078247dbef0ea924baedab67ea9affcbc9d118846f063b9` |  |
-| Base voyants, voyant moteur orange clignotant | `9b15ab2170c8b76992f171ebd9b82838f1ae41b7a43031163ba53199e03c3761` |  |
-| Base voyants, voyant moteur rouge | `4957a138fc616349ce3501a4bb66d13f5ce10ea58bfe3c27331d39739d01e291` |  |
-| Encadré, voyant moteur | `30522850ad94eac2a1afb53800894e613c044e8d64fbbb725dc4f03d6657e04a` |  |
-| Encadré, niveau d'huile | `3d360f905d0ba73266c118e295959f8a934478443dec38f06823d761582e51c1` |  |
-| Encadré, code P0087 (ligne d'écart) | `08cef64abb394c40da38ba69eff278c575dea883be0c5d9216f4bd68b6410a96` |  |
-| Encadré, code P0299 (ligne d'écart) | `369723ae87b3da0a8b268df2282e6ea461aa16be50bedc391684ad999020ce99` |  |
-| Encadré, code P0420 (ligne d'écart) | `5b2ac9c01813ab32f278c5733de07a836b6166fef6e138d4b2baf49ed1228809` |  |
-| Encadré, nettoyer le filtre à particules (ligne d'écart) | `dd4ee2c92d0fdb3f82d6bd2a132c18020c186f8970c73e1a427fb86d9aa3da65` |  |
-| Encadré, perte de puissance (ligne d'écart) | `50aaa147472ba6d5fe8177b0f1a749c85cd07b0885da8761d49ebaa9003b35cc` |  |
-| Encadré, voiture qui broute (ligne d'écart) | `361146e9438585b8c72f891fb99a2f507bcc0488d546c59f62cd0e343b957500` |  |
-| Encadré, voyant AdBlue (ligne d'écart) | `af0ecb4190ad215598cbfe68f927a4ad613e2fe71a57f1d05f6bc344a730c994` |  |
-| Encadré, voyant filtre à particules (ligne d'écart) | `2983a9d4f233029976649e5b0bdf7bff886361b3b35f42bc53d906f39bd40e65` |  |
-| Encadré, voyant préchauffage (ligne d'écart) | `958dd269b8597e4585efbffd364c10ed88a7ae6c7328f6437fbb1adf8b6c4d52` |  |
-| Encadré, tous les voyants (ligne d'écart) | `6f8c426f3b917baa128ef2db21f2427c4df746c150dfa199c1f14af71fcdc987` |  |
-| Page de test du format 2 (non publiée) | `c9bd87a507d325b01ee9e82b837be7de7818dc3b5c05d667c2a178081a8f13a6` |  |
-| Textes de la charte (signature, méthode, « À propos ») | `f18dede37375fe938725aa3d837c266798ed6ea52d3ecbf6da1e38c8b9544b70` |  |
+| Base voyants, voyant moteur orange fixe | `8f1b55e22975196d8078247dbef0ea924baedab67ea9affcbc9d118846f063b9` | validé |
+| Base voyants, voyant moteur orange clignotant | `9b15ab2170c8b76992f171ebd9b82838f1ae41b7a43031163ba53199e03c3761` | validé |
+| Base voyants, voyant moteur rouge | `4957a138fc616349ce3501a4bb66d13f5ce10ea58bfe3c27331d39739d01e291` | validé |
+| Encadré, voyant moteur | `30522850ad94eac2a1afb53800894e613c044e8d64fbbb725dc4f03d6657e04a` | validé |
+| Encadré, niveau d'huile | `3d360f905d0ba73266c118e295959f8a934478443dec38f06823d761582e51c1` | validé |
+| Encadré, code P0087 (ligne d'écart) | `08cef64abb394c40da38ba69eff278c575dea883be0c5d9216f4bd68b6410a96` | validé |
+| Encadré, code P0299 (ligne d'écart) | `369723ae87b3da0a8b268df2282e6ea461aa16be50bedc391684ad999020ce99` | validé |
+| Encadré, code P0420 (ligne d'écart) | `5b2ac9c01813ab32f278c5733de07a836b6166fef6e138d4b2baf49ed1228809` | validé |
+| Encadré, nettoyer le filtre à particules (ligne d'écart) | `dd4ee2c92d0fdb3f82d6bd2a132c18020c186f8970c73e1a427fb86d9aa3da65` | validé |
+| Encadré, perte de puissance (ligne d'écart) | `50aaa147472ba6d5fe8177b0f1a749c85cd07b0885da8761d49ebaa9003b35cc` | validé |
+| Encadré, voiture qui broute (ligne d'écart) | `361146e9438585b8c72f891fb99a2f507bcc0488d546c59f62cd0e343b957500` | validé |
+| Encadré, voyant AdBlue (ligne d'écart) | `af0ecb4190ad215598cbfe68f927a4ad613e2fe71a57f1d05f6bc344a730c994` | validé |
+| Encadré, voyant filtre à particules (ligne d'écart) | `2983a9d4f233029976649e5b0bdf7bff886361b3b35f42bc53d906f39bd40e65` | validé |
+| Encadré, voyant préchauffage (ligne d'écart) | `958dd269b8597e4585efbffd364c10ed88a7ae6c7328f6437fbb1adf8b6c4d52` | validé |
+| Encadré, tous les voyants (ligne d'écart) | `6f8c426f3b917baa128ef2db21f2427c4df746c150dfa199c1f14af71fcdc987` | validé |
+| Page de test du format 2 (non publiée) | `c9bd87a507d325b01ee9e82b837be7de7818dc3b5c05d667c2a178081a8f13a6` | validé |
+| Textes de la charte (signature, méthode, « À propos ») | `f18dede37375fe938725aa3d837c266798ed6ea52d3ecbf6da1e38c8b9544b70` | validé |
 
 L'accueil n'a pas d'empreinte : ses textes sont dans `src/lib/accueil-format3.ts`, et la décision de Houssem vaut pour eux aussi.

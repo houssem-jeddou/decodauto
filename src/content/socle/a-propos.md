@@ -5,12 +5,13 @@
 # première (travaux/etape-8/regle-de-passage.md), puisque toutes les autres pages renvoient vers sa section « Méthode ».
 # Texte validé par Houssem le 10/11/2026 (livrable 7.3) : la fiche dit ce qu'il accepte de publier sur lui.
 # 23/12/2026 (demande de changement n° 49) : place de la mention sur l'IA (« en haut de chaque page »), ce que l'éditeur vérifie
-# et phrases de la section « Méthode » (src/lib/charte.ts), vraies aussi pour les pages au format 3 : à valider avec le lot.
+# et phrases de la section « Méthode » (src/lib/charte.ts), vraies aussi pour les pages au format 3 : validées par
+# Houssem le 24/12/2026 à 8 h 10 (paquet travaux/etape-12/format-3/paquet-format-3.md, §5).
 id: a-propos
 title: "À propos de decodauto.com"
 description: "Qui édite decodauto.com, ce que le site est et n'est pas, et comment les verdicts « rouler ou non » sont établis et vérifiés."
 libelle_court: À propos
-date_modification: 2026-12-23
+date_modification: 2026-12-24
 date_revue: 2026-11-10
 prochaine_revue: 2027-11-10
 auteurs:

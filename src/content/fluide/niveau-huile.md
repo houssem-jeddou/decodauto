@@ -22,8 +22,8 @@
 #   tutoriel ; lignes Renault et Dacia du tableau (témoin de pression allumé sur route, p. 137-138 et p. 111) ; corrections
 #   de la revue indépendante du 18/11 (paquet, §6).
 # - Format 3 le 23/12/2026 (essai de la demande de changement n° 49, travaux/etape-12/demande-changement-49.md) : mêmes title,
-#   H1, situations et verdicts ; réponse directe, gestes et texte réécrits : brouillon jamais validé, à valider par
-#   Houssem avant la mise en ligne.
+#   H1, situations et verdicts ; réponse directe, gestes et texte réécrits, validés par Houssem le 24/12/2026 à 8 h 10 (paquet
+#   travaux/etape-12/format-3/paquet-format-3.md).
 id: niveau-huile
 title: "Niveau d'huile moteur : le vérifier à la jauge et faire l'appoint"
 h1: "Niveau d'huile moteur : comment le vérifier, et que faire s'il est trop bas ou trop haut ?"
@@ -264,10 +264,11 @@ sources:
   - notice-toyota-yaris
 auteur: houssem-jeddou
 date_publication: 2026-11-17
-date_modification: 2026-12-23
+date_modification: 2026-12-24
 date_revue: 2026-11-20
 prochaine_revue: 2027-11-20
-validation: 9c0f346579788d0ac17dd2a200fed4992360f4e370e5ae5294404cab33339bf5
+# Encadré revalidé par Houssem le 24/12/2026 à 8 h 10 (paquet travaux/etape-12/format-3/paquet-format-3.md, §4).
+validation: 3d360f905d0ba73266c118e295959f8a934478443dec38f06823d761582e51c1
 ---
 
 ## Rajouter de l'huile moteur

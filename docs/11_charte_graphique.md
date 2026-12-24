@@ -24,7 +24,7 @@
 
 **Version 12, 30/11/2026.** Lot loi montagne de l'audit n° 2 (P3 et P3b, PR n° 122) : deux variantes validées par Houssem le 30/11/2026 (16 h 10, « Les deux, légende B26 revue », sur maquettes et captures) : le tableau compact (`{{tableau:compact}}`, tableau des départements de la page loi montagne ; rangée « Tableaux du texte ») et le panneau dans le texte (`{{panneau:<fichier>|<texte alternatif>}}`, carte sombre de l'illustration en ligne ; rangée « Illustration »). Conception : `travaux/etape-12/loi-montagne/conception.md`.
 
-**Version 13, 23/12/2026.** Essai « plus naturel » sur trois pages : accueil, voyant moteur, niveau d'huile (demande de changement n° 49, acceptée par Houssem le 23/12 à 15 h 49). Nouvelle partie 7 ; feuille `src/styles/charte-c.css`. Les parties 1 à 5 restent la règle de toutes les autres pages. La mise en ligne de l'essai, puis son extension ou son retrait, sont des décisions de Houssem.
+**Version 13, 23/12/2026.** Essai « plus naturel » sur trois pages : accueil, voyant moteur, niveau d'huile (demande de changement n° 49, acceptée par Houssem le 23/12 à 15 h 49). Nouvelle partie 7 ; feuille `src/styles/charte-c.css`. Les parties 1 à 5 restent la règle de toutes les autres pages. Mise en ligne décidée par Houssem le 24/12/2026 (8 h 10) ; l'extension ou le retrait de l'essai restent des décisions à part.
 
 **Ce qui fait foi** : les styles du dépôt (`src/styles/charte-b.css`, variables et composants), mis en œuvre au lot F1
 (porte du 16/11/2026). Une variante de composant passe par la charte : ce document et les styles. Jamais de style isolé
