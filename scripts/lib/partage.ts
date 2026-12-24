@@ -1,8 +1,9 @@
 // Contrôles PARTAGE-* du site construit (lot U3 de l'audit UX/UI, proposition P6 ; règles dans src/lib/partage.ts) : chaque
 // page, sauf la 404, porte une fois chaque balise de partage, cohérente avec la page (adresse canonique, title, meta
 // description, type), et une image servie de 1 200 × 630 px, à son adresse versionnée : celle de la page qui a une
-// illustration (page éditoriale, accueil au format 2 ; une par page, jamais partagée), celle de la marque ailleurs ; la 404
-// n'en porte aucune. L'image servie est celle du registre des empreintes, au poids maximal. Module sans dépendance (lecture
+// illustration (page éditoriale, accueil aux formats 2 et 3 ; une par page, jamais partagée), celle de la marque ailleurs ; la
+// 404 n'en porte aucune. Au format 3 (demande de changement n° 49), une photo peut tenir la place de l'illustration dans la
+// page : l'image de partage reste tirée de l'illustration que la page déclare. L'image servie est celle du registre des empreintes, au poids maximal. Module sans dépendance (lecture
 // des balises par expressions régulières, comme scripts/lib/favicon.ts) : les tests l'appellent tel quel.
 import { createHash } from 'node:crypto';
 import { readFile, readdir } from 'node:fs/promises';
@@ -64,9 +65,10 @@ export function altIllustration(html: string): string | undefined {
 
 /**
  * Balises de partage d'une page construite. `idPage` : identifiant du plan de la page (pour l'adresse de son image) ;
- * undefined pour la 404. Renvoie les constats et l'image lue, sans version (pour PARTAGE-UNIQUE et PARTAGE-FICHIER).
+ * undefined pour la 404. `illustrationDeclaree` : au format 3, texte alternatif de l'illustration que la page déclare, qu'elle
+ * soit affichée ou remplacée par une photo. Renvoie les constats et l'image lue, sans version (pour PARTAGE-UNIQUE et PARTAGE-FICHIER).
  */
-export function constatsBalisesPartage(html: string, fichier: string, idPage: string | undefined): { constats: Constat[]; image: string | undefined } {
+export function constatsBalisesPartage(html: string, fichier: string, idPage: string | undefined, illustrationDeclaree?: string): { constats: Constat[]; image: string | undefined } {
   const constats: Constat[] = [];
   const { metas, titre, canonical } = enTete(html);
   const og = (p: string): string[] => metas.filter((a) => a.get('property') === p).map((a) => a.get('content') ?? '');
@@ -102,11 +104,11 @@ export function constatsBalisesPartage(html: string, fichier: string, idPage: st
   }
   if (ecarts.length > 0) constats.push(erreur('PARTAGE-COHERENCE', `balises de partage incohérentes avec la page : ${ecarts.join(' ; ')}`, fichier));
   // Type : une page éditoriale (encadré de décision) est un article ; l'accueil et les pages du socle, « website ». Image :
-  // celle de l'illustration de la page quand elle en a une (page éditoriale, accueil au format 2), celle de la marque sinon.
+  // celle de l'illustration de la page quand elle en a une (page éditoriale, accueil aux formats 2 et 3), celle de la marque sinon.
   const editoriale = /\sdata-encadre-decision\b/.test(html);
   const typeAttendu = editoriale ? 'article' : 'website';
   if (v('og:type') !== typeAttendu) constats.push(erreur('PARTAGE-TYPE', `og:type « ${v('og:type')} » au lieu de « ${typeAttendu} » (${editoriale ? 'page éditoriale' : 'accueil ou page du socle'})`, fichier));
-  const alt = altIllustration(html);
+  const alt = /<html\b[^>]*\sdata-format="3"/.test(html) ? illustrationDeclaree : altIllustration(html);
   const avecIllustration = alt !== undefined && idPage !== undefined;
   const imageAttendue = avecIllustration ? versionnee(idPage) : versionnee(ID_IMAGE_MARQUE);
   const image = v('og:image');
@@ -152,15 +154,19 @@ export function constatsImagesUniques(images: ReadonlyMap<string, string>): Cons
   return [...parImage].filter(([, fichiers]) => fichiers.length > 1).map(([image, fichiers]) => erreur('PARTAGE-UNIQUE', `${image} est l'image de partage de ${fichiers.length} pages (${fichiers.join(', ')}) : une image par page`));
 }
 
-/** Toutes les pages du site construit. `idsParAdresse` : identifiant du plan de chaque adresse. */
-export async function controlerPartage(dist: string, idsParAdresse: ReadonlyMap<string, string>): Promise<Constat[]> {
+/**
+ * Toutes les pages du site construit. `idsParAdresse` : identifiant du plan de chaque adresse ; `illustrations` : texte
+ * alternatif de l'illustration que déclare chaque page au format 3.
+ */
+export async function controlerPartage(dist: string, idsParAdresse: ReadonlyMap<string, string>, illustrations: ReadonlyMap<string, string> = new Map()): Promise<Constat[]> {
   const constats: Constat[] = [];
   const fichiers = (await readdir(dist, { withFileTypes: true, recursive: true })).filter((e) => e.isFile() && e.name.endsWith('.html')).map((e) => join(e.parentPath, e.name));
   const images = new Map<string, string>();
   for (const chemin of fichiers.sort()) {
     const fichier = relative(dist, chemin).split('\\').join('/');
     const adresse = adresseDepuisFichier(fichier);
-    const lu = constatsBalisesPartage(await readFile(chemin, 'utf8'), fichier, adresse === undefined ? undefined : idsParAdresse.get(adresse));
+    const id = adresse === undefined ? undefined : idsParAdresse.get(adresse);
+    const lu = constatsBalisesPartage(await readFile(chemin, 'utf8'), fichier, id, id === undefined ? undefined : illustrations.get(id));
     constats.push(...lu.constats);
     if (lu.image !== undefined) images.set(fichier, lu.image);
   }

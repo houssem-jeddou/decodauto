@@ -1,4 +1,4 @@
-# Structure des contenus — decodauto.com (v14)
+# Structure des contenus — decodauto.com (v15)
 
 Validée par Houssem le 22/10/2026, après trois revues indépendantes. Étape 3, livrable « Structure des contenus ».
 v2 (23/10/2026, accord de Houssem) : ajout du champ facultatif `voyant_lie` dans une ligne de situation saisie (voir le champ situations et la règle 2).
@@ -14,6 +14,7 @@ v11 (14/11/2026, demande de changement n° 23, acceptée par Houssem) : une lign
 v12 (16/11/2026, porte F1 validée par Houssem à 18 h 55 ; demande de changement n° 30, lot F1) : champs du format 2, déjà dans `src/schemas/` (section 1, « Champs du format 2 »).
 v13 (17/11/2026, demande de changement n° 33, acceptée par Houssem à 7 h 39, appliquée par la PR #79) : `reponse_directe` ouverte aux pages « niveaux et fluides » (section 1, « Champs du format 2 »).
 v14 (21/11/2026, demande de changement n° 39, acceptée par Houssem à 7 h 11) : consigne de sécurité facultative d'un montant (`consigne`), affichée sous le tarif du dépannage sur autoroute (section 3, règle 9 ; section 7).
+v15 (23/12/2026, demande de changement n° 49, acceptée par Houssem à 15 h 49 pour trois pages : accueil, voyant moteur, niveau d'huile) : champs du format 3 (section 1), ordre de ces pages (section 3, règle 13), relevés de prix et fourchette réservée à des pages (section 7).
 
 **Archivé le 23/10/2026 (décision de Houssem, porte de l'étape 3)** : la transposition en schémas est validée. Ce sont désormais **les schémas du dépôt (`src/schemas/`, contrôles dans `src/lib/controle.ts`) qui font foi** ; ce fichier reste la référence lisible. Toute modification de structure passe par une demande de changement (03) et met à jour les schémas, puis ce fichier.
 
@@ -56,6 +57,22 @@ Image de référence : un type de page = une table ; un champ = une colonne ; un
 - Base voyants, citation d'une notice, `demande` : ce que demande la notice, en une phrase, pour la colonne du tableau des
   notices.
 
+**Champs du format 3** (demande de changement n° 49, essai sur trois pages ; `src/schemas/format3.ts`) :
+- `format` : 3, réservé aux pages de `config/lots-format3.json` (FORMAT3-LISTE).
+- `format3` (page éditoriale au format 3, obligatoire) : les textes que ce format affiche.
+  - `cas` : une situation de l'encadré chacun, désignée par son rang (`ligne`) : titre, consigne affichée en grand, suite, et
+    `lien` facultatif vers une partie de la page (`vers` : son titre ; `libelle`).
+    Le verdict, l'urgence et les citations restent ceux de `situations` ;
+  - `voitures` (page voyant) : la consigne de chaque modèle dont la notice est au registre, situation par situation
+    (`liste`), et celle d'« Une autre voiture » (`autre` : introduction, une consigne par situation, la plus prudente, puis quoi
+    faire sans notice). La génération du modèle et l'édition de la notice viennent du registre des sources, jamais de la page ;
+  - `gestes` et `lecture` (page fluide) : matériel, gestes, temps d'attente par voiture (nommée d'après la notice citée) avec leur page, lecture de la jauge ;
+  - `note_prix`, `sommaire`, `ensuite`, `renvois` : phrase sous les prix, libellés du sommaire, libellés d'« À lire
+    ensuite », pages lues en plus.
+  - Aucun texte n'y fixe un niveau ; tous entrent dans l'empreinte validée par Houssem.
+- `prix` d'une cause (facultatif) : ce qui s'affiche à la place d'une fourchette, liste fermée (« selon la voiture »,
+  « selon la panne », « le plein »).
+
 **Listes fermées**
 - verdict, du moins grave au plus grave : `oui` / `oui avec précautions` / `non, arrêt dès que possible` / `non, arrêt immédiat`.
 - urgence : `aucune` / `sous quelques semaines` / `sous quelques jours` / `immédiate`.
@@ -93,6 +110,16 @@ Image de référence : un type de page = une table ; un champ = une colonne ; un
 10. **Pictogrammes (v4).** Chaque ligne de la base voyants a son pictogramme, un fichier SVG autonome de `src/pictogrammes`, redessiné par nos soins (recette : jamais copié).
 11. **Coût probable (v5).** La plage se calcule (pièces des causes, ou pièces d'une page sans causes) et n'est jamais saisie ; chaque pièce, montant et prise en charge existe dans `data/couts.json` ; le dépannage automatique ne se déclare pas, et ne s'affiche ni sur la page outil ni sur une page loi montagne (demande de changement n° 10) ; le risque si l'on continue n'est pas plus léger que le début de la plage et cite une source de première main ; une prise en charge ne s'affiche que si la plage va au moins jusqu'à « Réparation au garage » ; un montant affiché a son texte validé par Houssem. Une fourchette en euros cite au moins deux sources d'éditeurs différents. Les citations de la grille désignent chacune une seule citation de la base voyants, et chaque tranche s'appuie sur au moins deux groupes de constructeurs.
 12. **Tableau des notices (v7).** Toute page à laquelle un voyant de la base est rattaché, sauf la page outil (v11 : l'outil cite les notices et leurs pages sous chaque ligne), affiche le tableau « Ce que dit la notice de votre marque » de ce voyant (`data-tableau-notices`) : une rangée par consigne citée d'une notice de constructeur, avec l'extrait mot pour mot, sa page et le niveau que la grille tire de cette consigne ; « Consigne retenue » marque les consignes qui donnent en entier le niveau de la ligne. Sur une page voyant (hors outil), ce tableau est l'élément unique. Une page qui reprend la ligne d'un voyant rattaché ailleurs n'affiche pas son tableau.
+13. **Format 3 (v15).** Sur les trois pages de l'essai, cet ordre remplace celui des règles 9 et 12 (contrôles FORMAT3-*) :
+    - page voyant : H1, signature, situations (une phrase de consigne et sa suite chacune), dépannage sur autoroute (consigne
+      de sécurité, puis tarif), visuel, choix de la voiture, texte avec le tableau des pannes et des prix, pages à lire
+      ensuite, extraits des notices repliés, « Sources » repliée ;
+    - page niveau d'huile : H1, signature, réponse directe, visuel, gestes, lecture de la jauge (les situations), texte, puis
+      la même fin ;
+    - accueil : H1, signature, voyants rouges, voyants orange, symptômes, saison, vérifications, codes, qui fait le site,
+      toutes les pages.
+    - Chaque situation garde son niveau (`data-verdict`, `data-urgence`) ; une situation à « non » dit de s'arrêter ou de ne
+      pas démarrer ; rien n'est masqué ; aucune publicité avant la dernière situation.
 
 ## 4. Plan du site et liens entre pages (v3)
 Le plan du site (`data/plan-du-site.json`) est la référence du maillage. Une ligne = une page : id, type, thème, vague, adresse, requête principale, mots-clés, et en option :
@@ -161,7 +188,7 @@ Principes :
 
 ## 7. Coût probable (v5)
 Demande de changement n° 6 (étape 6), acceptée par Houssem le 28/10/2026. La structure fait foi dans `src/schemas/cout.ts` (la partie ci-dessous en est générée par `npm run grille:vue`) ; les données font foi dans `data/couts.json` :
-- `pieces` : liste fermée des pièces et opérations, avec leur tranche et, en option, une fourchette en euros (deux sources d'éditeurs différents, date de relevé). Une pièce manquante s'ajoute dans la pull request du lot qui en a besoin et se valide avec lui ;
+- `pieces` : liste fermée des pièces et opérations, avec leur tranche et, en option, une fourchette en euros (deux sources d'éditeurs différents, date de relevé ; v15 : `pages`, facultatif, la réserve à ces pages). Une pièce manquante s'ajoute dans la pull request du lot qui en a besoin et se valide avec lui. Un site de réparation ou de vente de pièces n'entre au registre que comme « relevé de prix » : il sert à une fourchette, jamais à une panne ni à une consigne (v15, SOURCE-PRIX) ;
 - `montants` : montants fixés par un texte officiel (au moins une source de Légifrance), avec leur date d'entrée en vigueur (`en_vigueur_le`, si elle existe), leur date de vérification et leur délai de revérification ; texte validé par Houssem (empreinte, contrôle R4 : texte, date d'entrée en vigueur, sources, affichage automatique, consigne) ; `automatique` pour le dépannage sur autoroute ; `consigne` (v14, facultative, seulement sur un montant affiché de lui-même) : consigne de sécurité affichée sous le montant, `texte` (30 mots au plus) et `sources` (registre, toutes de première main) ;
 - `prises_en_charge` : même forme que les montants (garantie légale, à créer avec sa première page).
 

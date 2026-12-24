@@ -116,10 +116,14 @@ export const SOURCES_PREMIERE_MAIN: readonly CategorieSource[] = [
  *  - « document-technique » : document technique d'un constructeur ou d'un équipementier (bulletin publié par la NHTSA,
  *    fiche Hella, Bosch, base de diagnostic Ross-Tech) ;
  *  - « communication-constructeur » : communication publiée par un constructeur (programme de prise en charge…) ;
- *  - « administration » : publication d'une administration (réponse ministérielle, Service-public.fr).
+ *  - « administration » : publication d'une administration (réponse ministérielle, Service-public.fr) ;
+ *  - « releve-de-prix » : prix publié par un site de réparation ou de vente de pièces (demande de changement n° 49, acceptée
+ *    le 23/12/2026) : sert à une fourchette de data/couts.json et à rien d'autre, ni panne ni consigne (contrôle SOURCE-PRIX).
  * Un forum, un article de presse ou un blog n'a pas de nature admise : il n'entre pas au registre.
  */
-export const NATURES_SOURCE_SECONDAIRE = ['document-technique', 'communication-constructeur', 'administration'] as const;
+export const NATURES_SOURCE_SECONDAIRE = ['document-technique', 'communication-constructeur', 'administration', 'releve-de-prix'] as const;
+/** Nature d'une source qui ne sert qu'à un prix (fourchettes de data/couts.json). */
+export const NATURE_RELEVE_DE_PRIX: NatureSourceSecondaire = 'releve-de-prix';
 export type NatureSourceSecondaire = (typeof NATURES_SOURCE_SECONDAIRE)[number];
 
 /**

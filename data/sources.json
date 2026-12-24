@@ -937,5 +937,68 @@
     "categorie": "arrete-prefectoral",
     "url": "https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/90-ap-massif2.pdf",
     "date_consultation": "2026-11-30"
+  },
+  {
+    "id": "hella-controle-sonde-lambda",
+    "titre": "Hella Tech World — Lambda sensor testing and troubleshooting (contrôle et dépannage de la sonde lambda, en anglais)",
+    "editeur": "Hella (HELLA GmbH & Co. KGaA, Lippstadt)",
+    "categorie": "secondaire",
+    "nature": "document-technique",
+    "url": "https://www.hella.com/techworld/en/technical/sensors-and-actuators/test-lambda-sensor/",
+    "date_consultation": "2026-12-23"
+  },
+  {
+    "id": "hella-vanne-egr-electrique",
+    "titre": "Hella Tech World — Electrical exhaust gas recirculation valve (vanne EGR électrique : fonction, effets d'une panne et contrôle, en anglais)",
+    "editeur": "Hella (HELLA GmbH & Co. KGaA, Lippstadt)",
+    "categorie": "secondaire",
+    "nature": "document-technique",
+    "url": "https://www.hella.com/techworld/us/ti/electrical-exhaust-gas-recirculation-valve/",
+    "date_consultation": "2026-12-23"
+  },
+  {
+    "id": "idgarages-prix-diagnostic",
+    "titre": "idGarages — Prix d'un diagnostic électronique",
+    "editeur": "idGarages",
+    "categorie": "secondaire",
+    "nature": "releve-de-prix",
+    "url": "https://www.idgarages.com/fr-fr/prestations/diagnostic-electronique",
+    "date_consultation": "2026-12-23"
+  },
+  {
+    "id": "mecazen-prix-diagnostic",
+    "titre": "mecazen — Prix d'un diagnostic électronique",
+    "editeur": "mecazen",
+    "categorie": "secondaire",
+    "nature": "releve-de-prix",
+    "url": "https://mecazen.fr/reparation-mecanique/diagnostic-electronique-automobile",
+    "date_consultation": "2026-12-23"
+  },
+  {
+    "id": "idgarages-prix-catalyseur",
+    "titre": "idGarages — Prix du remplacement d'un catalyseur",
+    "editeur": "idGarages",
+    "categorie": "secondaire",
+    "nature": "releve-de-prix",
+    "url": "https://www.idgarages.com/fr-fr/prestations/catalyseur",
+    "date_consultation": "2026-12-23"
+  },
+  {
+    "id": "mister-auto-prix-catalyseur",
+    "titre": "Mister-Auto — Prix du remplacement d'un catalyseur (mis à jour le 25/08/2025)",
+    "editeur": "Mister-Auto",
+    "categorie": "secondaire",
+    "nature": "releve-de-prix",
+    "url": "https://www.mister-auto.com/blog/do-it-yourself/combien-coute-le-changement-dun-catalyseur-de-voiture/",
+    "date_consultation": "2026-12-23"
+  },
+  {
+    "id": "mecazen-prix-catalyseur",
+    "titre": "mecazen — Prix du remplacement d'un catalyseur",
+    "editeur": "mecazen",
+    "categorie": "secondaire",
+    "nature": "releve-de-prix",
+    "url": "https://mecazen.fr/reparation-mecanique/remplacement-du-catalyseur",
+    "date_consultation": "2026-12-23"
   }
 ]

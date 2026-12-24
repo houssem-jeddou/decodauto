@@ -72,7 +72,7 @@ describe('photos : titre de l\'œuvre (crédit, licences CC)', () => {
 });
 
 describe('photos : registre (data/photos.json)', () => {
-  test('six des sept photos acceptées par Houssem le 24/11/2026 à 19 h 19 (le témoin d\'usure retiré à la revue), une par page, au plan et au format 2', async () => {
+  test('six des sept photos acceptées par Houssem le 24/11/2026 à 19 h 19 (le témoin d\'usure retiré à la revue), une par page, au plan et au format 2 ou 3', async () => {
     assert.deepEqual(
       photos.map((p) => p.page).sort(),
       ['batterie-recharger', 'liquide-de-frein', 'liquide-de-refroidissement', 'loi-montagne', 'niveau-huile', 'pression-des-pneus'],
@@ -83,7 +83,7 @@ describe('photos : registre (data/photos.json)', () => {
       assert.ok(ligne !== undefined, p.page);
       const fichier = (await readdir(join(racine, 'src/content', ligne.type))).find((f) => f === `${p.page}.md`);
       assert.ok(fichier !== undefined, `${p.page} : page publiée`);
-      assert.match(await lire(`src/content/${ligne.type}/${fichier}`), /^format: 2$/m, `${p.page} : format 2`);
+      assert.match(await lire(`src/content/${ligne.type}/${fichier}`), /^format: [23]$/m, `${p.page} : format 2 ou 3`);
       assert.equal(p.acceptation.date, '2026-11-24');
       assert.equal(p.acceptation.heure, '19:19');
       assert.equal(p.url_licence, LICENCES_PHOTOS[p.licence]);
@@ -183,6 +183,10 @@ describe('photos : rendu (bloc du visuel)', () => {
     // Loi montagne : « Sur la route », sans la phrase sur l'emplacement (ce n'est pas un organe de la voiture).
     assert.equal(cheerio.load(figurePhoto(route))('.photo-titre').text(), TEXTES_PHOTO.titreRoute);
     assert.equal(legendePhoto(route), route.legende);
+    // Voyant allumé (demande de changement n° 49) : « Sur un vrai tableau de bord », sans la phrase sur l'emplacement.
+    const voyant: Photo = { ...route, nature: 'tableau-de-bord' };
+    assert.equal(cheerio.load(figurePhoto(voyant))('.photo-titre').text(), TEXTES_PHOTO.titreTableauDeBord);
+    assert.equal(legendePhoto(voyant), voyant.legende);
   });
 
   test('bloc du visuel : l\'illustration seule sans photo ; sinon l\'illustration puis la photo dans data-visuel', () => {

@@ -1,7 +1,8 @@
 // FORMAT2-MESURES (lot F1, tâche F1.4) : évaluation des mesures du navigateur (scripts/lib/mesures-format2.ts), sans
 // navigateur : règle 2a et sa précision (page informative), règle 2i et sa précision, débordement à 320, 375 et 1366 px,
 // police chargée exigée en mesure « police chargée ». La prise des mesures (scripts/mesurer-format2.ts) tourne dans la CI,
-// job « Démonstration du format 2 ».
+// job « Démonstration du format 2 ». FORMAT3-MESURES (demande de changement n° 49) : mêmes mesures, règles du premier écran
+// des pages au format 3.
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
@@ -91,9 +92,54 @@ describe('FORMAT2-MESURES : évaluation', () => {
     assert.deepEqual(messages({ police: 'secours', policeChargee: false }), []);
   });
 
+  test('la page mesurée dit son format : règle FORMAT3-MESURES au format 3, FORMAT2-MESURES sinon', () => {
+    assert.deepEqual(evaluerMesure({ ...base, largeurPage: 400 }).map((c) => c.regle), ['FORMAT2-MESURES']);
+    assert.deepEqual(evaluerMesure({ ...base, format: 2, largeurPage: 400 }).map((c) => c.regle), ['FORMAT2-MESURES']);
+    assert.deepEqual(evaluerMesure({ ...base, format: 3, basSignature: 300, largeurPage: 400 }).map((c) => c.regle), ['FORMAT3-MESURES']);
+    assert.deepEqual(evaluerBandeau({ adresse: '/', largeur: 414, police: 'secours', format: 3, bandeauRangees: 2 }).map((c) => c.regle), ['FORMAT3-MESURES']);
+  });
+
   test('la CI prend les mesures sur la démonstration (job « Démonstration du format 2 ») et sur la recette des exemples', async () => {
     const ci = await readFile(join(racine, '.github/workflows/ci.yml'), 'utf8');
     assert.match(ci, /node scripts\/mesurer-format2\.ts --dist dist-demo-format2/);
     assert.match(ci, /node scripts\/mesurer-format2\.ts --dist dist-exemples/);
+  });
+});
+
+describe('FORMAT3-MESURES : premier écran des pages au format 3 (demande de changement n° 49)', () => {
+  // Mesures du 23/12/2026, police chargée : voyant moteur, niveau d'huile, accueil.
+  const moteur: Partial<MesurePage> = { format: 3, basSignature: 291, basVerdictUrgence: null, basPremiereSituation: 536, basEncadre: 1166, hautIllustration: 1166, illustrationApresProvenance: false, hauteurPage: 5345 };
+  const niveau: Partial<MesurePage> = { ...moteur, basSignature: 257, basReponse: 496, basPremiereSituation: 1888, basEncadre: 2293, hautIllustration: 496, hautArbre: 996, hauteurPage: 5464 };
+  const accueil: Partial<MesurePage> = { ...moteur, encadre: false, basPremiereSituation: null, basEncadre: null, hautIllustration: null, sommaireAttendu: false, sommaire: false };
+
+  test('les trois pages de l\'essai : aucun constat ; ni « Notices / Base du coût », ni verdict en étiquette exigés', () => {
+    for (const m of [moteur, niveau, accueil]) assert.deepEqual(messages(m), []);
+  });
+
+  test('première situation complète au premier écran (règle 2a) ; page informative : la réponse directe', () => {
+    assert.match(messages({ ...moteur, basPremiereSituation: 668 })[0] ?? '', /première situation complète à 668 px : 667 au plus \(règle 2a\)/);
+    assert.equal(messages({ ...moteur, basPremiereSituation: null }).length, 1);
+    assert.match(messages({ ...niveau, basReponse: 700 })[0] ?? '', /réponse directe complète à 700 px : 667 au plus/);
+    // Les situations d'une page informative viennent après les gestes : elles ne sont pas attendues au premier écran.
+    assert.deepEqual(messages({ ...niveau, basPremiereSituation: 2500 }), []);
+    assert.deepEqual(messages({ ...moteur, largeur: 320, largeurPage: 320, basPremiereSituation: 900 }), [], 'seulement à 375 px');
+  });
+
+  test('la mention « rédigé par une IA » (signature) est complète au premier écran, accueil compris', () => {
+    for (const m of [moteur, niveau, accueil]) {
+      for (const basSignature of [668, null, undefined]) assert.match(messages({ ...m, basSignature })[0] ?? '', /signature complète, avec la mention « rédigé par une IA », à (?:668|\?) px : 667 au plus/);
+    }
+    // Au format 2, la mention ouvre la page (MENTION-IA-POSITION) : rien à mesurer ici.
+    assert.deepEqual(messages({ basSignature: null }), []);
+  });
+
+  test('débordement, bandeau et sommaire : comme au format 2 ; visuel et étapes signalés aux mêmes seuils', () => {
+    assert.match(messages({ ...moteur, largeurPage: 380 })[0] ?? '', /défile horizontalement/);
+    assert.match(messages({ ...accueil, tuilesDebordantes: ['« Préchauffage » (Préchauffage 89.7 pour 73.1)'] })[0] ?? '', /libellé\(s\) de la grille/);
+    assert.match(messages({ ...moteur, bandeauRangees: 2 })[0] ?? '', /le bandeau passe sur 2 rangées/);
+    assert.match(messages({ ...moteur, sommaire: false })[0] ?? '', /sans sommaire « Sur cette page »/);
+    assert.deepEqual(signalerMesure({ ...base, ...moteur }), []);
+    assert.match(signalerMesure({ ...base, ...moteur, hautIllustration: 2100 })[0] ?? '', /illustration à 2100 px, au-delà de trois écrans/);
+    assert.match(signalerMesure({ ...base, ...niveau, hautArbre: 4003 })[0] ?? '', /arbre de décision ou étapes à 4003 px/);
   });
 });

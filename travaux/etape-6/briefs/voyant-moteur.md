@@ -42,9 +42,9 @@ Voyants de la base rattachés à la page (lignes reprises telles quelles, jamais
 
 | Voyant | Couleur | Verdict | Urgence | Action (base) | Notices citées | Écart entre marques |
 |---|---|---|---|---|---|---|
-| `moteur-orange-fixe` Voyant moteur orange allumé fixe | orange | Non, arrêtez-vous immédiatement | À faire tout de suite | Arrêtez-vous dès que vous pouvez le faire sans danger. Ne repartez que si la notice de votre voiture permet de rouler jusqu'au garage, et faites alors contrôler le moteur sans attendre en roulant prudemment ; sinon, faites appel à un garage ou à l'assistance. | 5 | oui |
-| `moteur-orange-clignotant` Voyant moteur orange clignotant | orange | Non, arrêtez-vous immédiatement | À faire tout de suite | Levez le pied, puis arrêtez-vous dès que vous pouvez le faire sans danger. Ne repartez que si la notice de votre voiture le permet, en réduisant le régime moteur et jusqu'au garage le plus proche ; sinon, faites appel à un garage ou à l'assistance. | 5 | oui |
-| `moteur-rouge` Voyant moteur rouge, ou STOP avec « Risque casse moteur » | rouge | Non, arrêtez-vous immédiatement | À faire tout de suite | Arrêtez-vous dès que vous pouvez le faire sans danger, coupez le moteur et ne le redémarrez pas. Faites appel à un garage ou à l'assistance. | 3 | non |
+| `moteur-orange-fixe` Voyant moteur orange allumé fixe | orange | Non, arrêtez-vous immédiatement | À faire tout de suite | Arrêtez-vous dès que vous pouvez le faire sans danger. Ne repartez que si la notice de votre voiture permet de rouler jusqu'au garage, et faites alors contrôler le moteur sans attendre en roulant prudemment ; sinon, faites appel à un garage ou à l'assistance. | 6 | oui |
+| `moteur-orange-clignotant` Voyant moteur orange clignotant | orange | Non, arrêtez-vous immédiatement | À faire tout de suite | Levez le pied, puis arrêtez-vous dès que vous pouvez le faire sans danger. Ne repartez que si la notice de votre voiture le permet, en réduisant le régime moteur et jusqu'au garage le plus proche ; sinon, faites appel à un garage ou à l'assistance. | 6 | oui |
+| `moteur-rouge` Voyant moteur rouge, ou STOP avec « Risque casse moteur » | rouge | Non, arrêtez-vous immédiatement | À faire tout de suite | Arrêtez-vous dès que vous pouvez le faire sans danger, coupez le moteur et ne le redémarrez pas. Faites appel à un garage ou à l'assistance. | 4 | non |
 
 ## Ce que montre Google France (relevé du 28/10/2026 à 07:33 UTC, requête « voyant moteur orange »)
 

@@ -16,6 +16,13 @@
 //  - bandeau (demande de changement n° 40, menu du site) : une seule rangée, à 320, 375 et 1366 px sur toutes les pages, et
 //    à 390, 414, 430, 481 et 768 px (LARGEURS_BANDEAU) sur l'accueil, l'outil, la page du voyant moteur et la 404 ; 481 px :
 //    la largeur la plus serrée au-dessus de 30 rem, où « Trouver mon voyant » et « Menu » reviennent (revue du lot U1, M4).
+// FORMAT3-MESURES (demande de changement n° 49, acceptée le 23/12/2026 pour trois pages) : mêmes mesures sur les pages au
+// format 3 (data-format="3"), avec ces règles :
+//  - police, débordement, bandeau sur une rangée et sommaire au-delà de six écrans : comme au format 2 ;
+//  - à 375 × 667 : la signature, qui porte la mention « rédigé par une IA », est complète dans le premier écran ; la première
+//    situation aussi (consigne et suite, règle 2a), ou la réponse directe sur une page informative (ses situations viennent
+//    après les gestes : partie 5.1 de la demande) ;
+//  - haut du visuel et des étapes : donnés, et signalés aux mêmes seuils ; la présence du visuel relève de FORMAT3-VISUEL.
 // ---------------------------------------------------------------------------------------------
 
 /** Hauteur visible d'un écran de téléphone (375 × 667, barres du navigateur déduites : demande n° 30, §1). */
@@ -36,6 +43,8 @@ export interface MesurePage {
   adresse: string;
   largeur: number;
   police: 'chargee' | 'secours';
+  /** Format de la page (data-format sur html) : 2 si absent ; 3 : règles FORMAT3-MESURES. */
+  format?: 2 | 3 | undefined;
   /** La police du site est chargée (au moins une graisse de la police des titres) : faux attendu en police de secours. */
   policeChargee: boolean;
   /** Largeur de défilement de la page (document.documentElement.scrollWidth). */
@@ -49,11 +58,13 @@ export interface MesurePage {
   tuilesDebordantes?: readonly string[] | undefined;
   /** Page avec un encadré de décision (pages éditoriales). */
   encadre: boolean;
+  /** Bas de la signature au format 3 (elle porte la mention « rédigé par une IA »), sinon null. */
+  basSignature?: number | null | undefined;
   /** Bas de la réponse directe (page informative), sinon null. */
   basReponse: number | null;
   /** Bas du verdict et de l'urgence de la première ligne de l'encadré. */
   basVerdictUrgence: number | null;
-  /** Bas de la première situation complète (situation, verdict, urgence, action). */
+  /** Bas de la première situation complète (situation, verdict, urgence, action ; au format 3 : consigne et suite). */
   basPremiereSituation: number | null;
   basEncadre: number | null;
   hautIllustration: number | null;
@@ -66,11 +77,11 @@ export interface MesurePage {
   /** Nombre de lignes (situations) de l'encadré : raison donnée quand l'illustration dépasse trois écrans. */
   lignesEncadre: number;
   hauteurPage: number;
-  /** Page éditoriale (ligne de transparence) ou du socle : la règle 2h s'y applique. */
+  /** Page éditoriale (ligne de transparence ; signature au format 3) ou du socle : la règle 2h s'y applique. */
   sommaireAttendu: boolean;
   /** Un sommaire « Sur cette page » (data-sommaire) est présent. */
   sommaire: boolean;
-  /** Nombre de rangées du bandeau (éléments de .bandeau-int groupés par recouvrement vertical) ; null sans bandeau. */
+  /** Nombre de rangées du bandeau (éléments de l'en-tête groupés par recouvrement vertical) ; null sans bandeau. */
   bandeauRangees: number | null;
 }
 
@@ -79,24 +90,28 @@ export interface MesureBandeau {
   adresse: string;
   largeur: number;
   police: 'chargee' | 'secours';
+  format?: 2 | 3 | undefined;
   bandeauRangees: number | null;
 }
 
 export interface ConstatMesure {
-  regle: 'FORMAT2-MESURES';
+  regle: 'FORMAT2-MESURES' | 'FORMAT3-MESURES';
   gravite: 'erreur';
   message: string;
   fichier: string;
 }
 
-const erreur = (m: Pick<MesurePage, 'adresse' | 'largeur' | 'police'>, message: string): ConstatMesure => ({
-  regle: 'FORMAT2-MESURES',
+/** Règle dont relève une mesure, selon le format de sa page. */
+export const regleMesure = (m: Pick<MesurePage, 'format'>): ConstatMesure['regle'] => (m.format === 3 ? 'FORMAT3-MESURES' : 'FORMAT2-MESURES');
+
+const erreur = (m: Pick<MesurePage, 'adresse' | 'largeur' | 'police' | 'format'>, message: string): ConstatMesure => ({
+  regle: regleMesure(m),
   gravite: 'erreur',
   message: `${m.adresse} (${m.largeur} px, police ${m.police === 'chargee' ? 'chargée' : 'de secours'}) : ${message}`,
   fichier: m.adresse,
 });
 
-/** Constats d'une mesure (règles 2a et 2i à 375 px de large ; débordement à toutes les largeurs). */
+/** Constats d'une mesure (premier écran et visuel à 375 px de large ; débordement à toutes les largeurs). */
 export function evaluerMesure(m: MesurePage): ConstatMesure[] {
   const constats: ConstatMesure[] = [];
   if (m.police === 'chargee' && !m.policeChargee) constats.push(erreur(m, "la police du site ne s'est pas chargée : mesure « police chargée » impossible"));
@@ -108,6 +123,7 @@ export function evaluerMesure(m: MesurePage): ConstatMesure[] {
   if (m.largeur !== 375) return constats;
   // Règle 2h : sommaire sur les pages de plus de six écrans.
   if (m.sommaireAttendu && m.hauteurPage > SIX_ECRANS && !m.sommaire) constats.push(erreur(m, `page de ${m.hauteurPage} px, plus de six écrans (${SIX_ECRANS} px), sans sommaire « Sur cette page » (règle 2h)`));
+  if (m.format === 3) return [...constats, ...evaluerPremierEcranFormat3(m)];
   if (!m.encadre) return constats;
   // Règle 2a et précision 2a (page informative).
   if (m.basReponse !== null) {
@@ -123,8 +139,21 @@ export function evaluerMesure(m: MesurePage): ConstatMesure[] {
   return constats;
 }
 
+/** Premier écran d'une page au format 3, à 375 px de large (demande de changement n° 49). */
+function evaluerPremierEcranFormat3(m: MesurePage): ConstatMesure[] {
+  const constats: ConstatMesure[] = [];
+  const dansLEcran = (bas: number | null | undefined, quoi: string, regle: string): void => {
+    if (bas === null || bas === undefined || bas > ECRAN_TELEPHONE) constats.push(erreur(m, `${quoi} à ${bas ?? '?'} px : ${ECRAN_TELEPHONE} au plus (${regle})`));
+  };
+  dansLEcran(m.basSignature, 'signature complète, avec la mention « rédigé par une IA »,', 'demande de changement n° 49');
+  if (!m.encadre) return constats;
+  if (m.basReponse !== null) dansLEcran(m.basReponse, 'réponse directe complète', 'demande de changement n° 49, page informative');
+  else dansLEcran(m.basPremiereSituation, 'première situation complète', 'règle 2a');
+  return constats;
+}
+
 /** Bandeau sur une seule rangée (demande de changement n° 40 : le menu et « Mon voyant » ne le font jamais passer sur deux). */
-export function evaluerBandeau(m: Pick<MesurePage, 'adresse' | 'largeur' | 'police' | 'bandeauRangees'>): ConstatMesure[] {
+export function evaluerBandeau(m: Pick<MesurePage, 'adresse' | 'largeur' | 'police' | 'format' | 'bandeauRangees'>): ConstatMesure[] {
   return m.bandeauRangees !== null && m.bandeauRangees > 1 ? [erreur(m, `le bandeau passe sur ${m.bandeauRangees} rangées : il tient sur une seule (demande de changement n° 40)`)] : [];
 }
 

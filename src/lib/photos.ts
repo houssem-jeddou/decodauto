@@ -4,7 +4,8 @@
 // demande n° 32 : juste après le bloc « Notices / Base du coût ») :
 //   <div class="visuel" data-visuel> figure de l'illustration (inchangée) · figure de la photo </div>
 // côte à côte sur ordinateur (illustration puis photo), empilées sur téléphone (la photo sous l'illustration).
-// La figure de la photo : petit titre (« Sur une vraie voiture », ou « Sur la route » pour la loi montagne), l'image (WebP en
+// La figure de la photo : petit titre (« Sur une vraie voiture », « Sur la route » pour la loi montagne, « Sur un vrai tableau de
+// bord » pour un voyant allumé ; sans petit titre au format 3, demande n° 49), l'image (WebP en
 // trois largeurs, `srcset` et `sizes`, largeur et hauteur posées, chargement différé), puis la légende (ce que montre la
 // photo, et pour un organe de la voiture « L'emplacement varie selon la voiture : voir votre notice. ») et le crédit
 // (« Photo : « titre », auteur, licence, recadrée. », liens vers la page Commons du fichier et vers la licence ; licence exigée par
@@ -40,6 +41,7 @@ export const TAILLES_PHOTO = '(min-width: 40rem) 21rem, calc(100vw - 3.2rem)';
 export const TEXTES_PHOTO = {
   titreOrgane: 'Sur une vraie voiture',
   titreRoute: 'Sur la route',
+  titreTableauDeBord: 'Sur un vrai tableau de bord',
   emplacement: 'L\'emplacement varie selon la voiture : voir votre notice.',
   credit: 'Photo :',
 } as const;
@@ -60,7 +62,8 @@ export const hauteurPhoto = (largeur: number): number => Math.round((largeur * 2
 /** Adresse absolue de la version déclarée dans les données structurées. */
 export const imageDonneesStructurees = (photo: Pick<Photo, 'id'>): string => urlAbsolue(adressePhoto(photo.id, LARGEUR_PHOTO_DONNEES));
 
-export const titrePhoto = (photo: Pick<Photo, 'nature'>): string => (photo.nature === 'route' ? TEXTES_PHOTO.titreRoute : TEXTES_PHOTO.titreOrgane);
+const TITRES_PHOTO: Readonly<Record<Photo['nature'], string>> = { organe: TEXTES_PHOTO.titreOrgane, route: TEXTES_PHOTO.titreRoute, 'tableau-de-bord': TEXTES_PHOTO.titreTableauDeBord };
+export const titrePhoto = (photo: Pick<Photo, 'nature'>): string => TITRES_PHOTO[photo.nature];
 /** Légende affichée : celle du registre, puis, pour un organe de la voiture, la phrase sur l'emplacement. */
 export const legendePhoto = (photo: Pick<Photo, 'nature' | 'legende'>): string => (photo.nature === 'organe' ? `${photo.legende} ${TEXTES_PHOTO.emplacement}` : photo.legende);
 

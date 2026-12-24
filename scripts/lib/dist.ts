@@ -211,10 +211,14 @@ export async function controlerCanonicalEtPlanDuSite(dist: string): Promise<Cons
   return constats;
 }
 
+/** Première consigne d'une page au format 3 : situation, réponse directe, consigne sur autoroute, voyants de l'accueil. */
+const PREMIERE_CONSIGNE_FORMAT3 = /<[a-z][a-z0-9-]*\b[^>]*\sdata-(?:encadre-ligne|reponse-directe|depannage|accueil-voyants)(?=[\s=/>])/i;
+
 /**
  * Composants présents sur toutes les pages (livrable 6.3, charte §5.1 et §5.3), pour une page construite :
- *  - une seule mention en tête (data-mention-ia), au texte exact de la charte, avant le H1, visible : ni elle ni un
- *    bloc qui la contient n'est masqué (hidden, aria-hidden, display:none, visibility:hidden, details, dialog) ;
+ *  - une seule mention en tête (data-mention-ia), au texte exact de la charte, visible : ni elle ni un bloc qui la contient
+ *    n'est masqué (hidden, aria-hidden, display:none, visibility:hidden, details, dialog) ; avant le H1 ou, au format 3
+ *    (demande de changement n° 49), juste après lui, sans aucun texte entre les deux, et avant toute consigne ;
  *  - un lien « Signaler une erreur » (data-signaler-erreur), à ce texte, vers l'adresse de signalement, avec l'adresse
  *    de la page (`adressePage`, absente pour la 404) dans le message.
  */
@@ -236,7 +240,14 @@ export function constatsMentionEtSignalement(html: string, fichier: string, adre
     const brut = html.replace(/<!--[\s\S]*?-->/g, '').replace(/<(script|style|template)\b[\s\S]*?<\/\1\s*>/gi, '');
     const positionMention = brut.search(/<[a-z][a-z0-9-]*\b[^>]*\sdata-mention-ia(?=[\s=/>])/i);
     const positionH1 = brut.search(/<h1\b/i);
-    if (positionH1 >= 0 && positionMention > positionH1) {
+    if ($('html').attr('data-format') === '3') {
+      const finH1 = brut.search(/<\/h1\s*>/i);
+      const entreDeux = finH1 >= 0 && positionMention > finH1 ? cheerio.load(brut.slice(finH1, positionMention)).text().trim() : undefined;
+      const consigne = brut.search(PREMIERE_CONSIGNE_FORMAT3);
+      if (entreDeux !== '' || (consigne >= 0 && consigne < positionMention)) {
+        constats.push(erreur('MENTION-IA-POSITION', 'au format 3, la mention en tête suit le H1, sans aucun texte entre les deux, et précède toute consigne (information dès la première exposition, règlement européen sur l\'IA, article 50(5) ; demande de changement n° 49)', fichier));
+      }
+    } else if (positionH1 >= 0 && positionMention > positionH1) {
       constats.push(erreur('MENTION-IA-POSITION', 'la mention en tête précède le H1 (information dès la première exposition, règlement européen sur l\'IA, article 50(5))', fichier));
     }
   }
@@ -586,13 +597,13 @@ export function adressesDuCss(css: string): string[] {
 
 /**
  * Feuille de style de la page (demande de changement n° 30, lot F1 ; travaux/etape-13/f1/conception.md, §2) : une seule,
- * en ligne, celle du format de la page (`data-format` de html, 1 ou 2), repérée par son marqueur `--charte:<format>` ;
+ * en ligne, celle du format de la page (`data-format` de html, 1, 2 ou 3), repérée par son marqueur `--charte:<format>` ;
  * aucune feuille reliée. Une page sans sa feuille, ou avec les deux, s'afficherait mal sans qu'aucun autre contrôle le voie.
  */
 export function constatsFeuilleDeStyle(html: string, fichier: string): Constat[] {
   const $ = cheerio.load(html);
   const format = $('html').attr('data-format');
-  if (format !== '1' && format !== '2') return [erreur('FEUILLE-FORMAT', `attribut data-format de html absent ou inconnu (« ${format ?? ''} ») : 1 ou 2 attendu`, fichier)];
+  if (format !== '1' && format !== '2' && format !== '3') return [erreur('FEUILLE-FORMAT', `attribut data-format de html absent ou inconnu (« ${format ?? ''} ») : 1, 2 ou 3 attendu`, fichier)];
   const constats: Constat[] = [];
   if ($('link[rel~="stylesheet"]').length > 0) constats.push(erreur('FEUILLE-FORMAT', 'feuille de style reliée : la feuille du format est posée en ligne, seule', fichier));
   const styles = $('style').toArray().map((e) => $(e).text());
@@ -1011,6 +1022,7 @@ export interface MenuAttendu {
  */
 export function constatsMenuEtPied(html: string, fichier: string, attendu: MenuAttendu, adressePage: string | undefined): Constat[] {
   const $ = cheerio.load(html);
+  if ($('html').attr('data-format') === '3') return constatsMenuEtPiedFormat3($, fichier, attendu, adressePage);
   if ($('html').attr('data-format') !== '2') return [];
   const constats: Constat[] = [];
   const menus = $('[data-menu]');
@@ -1085,7 +1097,63 @@ export function constatsMenuEtPied(html: string, fichier: string, attendu: MenuA
   return constats;
 }
 
-/** Menu du site et liens du pied de page sur chaque page construite au format 2 (constatsMenuEtPied). */
+/**
+ * Menu et pied d'une page au format 3 (demande de changement n° 49, src/lib/format3.ts), mêmes règles que ci-dessus sur deux
+ * formes posées dans l'en-tête, dont la feuille de style n'affiche que l'une : un menu déroulant par thème sur ordinateur
+ * (`.nav`, `data-menu-colonne`), un seul menu en volets au téléphone (`data-menu`, `data-menu-theme`) :
+ *  - MENU-PRESENT : les deux formes, une fois chacune, dès qu'une page est construite ; aucune sinon ;
+ *  - MENU-LISTE : chacune porte exactement les pages construites, dans la liste de leur thème et l'ordre de l'accueil, puis « à
+ *    propos » si la page est construite ; le lien « Voyants » mène aux voyants de l'accueil ;
+ *  - MENU-ACTUELLE : la page affichée est la seule marquée (aria-current="page"), et le volet de son thème le seul ouvert ;
+ *  - PIED-LIENS : « à propos », le lien de signalement, la page « Réutiliser et citer », la politique de confidentialité, dans
+ *    cet ordre, chacun seulement si sa page est construite (le lien de confidentialité a son contrôle, CONFIDENTIALITE-LIEN).
+ */
+function constatsMenuEtPiedFormat3($: cheerio.CheerioAPI, fichier: string, attendu: MenuAttendu, adressePage: string | undefined): Constat[] {
+  const constats: Constat[] = [];
+  const liensDe = (zone: ReturnType<typeof $>): string[] => zone.find('a[href]').toArray().map((a) => $(a).attr('href') ?? '');
+  const formes = [
+    { nom: 'ordinateur', zone: $('header.tete .nav'), groupe: 'data-menu-colonne' },
+    { nom: 'téléphone', zone: $('header.tete [data-menu] .volets'), groupe: 'data-menu-theme' },
+  ] as const;
+  const nombre = attendu.pages.length === 0 ? 0 : 1;
+  if (formes.some((f) => f.zone.length !== nombre) || $('[data-menu]').length !== nombre) {
+    constats.push(erreur('MENU-PRESENT', nombre === 0 ? 'aucune page n\'est construite : pas de menu du site' : `un menu par thème pour l'ordinateur (.nav) et un menu en volets pour le téléphone (data-menu), une fois chacun, dans l'en-tête ; trouvé : ${formes.map((f) => `${f.nom} ${f.zone.length}`).join(', ')}`, fichier));
+  } else if (nombre === 1) {
+    const rangees = THEMES.flatMap((t) => attendu.pages.filter((p) => p.theme === t));
+    const voulus = [...rangees.map((p) => p.adresse), ...(attendu.aPropos !== undefined ? [attendu.aPropos] : [])];
+    const actuelle = voulus.find((a) => a === adressePage);
+    for (const { nom, zone, groupe } of formes) {
+      const liens = liensDe(zone);
+      const malRangees = rangees.filter((p) => zone.find(`[${groupe}="${p.theme}"] a[href="${p.adresse}"]`).length !== 1).map((p) => p.adresse);
+      if (liens.join('|') !== voulus.join('|') || malRangees.length > 0) {
+        const manquantes = voulus.filter((a) => !liens.includes(a));
+        const enTrop = liens.filter((a, i) => !voulus.includes(a) || liens.indexOf(a) !== i);
+        constats.push(erreur('MENU-LISTE', `le menu (${nom}) porte chaque page construite une fois, sous son thème et dans l'ordre de l'accueil, puis « à propos » ; manquent : ${manquantes.join(', ') || 'aucune'} ; en trop : ${[...new Set(enTrop)].join(', ') || 'aucune'} ; mal rangées : ${malRangees.join(', ') || 'aucune'}`, fichier));
+      }
+      const marquees = zone.find('a[aria-current]').toArray().map((a) => `${$(a).attr('href') ?? ''} (${$(a).attr('aria-current') ?? ''})`);
+      if (marquees.join('|') !== (actuelle === undefined ? '' : `${actuelle} (page)`)) {
+        constats.push(erreur('MENU-ACTUELLE', `le menu (${nom}) marque la page affichée, et elle seule (aria-current="page") ; attendu : ${actuelle ?? 'aucune'} ; trouvé : ${marquees.join(', ') || 'aucune'}`, fichier));
+      }
+    }
+    const theme = rangees.find((p) => p.adresse === adressePage)?.theme;
+    const ouverts = $('header.tete details[open]').toArray().map((d) => $(d).attr('data-menu-theme') ?? 'un autre bloc');
+    if (ouverts.join('|') !== (theme ?? '')) {
+      constats.push(erreur('MENU-ACTUELLE', `le volet du thème de la page affichée est le seul ouvert (téléphone) ; attendu : ${theme ?? 'aucun'} ; ouverts : ${ouverts.join(', ') || 'aucun'}`, fichier));
+    }
+    const acces = $('header.tete a.acces');
+    if (acces.length !== 1 || acces.attr('href') !== '/#voyants') constats.push(erreur('MENU-LISTE', 'le lien « Voyants » de l\'en-tête mène aux voyants de l\'accueil (/#voyants)', fichier));
+  }
+  const pied = $('footer.pied [data-pied-nav]');
+  const confidentialite = $('footer.pied [data-lien-confidentialite] a[href]').toArray().map((a) => $(a).attr('href') ?? '');
+  const voulus = [...(attendu.aPropos !== undefined ? [attendu.aPropos] : []), lienSignalement(adressePage), ...(attendu.reutiliser !== undefined ? [attendu.reutiliser] : []), ...confidentialite];
+  const liens = liensDe(pied);
+  if (pied.length !== 1 || liens.join('|') !== voulus.join('|')) {
+    constats.push(erreur('PIED-LIENS', `le pied de page porte, dans cet ordre, ${voulus.join(', ')} ; trouvé : ${liens.join(', ') || 'aucun lien'}`, fichier));
+  }
+  return constats;
+}
+
+/** Menu du site et liens du pied de page sur chaque page construite aux formats 2 et 3 (constatsMenuEtPied). */
 export async function controlerMenuEtPied(dist: string, attendu: MenuAttendu): Promise<Constat[]> {
   const constats: Constat[] = [];
   for (const chemin of await listerFichiers(dist, '.html')) {
@@ -1167,6 +1235,8 @@ export interface MaillageAttendu {
  * Maillage d'une page éditoriale construite (docs/08 §4, livrable 6.3) : un fil d'Ariane (data-fil-ariane) avec le lien
  * vers la page mère construite, la liste des pages enfants construites (data-pages-enfants) et des autres pages liées
  * construites (data-pages-liees). Un lien manquant n'est pas vu par `npm run liens`, qui ne voit que les liens cassés.
+ * Au format 3 (demande de changement n° 49), une page liée peut l'être dans le texte (data-corps), là où il en parle, au lieu
+ * d'« À lire ensuite » : elle reste liée une fois au moins depuis le contenu, jamais seulement depuis le menu.
  */
 export function constatsMaillage(html: string, fichier: string, attendu: MaillageAttendu): Constat[] {
   const $ = cheerio.load(html);
@@ -1186,10 +1256,11 @@ export function constatsMaillage(html: string, fichier: string, attendu: Maillag
   if (enfantsManquants.length > 0) {
     constats.push(erreur('PAGES-ENFANTS-ABSENTES', `la page mère liste ses pages enfants construites (data-pages-enfants) ; manquent : ${enfantsManquants.join(', ')}`, fichier));
   }
-  const liees = liensDe('[data-pages-liees]');
+  const format3 = $('html').attr('data-format') === '3';
+  const liees = new Set([...liensDe('[data-pages-liees]'), ...(format3 ? liensDe('[data-corps]') : [])]);
   const lieesManquantes = attendu.liees.filter((a) => !liees.has(a));
   if (lieesManquantes.length > 0) {
-    constats.push(erreur('PAGES-LIEES-ABSENTES', `la page affiche les pages liées dans le plan et construites (data-pages-liees) ; manquent : ${lieesManquantes.join(', ')}`, fichier));
+    constats.push(erreur('PAGES-LIEES-ABSENTES', `la page affiche les pages liées dans le plan et construites (data-pages-liees${format3 ? ', ou le texte, data-corps' : ''}) ; manquent : ${lieesManquantes.join(', ')}`, fichier));
   }
   return constats;
 }

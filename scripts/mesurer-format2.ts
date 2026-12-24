@@ -1,7 +1,8 @@
 // ---------------------------------------------------------------------------------------------
-// FORMAT2-MESURES (lot F1, tâche F1.4) : mesure, dans un vrai navigateur (Chromium ou Chrome, sans téléchargement : celui
-// du système, CHROME_PATH), des pages au format 2 d'une construction (data-format="2" sur html) : construction de
-// démonstration (dist-demo-format2) ou recette des exemples (dist-exemples). Jamais sur le site publié.
+// FORMAT2-MESURES (lot F1, tâche F1.4) et FORMAT3-MESURES (demande de changement n° 49) : mesure, dans un vrai navigateur
+// (Chromium ou Chrome, sans téléchargement : celui du système, CHROME_PATH), des pages aux formats 2 et 3 d'une construction
+// (data-format sur html) : construction de démonstration (dist-demo-format2) ou recette des exemples (dist-exemples), où sont
+// aussi toutes les pages du site. Jamais sur le site publié.
 // Usage : CHROME_PATH=/chemin/vers/chrome node scripts/mesurer-format2.ts --dist dist-demo-format2 [--json sortie.json]
 // Chaque page est mesurée à 320 × 640, 375 × 667 et 1366 × 800, police chargée (feuille servie en font-display: block,
 // état d'un lecteur qui a la police en cache) et police de secours (/polices/ refusé). Évaluation : scripts/lib/mesures-format2.ts.
@@ -13,7 +14,7 @@ import { extname, join, normalize, relative, resolve } from 'node:path';
 import { argv, env, exit } from 'node:process';
 import puppeteer, { type Browser } from 'puppeteer-core';
 import { listerFichiers } from './lib/charger.ts';
-import { ENTETE_MESURES, HAUTEURS, HAUTEURS_BANDEAU, LARGEURS, LARGEURS_BANDEAU, evaluerBandeau, evaluerMesure, ligneMesure, signalerMesure, type MesureBandeau, type MesurePage } from './lib/mesures-format2.ts';
+import { ENTETE_MESURES, HAUTEURS, HAUTEURS_BANDEAU, LARGEURS, LARGEURS_BANDEAU, evaluerBandeau, evaluerMesure, ligneMesure, regleMesure, signalerMesure, type MesureBandeau, type MesurePage } from './lib/mesures-format2.ts';
 
 const option = (nom: string): string | undefined => {
   const i = argv.indexOf(nom);
@@ -57,11 +58,14 @@ function serveur(police: 'chargee' | 'secours'): Promise<{ serveur: Server; base
   return new Promise((ok) => s.listen(0, '127.0.0.1', () => ok({ serveur: s, base: `http://127.0.0.1:${(s.address() as { port: number }).port}` })));
 }
 
-/** Rangées du bandeau (exécuté par le navigateur) : éléments visibles de .bandeau-int, groupés par recouvrement vertical. */
+/**
+ * Rangées du bandeau (exécuté par le navigateur) : éléments visibles de l'en-tête, groupés par recouvrement vertical. Au format 3,
+ * chaque bouton de la barre des thèmes compte (la barre elle-même tiendrait sur une rangée en se repliant).
+ */
 function rangeesDuBandeau(): number | null {
-  const bandeau = document.querySelector('.bandeau-int');
+  const bandeau = document.querySelector('.bandeau-int, .tete > .l');
   if (bandeau === null) return null;
-  const boites = [...bandeau.children].map((e) => e.getBoundingClientRect()).filter((r) => r.width > 0 && r.height > 0).sort((a, b) => a.top - b.top);
+  const boites = [...bandeau.children].flatMap((e) => (e.matches('nav.nav') ? [...e.children] : [e])).map((e) => e.getBoundingClientRect()).filter((r) => r.width > 0 && r.height > 0).sort((a, b) => a.top - b.top);
   let rangees = 0;
   let basRangee = Number.NEGATIVE_INFINITY;
   for (const r of boites) {
@@ -74,7 +78,8 @@ function rangeesDuBandeau(): number | null {
 }
 
 /** Mesures prises dans la page (exécutées par le navigateur). */
-function mesurerDansLaPage(): Omit<MesurePage, 'adresse' | 'largeur' | 'police' | 'bandeauRangees'> {
+function mesurerDansLaPage(): Omit<MesurePage, 'adresse' | 'largeur' | 'police' | 'format' | 'bandeauRangees'> {
+  const format3 = document.documentElement.dataset['format'] === '3';
   const el = (s: string): Element | null => document.querySelector(s);
   const haut = (e: Element | null): number | null => (e === null ? null : Math.round(e.getBoundingClientRect().top + scrollY));
   const bas = (e: Element | null): number | null => (e === null ? null : Math.round(e.getBoundingClientRect().bottom + scrollY));
@@ -96,7 +101,7 @@ function mesurerDansLaPage(): Omit<MesurePage, 'adresse' | 'largeur' | 'police' 
   // Grille des dessins : chaque morceau d'un libellé (mot, ou partie jusqu'à un trait d'union conditionnel, avec son tiret)
   // tient dans la largeur utile de sa tuile ; sinon il déborde, ou overflow-wrap le coupe sans tiret (revue du lot U2).
   const tuilesDebordantes: string[] = [];
-  for (const a of document.querySelectorAll('.grille-voyants a')) {
+  for (const a of document.querySelectorAll('.grille-voyants a, .lampes a')) {
     const libelle = a.querySelector(':scope > span:not(.tuile):not(.cas)');
     const style = getComputedStyle(a);
     const utile = a.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
@@ -120,7 +125,8 @@ function mesurerDansLaPage(): Omit<MesurePage, 'adresse' | 'largeur' | 'police' 
       tuilesDebordantes.push(`« ${(libelle.textContent ?? '').replace(/\u00ad/g, '')} » (${trop.map((x) => `${x.m} ${x.l.toFixed(1)}`).join(', ') || `${a.scrollWidth}`} pour ${utile.toFixed(1)})`);
     }
   }
-  const figure = el('figure[data-illustration]');
+  // Format 3 : le visuel est une illustration ou une photo, à la même place.
+  const figure = el(format3 ? 'figure[data-illustration], figure[data-photo]' : 'figure[data-illustration]');
   const arbre = el('[data-element-unique="arbre-de-decision"], ol[data-tutoriel-etapes]');
   return {
     policeChargee: [...document.fonts].some((f) => f.status === 'loaded'),
@@ -128,9 +134,10 @@ function mesurerDansLaPage(): Omit<MesurePage, 'adresse' | 'largeur' | 'police' 
     debordements,
     tuilesDebordantes,
     encadre: el('[data-encadre-decision]') !== null,
+    basSignature: format3 ? bas(el('.signature')) : null,
     basReponse: bas(el('[data-reponse-directe]')),
     basVerdictUrgence: basDe(['.situation', '.verdict', '.urgence']),
-    basPremiereSituation: basDe(['.situation', '.verdict', '.urgence', '.action']),
+    basPremiereSituation: format3 ? bas(premiere) : basDe(['.situation', '.verdict', '.urgence', '.action']),
     basEncadre: bas(el('[data-encadre-decision]')),
     hautIllustration: haut(figure),
     // Bloc du visuel (demande de changement n° 42) : l'illustration ouvre `data-visuel` quand la page a une photo.
@@ -139,23 +146,30 @@ function mesurerDansLaPage(): Omit<MesurePage, 'adresse' | 'largeur' | 'police' 
     hautArbre: haut(arbre),
     lignesEncadre: document.querySelectorAll('[data-encadre-decision] [data-encadre-ligne]').length,
     hauteurPage: document.documentElement.scrollHeight,
-    sommaireAttendu: el('[data-ligne-transparence]') !== null || el('.colonne.socle') !== null,
+    sommaireAttendu: el('[data-ligne-transparence], [data-signature], .colonne.socle') !== null,
     sommaire: el('[data-sommaire]') !== null,
   };
 }
 
-async function pagesFormat2(): Promise<string[]> {
-  const adresses: string[] = [];
-  for (const chemin of await listerFichiers(dist, '.html')) {
-    const html = await readFile(chemin, 'utf8');
-    if (!/<html\b[^>]*\sdata-format="2"/.test(html)) continue;
-    const rel = relative(dist, chemin).split('\\').join('/');
-    adresses.push(rel === 'index.html' ? '/' : rel.endsWith('/index.html') ? `/${rel.slice(0, -'index.html'.length)}` : `/${rel}`);
-  }
-  return adresses.sort();
+interface PageMesuree {
+  adresse: string;
+  format: 2 | 3;
 }
 
-async function mesurer(navigateur: Browser, base: string, adresse: string, largeur: (typeof LARGEURS)[number], police: 'chargee' | 'secours'): Promise<MesurePage> {
+/** Pages de la construction aux formats 2 et 3, par adresse. */
+async function pagesMesurees(): Promise<PageMesuree[]> {
+  const pages: PageMesuree[] = [];
+  for (const chemin of await listerFichiers(dist, '.html')) {
+    const format = /<html\b[^>]*\sdata-format="([23])"/.exec(await readFile(chemin, 'utf8'))?.[1];
+    if (format === undefined) continue;
+    const rel = relative(dist, chemin).split('\\').join('/');
+    const adresse = rel === 'index.html' ? '/' : rel.endsWith('/index.html') ? `/${rel.slice(0, -'index.html'.length)}` : `/${rel}`;
+    pages.push({ adresse, format: format === '3' ? 3 : 2 });
+  }
+  return pages.sort((a, b) => (a.adresse < b.adresse ? -1 : 1));
+}
+
+async function mesurer(navigateur: Browser, base: string, { adresse, format }: PageMesuree, largeur: (typeof LARGEURS)[number], police: 'chargee' | 'secours'): Promise<MesurePage> {
   const page = await navigateur.newPage();
   try {
     await page.setViewport({ width: largeur, height: HAUTEURS[largeur], deviceScaleFactor: 1 });
@@ -165,32 +179,36 @@ async function mesurer(navigateur: Browser, base: string, adresse: string, large
     await page.evaluate(() => document.fonts.ready.then(() => undefined));
     const mesure = await page.evaluate(mesurerDansLaPage);
     const bandeauRangees = await page.evaluate(rangeesDuBandeau);
-    return { adresse, largeur, police, ...mesure, bandeauRangees };
+    return { adresse, largeur, police, format, ...mesure, bandeauRangees };
   } finally {
     await page.close();
   }
 }
 
 /** Bandeau seul à une largeur de LARGEURS_BANDEAU (demande de changement n° 40). */
-async function mesurerBandeau(navigateur: Browser, base: string, adresse: string, largeur: (typeof LARGEURS_BANDEAU)[number], police: 'chargee' | 'secours'): Promise<MesureBandeau> {
+async function mesurerBandeau(navigateur: Browser, base: string, { adresse, format }: PageMesuree, largeur: (typeof LARGEURS_BANDEAU)[number], police: 'chargee' | 'secours'): Promise<MesureBandeau> {
   const page = await navigateur.newPage();
   try {
     await page.setViewport({ width: largeur, height: HAUTEURS_BANDEAU[largeur], deviceScaleFactor: 1 });
     await page.goto(base + adresse, { waitUntil: 'networkidle0' });
     if (police === 'chargee') await page.reload({ waitUntil: 'networkidle0' });
     await page.evaluate(() => document.fonts.ready.then(() => undefined));
-    return { adresse, largeur, police, bandeauRangees: await page.evaluate(rangeesDuBandeau) };
+    return { adresse, largeur, police, format, bandeauRangees: await page.evaluate(rangeesDuBandeau) };
   } finally {
     await page.close();
   }
 }
 
-const adresses = await pagesFormat2();
-console.log(`FORMAT2-MESURES : ${adresses.length} page(s) au format 2 dans ${relative(process.cwd(), dist) || '.'}`);
-// Bandeau aux largeurs de plus : accueil, outil, 404 et une page éditoriale qui porte le bouton « Trouver mon voyant » (la page
-// du voyant moteur, sinon la première autre page ; revue du lot U1, M4 : c'était « à propos »).
-const autres = adresses.filter((a) => a !== '/' && a !== '/voyants/' && a !== '/404.html');
-const pourLeBandeau = [...new Set([...adresses.filter((a) => a === '/' || a === '/voyants/' || a === '/404.html'), ...(autres.includes('/voyants/moteur/') ? ['/voyants/moteur/'] : autres.slice(0, 1))])];
+const pages = await pagesMesurees();
+const auFormat = (format: 2 | 3): PageMesuree[] => pages.filter((p) => p.format === format);
+console.log(`FORMAT2-MESURES, FORMAT3-MESURES : ${auFormat(2).length} page(s) au format 2 et ${auFormat(3).length} au format 3 dans ${relative(process.cwd(), dist) || '.'}`);
+// Bandeau aux largeurs de plus : accueil, outil, 404, une page éditoriale au format 2 qui porte le bouton « Trouver mon voyant »
+// (la page du voyant de l'huile, sinon la première ; revue du lot U1, M4 : c'était « à propos », puis le voyant moteur, passé
+// depuis au format 3), et chaque page au format 3, dont le bandeau est différent.
+const COMMUNES: readonly string[] = ['/', '/voyants/', '/404.html'];
+const editoriales2 = auFormat(2).filter((p) => !COMMUNES.includes(p.adresse));
+const editoriale2 = editoriales2.find((p) => p.adresse === '/voyants/huile/') ?? editoriales2[0];
+const pourLeBandeau = pages.filter((p) => p.format === 3 || COMMUNES.includes(p.adresse) || p === editoriale2);
 const navigateur = await puppeteer.launch({ executablePath: chrome, headless: true, args: ['--no-sandbox', '--disable-dev-shm-usage', '--font-render-hinting=none'] });
 const mesures: MesurePage[] = [];
 const bandeaux: MesureBandeau[] = [];
@@ -198,8 +216,8 @@ try {
   for (const police of ['chargee', 'secours'] as const) {
     const { serveur: s, base } = await serveur(police);
     try {
-      for (const adresse of adresses) for (const largeur of LARGEURS) mesures.push(await mesurer(navigateur, base, adresse, largeur, police));
-      for (const adresse of pourLeBandeau) for (const largeur of LARGEURS_BANDEAU) bandeaux.push(await mesurerBandeau(navigateur, base, adresse, largeur, police));
+      for (const p of pages) for (const largeur of LARGEURS) mesures.push(await mesurer(navigateur, base, p, largeur, police));
+      for (const p of pourLeBandeau) for (const largeur of LARGEURS_BANDEAU) bandeaux.push(await mesurerBandeau(navigateur, base, p, largeur, police));
     } finally {
       s.close();
     }
@@ -211,9 +229,9 @@ const constats = [...mesures.flatMap(evaluerMesure), ...bandeaux.flatMap(evaluer
 console.log(ENTETE_MESURES);
 for (const m of mesures) console.log(ligneMesure(m));
 console.log(`Bandeau (demande n° 40) : ${bandeaux.map((b) => `${b.adresse} ${b.largeur} px ${b.police === 'chargee' ? 'chargée' : 'secours'} : ${b.bandeauRangees ?? '–'}`).join(' ; ')}`);
-const signalements = mesures.flatMap(signalerMesure);
-for (const t of signalements) console.log(`SIGNALÉ [FORMAT2-MESURES] ${t}`);
+const signalements = mesures.flatMap((m) => signalerMesure(m).map((t) => `[${regleMesure(m)}] ${t}`));
+for (const t of signalements) console.log(`SIGNALÉ ${t}`);
 for (const c of constats) console.log(`ERREUR [${c.regle}] ${c.message}`);
-console.log(`Mesures : ${adresses.length} page(s), ${mesures.length} mesure(s), ${constats.length} erreur(s), ${signalements.length} signalement(s) à reprendre dans le paquet.`);
+console.log(`Mesures : ${pages.length} page(s), ${mesures.length} mesure(s), ${constats.length} erreur(s), ${signalements.length} signalement(s) à reprendre dans le paquet.`);
 if (sortieJson !== undefined) await writeFile(sortieJson, `${JSON.stringify({ mesures, bandeaux, constats, signalements }, null, 2)}\n`);
 exit(constats.length > 0 ? 1 : 0);

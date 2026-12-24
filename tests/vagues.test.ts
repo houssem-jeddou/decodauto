@@ -9,7 +9,7 @@ import { after, describe, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { VAGUES } from '../src/schemas/listes.ts';
 import { verifierPassage } from '../scripts/lib/passage.ts';
-import { FICHIER_LOTS_FORMAT2, FICHIER_VAGUES_OUVERTES, VAGUES_CONNUES, chargerLotsFormat2, chargerVaguesOuvertes, controlerFormatDesVagues, controlerVaguesOuvertes, lireLotsFormat2, lireVaguesOuvertes } from '../scripts/lib/vagues.ts';
+import { FICHIER_LOTS_FORMAT2, FICHIER_VAGUES_OUVERTES, VAGUES_CONNUES, chargerLotsFormat2, chargerLotsFormat3, chargerVaguesOuvertes, controlerFormatDesVagues, controlerListeFormat3, controlerVaguesOuvertes, lireLotsFormat2, lireLotsFormat3, lireVaguesOuvertes } from '../scripts/lib/vagues.ts';
 
 const racineDepot = join(dirname(fileURLToPath(import.meta.url)), '..');
 const temporaires: string[] = [];
@@ -177,8 +177,38 @@ describe('contrôle FORMAT2-VAGUE (demande de changement n° 30, F1.4)', () => {
     assert.match(controlerFormatDesVagues([], vagueDe, ['b1'], { demo: false })[0]?.message ?? '', /vague B ; seules les pages de la vague A/);
   });
 
+  test('une page au format 3 relève de sa propre liste, quelle que soit sa vague (FORMAT3-LISTE)', () => {
+    for (const [id, fichier] of [['a1', 'src/content/voyant/a1.md'], ['c1', 'src/content/fluide/c1.md']] as const) {
+      assert.deepEqual(controlerFormatDesVagues([{ id, fichier, format: 3 }], vagueDe, id === 'a1' ? ['a1'] : [], { demo: false }), [], id);
+    }
+  });
+
   test('le source du contrôle du site appelle ce contrôle', async () => {
     const source = await readFile(join(racineDepot, 'scripts/lib/controler-site.ts'), 'utf8');
     assert.match(source, /controlerFormatDesVagues\(/);
+  });
+});
+
+describe('format 3 réservé aux pages de l\'essai (config/lots-format3.json, FORMAT3-LISTE, demande de changement n° 49)', () => {
+  const regles = (c: readonly { regle: string }[]): string[] => c.map((x) => x.regle);
+  const page = (id: string, format: unknown, dossier = 'src/content') => ({ id, fichier: `${dossier}/voyant/${id}.md`, format });
+
+  test('le fichier du dépôt porte les trois pages que Houssem a acceptées le 23/12/2026, et elles seules', async () => {
+    assert.deepEqual(await chargerLotsFormat3(racineDepot), ['accueil', 'voyant-moteur', 'niveau-huile']);
+    for (const t of ['x', '[]', '{}', '{"pages":["a","a"]}', '{"pages":[],"autre":1}']) assert.throws(() => lireLotsFormat3(t), /lots-format3/, t);
+    assert.deepEqual(lireLotsFormat3('{"pages":[]}'), [], 'essai annulé : liste vide');
+  });
+
+  test('une page au format 3 hors de la liste, hors du site publié, ou inscrite sans être au format 3 : erreur', () => {
+    assert.deepEqual(controlerListeFormat3([page('a', 3), page('b', 2)], ['a']), []);
+    assert.deepEqual(regles(controlerListeFormat3([page('b', 3)], [])), ['FORMAT3-LISTE']);
+    assert.deepEqual(regles(controlerListeFormat3([page('a', 3), page('a', 3, 'exemples')], ['a'])), ['FORMAT3-LISTE'], 'exemple');
+    for (const format of [undefined, 1, 2]) assert.deepEqual(regles(controlerListeFormat3([page('a', format)], ['a'])), ['FORMAT3-LISTE'], String(format));
+    assert.deepEqual(regles(controlerListeFormat3([], ['absente'])), ['FORMAT3-LISTE'], 'page inscrite sans fichier');
+  });
+
+  test('le source du contrôle du site appelle ce contrôle', async () => {
+    const source = await readFile(join(racineDepot, 'scripts/lib/controler-site.ts'), 'utf8');
+    assert.match(source, /controlerListeFormat3\(/);
   });
 });

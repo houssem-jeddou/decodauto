@@ -87,8 +87,8 @@ export async function getStaticPaths() {
     if ('absent' in choix) throw new Error(`page « ${page.id} » : ${choix.absent}`);
     // Données structurées (livrable 7.5a) : l'auteur est celui de la fiche de « à propos » (champ `auteur`).
     const auteur = auteurs.find((a) => a.id === page.auteur);
-    // La photo n'est affichée qu'au format 2 (emplacement du visuel, src/lib/format2.ts).
-    const photoDeLaPage = (page.format ?? 1) === 2 ? site.photos?.get(page.id) : undefined;
+    // La photo n'est affichée qu'à partir du format 2 (emplacement du visuel, src/lib/format2.ts et src/lib/format3.ts).
+    const photoDeLaPage = (page.format ?? 1) >= 2 ? site.photos?.get(page.id) : undefined;
     if (auteur === undefined || adresseAPropos === undefined) throw new Error(`page « ${page.id} » : auteur « ${page.auteur} » sans fiche sur la page « ${PAGE_METHODE} » (données structurées)`);
     return {
       params: { adresse: ligne.adresse.replace(/^\/+|\/+$/g, '') },

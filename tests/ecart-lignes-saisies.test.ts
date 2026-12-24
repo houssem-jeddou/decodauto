@@ -24,7 +24,7 @@ import { lireBrouillonFormat2, pageAvecBrouillon } from '../scripts/lib/demo-for
 import { schemasPage, type PageEditoriale } from '../src/schemas/pages.ts';
 
 const racine = join(dirname(fileURLToPath(import.meta.url)), '..');
-const MOTEUR = 'src/content/voyant/voyant-moteur.md';
+const MOTEUR = 'tests/pages-format2/voyant-moteur.md';
 const AUJOURDHUI = await dateDesDonnees(racine, ['data/sources.json', 'data/couts.json', MOTEUR]);
 const brouillon = await lireBrouillonFormat2(racine);
 /** Texte sans la typographie du site (espaces insécables). */

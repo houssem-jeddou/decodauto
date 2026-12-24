@@ -21,13 +21,16 @@
 #   Dacia p. 294 : relevé à l'écran du 17/11, travaux/etape-11/textes/releve-sources.md, §11) ; durée de la fiche du
 #   tutoriel ; lignes Renault et Dacia du tableau (témoin de pression allumé sur route, p. 137-138 et p. 111) ; corrections
 #   de la revue indépendante du 18/11 (paquet, §6).
+# - Format 3 le 23/12/2026 (essai de la demande de changement n° 49, travaux/etape-12/demande-changement-49.md) : mêmes title,
+#   H1, situations et verdicts ; réponse directe, gestes et texte réécrits, validés par Houssem le 24/12/2026 à 8 h 10 (paquet
+#   travaux/etape-12/format-3/paquet-format-3.md).
 id: niveau-huile
 title: "Niveau d'huile moteur : le vérifier à la jauge et faire l'appoint"
 h1: "Niveau d'huile moteur : comment le vérifier, et que faire s'il est trop bas ou trop haut ?"
 description: "Vérifier le niveau d'huile à la jauge, faire l'appoint, réagir à un niveau trop bas, trop haut ou qui baisse : ce que disent les notices de six marques."
 libelle_court: Niveau d'huile
 question_decision: "Niveau d'huile trop bas, trop haut ou qui baisse, voyant d'huile allumé : puis-je démarrer et rouler ?"
-reponse_directe: "Entre les repères mini et maxi de la jauge, voiture à plat. Selon la notice : moteur arrêté depuis 30 minutes (Peugeot, Citroën), après un arrêt prolongé (Renault, Dacia), ou chaud, environ 2 minutes (Seat) ou 5 (Toyota) après l'arrêt."
+reponse_directe: "Garez-vous à plat, coupez le moteur et attendez de 2 à 30 minutes, ou plus, selon la voiture. Sortez la jauge, essuyez-la, remettez-la à fond, ressortez-la : l'huile doit s'arrêter entre les deux repères. En dessous ou au-dessus, ne démarrez pas."
 situations:
   - situation: "À la jauge, le niveau d'huile est sous le repère mini"
     verdict: non, arrêt immédiat
@@ -124,7 +127,93 @@ voyants:
   - huile-niveau
   - huile-pression-rouge
 element_unique: tableau
-format: 2
+format: 3
+format3:
+  cas:
+    - place: jauge-bas
+      ligne: 1
+      titre: "Trop bas : sous le MIN"
+      consigne: "Ne démarrez pas. Ajoutez d'abord de l'huile."
+      suite: "Versez-en peu à la fois, puis relisez la jauge. Rouler avec trop peu d'huile peut abîmer le moteur. La notice d'une Peugeot 208 ou d'une Citroën C3 interdit de démarrer ; celle d'une Seat Ibiza ou d'une Toyota Yaris demande d'en rajouter."
+      lien:
+        vers: Rajouter de l'huile moteur
+        libelle: Comment en rajouter
+    - place: jauge-correct
+      titre: "Correct : entre les deux"
+      consigne: C'est bon.
+      suite: Remettez la jauge jusqu'au fond.
+    - place: jauge-haut
+      ligne: 2
+      titre: "Trop d'huile : au-dessus du MAX"
+      consigne: Ne démarrez pas. Appelez un garage.
+      suite: Trop d'huile peut abîmer le moteur et le catalyseur.
+    - place: voyant
+      ligne: 5
+      titre: Voyant d'huile rouge
+      consigne: "Arrêtez-vous dès que c'est sans danger, coupez le moteur."
+      suite: "Vérifiez le niveau. Même s'il est bon, ne repartez pas : appelez un garage ou l'assistance."
+    - place: voyant
+      ligne: 4
+      titre: Voyant d'huile orange
+      consigne: "Vérifiez le niveau sans attendre. S'il en manque, ajoutez de l'huile."
+      suite: "On peut rouler prudemment, sauf si l'huile est sous le MIN. Si l'alerte reste alors que le niveau est bon, faites contrôler la jauge électrique au garage."
+    - place: question
+      ligne: 3
+      titre: "Pourquoi ma voiture consomme de l'huile ? Est-ce grave ?"
+      consigne: "Un peu, c'est normal. Mais faites-la voir au-delà d'un demi-litre aux 1 000 km, ou si le niveau baisse sans arrêt."
+      suite: "C'est la limite donnée pour les Renault Clio 5 et Dacia Sandero 3, une fois le rodage passé. Un moteur neuf, une remorque ou beaucoup de bouchons en font consommer davantage, dit la notice de la Toyota Yaris. En attendant le garage, contrôlez le niveau souvent et complétez-le ; sous le MIN, ne démarrez pas."
+  gestes:
+    titre: Vérifier le niveau en quatre gestes
+    materiel: "Il vous faut un chiffon propre qui ne peluche pas. Pour un appoint, un entonnoir et l'huile que demande votre voiture."
+    liste:
+      - titre: Garez-vous à plat, coupez le moteur, attendez
+        texte: "Le temps d'attente dépend de la voiture. La vôtre n'est pas dans la liste ? Suivez votre notice."
+        attente:
+          - duree: 30 minutes
+            renvois:
+              - source: notice-peugeot-208
+                page: p. 166
+              - source: notice-citroen-c3
+                page: p. 112-113
+          - duree: un arrêt prolongé
+            renvois:
+              - source: notice-renault-clio-5
+                page: p. 331
+              - source: notice-dacia-sandero-3
+                page: p. 294
+          - duree: moteur chaud, 2 min
+            renvois:
+              - source: notice-seat-ibiza
+                page: p. 295
+          - duree: moteur chaud, 5 min
+            renvois:
+              - source: notice-toyota-yaris
+                page: p. 247
+      - titre: Sortez la jauge et essuyez-la
+        texte: "Attention : sous le capot, certaines pièces sont brûlantes, et le ventilateur peut démarrer même contact coupé. Vous ne trouvez pas la jauge ? Votre notice montre son emplacement, sur le schéma du moteur."
+      - titre: Remettez-la jusqu'au fond, puis ressortez-la
+        texte: C'est cette deuxième lecture qui compte.
+      - titre: Regardez où l'huile s'arrête
+        texte: "Entre MIN et MAX, c'est bon. Sinon, voyez juste en dessous."
+  lecture:
+    titre: Quel est le bon niveau d'huile moteur ?
+  sommaire:
+    - vers: Rajouter de l'huile moteur
+      libelle: Rajouter de l'huile
+    - vers: Le voyant d'huile s'est allumé ?
+      libelle: Le voyant est allumé
+    - vers: Vous vous demandez aussi
+      libelle: À chaud ou à froid, tous les combien
+  ensuite:
+    moteur-puretech: "Moteur PureTech : ce qu'il faut surveiller"
+    bruit-moteur: Le moteur fait un drôle de bruit
+    liquide-de-refroidissement: Vérifier le liquide de refroidissement
+    liquide-de-frein: Vérifier le liquide de frein
+  renvois:
+    - source: notice-toyota-yaris
+      page: p. 247
+    - source: notice-citroen-c3
+      page: p. 112
 illustration:
   fichier: niveau-huile-jauge
   alt: "Sous le capot, le bouchon de remplissage et la poignée de la jauge ; à droite, la jauge sortie, le niveau d'huile lu entre les repères MAXI et MINI"
@@ -175,102 +264,49 @@ sources:
   - notice-toyota-yaris
 auteur: houssem-jeddou
 date_publication: 2026-11-17
-date_modification: 2026-11-21
+date_modification: 2026-12-24
 date_revue: 2026-11-20
 prochaine_revue: 2027-11-20
-validation: 9c0f346579788d0ac17dd2a200fed4992360f4e370e5ae5294404cab33339bf5
+# Encadré revalidé par Houssem le 24/12/2026 à 8 h 10 (paquet travaux/etape-12/format-3/paquet-format-3.md, §4).
+validation: 3d360f905d0ba73266c118e295959f8a934478443dec38f06823d761582e51c1
 ---
 
-## Vérifier le niveau d'huile moteur, étape par étape
+## Rajouter de l'huile moteur
 
-Ces étapes réunissent celles des notices Peugeot 208, Citroën C3, Renault Clio 5, Dacia Sandero 3, Seat Ibiza et Toyota Yaris, en disant laquelle demande quoi ({{cite:notice-peugeot-208|p. 20 et 166}} ; {{cite:notice-citroen-c3|p. 112-113}} ; {{cite:notice-renault-clio-5|p. 331-332}} ; {{cite:notice-dacia-sandero-3|p. 294-295}} ; {{cite:notice-seat-ibiza|p. 295}} ; {{cite:notice-toyota-yaris|p. 247-249}}). Sur une autre voiture, suivez sa notice.
+1. Prenez l'huile que demande le plan d'entretien de votre voiture. [Laquelle est-ce ?](/huile-moteur/) Pas d'additif, précisent les notices des Peugeot 208 et Citroën C3 ({{cite:notice-peugeot-208|p. 166}} ; {{cite:notice-citroen-c3|p. 112-113}}).
+2. Moteur coupé, versez par le bouchon de remplissage, avec un entonnoir : sur une pièce chaude, l'huile peut prendre feu ({{cite:notice-renault-clio-5|p. 331-332}} ; {{cite:notice-dacia-sandero-3|p. 294-295}}). Le bouchon est sur le même schéma que la jauge, dans votre notice. Sur une Renault Clio 5 ou une Dacia Sandero 3, attendez que le moteur soit froid.
+3. Versez peu à la fois, un demi-litre au plus ({{cite:notice-seat-ibiza|p. 295}}).
+4. Attendez avant de relire la jauge : quelques minutes sur une Peugeot 208, 2 sur une Seat Ibiza, 20 sur une Renault Clio 5 ou une Dacia Sandero 3.
+5. Ne dépassez jamais le MAX.
 
-{{etapes}}
+Un appoint ne coûte que le prix de l'huile. Un moteur abîmé par le manque d'huile, c'est la réparation la plus lourde.
 
-1. Garez la voiture sur un sol plat et coupez le contact.
-2. Attendez le temps que demande votre notice : 30 minutes moteur à l'arrêt (Peugeot 208, Citroën C3), un arrêt prolongé (Renault Clio 5, Dacia Sandero 3), ou après avoir coupé le moteur à température, environ 2 minutes (Seat Ibiza) ou 5 minutes (Toyota Yaris).
-3. Sur une Peugeot 208 à jauge électrique, le niveau s'affiche au combiné à la mise du contact.
-4. Sur cette Peugeot 208, un manque d'huile signalé se confirme à la jauge manuelle.
-5. Sortez la jauge et essuyez-la avec un chiffon propre et non pelucheux (Renault Clio 5, Dacia Sandero 3 ; Seat Ibiza : un chiffon propre ; Toyota Yaris : un chiffon sous son extrémité en la sortant).
-6. Enfoncez la jauge jusqu'en butée, puis ressortez-la.
-7. Lisez le niveau : il doit se situer entre les repères mini et maxi. La notice Seat Ibiza parle de zones : A, ne pas ajouter d'huile ; B, ajout possible en restant dans la zone ; C, ajouter jusqu'à la zone B.
-8. Pour un appoint, versez par l'orifice de remplissage, sous son bouchon. Son emplacement figure sur le schéma du compartiment moteur de votre notice.
-9. Utilisez un entonnoir ou protégez la zone de l'orifice : de l'huile sur une pièce chaude peut prendre feu (Renault Clio 5, Dacia Sandero 3 ; Peugeot 208 : évitez les projections).
-10. Versez par petites quantités : 0,5 litre au plus à la fois selon la notice Seat Ibiza ; lentement, en vérifiant la jauge, selon la notice Toyota Yaris.
-11. Attendez avant de revérifier à la jauge : quelques minutes (Peugeot 208), environ 2 minutes (Seat Ibiza), environ 20 minutes (Renault Clio 5, Dacia Sandero 3).
-12. Ne dépassez jamais le repère maxi : si c'est le cas, ne démarrez pas et faites appel à un professionnel, comme le demandent les notices Peugeot 208, Citroën C3, Renault Clio 5, Dacia Sandero 3 et Seat Ibiza (Toyota Yaris : contactez un réparateur qualifié).
+## Le voyant d'huile s'est allumé ?
 
-Les notices Renault Clio 5 et Dacia Sandero 3 demandent de faire l'appoint moteur arrêté et froid, par exemple avant le premier démarrage de la journée. Sur une Peugeot 208, l'indication du combiné n'est pas valable dans les 30 minutes qui suivent un appoint : vérifiez à la jauge manuelle.
+{{voyants}}
 
-## Vérifier le niveau d'huile moteur à chaud ou à froid ?
+**Renault Clio 5 ou Dacia Sandero 3.** Arrêtez-vous et coupez le moteur, même si le voyant rouge ne s'allume qu'en virage ou au freinage : le niveau est trop bas, ajoutez de l'huile. S'il tarde à s'éteindre, ou reste allumé quand vous accélérez, ne repartez pas et appelez un représentant de la marque ({{cite:notice-renault-clio-5|p. 386}} ; {{cite:notice-dacia-sandero-3|p. 348-349}}).
 
-Cela dépend de la notice, et elles ne disent pas toutes la même chose. Les notices Peugeot 208 et Citroën C3 demandent un moteur à l'arrêt depuis 30 minutes ; les notices Renault Clio 5 et Dacia Sandero 3, un arrêt prolongé. Les notices Seat Ibiza et Toyota Yaris font au contraire mesurer moteur chaud : moteur à température puis coupé, et environ 2 minutes (Seat) ou 5 minutes (Toyota) d'attente.
+**Seat Ibiza.** Le voyant jaune qui clignote signale un capteur de niveau en panne. Faites-le réviser dans un atelier spécialisé et, d'ici là, contrôlez le niveau à chaque passage à la pompe ({{cite:notice-seat-ibiza|p. 294}}).
 
-Le tableau plus bas donne la consigne de chaque notice. Pour une autre voiture, sa notice fait foi.
+[Tout sur le voyant d'huile](/voyants/huile/)
 
-## Quel est le bon niveau d'huile moteur ?
+## Vous vous demandez aussi
 
-Entre les repères mini et maxi de la jauge, pour les six notices lues. Ni trop bas, ni trop haut : dans les deux cas, les notices Peugeot 208, Citroën C3, Renault Clio 5 et Dacia Sandero 3 demandent d'agir avant de rouler, comme le disent les deux sections suivantes.
+### Niveau d'huile à chaud ou à froid ?
 
-## Niveau d'huile sous le repère mini : puis-je démarrer ?
+Cela dépend de la voiture. Sur une Seat Ibiza ou une Toyota Yaris, moteur chaud, 2 à 5 minutes après l'arrêt. Sur une Peugeot 208 ou une Citroën C3, attendez 30 minutes ; sur une Renault Clio 5 ou une Dacia Sandero 3, un arrêt prolongé.
 
-{{repere:ligne-1}}
+### Tous les combien vérifier le niveau d'huile ?
 
-{{verdict:ligne-1}}, selon l'encadré. Les notices Peugeot 208 et Citroën C3 demandent de ne pas démarrer le moteur et de faire impérativement un complément d'huile. Les notices Seat Ibiza et Toyota Yaris demandent d'ajouter de l'huile, sans interdire de démarrer : l'encadré retient la consigne la plus prudente.
+Tous les 5 000 km sur une Peugeot 208 ou une Citroën C3. Après chaque plein et avant un long trajet sur une Seat Ibiza.
 
-## Trop d'huile, au-dessus du repère maxi : que faire ?
+### Ma voiture a une jauge électrique
 
-{{repere:ligne-2}}
+Le niveau s'affiche au tableau de bord quand vous mettez le contact. Sur une Peugeot 208 ou une Citroën C3, il n'est juste que voiture à plat, moteur arrêté depuis plus de 30 minutes, même après un appoint. Si elle signale un manque, confirmez-le à la jauge manuelle ({{cite:notice-peugeot-208|p. 20 et 166}} ; {{cite:notice-citroen-c3|p. 16 et 113}}).
 
-{{verdict:ligne-2}}, selon l'encadré : ne démarrez pas le moteur et faites appel au réseau de la marque ou à un atelier qualifié. Cinq notices le demandent ; la notice Seat Ibiza dit d'informer votre service technique. La notice Toyota Yaris demande de contacter un réparateur qualifié, sans interdire de démarrer : l'encadré retient la consigne la plus prudente.
+{{cas:3}}
 
-Ces notices disent ce que l'on risque : le moteur et le système de dépollution (Renault Clio 5, Dacia Sandero 3), le moteur et le catalyseur (Seat Ibiza), le moteur (Toyota Yaris, en cas de dépassement lors d'un remplacement d'huile).
+### Le niveau d'huile monte tout seul ?
 
-Selon la notice Toyota Yaris, le niveau peut monter quand la voiture roule souvent sans que le moteur ne monte assez en température : trajets courts, basse vitesse ou temps froid. De l'humidité ou du carburant non brûlé se mêle alors à l'huile ; la notice Toyota Yaris demande de mesurer moteur chaud.
-
-## Faire le niveau d'huile : quelle huile, à quelle fréquence ?
-
-L'huile doit correspondre à la motorisation et être conforme au plan d'entretien de votre voiture, selon les notices Peugeot 208 et Citroën C3 : c'est ce plan qui donne la norme et la viscosité. Pour un appoint, la notice Toyota Yaris demande une huile du même type que celle déjà dans le moteur. Versez peu à la fois et revérifiez.
-
-Les notices Peugeot 208 et Citroën C3 préconisent un contrôle, avec appoint si nécessaire, tous les 5 000 km. La notice Seat Ibiza demande de vérifier le niveau de préférence après chaque plein et avant les longs trajets ; la notice Toyota Yaris, régulièrement, pour éviter d'endommager gravement le moteur.
-
-## Ce que dit chaque notice sur le niveau d'huile
-
-{{tableau}}
-
-| Notice | Quand mesurer | Comment un niveau bas est signalé | Ce que demande la notice |
-|---|---|---|---|
-| Peugeot 208 | Sol plat, moteur à l'arrêt depuis 30 minutes | Affichage « OIL » ou message « Niveau d'huile incorrect », avec le témoin de service et un signal sonore ; indicateur de niveau au combiné à la mise du contact, avec une jauge électrique | Confirmer à la jauge manuelle ; manque confirmé : compléter impérativement ; sous le mini ou au-dessus du maxi : ne pas démarrer |
-| Citroën C3 | Sol plat, moteur à l'arrêt depuis 30 minutes | Indicateur de niveau au combiné à la mise du contact, avec une jauge électrique ; alerte de niveau bas non relevée | Sous le mini ou au-dessus du maxi : ne pas démarrer |
-| Seat Ibiza | À plat, moteur à température, contact coupé, environ 2 minutes d'attente | Témoin jaune ; s'il clignote, le capteur de niveau est défaillant | Contrôler immédiatement le niveau et faire l'appoint dès que possible ; zone C : ajouter jusqu'à la zone B ; au-dessus de la zone A : ne pas démarrer ; capteur défaillant : atelier spécialisé |
-| Renault Clio 5 phase 2 | Sol horizontal, après un arrêt prolongé ; appoint moteur froid | Alerte de l'afficheur au démarrage, au niveau minimum ; témoin de pression d'huile allumé en virage ou au freinage : niveau trop bas | Ajouter de l'huile moteur ; maxi dépassé : ne pas démarrer ; témoin de pression qui tarde à s'éteindre ou reste allumé à l'accélération : s'arrêter et faire appel à un représentant de la marque ; témoin de pression allumé sur route avec le témoin STOP et un signal sonore : s'arrêter impérativement et couper le contact ; après le rodage, plus de 0,5 litre ajouté aux 1 000 km, ou baisse anormale ou répétée du niveau : consulter un représentant de la marque |
-| Dacia Sandero 3 | Sol horizontal, après un arrêt prolongé ; appoint moteur froid | Alerte de l'afficheur au démarrage, au niveau minimum ; témoin de pression d'huile allumé en virage ou au freinage : niveau trop bas | Ajouter de l'huile moteur ; maxi dépassé : ne pas démarrer ; témoin de pression qui tarde à s'éteindre ou reste allumé à l'accélération : s'arrêter et faire appel à un représentant de la marque ; témoin de pression allumé sur route avec le témoin STOP et un signal sonore : s'arrêter impérativement et couper le contact ; après le rodage, plus de 0,5 litre ajouté aux 1 000 km : consulter un représentant de la marque |
-| Toyota Yaris | Sol plat, moteur à température puis arrêté, environ 5 minutes d'attente | Message « Niveau d'huile moteur faible. Ajoutez ou remplacez. » | Message : vérifier le niveau et faire l'appoint si nécessaire ; sous le repère de bas niveau ou très près : ajouter une huile du même type ; au-dessus du repère maxi : contacter un concessionnaire ou un réparateur qualifié |
-
-Le tableau résume les notices lues ({{cite:notice-peugeot-208|p. 20 et 166}} ; {{cite:notice-citroen-c3|p. 112-113}} ; {{cite:notice-seat-ibiza|p. 294-295}} ; {{cite:notice-renault-clio-5|p. 131, 137-138, 330-333 et 386}} ; {{cite:notice-dacia-sandero-3|p. 105, 111, 294-295 et 348-349}} ; {{cite:notice-toyota-yaris|p. 247-248 et 299}}).
-
-## Voyant de niveau d'huile orange : puis-je rouler ?
-
-{{repere:huile-niveau}}
-
-{{verdict:huile-niveau}}, selon l'encadré : vérifiez sans attendre le niveau à la jauge, voiture à plat et moteur arrêté, puis faites l'appoint. Seat Ibiza et Peugeot 208 demandent de le faire immédiatement ou impérativement ; la notice Toyota Yaris ne donne pas de délai. La page [voyant huile](/voyants/huile/) compare les notices une à une.
-
-Si le témoin Seat Ibiza clignote en jaune, c'est le capteur de niveau qui est défaillant : la notice demande de le faire réviser par un atelier spécialisé et, par sécurité, de contrôler le niveau à chaque passage à la pompe.
-
-## Voyant d'huile rouge : puis-je rouler ?
-
-{{repere:huile-pression-rouge}}
-
-{{verdict:huile-pression-rouge}}, selon l'encadré. Ce voyant signale une pression d'huile trop faible : arrêtez-vous dès que vous pouvez le faire sans danger, coupez le moteur et vérifiez le niveau. Même si le niveau est correct, ne repartez pas : faites appel à un garage ou à l'assistance.
-
-## Pourquoi ma voiture consomme de l'huile ?
-
-Un peu d'huile est consommée normalement : faire des appoints entre deux vidanges est normal, selon les notices Peugeot 208, Citroën C3, Renault Clio 5 et Dacia Sandero 3. Selon la notice Seat Ibiza, la consommation peut atteindre 0,5 litre aux 1 000 km selon la conduite, et davantage durant les 5 000 premiers kilomètres.
-
-La notice Toyota Yaris cite les situations où la consommation peut augmenter, sans la dire anormale : moteur neuf, huile de faible qualité ou de viscosité inadéquate, régimes élevés, charge lourde ou remorque, conduite en accélérant et ralentissant fréquemment, ralenti prolongé ou circulation dense ({{cite:notice-toyota-yaris|p. 247}}).
-
-## Le niveau d'huile baisse anormalement : que faire ?
-
-{{repere:ligne-3}}
-
-{{verdict:ligne-3}}, selon l'encadré. Les notices Renault Clio 5 et Dacia Sandero 3 demandent de consulter un représentant de la marque si, après le rodage, il faut ajouter plus de 0,5 litre aux 1 000 km, et la notice Renault Clio 5 en cas de baisse anormale ou répétée ; en cas de baisse importante, la notice Peugeot 208 demande de faire vérifier le circuit par le réseau ou par un atelier qualifié. Parmi les notices lues, aucune ne donne les causes d'une consommation anormale : demandez l'avis d'un professionnel.
+Sur une Toyota Yaris, cela arrive quand le moteur ne chauffe pas assez : trajets courts, basse vitesse ou temps froid. Du carburant ou de l'humidité se mêle alors à l'huile ; mesurez moteur chaud ({{cite:notice-toyota-yaris|p. 248-249}}). Au-dessus du MAX, ne démarrez pas.

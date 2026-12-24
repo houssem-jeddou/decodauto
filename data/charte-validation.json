@@ -1,5 +1,5 @@
 {
   "description": "Empreinte des textes affichés de la charte éditoriale (src/lib/charte.ts : mention en tête, signature, ligne de transparence, section « Méthode »). Calcul : npm run empreinte -- --charte. Copiée après la validation de Houssem, jamais pour faire passer un contrôle.",
-  "validation": "509c43560fdab68a0e4b450bd59f615c50b52ec83be15777b1f8d8586c1dbc78",
-  "valide_le": "2026-11-04"
+  "validation": "f18dede37375fe938725aa3d837c266798ed6ea52d3ecbf6da1e38c8b9544b70",
+  "valide_le": "2026-12-24"
 }

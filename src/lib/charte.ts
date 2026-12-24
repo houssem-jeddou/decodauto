@@ -84,6 +84,27 @@ export const LIGNE_TRANSPARENCE = {
   libelleLien: LIBELLE_LIEN_METHODE,
 } as const;
 
+/**
+ * Textes du format 3 (demande de changement n° 49, acceptée par Houssem le 23/12/2026 pour trois pages) qui portent un
+ * engagement de transparence ou une consigne ; les autres libellés du format sont dans src/lib/format3.ts.
+ *  - `signature` et `signatureAccueil` : suite de la mention en tête, sous le H1 et avant toute consigne. Elles réunissent la
+ *    mention, la signature et la ligne de transparence : qui écrit, qui répond du texte, ce qu'il vérifie, et sur quoi ;
+ *  - `rappel` : dans « Sur cette page », pour le lecteur arrivé par un lien qui saute la signature ;
+ *  - `modele` : une consigne ne vaut que pour la voiture de la notice lue, dans sa génération (charte §2.5) ;
+ *  - `casNonDecrit` : la notice lue ne décrit pas ce cas. La phrase le dit et donne la consigne la plus prudente, avec chaque
+ *    geste que demande l'action validée (FORMAT3-PRUDENCE), sans rien attribuer à la notice.
+ */
+export const TEXTES_FORMAT3 = {
+  signature: ', qui vérifie les consignes de conduite dans les notices.',
+  signatureAccueil: ', qui vérifie les consignes de conduite dans les notices des constructeurs.',
+  lienSignature: 'Comment ?',
+  rappel: 'Texte rédigé par une IA.',
+  lienRappel: 'Qui vérifie ?',
+  pied: `Textes rédigés par une IA, sous la responsabilité de ${RESPONSABLE_EDITORIAL}. decodauto ne vend ni pièces, ni diagnostic, ni rendez-vous. Aucun cookie.`,
+  modele: 'Autre modèle ou autre génération ? Votre notice fait foi.',
+  casNonDecrit: 'Ce cas n’est pas décrit dans les pages relevées. Arrêtez-vous dès que c’est sans danger, coupez le moteur, ne redémarrez pas et appelez un garage ou l’assistance.',
+} as const;
+
 /** Date affichée (JJ/MM/AAAA), comme les dates des montants (src/lib/cout.ts). */
 const date = (d: Date): string => d.toISOString().slice(0, 10).split('-').reverse().join('/');
 
@@ -246,13 +267,13 @@ export function sectionMethode(
     titre: 'Méthode',
     ancre: ANCRE_METHODE,
     introduction:
-      'Votre voiture vous alerte : voyant, code défaut, symptôme ou obligation. Chaque page commence par la décision : pouvez-vous rouler, avec quelle urgence, ce que cela risque de coûter et quoi faire. Voici comment ces réponses sont établies.',
+      'Votre voiture vous alerte : voyant, code défaut, symptôme ou obligation. Chaque page commence par la décision : pouvez-vous rouler, et que faire. Elle dit aussi ce que cela risque de coûter. Voici comment ces réponses sont établies.',
     blocs: [
       {
         titre: 'Qui écrit et qui vérifie',
         paragraphes: [
           `Le site est édité par ${RESPONSABLE_EDITORIAL}, qui en porte la responsabilité éditoriale. Les textes sont rédigés par une intelligence artificielle (${OUTIL_IA}), à partir d’un plan, des questions que posent les conducteurs et des sources citées sur chaque page. L’IA lit les sources, propose pour chaque consigne de notice un niveau selon une grille fixe, et rédige. Aucun verdict n’est publié sans la validation de ${RESPONSABLE_EDITORIAL}.`,
-          `${RESPONSABLE_EDITORIAL} vérifie lui-même chaque verdict, ainsi que la décision affichée en haut de chaque page (question, verdicts, urgence, action, coût probable), avant sa publication. Avant la publication de chaque lot de pages, il valide aussi, sur leurs sources, les faits de sécurité et les chiffres qu’elles contiennent ; toute correction qui les touche repasse par lui.`,
+          `${RESPONSABLE_EDITORIAL} vérifie lui-même chaque verdict et chaque consigne de conduite, ainsi que les coûts et les prix affichés, avant leur publication. Avant la publication de chaque lot de pages, il valide aussi, sur leurs sources, les faits de sécurité et les chiffres qu’elles contiennent ; toute correction qui les touche repasse par lui.`,
           'Le site n’est pas relu par un mécanicien et ne répare pas de voitures : sa fiabilité repose sur les sources citées et sur cette vérification.',
         ],
       },
@@ -281,18 +302,18 @@ export function sectionMethode(
       },
       {
         titre: 'Ce que veulent dire les verdicts',
-        paragraphes: ['Les verdicts sont toujours formulés avec les mêmes mots :'],
+        paragraphes: ['Les verdicts sont formulés avec les mêmes mots, ou traduits en une consigne qui n’est jamais moins prudente :'],
         definitions: verdicts,
       },
       {
         titre: 'Ce que veulent dire les urgences',
-        paragraphes: ['L’urgence dit quand agir :'],
+        paragraphes: ['L’urgence dit quand agir. Sur la plupart des pages, elle est écrite à côté du verdict ; ailleurs, la consigne la contient :'],
         definitions: urgences,
       },
       {
         titre: 'Le coût probable',
         paragraphes: [
-          `Le coût est donné en ${enLettres(TRANCHES_COUT.length)} tranches qui disent la nature de la dépense, de la plus légère à la plus lourde. Ce classement suit la lourdeur habituelle de l’intervention, pas un prix : un entretien peut coûter plus qu’une petite réparation.`,
+          `Le coût est donné en ${enLettres(TRANCHES_COUT.length)} tranches qui disent la nature de la dépense, de la plus légère à la plus lourde, ou panne par panne, avec un prix quand il est connu. Le classement en tranches suit la lourdeur habituelle de l’intervention, pas un prix : un entretien peut coûter plus qu’une petite réparation.`,
         ],
         definitions: tranches,
       },
@@ -300,7 +321,7 @@ export function sectionMethode(
         titre: 'Les montants en euros',
         paragraphes: [
           `Un montant en euros n’est donné que dans deux cas : s’il est fixé par un texte officiel (une amende, le tarif réglementé du dépannage sur autoroute), ou comme ordre de grandeur relevé dans au moins ${enLettres(FOURCHETTE_SOURCES_MIN)} sources publiques indépendantes. Chaque montant est daté et revérifié.`,
-          'Le tarif d’un garage ou d’une enseigne n’est jamais cité : pour un prix précis, demandez un devis.',
+          'Pour un ordre de grandeur, des prix publiés par des sites de réparation ou de vente de pièces peuvent être relevés. Ils servent à cela et à rien d’autre : ni panne ni consigne n’en est tirée, et aucun prix n’est donné comme celui d’un garage en particulier. Pour un prix précis, demandez un devis.',
         ],
       },
       {
@@ -350,6 +371,7 @@ export function textesAffiches(registre: readonly NoticeLue[], base: readonly Li
     signature(new Date('2000-01-01T00:00:00Z'), new Date('2000-01-01T00:00:00Z')),
     LIGNE_TRANSPARENCE.texte,
     LIGNE_TRANSPARENCE.libelleLien,
+    ...Object.values(TEXTES_FORMAT3),
     section.titre,
     section.ancre,
     section.introduction,

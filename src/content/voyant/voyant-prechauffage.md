@@ -44,7 +44,9 @@ date_revue: 2026-11-14
 prochaine_revue: 2027-11-14
 # Encadré de décision (question, lignes, coût probable et pièces des causes) validé par Houssem le 14/11/2026 (19 h 53),
 # avec les faits du texte (paquet travaux/etape-8/paquet-lot-5c.md).
-validation: 883bba2212f5cf8abeea25560c167de6fde49ea706b5cd4722480953dc71c41b
+# Encadré revalidé par Houssem le 24/12/2026 à 8 h 10 : seule la ligne d'écart du voyant moteur change (Citroën ajoutée, Seat
+#   alignée sur sa notice ; paquet travaux/etape-12/format-3/paquet-format-3.md, §7).
+validation: 958dd269b8597e4585efbffd364c10ed88a7ae6c7328f6437fbb1adf8b6c4d52
 causes:
   - cause: Préchauffage du moteur diesel au démarrage
     explication: "Selon les notices Peugeot 208, Renault Clio 5 phase 2, Dacia Sandero 3 et Seat Ibiza, le témoin signale le préchauffage du moteur diesel, puis s'éteint quand le moteur peut démarrer : c'est le fonctionnement normal. Selon les notices Renault et Dacia, il indique que les bougies de préchauffage fonctionnent."
