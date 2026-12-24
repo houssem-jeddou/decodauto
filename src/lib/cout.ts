@@ -23,6 +23,8 @@ export interface FourchettePiece {
   valeur: FourchetteEuros;
   sources: readonly string[];
   releve_le: Date;
+  /** Pages qui affichent cette fourchette ; absent : toutes (demande de changement n° 49, essai limité à trois pages). */
+  pages?: readonly string[] | undefined;
 }
 
 /** Une pièce ou une opération de la liste fermée (data/couts.json). */
@@ -85,14 +87,29 @@ export function fourchetteDesPieces(ids: readonly string[], pieces: ReadonlyMap<
   return haute;
 }
 
+/** Pièces dont une fourchette réservée à d'autres pages (`pages`) est retirée : ce que la page `pageId` peut afficher. */
+function piecesPourLaPage(ids: readonly string[], toutes: ReadonlyMap<string, PieceCout>, pageId: string | undefined): ReadonlyMap<string, PieceCout> {
+  return new Map(
+    ids.flatMap((id): [string, PieceCout][] => {
+      const piece = toutes.get(id);
+      if (piece === undefined) return [];
+      const reservee = piece.fourchette?.pages !== undefined && (pageId === undefined || !piece.fourchette.pages.includes(pageId));
+      return [[id, reservee ? { ...piece, fourchette: undefined } : piece]];
+    }),
+  );
+}
+
 /**
  * Fourchette affichée pour un ensemble de pièces (une cause) : la valeur (voir fourchetteDesPieces), puis la date de
  * relevé la plus ancienne et les sources des pièces qui portent cette valeur (elles vont dans la section « Sources »).
+ * `pageId` : la page qui l'affiche ; une fourchette réservée à certaines pages (`pages`) n'est donnée que sur elles.
  */
 export function fourchetteAffichee(
   ids: readonly string[],
-  pieces: ReadonlyMap<string, PieceCout>,
+  toutes: ReadonlyMap<string, PieceCout>,
+  pageId?: string,
 ): { valeur: FourchetteEuros; releve_le: Date; sources: string[] } | undefined {
+  const pieces = piecesPourLaPage(ids, toutes, pageId);
   const valeur = fourchetteDesPieces(ids, pieces);
   const tranche = trancheDesPieces(ids, pieces);
   if (valeur === undefined || tranche === undefined) return undefined;

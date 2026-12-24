@@ -7,6 +7,7 @@ import { cwd } from 'node:process';
 import Base from '../layouts/Base.astro';
 import { PAGE_METHODE } from '../lib/charte.ts';
 import { DESCRIPTION_ACCUEIL, ILLUSTRATION_ACCUEIL, TITLE_ACCUEIL, accueilFormat2Html, accueilHtml, grilleDesVoyants, pagesListees } from '../lib/accueil.ts';
+import { accueilFormat3Html, encadresDesPages } from '../lib/accueil-format3.ts';
 import { mentionEnTete } from '../lib/composants.ts';
 import { illustrationAccueil, tuile } from '../lib/format2.ts';
 import { demoFormat2Active, lireBrouillonFormat2, pageAvecBrouillon } from '../../scripts/lib/demo-format2.ts';
@@ -23,7 +24,8 @@ const collections = [
   await getCollection('pneus'),
   await getCollection('dossier'),
 ];
-const libelles = new Map(collections.flat().map((entree) => [(entree.data as PageEditoriale).id, (entree.data as PageEditoriale).libelle_court]));
+const editoriales = collections.flat().map((entree) => entree.data as PageEditoriale);
+const libelles = new Map(editoriales.map((page) => [page.id, page.libelle_court]));
 const { site } = await donneesDuSite(cwd(), libelles, new Date());
 // Construction de démonstration du format 2 (DEMO_FORMAT2=1, jamais déployée) : l'accueil passe au format 2 en mémoire.
 const brouillon = demoFormat2Active(process.env) ? await lireBrouillonFormat2(cwd()) : undefined;
@@ -36,20 +38,23 @@ const format = brouillon?.accueil?.format ?? pagesDuSocle.find((page) => page.id
 const aPropos = aProposEcrite !== undefined ? { adresse: site.plan.get(PAGE_METHODE)?.adresse ?? '', libelle: aProposEcrite.libelle_court ?? aProposEcrite.title } : undefined;
 const donneesAccueil = { pages: pagesListees(site.plan, libelles), aPropos: aPropos !== undefined && aPropos.adresse !== '' ? aPropos : undefined };
 // Format 2 (src/lib/accueil.ts, accueilFormat2Html) : grille des voyants dont la page est construite, illustration du combiné
-// si son dessin existe (affichée sur ordinateur).
+// si son dessin existe (affichée sur ordinateur). Format 3 (demande de changement n° 49, src/lib/accueil-format3.ts) : voyants par
+// couleur, symptômes, photos du registre.
 const html =
-  format === 2
-    ? accueilFormat2Html({
-        ...donneesAccueil,
-        grille: grilleDesVoyants(site.voyants.values(), site.plan, libelles, site.pictogrammes),
-        // Illustration exigée au format 2 (illustrationAccueil échoue sans elle).
-        illustration: illustrationAccueil(site.illustrations, ILLUSTRATION_ACCUEIL),
-        mention: mentionEnTete(),
-        tuile,
-      })
-    : accueilHtml(donneesAccueil);
+  format === 3
+    ? accueilFormat3Html({ ...donneesAccueil, voyants: [...site.voyants.values()], plan: site.plan, libelles, encadres: encadresDesPages(editoriales), pictogrammes: site.pictogrammes, photos: site.photos ?? new Map() })
+    : format === 2
+      ? accueilFormat2Html({
+          ...donneesAccueil,
+          grille: grilleDesVoyants(site.voyants.values(), site.plan, libelles, site.pictogrammes),
+          // Illustration exigée au format 2 (illustrationAccueil échoue sans elle).
+          illustration: illustrationAccueil(site.illustrations, ILLUSTRATION_ACCUEIL),
+          mention: mentionEnTete(),
+          tuile,
+        })
+      : accueilHtml(donneesAccueil);
 ---
 
-<Base titre={TITLE_ACCUEIL} description={DESCRIPTION_ACCUEIL} donneesStructurees={scriptsAccueil()} format={format} partage={format === 2 ? partageAccueil() : partageMarque()}>
+<Base titre={TITLE_ACCUEIL} description={DESCRIPTION_ACCUEIL} donneesStructurees={scriptsAccueil()} format={format} partage={format >= 2 ? partageAccueil() : partageMarque()}>
   <Fragment set:html={html} />
 </Base>

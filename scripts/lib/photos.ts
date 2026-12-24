@@ -1,9 +1,11 @@
 // Contrôles des photos sous licence libre (demande de changement n° 42, lot U4 de l'audit UX/UI ; src/lib/photos.ts) :
 //  - PHOTO-REGISTRE : le registre data/photos.json suit son schéma (src/schemas/photos.ts) ; chaque photo est rattachée à une
-//    page du plan, construite au format 2 ;
+//    page du plan, construite au format 2 ou 3 ;
 //  - PHOTO-RENDU : une page du registre affiche sa photo, et seulement elle, dans le bloc du visuel (`data-visuel`), après
 //    l'illustration : petit titre, image (srcset des trois largeurs, sizes, largeur et hauteur, chargement différé), texte
-//    alternatif et légende du registre ; une page hors du registre n'affiche aucune photo ;
+//    alternatif et légende du registre ; une page hors du registre n'affiche aucune photo. Au format 3 (demande de changement
+//    n° 49), la photo tient la place de l'illustration, sans petit titre ; l'accueil montre des photos du registre en vignettes
+//    (décoratives, leur libellé est à côté) et dans le rappel de saison (nommée), chacune créditée une fois au bas de la page ;
 //  - PHOTO-CREDIT : crédit visible « Photo : « titre », auteur, licence, modifications. » (titre de l'œuvre : nom du fichier sur
 //    Commons sans extension, vérifié par le schéma), lien vers la page Commons du fichier et lien
 //    vers la licence, ceux du registre ;
@@ -35,6 +37,7 @@ import {
   nomFichierPhoto,
   titrePhoto,
 } from '../../src/lib/photos.ts';
+import { PLACES_PHOTO } from '../../src/lib/format3.ts';
 import type { Photo } from '../../src/schemas/photos.ts';
 
 const erreur = (regle: string, message: string, fichier?: string): Constat => ({ regle, gravite: 'erreur', message, ...(fichier !== undefined && { fichier }) });
@@ -97,6 +100,63 @@ const brut = (t: string): string => t.replace(/\s+/g, ' ').trim();
 /** Texte tel que le site l'affiche (typographie de texteHtml), entités décodées. */
 const affiche = (t: string): string => brut(cheerio.load(`<p>${texteHtml(t)}</p>`)('p').text());
 
+type Element = ReturnType<cheerio.CheerioAPI>;
+/** Identifiant de l'accueil dans le plan du site. */
+const PAGE_ACCUEIL = 'accueil';
+const AU_FORMAT3 = /<html\b[^>]*\sdata-format="3"/;
+
+/** Écarts d'une image de photo : fichiers, places affichées, taille réservée, chargement (différé, sauf l'image principale), texte alternatif. */
+function problemesImage(img: Element, photo: Photo, tailles: string | undefined, alt: string, principale = false): string[] {
+  const problemes: string[] = [];
+  const srcset = LARGEURS_PHOTOS.map((l) => `${adressePhoto(photo.id, l)} ${l}w`).join(', ');
+  const largeur = LARGEURS_PHOTOS[LARGEURS_PHOTOS.length - 1] ?? 0;
+  const places = img.attr('sizes') ?? '';
+  if (img.attr('src') !== adressePhoto(photo.id, LARGEUR_PHOTO_DEFAUT) || img.attr('srcset') !== srcset || (tailles === undefined ? places === '' : places !== tailles)) {
+    problemes.push(`image : src ${adressePhoto(photo.id, LARGEUR_PHOTO_DEFAUT)}, srcset « ${srcset} » et sizes${tailles !== undefined ? ` « ${tailles} »` : ''} attendus`);
+  }
+  const chargee = img.attr('loading') === (principale ? undefined : 'lazy') && img.attr('fetchpriority') === (principale ? 'high' : undefined);
+  if (img.attr('width') !== String(largeur) || img.attr('height') !== String(hauteurPhoto(largeur)) || !chargee || img.attr('decoding') !== 'async') {
+    problemes.push(`image : width="${largeur}" height="${hauteurPhoto(largeur)}" ${principale ? 'fetchpriority="high" (image principale, jamais différée)' : 'loading="lazy"'} decoding="async" attendus`);
+  }
+  if (brut(img.attr('alt') ?? '') !== brut(alt)) problemes.push(`image : texte alternatif ≠ ${alt === '' ? '« » (vignette décorative, son libellé est à côté)' : 'celui du registre'}`);
+  return problemes;
+}
+
+/**
+ * PHOTO-RENDU et PHOTO-CREDIT de l'accueil au format 3 : chaque image vient du registre ; une vignette est décorative (alt vide,
+ * role="presentation", son libellé écrit dans le même lien), les autres portent le texte alternatif du registre ; chaque photo
+ * montrée est créditée une fois, visiblement (titre de l'œuvre vers sa page Commons, auteur, licence, modifications), et aucun
+ * crédit n'est sans photo.
+ */
+export function constatsPhotosDeLAccueil(html: string, fichier: string, photos: readonly Photo[]): Constat[] {
+  const $ = cheerio.load(html);
+  const constats: Constat[] = [];
+  const e = (regle: string, message: string): void => void constats.push(erreur(regle, message, fichier));
+  const montrees = new Set<Photo>();
+  for (const el of $('img').toArray()) {
+    const img = $(el);
+    const src = img.attr('src') ?? '';
+    const photo = photos.find((p) => src === adressePhoto(p.id, LARGEUR_PHOTO_DEFAUT));
+    if (photo === undefined) {
+      e('PHOTO-RENDU', `image « ${src} » : l'accueil n'affiche que des photos du registre data/photos.json`);
+      continue;
+    }
+    montrees.add(photo);
+    const vignette = img.closest('a').length > 0;
+    for (const p of problemesImage(img, photo, undefined, vignette ? '' : photo.alt)) e('PHOTO-RENDU', `photo « ${photo.id} » : ${p}`);
+    if (vignette && (img.attr('role') !== 'presentation' || brut(img.closest('a').text()) === '')) e('PHOTO-RENDU', `photo « ${photo.id} » : une vignette est décorative (role="presentation") et son lien a un libellé écrit`);
+  }
+  const credits = $('[data-credit-photo]').toArray().map((el) => $(el));
+  for (const photo of montrees) {
+    const attendu = affiche(`« ${photo.titre} », ${photo.auteur}, ${photo.licence}, ${photo.modifications}`);
+    const siens = credits.filter((c) => brut(c.text()) === attendu && c.find(`a[href="${photo.page_commons}"]`).length === 1 && c.find(`a[rel="license"][href="${photo.url_licence}"]`).length === 1);
+    if (siens.length !== 1) e('PHOTO-CREDIT', `photo « ${photo.id} » : crédit « ${attendu} » attendu une fois, avec ses liens vers ${photo.page_commons} et ${photo.url_licence} ; trouvé : ${siens.length}`);
+  }
+  if (credits.length !== montrees.size) e('PHOTO-CREDIT', `${montrees.size} photo(s) montrée(s) et ${credits.length} crédit(s) : un crédit par photo, ni plus ni moins`);
+  if (credits.some((c) => c.closest('[hidden], details, .vh, [aria-hidden="true"]').length > 0)) e('PHOTO-CREDIT', 'les crédits sont visibles, jamais masqués');
+  return constats;
+}
+
 /** PHOTO-RENDU, PHOTO-CREDIT et PHOTO-DONNEES d'une page construite ; `photo` : celle du registre pour cette page. */
 export function constatsPhotoDeLaPage(html: string, fichier: string, photo: Photo | undefined): Constat[] {
   const $ = cheerio.load(html);
@@ -127,20 +187,18 @@ export function constatsPhotoDeLaPage(html: string, fichier: string, photo: Phot
   }
   const figure = figures.first();
   const visuel = figure.parent();
+  const format3 = AU_FORMAT3.test(html);
   if (figure.attr('data-photo') !== photo.id) e('PHOTO-RENDU', `figure de la photo « ${figure.attr('data-photo') ?? ''} » au lieu de « ${photo.id} »`);
-  if (!visuel.is('[data-visuel]') || !figure.prev().is('figure[data-illustration]') || visuel.children().length !== 2) {
+  if (format3) {
+    if ($('[data-visuel], figure[data-illustration], .photo-titre').length > 0 || !figure.is('.vue, .photo')) e('PHOTO-RENDU', "au format 3, la photo tient la place de l'illustration, seule et sans petit titre (figure .vue ou .photo)");
+  } else if (!visuel.is('[data-visuel]') || !figure.prev().is('figure[data-illustration]') || visuel.children().length !== 2) {
     e('PHOTO-RENDU', "la photo suit l'illustration, dans le bloc du visuel (data-visuel : l'illustration puis la photo, rien d'autre)");
   }
   const img = figure.children('img').first();
-  const srcsetAttendu = LARGEURS_PHOTOS.map((l) => `${adressePhoto(photo.id, l)} ${l}w`).join(', ');
-  const largeur = LARGEURS_PHOTOS[LARGEURS_PHOTOS.length - 1] ?? 0;
+  const place = format3 ? PLACES_PHOTO[figure.is('.vue') ? 'vue' : 'photo'] : { tailles: TAILLES_PHOTO, principale: false };
   if (img.length !== 1) e('PHOTO-RENDU', "l'image est un enfant direct de la figure de la photo");
-  else {
-    if (img.attr('src') !== adressePhoto(photo.id, LARGEUR_PHOTO_DEFAUT) || img.attr('srcset') !== srcsetAttendu || img.attr('sizes') !== TAILLES_PHOTO) e('PHOTO-RENDU', `image : src ${adressePhoto(photo.id, LARGEUR_PHOTO_DEFAUT)}, srcset « ${srcsetAttendu} » et sizes « ${TAILLES_PHOTO} » attendus`);
-    if (img.attr('width') !== String(largeur) || img.attr('height') !== String(hauteurPhoto(largeur)) || img.attr('loading') !== 'lazy' || img.attr('decoding') !== 'async') e('PHOTO-RENDU', `image : width="${largeur}" height="${hauteurPhoto(largeur)}" loading="lazy" decoding="async" attendus`);
-    if (brut(img.attr('alt') ?? '') !== brut(photo.alt)) e('PHOTO-RENDU', 'image : texte alternatif ≠ celui du registre');
-  }
-  if (brut(figure.children('.photo-titre').first().text()) !== affiche(titrePhoto(photo)) || !figure.children().first().is('.photo-titre')) e('PHOTO-RENDU', `petit titre « ${titrePhoto(photo)} » attendu en tête de la figure`);
+  else for (const p of problemesImage(img, photo, place.tailles, photo.alt, place.principale)) e('PHOTO-RENDU', p);
+  if (!format3 && (brut(figure.children('.photo-titre').first().text()) !== affiche(titrePhoto(photo)) || !figure.children().first().is('.photo-titre'))) e('PHOTO-RENDU', `petit titre « ${titrePhoto(photo)} » attendu en tête de la figure`);
   const legende = brut(figure.find('figcaption .photo-legende').first().text());
   if (legende !== affiche(legendePhoto(photo))) e('PHOTO-RENDU', `légende « ${legende} » au lieu de « ${affiche(legendePhoto(photo))} »`);
   // Crédit : visible (pas dans un élément masqué), auteur et licence en liens vers les adresses du registre.
@@ -198,8 +256,8 @@ export async function constatsFichiersPhotos(racine: string, dist: string, refer
 
 /**
  * Tous les contrôles PHOTO-* du site construit : `photos` (registre lu), `idsParAdresse` (identifiant du plan de chaque
- * adresse). Chaque photo est rattachée à une page du plan, construite au format 2 ; chaque page est contrôlée ; puis les
- * fichiers servis.
+ * adresse). Chaque photo est rattachée à une page du plan, construite au format 2 ou 3 ; chaque page est contrôlée, l'accueil
+ * au format 3 par sa propre règle ; puis les fichiers servis.
  */
 export async function controlerPhotos(racine: string, dist: string, photos: readonly Photo[], idsParAdresse: ReadonlyMap<string, string>): Promise<Constat[]> {
   const constats: Constat[] = [];
@@ -216,9 +274,9 @@ export async function controlerPhotos(racine: string, dist: string, photos: read
     const photo = id === undefined ? undefined : parPage.get(id);
     if (photo !== undefined && id !== undefined) {
       construites.add(id);
-      if (!/<html\b[^>]*\sdata-format="2"/.test(html)) constats.push(erreur('PHOTO-REGISTRE', `${fichier} : page du registre des photos construite hors du format 2 (la photo n'a pas d'emplacement au format 1)`, fichier));
+      if (!/<html\b[^>]*\sdata-format="[23]"/.test(html)) constats.push(erreur('PHOTO-REGISTRE', `${fichier} : page du registre des photos construite au format 1 (la photo n'y a pas d'emplacement)`, fichier));
     }
-    constats.push(...constatsPhotoDeLaPage(html, fichier, photo));
+    constats.push(...(id === PAGE_ACCUEIL && AU_FORMAT3.test(html) ? constatsPhotosDeLAccueil(html, fichier, photos) : constatsPhotoDeLaPage(html, fichier, photo)));
   }
   const absentes = photos.filter((p) => ids.has(p.page) && !construites.has(p.page)).map((p) => `${p.id} (${p.page})`);
   if (absentes.length > 0) constats.push(erreur('PHOTO-REGISTRE', `data/photos.json : photo(s) dont la page n'est pas construite : ${absentes.join(', ')}`));

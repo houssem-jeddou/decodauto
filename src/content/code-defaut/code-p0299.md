@@ -82,7 +82,9 @@ date_revue: 2026-11-14
 prochaine_revue: 2027-11-14
 # Encadré de décision (question, lignes, coût probable et pièces des causes) validé par Houssem le 14/11/2026 (22 h 45),
 # avec les faits du texte (paquet travaux/etape-8/paquet-lot-4a.md).
-validation: 0dd0b74c52973261bc98c31df8c34188e5a7a5520248101ba8565ce6c05022c3
+# Encadré revalidé par Houssem le 24/12/2026 à 8 h 10 : seule la ligne d'écart du voyant moteur change (Citroën ajoutée, Seat
+#   alignée sur sa notice ; paquet travaux/etape-12/format-3/paquet-format-3.md, §7).
+validation: 369723ae87b3da0a8b268df2282e6ea461aa16be50bedc391684ad999020ce99
 causes:
   - cause: Fuite sur le circuit d'air de suralimentation
     explication: "Pour les Volkswagen 2.0 TDI qu'il nomme, vendues aux États-Unis, le bulletin de Volkswagen cite un tuyau de suralimentation en plastique fissuré, entre le turbo et l'échangeur d'air, et un raccord de durite qui fuit à l'échangeur."

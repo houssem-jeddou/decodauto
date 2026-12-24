@@ -86,7 +86,7 @@ export const ALT_PARTAGE_MARQUE = `Le logo de ${NOM_DU_SITE}, un « d » dont la
 /** Partage d'une page du socle sans illustration (et de l'accueil au format 1) : l'image de la marque. */
 export const partageMarque = (): Partage => ({ image: imagePartageVersionnee(ID_IMAGE_MARQUE), alt: ALT_PARTAGE_MARQUE, type: 'website' });
 
-/** Partage de l'accueil au format 2 : l'image de son illustration. */
+/** Partage de l'accueil aux formats 2 et 3 : l'image de son illustration. */
 export const partageAccueil = (): Partage => ({ image: imagePartageVersionnee(ID_IMAGE_ACCUEIL), alt: ILLUSTRATION_ACCUEIL.alt, type: 'website' });
 
 /** Partage d'une page éditoriale : l'image tirée de son illustration ; sans illustration, celle de la marque. */

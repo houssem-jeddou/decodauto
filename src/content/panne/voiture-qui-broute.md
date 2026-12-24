@@ -111,7 +111,9 @@ date_publication: 2026-11-16
 date_modification: 2026-11-30
 date_revue: 2026-11-16
 prochaine_revue: 2027-11-16
-validation: 560ee701c801b855638499e7e225b8023458044c1de78f6a719b2302673904d4
+# Encadré revalidé par Houssem le 24/12/2026 à 8 h 10 : seule la ligne d'écart du voyant moteur change (Citroën ajoutée, Seat
+#   alignée sur sa notice ; paquet travaux/etape-12/format-3/paquet-format-3.md, §7).
+validation: 361146e9438585b8c72f891fb99a2f507bcc0488d546c59f62cd0e343b957500
 causes:
   - cause: Allumage défectueux ou bougie débranchée (essence)
     explication: "Selon les notices Dacia Sandero 3 et Renault Clio 5, un système d'allumage défectueux ou une bougie débranchée se traduit par des ratés d'allumage et des à-coups ; ces ratés échauffent le pot catalytique et peuvent amener sa destruction."

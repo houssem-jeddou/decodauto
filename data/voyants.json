@@ -20,6 +20,14 @@
         "demande": "Se rendre rapidement dans le réseau ou un atelier qualifié"
       },
       {
+        "source": "notice-citroen-c3",
+        "emplacement": "p. 11, « Témoins de couleur orange », Système d'autodiagnostic moteur ; renvoi (3) p. 9",
+        "extrait": "Fixe. Le système d'antipollution est défaillant. Le témoin doit s'éteindre au démarrage du moteur. Effectuer (3) rapidement. […] Fixes. Une défaillance mineure du moteur est détectée. Effectuer (3). […] (3) : Se rendre dans le réseau CITROËN ou dans un atelier qualifié.",
+        "verdict": "oui avec précautions",
+        "urgence": "sous quelques jours",
+        "demande": "Se rendre rapidement dans le réseau ou un atelier qualifié"
+      },
+      {
         "source": "notice-seat-ibiza",
         "emplacement": "p. 288, « Gestion du moteur et système d'épuration des gaz d'échappement », Témoins",
         "extrait": "Témoin allumé. Dysfonctionnement du système de contrôle des gaz d'échappement. Levez le pied de l'accélérateur et roulez prudemment jusqu'à l'atelier spécialisé le plus proche pour y faire contrôler le moteur.",
@@ -52,9 +60,9 @@
         "demande": "Arrêter immédiatement le véhicule dans un endroit sûr"
       }
     ],
-    "ecart_marques": "Toyota demande d'arrêter immédiatement le véhicule. Renault et Dacia demandent de consulter au plus tôt un représentant de la marque, Seat de rouler prudemment jusqu'à l'atelier le plus proche, Peugeot de s'y rendre rapidement.",
-    "ecart_court": "Plus strict : Toyota (arrêt immédiat). Moins stricts : Seat (pied levé, atelier proche), Renault et Dacia (consulter au plus tôt), Peugeot (garage rapidement).",
-    "validation": "78a71a2011e956f630b91f9a2c676ce03b30d88a02460db186f6fe37061244e6"
+    "ecart_marques": "Toyota demande d'arrêter immédiatement le véhicule. Renault et Dacia demandent de consulter au plus tôt un représentant de la marque, Seat de rouler prudemment jusqu'à l'atelier le plus proche, Peugeot et Citroën de s'y rendre rapidement.",
+    "ecart_court": "Plus strict : Toyota (arrêt immédiat). Moins stricts : Seat (pied levé, atelier proche), Renault et Dacia (au plus tôt), Peugeot et Citroën (garage rapidement).",
+    "validation": "8f1b55e22975196d8078247dbef0ea924baedab67ea9affcbc9d118846f063b9"
   },
   {
     "id": "moteur-orange-clignotant",
@@ -72,6 +80,14 @@
         "source": "notice-peugeot-208",
         "emplacement": "p. 15, « Système d'autodiagnostic moteur » ; renvoi (2) p. 13",
         "extrait": "Clignotant. Le système du contrôle moteur est défaillant. Risque de destruction du catalyseur. Effectuer impérativement (2). […] (2) : Faire appel au réseau PEUGEOT ou à un atelier qualifié.",
+        "verdict": "non, arrêt dès que possible",
+        "urgence": "immédiate",
+        "demande": "Faire impérativement appel au réseau (catalyseur menacé)"
+      },
+      {
+        "source": "notice-citroen-c3",
+        "emplacement": "p. 11, « Témoins de couleur orange », Système d'autodiagnostic moteur ; renvoi (2) p. 9",
+        "extrait": "Clignotant. Le système du contrôle moteur est défaillant. Risque de destruction du catalyseur. Effectuer impérativement (2). […] (2) : Faire appel au réseau CITROËN ou à un atelier qualifié.",
         "verdict": "non, arrêt dès que possible",
         "urgence": "immédiate",
         "demande": "Faire impérativement appel au réseau (catalyseur menacé)"
@@ -109,9 +125,9 @@
         "demande": "Arrêter immédiatement le véhicule dans un endroit sûr"
       }
     ],
-    "ecart_marques": "Toyota demande d'arrêter immédiatement le véhicule ; Peugeot demande de faire appel au réseau (risque de destruction du catalyseur) ; Seat signale un risque pour le catalyseur et demande de rouler prudemment jusqu'à l'atelier le plus proche ; Renault et Dacia demandent de réduire le régime moteur et de consulter au plus tôt.",
-    "ecart_court": "Plus stricts : Toyota (arrêt immédiat), Peugeot et Seat (ne pas poursuivre). Moins stricts : Renault et Dacia (régime réduit, consulter vite).",
-    "validation": "2d78f4e1e4023f91f7d8892d4ea30beafa52f9eb378090f0f2b9b14b1ed15d0f"
+    "ecart_marques": "Toyota demande d'arrêter immédiatement le véhicule ; Peugeot et Citroën demandent de faire appel au réseau (risque de destruction du catalyseur) ; Seat signale un risque pour le catalyseur et demande de rouler prudemment jusqu'à l'atelier le plus proche ; Renault et Dacia demandent de réduire le régime moteur et de consulter au plus tôt.",
+    "ecart_court": "Plus stricts : Toyota (arrêt immédiat), Peugeot et Citroën (appeler le réseau), Seat (atelier proche). Moins stricts : Renault et Dacia (régime réduit, consulter vite).",
+    "validation": "9b15ab2170c8b76992f171ebd9b82838f1ae41b7a43031163ba53199e03c3761"
   },
   {
     "id": "stop",
@@ -167,7 +183,7 @@
     "categorie": "Moteur et antipollution",
     "page": "voyant-moteur",
     "pictogramme": "moteur",
-    "situation": "Le voyant moteur s'allume en rouge (Peugeot), ou le témoin STOP s'allume avec le message « Risque casse moteur » (Renault, Dacia).",
+    "situation": "Le voyant moteur s'allume en rouge (Peugeot, Citroën), ou le témoin STOP s'allume avec le message « Risque casse moteur » (Renault, Dacia).",
     "verdict": "non, arrêt immédiat",
     "urgence": "immédiate",
     "action": "Arrêtez-vous dès que vous pouvez le faire sans danger, coupez le moteur et ne le redémarrez pas. Faites appel à un garage ou à l'assistance.",
@@ -176,6 +192,14 @@
         "source": "notice-peugeot-208",
         "emplacement": "p. 13, « Témoins de couleur rouge », Système d'autodiagnostic moteur ; renvois (1) et (2) p. 13",
         "extrait": "Système d'autodiagnostic moteur (Essence ou Diesel) Fixes. Une défaillance majeure du moteur est détectée. Effectuer (1), puis (2). […] (1) : L'arrêt du véhicule est impératif. Stationner dans les meilleures conditions de sécurité et couper le contact. (2) : Faire appel au réseau PEUGEOT ou à un atelier qualifié.",
+        "verdict": "non, arrêt immédiat",
+        "urgence": "immédiate",
+        "demande": "S’arrêter impérativement, couper le contact, appeler le réseau"
+      },
+      {
+        "source": "notice-citroen-c3",
+        "emplacement": "p. 10, « Témoins de couleur rouge », Système d'autodiagnostic moteur ; renvois (1) et (2) p. 9",
+        "extrait": "Système d'autodiagnostic moteur (Essence ou Diesel) Fixes. Une défaillance majeure du moteur est détectée. Effectuer (1), puis (2). […] (1) : L'arrêt du véhicule est impératif. Stationner dans les meilleures conditions de sécurité et couper le contact. (2) : Faire appel au réseau CITROËN ou à un atelier qualifié.",
         "verdict": "non, arrêt immédiat",
         "urgence": "immédiate",
         "demande": "S’arrêter impérativement, couper le contact, appeler le réseau"
@@ -197,7 +221,7 @@
         "demande": "S’arrêter immédiatement, couper le moteur, ne pas redémarrer"
       }
     ],
-    "validation": "67ed5f74a90e1c6a80f7faeaa5565a74380857edc7c4c75020676ed8792217b1"
+    "validation": "4957a138fc616349ce3501a4bb66d13f5ce10ea58bfe3c27331d39739d01e291"
   },
   {
     "id": "huile-pression-rouge",

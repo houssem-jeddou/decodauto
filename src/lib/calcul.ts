@@ -146,6 +146,6 @@ export function sourcesDeLaPageCitees(page: PageEditoriale, lignes: readonly Lig
   for (const id of cout.montants) for (const s of couts.montants.get(id)?.sources ?? []) ajouter(s);
   for (const id of cout.montants) for (const s of couts.montants.get(id)?.consigne?.sources ?? []) ajouter(s);
   for (const id of cout.prisesEnCharge) for (const s of couts.prises_en_charge.get(id)?.sources ?? []) ajouter(s);
-  if ('causes' in page) for (const cause of page.causes ?? []) for (const s of fourchetteAffichee(cause.pieces, couts.pieces)?.sources ?? []) ajouter(s);
+  if ('causes' in page) for (const cause of page.causes ?? []) for (const s of fourchetteAffichee(cause.pieces, couts.pieces, page.id)?.sources ?? []) ajouter(s);
   return sources;
 }

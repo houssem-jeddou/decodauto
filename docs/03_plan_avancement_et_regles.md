@@ -40,6 +40,7 @@
 - **v21, 16/11/2026** : porte F1 validée par Houssem le 16/11 (18 h 55) : modèles du format 2 en place (PR n° 68), liste de recette d'un lot au format 2 ajoutée à la règle 15 (texte du dossier de la porte, §6.4) ; ligne 13 : F1 terminé. Aucun critère retiré.
 - **v22, 18/11/2026** : demande de changement n° 38 acceptée par Houssem le 18/11 (18 h 43) : ligne 12, AdSense en deux temps (demande par balise meta et `ads.txt`, sans script ni cookie ; affichage par un lot dédié, sur sa décision à J+30). Aucun critère retiré.
 - **v23, 01/12/2026** : demande de changement n° 48 acceptée par Houssem le 01/12 (18 h 58) : ligne 7, IndexNow pour Bing précisé (envoi direct par la CI après chaque mise en ligne, Crawler Hints désactivé après le premier envoi vérifié) et fichier de clé servi en ligne (PROD-INDEXNOW-CLE). Aucun critère retiré.
+- **v24, 23/12/2026** : demande de changement n° 49 acceptée par Houssem le 23/12 (15 h 49) pour un essai sur trois pages (accueil, voyant moteur, niveau d'huile), au format 3. Règle 11 : sur ces trois pages, une seule ligne sous le H1 tient lieu de la mention en tête, de la signature et de la ligne de transparence. Aucun critère retiré ; les autres pages ne changent pas.
 
 L'état réel d'avancement et la prévision des étapes sont dans 04_journal_avancement.md.
 
@@ -68,6 +69,7 @@ L'état réel d'avancement et la prévision des étapes sont dans 04_journal_ava
 11. **Transparence.**
     - L'auteur est identifié : nom réel et parcours, sur la page « à propos ».
     - Chaque page signale dès son début que son texte est rédigé par une IA (mention en tête, règlement européen sur l'IA, article 50). Chaque page éditoriale dit aussi en une ligne comment elle est produite : texte rédigé par une IA, sources de première main, verdicts et encadré de décision vérifiés par Houssem. Textes exacts : charte éditoriale (10), `src/lib/charte.ts`.
+    - Sur les trois pages de l'essai de la demande de changement n° 49, ces trois textes n'en font qu'un, juste sous le H1 et avant toute consigne ; la page le rappelle dans « Sur cette page » et en bas de page.
     - La méthode détaillée est une section de la page « à propos ».
 12. **Une piste technique en parallèle.** On ne travaille que sur l'étape en cours, avec six exceptions :
     - la piste technique ci-dessous ;

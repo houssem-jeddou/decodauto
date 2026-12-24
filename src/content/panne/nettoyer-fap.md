@@ -75,7 +75,9 @@ date_publication: 2026-11-16
 date_modification: 2026-11-21
 date_revue: 2026-11-16
 prochaine_revue: 2027-11-16
-validation: d967a22031e5912aba31c2c733980a407ad4b818df04bd6adf7de8e6d7e4a619
+# Encadré revalidé par Houssem le 24/12/2026 à 8 h 10 : seule la ligne d'écart du voyant moteur change (Citroën ajoutée, Seat
+#   alignée sur sa notice ; paquet travaux/etape-12/format-3/paquet-format-3.md, §7).
+validation: dd4ee2c92d0fdb3f82d6bd2a132c18020c186f8970c73e1a427fb86d9aa3da65
 causes:
   - cause: Filtre qui commence à se saturer
     explication: "C'est ce que signale le voyant du filtre à particules : selon les notices lues, la régénération en roulant l'éteint. La notice Seat Ibiza conseille d'éviter les trajets toujours courts, qui réduisent la durée de vie du filtre."

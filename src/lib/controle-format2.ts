@@ -221,21 +221,7 @@ export function controlerFormat2(
     }
   }
 
-  // Méthode hors du texte (2d) : ni « Verdict retenu », ni le mot « édition », ni une page écrite à la main dans le texte rédigé,
-  // hors citation (texte entre guillemets « … », blockquote, q). Les « {{cite:…}} » n'y sont plus : leurs pages vont dans « Sources ».
-  const corps = $('[data-corps]').clone();
-  corps.find('blockquote, q, .notices-citation').remove();
-  const sansCitations = texte(corps).replace(/«[^»]*»/g, ' ');
-  const methode = [
-    // « Verdict retenu », « Verdicts retenus » (forme de la page FAP), « consigne(s) retenue(s) » (F1.4) : la méthode sort du texte.
-    /verdicts?[\s\u00a0\u202f]+retenus?/i.test(sansCitations) ? '« Verdict retenu »' : '',
-    /consignes?[\s\u00a0\u202f]+retenues?/i.test(sansCitations) ? '« consigne retenue »' : '',
-    /(^|[^\p{L}])[ée]ditions?(?![\p{L}])/iu.test(sansCitations) ? '« édition »' : '',
-    // Page écrite à la main (« p. 139 ») : au format 2, une page citée s'écrit « {{cite:…}} » (rendue dans « Sources »).
-    /(^|[^\p{L}])p\.[\s\u00a0\u202f]*\d/u.test(sansCitations) ? 'une page écrite à la main (« p. » suivi d\'un chiffre)' : '',
-  ].filter((m) => m !== '');
-  if (methode.length > 0) constats.push(erreur('FORMAT2-METHODE', `le texte rédigé contient ${methode.join(' et ')} hors citation : au format 2, la méthode sort du texte, qui nomme la marque et le modèle ; les éditions et références vont dans « Sources » (règle 2d)`, fichier));
-
+  constats.push(...constatsMethodeDuTexte(html, fichier));
   constats.push(...constatsParagraphes(html, fichier));
 
   // Arbre de décision (F1.3c et sa revue) : chaque verdict cité l'est en pastille (forme et libellé, jamais la couleur
@@ -287,6 +273,31 @@ export function controlerFormat2(
     }
   });
   return constats;
+}
+
+// ---- Méthode hors du texte rédigé (règle 2d) ---------------------------------------------------------------------------
+
+/**
+ * FORMAT2-METHODE : ni « Verdict retenu », ni le mot « édition », ni une page écrite à la main dans le texte rédigé (`[data-corps]`),
+ * hors citation (texte entre guillemets « … », blockquote, q). Les « {{cite:…}} » n'y sont plus : leurs pages vont dans « Sources ».
+ * Même règle au format 3 (controle-format3.ts).
+ */
+export function constatsMethodeDuTexte(html: string, fichier: string): ConstatFormat2[] {
+  const $ = cheerio.load(html);
+  const corps = $('[data-corps]').clone();
+  corps.find('blockquote, q, .notices-citation').remove();
+  const sansCitations = corps.text().replace(/\s+/g, ' ').trim().replace(/«[^»]*»/g, ' ');
+  const methode = [
+    // « Verdict retenu », « Verdicts retenus » (forme de la page FAP), « consigne(s) retenue(s) » (F1.4) : la méthode sort du texte.
+    /verdicts?[\s\u00a0\u202f]+retenus?/i.test(sansCitations) ? '« Verdict retenu »' : '',
+    /consignes?[\s\u00a0\u202f]+retenues?/i.test(sansCitations) ? '« consigne retenue »' : '',
+    /(^|[^\p{L}])[ée]ditions?(?![\p{L}])/iu.test(sansCitations) ? '« édition »' : '',
+    // Page écrite à la main (« p. 139 ») : une page citée s'écrit « {{cite:…}} » (rendue dans « Sources »).
+    /(^|[^\p{L}])p\.[\s\u00a0\u202f]*\d/u.test(sansCitations) ? 'une page écrite à la main (« p. » suivi d\'un chiffre)' : '',
+  ].filter((m) => m !== '');
+  return methode.length === 0
+    ? []
+    : [erreur('FORMAT2-METHODE', `le texte rédigé contient ${methode.join(' et ')} hors citation : la méthode sort du texte, qui nomme la marque et le modèle ; les éditions et références vont dans « Sources » (règle 2d)`, fichier)];
 }
 
 // ---- Paragraphes de trois phrases au plus (règle 2e ; F1.4) ---------------------------------------------------------

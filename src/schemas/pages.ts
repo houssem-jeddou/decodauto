@@ -16,6 +16,7 @@ import {
 } from './listes.ts';
 import { citationSchema, dateIso, hashHex, identifiant, plusMois, texte } from './briques.ts';
 import { TRANCHES_COUT } from './cout.ts';
+import { PRIX_SANS_MONTANT, format3Schema, type Format3 } from './format3.ts';
 
 // ---------------------------------------------------------------------------------------------
 // Schémas des pages éditoriales. Source de vérité : docs/08_structure_contenus.md.
@@ -120,8 +121,12 @@ const tutorielSchema = z.strictObject({
   quand_ne_pas_le_faire_soi_meme: texte,
 });
 
-/** Causes : chaque cause cite ses pièces ou opérations (data/couts.json) ; sa tranche de coût en est calculée. */
-const causesSchema = z.array(z.strictObject({ cause: texte, explication: texte, pieces: identifiantsSansDoublon })).min(1);
+/**
+ * Causes : chaque cause cite ses pièces ou opérations (data/couts.json) ; sa tranche de coût en est calculée. `prix` (format 3
+ * seulement, demande de changement n° 49) : ce que le tableau des pannes affiche à la place d'une fourchette en euros, quand
+ * les pièces de la cause n'en ont pas (contrôle FORMAT3-PRIX).
+ */
+const causesSchema = z.array(z.strictObject({ cause: texte, explication: texte, pieces: identifiantsSansDoublon, prix: z.enum(PRIX_SANS_MONTANT).optional() })).min(1);
 
 const libelleCourt = texte.max(LIBELLE_COURT_MAX, `le libellé court fait au plus ${LIBELLE_COURT_MAX} caractères`);
 
@@ -129,8 +134,9 @@ const libelleCourt = texte.max(LIBELLE_COURT_MAX, `le libellé court fait au plu
  * Format de lecture (demande de changement n° 30, lot F1 ; travaux/etape-13/f1/conception.md, §1) : 1, le format actuel
  * (par défaut), ou 2, le nouveau (charte graphique, piste B). Une page passe au format 2 dans la pull request de son lot,
  * avec la nouvelle empreinte de son encadré validée par Houssem ; modèle, en-tête, pied de page et feuille de style suivent.
+ * 3 : l'essai de la demande de changement n° 49, réservé aux pages de config/lots-format3.json (contrôle FORMAT3-LISTE).
  */
-export const formatSchema = z.union([z.literal(1), z.literal(2)]);
+export const formatSchema = z.union([z.literal(1), z.literal(2), z.literal(3)]);
 export type FormatPage = z.infer<typeof formatSchema>;
 
 /**
@@ -171,6 +177,8 @@ const champsCommuns = {
   // Format 2 : réponse directe d'une page informative, en tête de l'encadré (règle 2c), et visuel (règle 2i).
   reponse_directe: texte.optional(),
   illustration: illustrationSchema.optional(),
+  // Format 3 (demande de changement n° 49) : ses textes, exigés avec « format: 3 » et réservés à lui.
+  format3: format3Schema.optional(),
 };
 
 type Commun = {
@@ -185,6 +193,8 @@ type Commun = {
   format?: FormatPage | undefined;
   reponse_directe?: string | undefined;
   illustration?: { fichier: string; alt: string; legende: string } | undefined;
+  format3?: Format3 | undefined;
+  causes?: readonly { prix?: string | undefined }[] | undefined;
 };
 
 /** Réponse directe d'une page informative (règle 2c, revue de F1.3b) : 40 mots au plus. */
@@ -219,6 +229,12 @@ function reglesCommunes(page: Commun, ctx: z.RefinementCtx, informative = false)
   }
   if (page.image === undefined && page.image_alt !== undefined) {
     probleme(ctx, 'R7-FORMAT', ['image_alt'], 'image_alt sans image');
+  }
+  if (page.format === 3 && page.format3 === undefined) {
+    probleme(ctx, 'FORMAT3-CHAMP', ['format3'], 'une page au format 3 porte ses textes dans « format3 » (demande de changement n° 49)');
+  }
+  if (page.format !== 3 && (page.format3 !== undefined || (page.causes ?? []).some((c) => c.prix !== undefined))) {
+    probleme(ctx, 'FORMAT3-CHAMP', ['format3'], '« format3 » et le « prix » d\'une cause sont réservés à une page au format 3 (demande de changement n° 49)');
   }
 }
 

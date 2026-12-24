@@ -121,12 +121,14 @@ export interface EncadreValide {
   question_decision: string;
   situations: readonly LigneDePage[];
   cout_probable: CoutValide;
-  causes?: readonly { cause: string; pieces: readonly string[] }[] | undefined;
+  causes?: readonly { cause: string; pieces: readonly string[]; explication?: string | undefined; prix?: string | undefined }[] | undefined;
   /** Page outil voyants : ses textes fixes (renvoi de l'encadré compris) entrent dans l'empreinte (livrable 8.1). */
   outil?: boolean | undefined;
   /** Format de lecture (demande de changement n° 30, lot F1) et réponse directe d'une page informative au format 2. */
-  format?: 1 | 2 | undefined;
+  format?: 1 | 2 | 3 | undefined;
   reponse_directe?: string | undefined;
+  /** Format 3 (demande de changement n° 49) : ses textes entrent en entier dans l'empreinte (src/schemas/format3.ts). */
+  format3?: unknown;
 }
 
 /** Montant fixé par un texte, ou prise en charge, tel que validé : identifiant, texte, date d'entrée en vigueur,
@@ -214,6 +216,24 @@ const affichage = (l: LigneAffichee | undefined): unknown =>
     : { situation: normaliserTexte(l.situation), verdict: l.verdict, urgence: l.urgence, action: normaliserTexte(l.action), ecart_marques: facultatif(l.ecart_marques) };
 
 /**
+ * Valeur en forme canonique : textes normalisés, clés triées, ordre des listes gardé, valeurs absentes retirées. Sert aux
+ * textes du format 3, qui entrent en entier dans l'empreinte de la page.
+ */
+function canonique(valeur: unknown): unknown {
+  if (typeof valeur === 'string') return normaliserTexte(valeur);
+  if (Array.isArray(valeur)) return valeur.map(canonique);
+  if (valeur !== null && typeof valeur === 'object') {
+    return Object.fromEntries(
+      Object.entries(valeur)
+        .filter(([, v]) => v !== undefined)
+        .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
+        .map(([cle, v]) => [cle, canonique(v)]),
+    );
+  }
+  return valeur;
+}
+
+/**
  * Empreinte de l'encadré de décision d'une page. L'ordre des lignes de situation compte (ordre d'affichage).
  * `base` : identifiant de chaque voyant de la base → sa ligne (seuls les champs affichés par l'encadré comptent).
  * `plage` : la plage du coût calculée depuis les pièces (src/lib/cout.ts, plageValidee).
@@ -263,6 +283,17 @@ export function empreintePage(encadre: EncadreValide, base: ReadonlyMap<string, 
           format: 2,
           reponse_directe: facultatif(encadre.reponse_directe),
           ecarts_courts: encadre.situations.map((l) => facultatif(l.voyant !== undefined ? base.get(l.voyant)?.ecart_court : l.ecart_court)),
+        }
+      : {}),
+    // Format 3 seulement (demande de changement n° 49) : tous les textes propres au format (cas, consignes par voiture,
+    // gestes, sommaire, liens), la réponse directe, et ce que le tableau des pannes affiche de chaque cause (explication,
+    // prix). Les pages aux formats 1 et 2 gardent leur empreinte.
+    ...(encadre.format === 3
+      ? {
+          format: 3,
+          reponse_directe: facultatif(encadre.reponse_directe),
+          format3: canonique(encadre.format3),
+          pannes: (encadre.causes ?? []).map((c) => ({ explication: facultatif(c.explication), prix: c.prix ?? null })),
         }
       : {}),
   });

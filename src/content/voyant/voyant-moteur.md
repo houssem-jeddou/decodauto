@@ -2,10 +2,13 @@
 # Page « voyant moteur » de la vague A (modèle de page voyant ; exemple du livrable 6.6a, complété au lot 2 le
 # 14/11/2026 et validé par Houssem le 14/11/2026). Passée de exemples/ à src/content par la pull request du lot 2
 # (règle de passage, travaux/etape-8/regle-de-passage.md). Les lignes de l'encadré viennent de la base voyants validée.
+# Format 3 le 23/12/2026 (essai de la demande de changement n° 49, travaux/etape-12/demande-changement-49.md) : mêmes title,
+# H1, situations et verdicts ; textes, causes et consignes par voiture réécrits, validés par Houssem le 24/12/2026 à 8 h 10
+# (paquet travaux/etape-12/format-3/paquet-format-3.md).
 id: voyant-moteur
 title: "Voyant moteur orange allumé : peut-on rouler ? Que faire ?"
 h1: "Voyant moteur orange, fixe ou clignotant : que faire ?"
-description: "Voyant moteur orange, fixe ou clignotant, ou rouge : la notice la plus prudente demande de vous arrêter immédiatement, dès que c'est sans danger."
+description: "Voyant moteur allumé : arrêtez-vous dès que c'est sans danger. La suite pour une 208, C3, Clio 5, Sandero 3, Ibiza ou Yaris, les pannes et leur prix."
 libelle_court: Voyant moteur
 question_decision: Puis-je continuer à rouler avec le voyant moteur allumé ?
 situations:
@@ -38,125 +41,250 @@ sources:
   - notice-toyota-yaris
   - notice-citroen-c3
   - arrete-1991-06-18-controle-technique
+  - hella-controle-sonde-lambda
+  - hella-vanne-egr-electrique
 element_unique: tableau
 auteur: houssem-jeddou
 date_publication: 2026-11-03
-date_modification: 2026-11-21
+date_modification: 2026-12-24
 date_revue: 2026-11-14
 prochaine_revue: 2027-11-14
 # Encadré de décision (question, lignes, coût probable et pièces des causes) validé par Houssem le 03/11/2026 (17 h 32),
 # avec les faits du texte (paquet travaux/etape-6/paquet-6.6a-voyant-moteur.md).
-validation: 54e8768ab36caaa2c13783854552511c88bf259ca633b23f8ccf5d2587582e08
+# Encadré revalidé par Houssem le 24/12/2026 à 8 h 10 (paquet travaux/etape-12/format-3/paquet-format-3.md, §1 à §3 : consignes, causes et prix du format 3).
+validation: 30522850ad94eac2a1afb53800894e613c044e8d64fbbb725dc4f03d6657e04a
 causes:
-  - cause: Défaut du système antipollution
-    explication: "Pour le voyant orange fixe, les notices Peugeot 208, Seat Ibiza, Renault Clio 5 phase 2 et Dacia Sandero 3 désignent le système qui contrôle les gaz d'échappement ; la notice Peugeot 208 cite aussi une défaillance mineure du moteur. Elles ne nomment pas de pièce : elles demandent de consulter un réparateur ou le réseau de la marque."
+  - cause: "D'abord : lire le code au garage"
+    explication: "C'est la première étape. Un diagnostic plus poussé peut coûter davantage : demandez le prix avant."
     pieces:
-      - capteur-ou-sonde
-  - cause: Défaut d'une commande électronique (moteur, papillon, boîte)
-    explication: "Selon la notice Toyota Yaris, le même voyant signale un dysfonctionnement du système électronique de commande du moteur, de celui du papillon, ou de celui de la boîte Multidrive si la voiture en est équipée."
+      - lecture-du-code
+  - cause: Sonde lambda, ou son câblage
+    explication: "Elle mesure l'oxygène dans les gaz d'échappement. En panne, la voiture consomme plus ou manque de puissance."
     pieces:
-      - calculateur
-      - capteur-ou-sonde
+      - sonde-lambda
       - faisceau-et-connecteurs
-  - cause: Défaut de combustion qui menace le catalyseur (voyant qui clignote)
-    explication: "Quand le voyant clignote, les notices Seat Ibiza et Peugeot 208 signalent un défaut de combustion ou du contrôle moteur qui peut endommager, voire détruire, le catalyseur. Elles ne nomment pas la pièce en défaut : la tranche de coût de cette cause est celle du catalyseur."
+    prix: selon la voiture
+  - cause: Vanne EGR encrassée ou bloquée
+    explication: "Elle renvoie une partie des gaz d'échappement dans le moteur. Bloquée, elle donne un ralenti irrégulier, un manque de puissance ou, sur un diesel, de la fumée noire."
+    pieces:
+      - vanne-egr
+    prix: selon la voiture
+  - cause: Catalyseur
+    explication: "Il nettoie les gaz d'échappement. C'est lui qui risque de casser si vous roulez avec le voyant qui clignote. Sur certaines voitures, c'est plus cher."
     pieces:
       - catalyseur
-  - cause: Défaillance grave du moteur (voyant rouge ou STOP)
-    explication: "Annoncée par le voyant rouge dans la notice Peugeot 208 (« défaillance majeure du moteur »), et par le message « Risque casse moteur » dans les notices Renault Clio 5 phase 2 et Dacia Sandero 3 : défaillance de l'injection, surchauffe du moteur ou problème grave au niveau du moteur."
+  - cause: Réservoir complètement vide
+    explication: "Sur certaines Toyota Yaris. Une fois le plein fait, le voyant s'éteint après plusieurs trajets ; sinon, contactez un réparateur dès que possible."
+    pieces:
+      - carburant-et-reamorcage
+    prix: le plein
+  - cause: Injection, surchauffe ou moteur abîmé
+    explication: "Voyant rouge, ou STOP avec « Risque casse moteur »."
     pieces:
       - injecteurs
       - moteur
-format: 2
+    prix: selon la panne
+format: 3
+format3:
+  cas:
+    - place: haut
+      ligne: 1
+      titre: Voyant orange fixe
+      consigne: "Arrêtez-vous dès que c'est sans danger. La suite dépend de votre voiture."
+      suite: "Ne repartez que si votre notice le permet, prudemment et droit au garage ; sinon, appelez un garage ou l'assistance. Sur les six notices lues ici, seule celle de la Toyota Yaris ne le permet pas."
+      lien:
+        vers: Peut-on rouler avec le voyant moteur allumé ?
+        libelle: Choisir ma voiture
+    - place: haut
+      ligne: 2
+      titre: Voyant orange qui clignote
+      consigne: "Levez le pied et arrêtez-vous dès que c'est sans danger."
+      suite: "Le catalyseur peut être détruit. Ne repartez que si votre notice le permet, à bas régime et jusqu'au garage le plus proche ; sinon, appelez un garage ou l'assistance. Sur les six notices lues ici, celles des Renault Clio 5, Dacia Sandero 3 et Seat Ibiza le permettent."
+    - place: haut
+      ligne: 3
+      titre: Voyant rouge, ou STOP affiché
+      consigne: "Arrêtez-vous dès que c'est sans danger, coupez le moteur, ne redémarrez pas."
+      suite: "Appelez un garage ou l'assistance. Même consigne si la voiture affiche « Risque casse moteur »."
+  voitures:
+    titre: Peut-on rouler avec le voyant moteur allumé ?
+    introduction: "D'abord, arrêtez-vous dès que c'est sans danger. La suite dépend de la voiture : touchez la vôtre."
+    liste:
+      - id: peugeot
+        notice: notice-peugeot-208
+        marque: Peugeot
+        modele: "208"
+        releve: pages 13 et 15
+        consignes:
+          - ligne: 1
+            libelle: Fixe
+            texte: Allez rapidement dans le réseau Peugeot ou un atelier qualifié.
+          - ligne: 2
+            libelle: Clignote
+            texte: "Par prudence, arrêtez-vous dès que c'est sans danger, même si la notice ne le demande pas : le catalyseur risque d'être détruit. Puis faites impérativement appel au réseau Peugeot ou à un atelier qualifié."
+          - ligne: 3
+            libelle: Rouge
+            texte: "Arrêt impératif. Garez-vous en sécurité, coupez le contact et appelez le réseau Peugeot ou un atelier qualifié."
+      - id: citroen
+        notice: notice-citroen-c3
+        marque: Citroën
+        modele: C3
+        releve: pages 9 à 11
+        consignes:
+          - ligne: 1
+            libelle: Fixe
+            texte: Allez rapidement dans le réseau Citroën ou un atelier qualifié.
+          - ligne: 2
+            libelle: Clignote
+            texte: "Par prudence, arrêtez-vous dès que c'est sans danger, même si la notice ne le demande pas : le catalyseur risque d'être détruit. Puis faites impérativement appel au réseau Citroën ou à un atelier qualifié."
+          - ligne: 3
+            libelle: Rouge
+            texte: "Arrêt impératif. Garez-vous en sécurité, coupez le contact et appelez le réseau Citroën ou un atelier qualifié."
+      - id: renault
+        notice: notice-renault-clio-5
+        marque: Renault
+        modele: Clio 5
+        releve: pages 125, 137 et 139
+        consignes:
+          - ligne: 1
+            libelle: Fixe
+            texte: Consultez au plus tôt un représentant de la marque.
+          - ligne: 2
+            libelle: Clignote
+            texte: Réduisez le régime jusqu'à ce qu'il cesse de clignoter, puis consultez au plus tôt un représentant de la marque.
+          - ligne: 3
+            libelle: STOP
+            texte: "Arrêtez-vous dès que c'est sans danger, coupez le moteur, ne redémarrez pas et appelez un représentant de la marque. Même chose avec le message « Risque casse moteur »."
+      - id: dacia
+        notice: notice-dacia-sandero-3
+        marque: Dacia
+        modele: Sandero 3
+        releve: pages 102, 110 et 113
+        consignes:
+          - ligne: 1
+            libelle: Fixe
+            texte: Consultez au plus tôt un représentant de la marque.
+          - ligne: 2
+            libelle: Clignote
+            texte: Réduisez le régime jusqu'à ce qu'il cesse de clignoter, puis consultez au plus tôt un représentant de la marque.
+          - ligne: 3
+            libelle: STOP
+            texte: "Arrêtez-vous dès que c'est sans danger, coupez le moteur, ne redémarrez pas et appelez un représentant de la marque. Même chose avec le message « Risque casse moteur »."
+      - id: seat
+        notice: notice-seat-ibiza
+        marque: Seat
+        modele: Ibiza
+        releve: page 288
+        consignes:
+          - ligne: 1
+            libelle: Fixe
+            texte: Levez le pied et roulez prudemment jusqu'à l'atelier spécialisé le plus proche.
+          - ligne: 2
+            libelle: Clignote
+            texte: "Le catalyseur peut être endommagé : levez le pied et roulez prudemment jusqu'à l'atelier spécialisé le plus proche."
+          - ligne: 3
+            libelle: Rouge
+      - id: toyota
+        notice: notice-toyota-yaris
+        marque: Toyota
+        modele: Yaris
+        releve: pages 292 et 293
+        consignes:
+          - ligne: 1
+            libelle: Fixe
+            texte: Arrêtez-vous immédiatement dans un endroit sûr et contactez un réparateur Toyota ou un autre réparateur qualifié.
+          - ligne: 2
+            libelle: Clignote
+            texte: Arrêtez-vous immédiatement dans un endroit sûr et contactez un réparateur Toyota ou un autre réparateur qualifié.
+          - ligne: 3
+            libelle: Rouge
+    autre:
+      introduction: "Une 308, une 3008, une C4, une DS3, une Clio 4, une Mégane, une 208 plus ancienne : leur notice n'est pas encore relevée ici. Voici la consigne la plus prudente."
+      consignes:
+        - ligne: 1
+          libelle: Fixe
+          texte: "Arrêtez-vous dès que c'est sans danger. Ne repartez que si votre notice le permet, prudemment et droit au garage ; sinon, appelez un garage ou l'assistance."
+        - ligne: 2
+          libelle: Clignote
+          texte: "Levez le pied et arrêtez-vous dès que c'est sans danger. Ne repartez que si votre notice le permet, à bas régime et jusqu'au garage le plus proche ; sinon, appelez un garage ou l'assistance."
+        - ligne: 3
+          libelle: Rouge ou STOP
+          texte: "Arrêtez-vous dès que c'est sans danger, coupez le moteur, ne redémarrez pas. Appelez un garage ou l'assistance."
+      fin: "Pas de notice sous la main ? Appelez un garage ou l'assistance avant de repartir."
+  note_prix: "Montants relevés en décembre 2026 chez deux éditeurs au moins, pièce et main-d'œuvre comprises. « Selon la voiture » : les prix publiés varient trop pour donner un chiffre, demandez un devis. D'autres pannes sont possibles, comme un câble abîmé."
+  sommaire:
+    - vers: Peut-on rouler avec le voyant moteur allumé ?
+      libelle: Peut-on rouler ?
+    - vers: Ce que le voyant veut dire
+      libelle: Ce que le voyant veut dire
+    - vers: Les pannes possibles, et ce qu'elles coûtent
+      libelle: Les pannes et leur prix
+    - vers: À dire au garage
+      libelle: À dire au garage
+    - vers: Vous vous demandez aussi
+      libelle: Kilomètres, contrôle technique
+  ensuite:
+    code-p0420: Le garage a trouvé le code P0420
+    voiture-qui-broute: La voiture broute ou donne des à-coups
+    perte-de-puissance: Elle manque de puissance
+    voyant-fap: "Diesel : le voyant FAP s'est allumé aussi"
+    voyant-adblue: "Diesel : le voyant AdBlue s'est allumé aussi"
+    voyant-prechauffage: "Diesel : le voyant de préchauffage"
+    nettoyer-fap: Nettoyer le filtre à particules
+  renvois:
+    - source: notice-toyota-yaris
+      page: p. 297
 illustration:
   fichier: voyant-moteur-tableau-de-bord
   alt: "Le voyant moteur orange allumé au tableau de bord"
   legende: "Le voyant moteur ressemble à un bloc moteur vu de côté. Orange : fixe ou clignotant ; rouge sur certaines marques."
 ---
 
-## Peut-on rouler avec le voyant moteur orange allumé ?
+## Ce que le voyant veut dire
 
-{{repere:moteur-orange-fixe}}
+L'ordinateur de la voiture a repéré un défaut du moteur ou de la dépollution, c'est-à-dire de ce qui nettoie les gaz d'échappement. Il l'a noté sous forme de code, comme [P0420](/codes-defaut/p0420/), [P0299](/codes-defaut/p0299/) ou [P0087](/codes-defaut/p0087/). Le voyant ne dit pas quelle pièce est en cause : c'est ce code, lu au garage, qui met sur la piste.
 
-La plus prudente des notices lues, celle de la Toyota Yaris, demande d'arrêter immédiatement le véhicule dans un endroit sûr.
+Selon la voiture, on l'appelle aussi voyant antipollution, voyant de dysfonctionnement ou voyant OBD ({{cite:notice-renault-clio-5|p. 139}} ; {{cite:notice-toyota-yaris|p. 293}} ; {{cite:arrete-1991-06-18-controle-technique|annexe I, points 8.2.12 et 8.2.22}}). Orange ou jaune, c'est le même ({{cite:notice-seat-ibiza|p. 93-94}}).
 
-Une idée répandue veut qu'on puisse continuer à rouler avec le voyant moteur orange fixe, dit jaune dans la notice Seat Ibiza ({{cite:notice-seat-ibiza|p. 93-94}}). Hormis celle de la Toyota Yaris, les notices citées pour ce cas le permettent en effet, pour aller au garage au plus tôt ou rapidement selon la marque. L'encadré dit quand repartir, et quand faire appel à un garage ou à l'assistance.
+S'il s'allume au démarrage puis s'éteint, c'est normal ({{cite:notice-renault-clio-5|p. 139}} ; {{cite:notice-dacia-sandero-3|p. 113}} ; {{cite:notice-peugeot-208|p. 15}} ; {{cite:notice-citroen-c3|p. 11}}).
 
-Les notices lues pour cette page sont celles de ces modèles ; pour une autre génération ou un autre modèle, c'est la notice de votre voiture qui fait foi :
+## Les pannes possibles, et ce qu'elles coûtent
 
-- {{notice:notice-citroen-c3}}
-- {{notice:notice-dacia-sandero-3}}
-- {{notice:notice-peugeot-208}}
-- {{notice:notice-renault-clio-5}}
-- {{notice:notice-seat-ibiza}}
-- {{notice:notice-toyota-yaris}}
+{{pannes}}
 
-Le nom du voyant change d'une notice à l'autre : « voyant de dysfonctionnement » (Toyota Yaris), « système d'autodiagnostic moteur » (Peugeot 208, Citroën C3), « témoin de contrôle du système antipollution » (Renault Clio 5 phase 2, Dacia Sandero 3). Le tableau plus bas donne, avec chaque consigne, la section de la notice où la trouver.
+## À dire au garage
 
-## Le voyant s'allume au démarrage, puis s'éteint
+- Il est fixe ou il clignote, et depuis quand.
+- Ce que fait la voiture : elle broute, manque de puissance, fume, consomme plus.
+- Demandez le code qui a été lu, et le prix du diagnostic avant qu'il commence.
 
-Dans les notices Renault Clio 5 phase 2 et Dacia Sandero 3, ce voyant s'allume au démarrage du moteur, puis s'éteint ; suivant le véhicule, il s'allume aussi à la coupure du contact ({{cite:notice-renault-clio-5|p. 139}} ; {{cite:notice-dacia-sandero-3|p. 113}}). La notice Peugeot 208 précise qu'il doit s'éteindre au démarrage du moteur ({{cite:notice-peugeot-208|p. 15}}). La consigne de l'encadré vaut quand il reste allumé, ou quand il s'allume en roulant.
+## Vous vous demandez aussi
 
-## Voyant moteur qui clignote
+### Combien de km peut-on faire avec le voyant moteur allumé ?
 
-{{repere:moteur-orange-clignotant}}
+Pour le voyant moteur seul, aucune des six notices ne donne de distance. Selon la voiture, elles disent de s'arrêter, ou d'aller au garage sans attendre.
 
-Dans les notices Peugeot 208 et Seat Ibiza, le clignotement annonce une conséquence plus grave que le voyant fixe : le catalyseur risque d'être endommagé, voire détruit ({{cite:notice-peugeot-208|p. 15}} ; {{cite:notice-seat-ibiza|p. 288}}).
+Sur un diesel, si le [voyant AdBlue](/voyants/adblue/) s'allume aussi, des kilomètres peuvent s'afficher. Ce n'est pas une distance permise : à zéro, le moteur ne redémarre plus ({{cite:notice-peugeot-208|p. 15-16}} ; {{cite:notice-renault-clio-5|p. 166-167}} ; {{cite:notice-dacia-sandero-3|p. 138-139}} ; {{cite:notice-seat-ibiza|p. 286}}).
 
-Les notices Renault Clio 5 phase 2 et Dacia Sandero 3 demandent de réduire le régime moteur jusqu'à ce que le clignotement cesse, puis de consulter au plus tôt un représentant de la marque ({{cite:notice-renault-clio-5|p. 139}} ; {{cite:notice-dacia-sandero-3|p. 113}}) : le clignotement qui cesse ne dispense pas de cette visite.
+### La voiture roule normalement, je peux attendre ?
 
-## Voyant moteur rouge ou message « Risque casse moteur »
+Non. Aucune notice ne fait d'exception quand on ne sent rien.
 
-{{repere:moteur-rouge}}
+### Voyant allumé et perte de puissance, ou moteur qui broute
 
-Dans la notice Peugeot 208, le voyant d'autodiagnostic moteur rouge signale une défaillance majeure du moteur, et l'arrêt du véhicule est impératif ({{cite:notice-peugeot-208|p. 13}}). Dans les notices Renault Clio 5 phase 2 et Dacia Sandero 3, le message « Risque casse moteur » impose un arrêt immédiat, moteur coupé et sans le redémarrer ({{cite:notice-renault-clio-5|p. 125}} ; {{cite:notice-dacia-sandero-3|p. 102}}).
+Arrêtez-vous dès que c'est sans danger, comme pour le voyant seul. Puis faites contrôler la voiture : selon la notice de la Seat Ibiza, le catalyseur peut surchauffer et s'abîmer ({{cite:notice-seat-ibiza|p. 289, « Catalyseur »}}).
 
-Pour un autre modèle de ces marques, une Clio 4 ou une Mégane par exemple, c'est la notice de votre voiture qui fait foi.
+### Comment éteindre le voyant moteur ?
 
-## Message « Antipollution à contrôler »
+En réparant la panne. Aucune des six notices ne donne de manipulation pour l'éteindre.
 
-Dans la notice Renault Clio 5 phase 2, ce message indique une défaillance du système de dépollution. Il fait partie des messages qui demandent de s'arrêter au plus tôt chez un représentant de la marque, en conduisant avec ménagement ({{cite:notice-renault-clio-5|p. 124}}). Pour le voyant moteur orange fixe, la consigne de l'encadré reste : {{verdict:moteur-orange-fixe}}.
+### « Antipollution à contrôler », « Défaut moteur » ou « Système antipollution défaillant »
 
-## « Défaut moteur », « système antipollution défaillant » : Peugeot et Citroën
+Arrêtez-vous dès que c'est sans danger : c'est la même alerte que le voyant orange, écrite en toutes lettres. Ensuite, avec une Renault Clio 5, passez au garage au plus tôt, en conduisant avec ménagement ; avec une Peugeot 208 ou une Citroën C3, allez-y rapidement ({{cite:notice-renault-clio-5|p. 124}} ; {{cite:notice-peugeot-208|p. 13 et p. 15}} ; {{cite:notice-citroen-c3|p. 9-11}}).
 
-Dans les notices Peugeot 208 et Citroën C3, le voyant d'autodiagnostic moteur orange allumé fixe signifie que « le système d'antipollution est défaillant » : elles demandent alors de se rendre rapidement dans le réseau de la marque ou dans un atelier qualifié. Allumé avec le témoin en forme de clé, il signale une défaillance mineure du moteur.
+Le voyant est rouge, ou STOP s'affiche ? Coupez aussi le moteur, ne redémarrez pas et appelez un garage ou l'assistance.
 
-En rouge, ce voyant signale une défaillance majeure du moteur, pour laquelle ces notices demandent l'arrêt du véhicule ({{cite:notice-peugeot-208|p. 13 et p. 15}} ; {{cite:notice-citroen-c3|p. 9-11}}). Pour le voyant orange fixe, la consigne de l'encadré vaut aussi pour ces deux marques : {{verdict:moteur-orange-fixe}}.
+### Contrôle technique avec le voyant moteur allumé : ça passe ?
 
-Pour un autre modèle de ces marques, une 308, une 3008, une C4 ou une DS3 par exemple, c'est la notice de votre voiture qui fait foi.
+Tout dépend de ce que le contrôleur lit dans l'ordinateur de la voiture (le système OBD). Une simple anomalie compte comme défaillance mineure ({{cite:arrete-1991-06-18-controle-technique|annexe I, points 8.2.12 et 8.2.22}}). Un dysfonctionnement important impose une [contre-visite](/contre-visite-controle-technique/) dans les deux mois ({{cite:arrete-1991-06-18-controle-technique|article 7}}).
 
-## Défaut moteur, vanne EGR, sonde : quelle pièce est en cause ?
-
-Les notices lues ne nomment aucune pièce pour ce voyant, ni vanne EGR ni sonde : elles demandent de consulter un réparateur ou le réseau de la marque. Les causes possibles, plus bas, suivent ce que disent les notices.
-
-## Combien de kilomètres peut-on faire ?
-
-Pour le voyant moteur seul, les notices lues ne donnent aucune distance. Elles donnent une consigne à la place : s'arrêter immédiatement (Toyota Yaris), consulter au plus tôt ou rapidement, ou rouler prudemment jusqu'à l'atelier spécialisé le plus proche (Seat Ibiza), selon la marque et selon que le voyant est fixe ou clignote. Fixe ou clignotant, le voyant a le même verdict dans l'encadré : {{verdict:moteur-orange-fixe}}.
-
-Sur un moteur diesel, si le voyant AdBlue s'allume avec le voyant moteur, lisez aussi sa consigne dans la notice de votre voiture.
-
-## Comment éteindre le voyant moteur ?
-
-Aucune des notices lues ne donne de manipulation pour éteindre ce voyant : elles demandent de consulter un réparateur ou le réseau de la marque.
-
-La notice Toyota Yaris décrit un cas où il s'éteint de lui-même : sur certains modèles, le voyant s'allume si le réservoir de carburant devient complètement vide. La notice demande alors de faire le plein : le voyant s'éteint après plusieurs trajets ; sinon, elle demande de contacter un réparateur dès que possible ({{cite:notice-toyota-yaris|p. 297}}).
-
-## La voiture roule normalement, mais le voyant est allumé
-
-Les notices lues ne font pas d'exception quand la voiture semble rouler normalement, hormis le cas du réservoir vidé décrit plus haut : la consigne reste celle du voyant, fixe ou clignotant.
-
-## Perte de puissance, moteur qui tourne mal
-
-La notice Seat Ibiza relie ces symptômes au voyant : en cas de panne de combustion, de baisse de puissance ou de fonctionnement irrégulier du moteur, elle demande de faire réviser la voiture par un atelier spécialisé, et précise que le témoin de gaz d'échappement s'allume en général dans ce cas ; le catalyseur risquerait alors d'être endommagé par surchauffe ({{cite:notice-seat-ibiza|p. 289, « Catalyseur »}}). Avec le voyant allumé, fixe ou clignotant, l'encadré dit : {{verdict:moteur-orange-fixe}}.
-
-## Contrôle technique avec le voyant moteur allumé
-
-Au contrôle technique, le contrôleur relève le système OBD (le diagnostic embarqué) du moteur. Pour un moteur essence (point 8.2.12) comme pour un moteur diesel (point 8.2.22), le texte distingue trois cas ({{cite:arrete-1991-06-18-controle-technique|annexe I, points 8.2.12 et 8.2.22}}) :
-
-- le relevé indique une anomalie du dispositif antipollution, sans dysfonctionnement important : défaillance mineure ;
-- le relevé indique un dysfonctionnement important : défaillance majeure ;
-- la connexion est impossible, sans dysfonctionnement du témoin OBD : défaillance mineure.
-
-Une défaillance majeure donne un résultat défavorable : la contre-visite doit être faite dans les deux mois qui suivent le contrôle, faute de quoi un nouveau contrôle complet est à refaire ({{cite:arrete-1991-06-18-controle-technique|article 7}}).
-
-Le texte parle du relevé du système OBD, pas du voyant : il ne dit pas si un voyant moteur allumé, à lui seul, donne l'un de ces cas. Le plus sûr est de faire chercher la cause avant le rendez-vous.
+Mieux vaut réparer avant le rendez-vous.

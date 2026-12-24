@@ -8,11 +8,13 @@ import { ID_OUTIL_VOYANTS, adressesDansLeTexte, indexerPlan, liensEnAttente, lie
 import { FICHIER_05, controlerPortePlan, lireCsv } from '../../src/lib/porte-plan.ts';
 import { AUTEUR_SUPPOSE, DOSSIER_CONTENU, DOSSIER_EXEMPLES, auteursDuSocle, chargerDonnees, chargerPages, chargerPictogrammes, listerFichiers } from './charger.ts';
 import { adresseDepuisFichier } from '../../src/lib/site.ts';
-import { FICHIER_LOTS_FORMAT2, FICHIER_VAGUES_OUVERTES, chargerLotsFormat2, chargerVaguesOuvertes, controlerFormatDesVagues, controlerVaguesOuvertes } from './vagues.ts';
+import { FICHIER_LOTS_FORMAT2, FICHIER_LOTS_FORMAT3, FICHIER_VAGUES_OUVERTES, chargerLotsFormat2, chargerLotsFormat3, chargerVaguesOuvertes, controlerFormatDesVagues, controlerListeFormat3, controlerVaguesOuvertes } from './vagues.ts';
 import { controlerFavicon } from './favicon.ts';
 import { controlerAdsense } from './adsense.ts';
 import { controlerIndexnow } from './indexnow.ts';
 import { controlerPartage } from './partage.ts';
+import { ID_IMAGE_ACCUEIL } from '../../src/lib/partage.ts';
+import { ILLUSTRATION_ACCUEIL } from '../../src/lib/accueil.ts';
 import { controlerImagesEnFichiers } from './images-fichiers.ts';
 import { pagesImagesEnFichiers } from '../../src/lib/images-fichiers.ts';
 import { controlerPhotos } from './photos.ts';
@@ -121,15 +123,21 @@ export async function controlerSite(options: { racine: string; dist: string; auj
   }
   // Format des vagues (demande de changement n° 30, F1.4) : vagues B et C au format 2 ; vague A au format 2 seulement avec
   // son lot (config/lots-format2.json), sauf dans la construction de démonstration.
+  const pagesFormat = pagesLues.map((l) => {
+    const brut = l.brut as { id?: unknown; format?: unknown } | null | undefined;
+    return { id: typeof brut?.id === 'string' ? brut.id : undefined, fichier: l.fichier, format: brut?.format };
+  });
   try {
     const lots = await chargerLotsFormat2(racine);
-    const pagesFormat = pagesLues.map((l) => {
-      const brut = l.brut as { id?: unknown; format?: unknown } | null | undefined;
-      return { id: typeof brut?.id === 'string' ? brut.id : undefined, fichier: l.fichier, format: brut?.format };
-    });
     constats.push(...controlerFormatDesVagues(pagesFormat, (id) => contexte.plan.get(id)?.vague, lots, { demo: brouillonFormat2 !== undefined, dossierContenu: DOSSIER_CONTENU }));
   } catch (e) {
     constats.push({ regle: 'FORMAT2-VAGUE', gravite: 'erreur', message: e instanceof Error ? e.message : String(e), fichier: FICHIER_LOTS_FORMAT2 });
+  }
+  // Format 3 (demande de changement n° 49) : réservé aux pages de l'essai (config/lots-format3.json).
+  try {
+    constats.push(...controlerListeFormat3(pagesFormat, await chargerLotsFormat3(racine), { dossierContenu: DOSSIER_CONTENU }));
+  } catch (e) {
+    constats.push({ regle: 'FORMAT3-LISTE', gravite: 'erreur', message: e instanceof Error ? e.message : String(e), fichier: FICHIER_LOTS_FORMAT3 });
   }
   // Une page éditoriale construite a son fichier de contenu : un exemple (exemples/), une page de test ou une page
   // supprimée ne se retrouvent jamais dans le site construit (livrable 6.6 : aucune vraie page sur main avant l'étape 9).
@@ -200,7 +208,7 @@ export async function controlerSite(options: { racine: string; dist: string; auj
       aPropos: aProposConstruite ? adresseAPropos : undefined,
     })),
   );
-  // Menu du site et liens du pied de page (demande de changement n° 40, lot U1), sur chaque page au format 2.
+  // Menu du site et liens du pied de page (demandes de changement n° 40, lot U1, et n° 49), sur chaque page aux formats 2 et 3.
   const adresseReutiliser = contexte.plan.get(PAGE_REUTILISER)?.adresse;
   const reutiliserConstruite = adresseReutiliser !== undefined && (await listerFichiers(dist, '.html')).some((c) => adresseDepuisFichier(relative(dist, c).split('\\').join('/')) === adresseReutiliser);
   constats.push(...(await controlerMenuEtPied(dist, { pages: pagesListeesDuSite, aPropos: aProposConstruite ? adresseAPropos : undefined, reutiliser: reutiliserConstruite ? adresseReutiliser : undefined })));
@@ -216,7 +224,16 @@ export async function controlerSite(options: { racine: string; dist: string; auj
   // Balises et images de partage, lot U3 de l'audit UX/UI (PARTAGE-*) : une image par page éditoriale, celle de la marque
   // ailleurs, aucune sur la 404.
   const idsParAdresse = new Map([...contexte.plan.values()].map((ligne) => [ligne.adresse, ligne.id]));
-  constats.push(...(await controlerPartage(dist, idsParAdresse)));
+  // Au format 3, une photo peut tenir la place de l'illustration : l'image de partage reste tirée de celle que la page déclare.
+  const illustrationsFormat3 = new Map(
+    pagesLues.flatMap((l): [string, string][] => {
+      const brut = l.brut as { id?: unknown; format?: unknown; illustration?: { alt?: unknown } } | null | undefined;
+      if (typeof brut?.id !== 'string' || brut.format !== 3) return [];
+      const alt = brut.id === ID_IMAGE_ACCUEIL ? ILLUSTRATION_ACCUEIL.alt : brut.illustration?.alt;
+      return typeof alt === 'string' ? [[brut.id, alt]] : [];
+    }),
+  );
+  constats.push(...(await controlerPartage(dist, idsParAdresse, illustrationsFormat3)));
   // Pilote des images en fichiers (demande de changement n° 43) : pages du pilote, rendu, fichiers servis (IMAGES-FICHIERS-*).
   constats.push(...(await controlerImagesEnFichiers(racine, dist, pagesImagesEnFichiers(), idsParAdresse)));
   // Photos sous licence libre (demande de changement n° 42, lot U4) : registre, rendu, crédit, données structurées, fichiers

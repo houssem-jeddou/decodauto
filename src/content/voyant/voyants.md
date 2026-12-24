@@ -42,7 +42,9 @@ prochaine_revue: 2027-11-14
 # Texte mis à jour validé par Houssem le 14/11/2026 (15 h 27), avec la demande n° 23 (paquet travaux/etape-8/paquet-lot-3b.md).
 # Encadré au format 2 réduit à une ligne d'exemple, suivie de la grille des dessins (demande de changement n° 41, lot U2) :
 # validé par Houssem le 21/11/2026 (7 h 11) sur la maquette (paquet travaux/etape-12/lot-u2/paquet-u2.md).
-validation: 64132080acc1e0a7429ef9d32bb74bf5d7e4f9134b4d36e85fce8ad6fa0fc629
+# Encadré revalidé par Houssem le 24/12/2026 à 8 h 10 : seule la ligne d'écart du voyant moteur change (Citroën ajoutée, Seat
+#   alignée sur sa notice ; paquet travaux/etape-12/format-3/paquet-format-3.md, §7).
+validation: 6f8c426f3b917baa128ef2db21f2427c4df746c150dfa199c1f14af71fcdc987
 format: 2
 illustration:
   fichier: accueil-tableau-de-bord

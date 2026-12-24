@@ -2,7 +2,7 @@
 // transparence, la signature et la section « Méthode » de la page « à propos », tirées de src/lib/charte.ts et des
 // données (registre des sources et base voyants). Elles sont écrites entre deux marqueurs ; le reste de la charte est écrit à la
 // main. Un test vérifie que la charte est à jour. Module sans dépendance à l'exécution.
-import { LIGNE_TRANSPARENCE, MENTION_EN_TETE, sectionMethode, signature, type LigneCitante, type NoticeLue } from '../../src/lib/charte.ts';
+import { LIGNE_TRANSPARENCE, MENTION_EN_TETE, TEXTES_FORMAT3, sectionMethode, signature, type LigneCitante, type NoticeLue } from '../../src/lib/charte.ts';
 
 /** Chemin de la charte, depuis la racine du dépôt. */
 export const FICHIER_CHARTE = 'docs/10_charte_editoriale.md';
@@ -25,6 +25,13 @@ export function genererVueCharte(registre: readonly NoticeLue[], base: readonly 
     `| Mention en tête | Toutes les pages, avant le H1 | ${cellule(MENTION_EN_TETE)} |`,
     `| Signature (exemple de dates) | Pages éditoriales, juste après l'encadré de décision | ${cellule(EXEMPLE_SIGNATURE)} |`,
     `| Ligne de transparence | Pages éditoriales, sous la signature | ${cellule(LIGNE_TRANSPARENCE.texte)} [${LIGNE_TRANSPARENCE.libelleLien}] |`,
+    // Format 3 (demande de changement n° 49, essai sur trois pages) : une seule ligne sous le H1 tient lieu des trois textes.
+    `| Format 3 : signature (exemple de date) | Pages éditoriales de l'essai, juste sous le H1, avant toute consigne | ${cellule(`${MENTION_EN_TETE}${TEXTES_FORMAT3.signature}`)} Mis à jour le 02/11/2026. [${TEXTES_FORMAT3.lienSignature}] |`,
+    `| Format 3 : signature de l'accueil | Accueil, juste sous le H1 | ${cellule(`${MENTION_EN_TETE}${TEXTES_FORMAT3.signatureAccueil}`)} [${TEXTES_FORMAT3.lienSignature}] |`,
+    `| Format 3 : rappel | Dans « Sur cette page » | ${cellule(TEXTES_FORMAT3.rappel)} [${TEXTES_FORMAT3.lienRappel}] |`,
+    `| Format 3 : pied de page | Les trois pages de l'essai | ${cellule(TEXTES_FORMAT3.pied)} |`,
+    `| Format 3 : autre modèle | Sous les consignes de chaque voiture | ${cellule(TEXTES_FORMAT3.modele)} |`,
+    `| Format 3 : cas absent de la notice | À la place de la consigne d'une voiture | ${cellule(TEXTES_FORMAT3.casNonDecrit)} |`,
   ].join('\n');
   const section = sectionMethode(registre, base);
   const lignes = [`### ${section.titre} (ancre \`#${section.ancre}\`)`, '', section.introduction];

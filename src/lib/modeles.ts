@@ -55,13 +55,14 @@ import { ANCRE_CONFIDENTIALITE, PAGE_CONFIDENTIALITE, PAGE_METHODE } from './cha
 import { dateAffichee } from './cout.ts';
 import { mentionsLegalesHtml } from './editeur.ts';
 import { ADRESSE_SIGNALEMENT } from './site.ts';
-import { nomCourtSource, type SourceDuRegistre } from './composants.ts';
+import { nomCompletNotice, nomCourtSource, type SourceDuRegistre } from './composants.ts';
 import { GRILLE_VERDICTS } from '../schemas/grille.ts';
 import { ficheCodeHtml, modeleFicheCode, modeleParMarque, parMarqueHtml } from './fiche-code.ts';
 import { ficheTexteHtml, modeleFicheTexte } from './fiche-texte.ts';
 import { NOTE_SOURCES_OUTIL, modeleOutilVoyants, outilVoyants } from './outil-voyants.ts';
 import { causesFormat2, pageFormat2, pageVoyantFormat2, pastilleVerdict, sommaireHtml, teteSeule, titresDesSections } from './format2.ts';
 import { pageOutilFormat2 } from './outil-format2.ts';
+import { pageNiveauFormat3, pageVoyantFormat3 } from './format3.ts';
 import { REPONSES_MIN_ARBRE, fichePanneHtml, ficheTutorielHtml, historiqueDossierHtml, modeleFichePanne, modeleFicheTutoriel } from './fiche-panne.ts';
 import { ficheFluideHtml, modeleFicheFluide } from './fiche-fluide.ts';
 
@@ -114,13 +115,6 @@ export const MARQUEUR_ARBRE = /<p>\s*\{\{arbre\}\}\s*<\/p>\s*/g;
  * data-tutoriel-etapes (contrôle R7-TUTORIEL-ETAPES : une autre liste numérotée de la page ne compte pas).
  */
 export const MARQUEUR_ETAPES = /<p>\s*\{\{etapes\}\}\s*<\/p>\s*/g;
-
-/** « Peugeot 208 (2e génération), guide d'utilisation édition 01-20 » ; sans `modele` au registre : « Peugeot 208 ». */
-export function nomCompletNotice(source: Pick<SourceDuRegistre, 'titre' | 'categorie' | 'modele'>): string {
-  const court = nomCourtSource(source);
-  const marque = court.split(' ')[0] ?? court;
-  return source.modele !== undefined ? `${marque} ${source.modele}` : court;
-}
 
 /**
  * Marque et modèle d'une notice, sans génération ni édition (format 2, règle 2d) : « Peugeot 208 », « Seat Leon » ; premier
@@ -633,14 +627,27 @@ export const MODELES: Readonly<Partial<Record<TypePage, Modele>>> = { voyant: pa
  * gardent le modèle du format 1 (le type fluide n'en a pas).
  */
 export function refusFormat1(type: TypePage, page: Pick<PageEditoriale, 'id' | 'format'>): string | undefined {
-  if (page.format === 2) return undefined;
+  if ((page.format ?? 1) >= 2) return undefined;
   if (type === 'panne' || type === 'dossier') return `page « ${page.id} » : une page « ${type} » est rédigée au format 2 (vague B, demande de changement n° 30) : ajouter « format: 2 »`;
   if (type === 'fluide') return `page « ${page.id} » : une page « fluide » est rédigée au format 2 (vague C, demande de changement n° 30) : ajouter « format: 2 »`;
   return undefined;
 }
 
+/**
+ * Format 3 (demande de changement n° 49, acceptée le 23/12/2026 pour trois pages : config/lots-format3.json) : page voyant et
+ * page fluide « niveau à lire sur une jauge » (src/lib/format3.ts). Le texte rédigé garde les références et la règle 2d du
+ * format 2 (les pages citées entre parenthèses vont dans « Sources »).
+ */
+export const pageVoyantF3: Modele = (page, site, corpsHtml) => pageVoyantFormat3(page, site, corpsHtml, (corps) => texteRedige(corps, page, site, { format2: true }));
+export const pageNiveauF3: Modele = (page, site, corpsHtml) => pageNiveauFormat3(page, site, corpsHtml, (corps) => texteRedige(corps, page, site, { format2: true }));
+
 /** Modèle d'une page, ou la raison pour laquelle il n'existe pas encore (la construction échoue alors). */
 export function modeleDeLaPage(type: TypePage, page: PageEditoriale): { modele: Modele } | { absent: string } {
+  if (page.format === 3) {
+    if (type === 'voyant' && !('outil' in page && page.outil === true)) return { modele: pageVoyantF3 };
+    if (type === 'fluide') return { modele: pageNiveauF3 };
+    return { absent: `le format 3 des pages « ${type} » n'est pas dessiné (essai de la demande de changement n° 49 : voyant moteur et niveau d'huile)` };
+  }
   // Format 2 (demande de changement n° 30, lot F1) : pages voyants (F1.2), page outil (F1.3a), codes défaut et pneus (F1.3b),
   // panne et dossier (F1.3c), fluide (étape 11) ; un autre type au format 2 fait échouer la construction tant que son modèle n'est pas dessiné.
   if (page.format === 2) {
