@@ -2,7 +2,10 @@
 
 Préparé par Claude le 24/12/2026, étape 12, branche `etape-12/correction-loi-montagne-mesures-locales`. Demandé par Houssem le
 24/12/2026 (« Oui, et fusionner le journal » : la correction est préparée et montrée avant toute publication). Brief :
-`brief-correction-mesures-locales.md`, même dossier. **Pas encore validé : rien n'est fusionné ni en ligne.**
+`brief-correction-mesures-locales.md`, même dossier.
+
+**Validé par Houssem le 25/12/2026 à 20 h 11 (« Oui, publier la correction »).** Empreintes posées ensuite : montant `97c41572c557…`,
+page `c2907397376f…`, les mêmes que dans la validation simulée (§7).
 
 ## 1. Ce qui est faux en ligne
 
@@ -73,7 +76,7 @@ La question, les quatre situations, leurs verdicts, leurs urgences et leurs acti
 
 ### 2.4 Dates affichées
 
-- « Mis à jour le » : 30/11/2026 → 24/12/2026, à remplacer par le jour de la fusion si elle a lieu plus tard.
+- « Mis à jour le » : 30/11/2026 → 25/12/2026, le jour de la fusion.
 - « Revu le » : 10/11/2026 → 24/12/2026. Relu ce jour-là : l'amende et ses textes, l'arrêté des Hautes-Alpes, la page de la préfecture
   de la Savoie. Pas relu : l'article D314-8 (consulté le 03/11 et le 03/12) et les 47 autres arrêtés (30/11).
 
@@ -162,7 +165,9 @@ Avant : la page en ligne le 24/12/2026. Après : la version proposée. Construct
 | Validation simulée dans une copie jetable | 0 erreur bloquante, 5 alertes déjà connues ; les 3 tests en échec passent |
 | Ce qui change sur le site | `/loi-montagne/` seule, et sa date dans `sitemap.xml` ; les 41 autres pages sont identiques, octet par octet |
 
-La pull request reste donc rouge jusqu'à la validation, à cause de ces deux erreurs. Le montant n'est plus à revérifier avant le 23/01/2027 :
+La pull request restait donc rouge jusqu'à la validation, à cause de ces deux erreurs. Repassés le 25/12/2026, empreintes posées : 0 erreur
+bloquante, les trois tests passent. Aucun décret de sanction trouvé ce jour-là non plus (recherche ; un article de presse du 17/12/2026 dit
+qu'il n'est toujours pas paru). Le montant n'est plus à revérifier avant le 23/01/2027 :
 l'alerte qui rend rouge le contrôle du lundi depuis le 15/12 disparaît avec la fusion.
 
 ## 8. Revue indépendante
@@ -190,14 +195,13 @@ Une seule revue, le 24/12/2026, par un agent qui n'a pas écrit la correction, s
 **Ce que la revue n'a pas vérifié** : Légifrance en direct, le Journal officiel jour par jour, le recueil des Hautes-Alpes et la page de la
 Savoie (ouverts depuis par Claude), un vrai téléphone, Safari et Firefox.
 
-## 9. À valider par Houssem
+## 9. Validé par Houssem
 
 1. **Encadré et montant** : la phrase du §2.1.
 2. **Section sur l'amende** : le texte du §2.2, avec le désaccord assumé avec la page du ministère (§4).
 3. **Tableau** : la ligne des Hautes-Alpes (§2.3).
 
-Après sa validation : empreintes de la page et du montant posées, dates du jour de la fusion, fusion quand la CI est verte, vérification de la
-page en ligne, puis journal (pull request à part).
+Ensuite : fusion quand la CI est verte, vérification de la page en ligne, puis journal (pull request à part).
 
 La campagne N1 attendait cette correction. Il lui restera un préalable, dans ses propres règles d'envoi : la fiche « Messages de présentation
 du site » au registre des traitements (lot E1).

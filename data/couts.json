@@ -391,7 +391,8 @@
         "reponse-ministerielle-senat-2026-02-12"
       ],
       "verifie_le": "2026-12-24",
-      "reverifier_apres_jours": 30
+      "reverifier_apres_jours": 30,
+      "validation": "97c41572c557e12a5f17f9a4ae604e7b2eefb51194b64e9778f96cf465fc6292"
     }
   ],
   "prises_en_charge": [

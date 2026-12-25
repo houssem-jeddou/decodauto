@@ -156,7 +156,7 @@ sources:
   - securite-routiere-arrete-territoire-de-belfort-vosges-equipements-hivernaux
 auteur: houssem-jeddou
 date_publication: 2026-11-03
-date_modification: 2026-12-24
+date_modification: 2026-12-25
 date_revue: 2026-12-24
 prochaine_revue: 2027-05-10
 # Encadré de décision (question, quatre lignes et leurs citations, coût probable et pièces) validé par Houssem le
@@ -164,7 +164,10 @@ prochaine_revue: 2027-05-10
 # (travaux/etape-6/paquet-6.6c-loi-montagne.md), demande de changement n° 10 comprise. Ligne 4 précisée d'après l'article 4
 # de l'arrêté du 24/11/1967 et validée par Houssem le 30/11/2026 (18 h 57) sur le texte exact du paquet du lot loi
 # montagne de l'audit n° 2 (travaux/etape-12/loi-montagne/paquet-loi-montagne.md, 2.4) ; empreinte recalculée ensuite.
-validation: e15ff775c530a2fdaccca227cbcfb050175b32c2c855f5be78b4f68fabb0c1b2
+# Coût probable (35 € : l'amende d'un panneau non respecté), section sur l'amende et ligne des Hautes-Alpes validés par
+# Houssem le 25/12/2026 (20 h 11) sur le texte exact du paquet de la correction (travaux/etape-12/loi-montagne/
+# paquet-correction-mesures-locales.md, 2.1 à 2.3) ; empreinte recalculée ensuite.
+validation: c2907397376ff0d09626d2a80e24cd4b5bbe44fd8623851f413fee1dfb1c00aa
 format: 2
 illustration:
   fichier: loi-montagne-flanc-du-pneu
