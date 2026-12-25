@@ -89,7 +89,7 @@ cout_probable:
   sources:
     - code-de-la-route-d314-8
   montants:
-    - aucune-amende-loi-montagne
+    - amende-loi-montagne
 sources:
   - code-de-la-route-d314-8
   - loi-85-30-art-5
@@ -98,7 +98,9 @@ sources:
   - arrete-2021-06-23-signalisation
   - arrete-1967-11-24-signalisation
   - code-de-la-route-r411-26
+  - code-de-la-route-r411-21-1
   - code-penal-131-13
+  - code-de-procedure-penale-r49
   - decret-2020-1264
   - loi-2026-797-montagne-vivante-souveraine
   - reponse-ministerielle-an-2023-03-21
@@ -114,9 +116,9 @@ sources:
   - prefecture-pyrenees-atlantiques-equipements-hivernaux
   - prefecture-savoie-equipements-hivernaux
   - prefecture-haute-savoie-equipements-hivernaux
+  - prefecture-hautes-alpes-equipements-hivernaux
   - securite-routiere-arrete-allier-equipements-hivernaux
   - securite-routiere-arrete-alpes-de-haute-provence-equipements-hivernaux
-  - securite-routiere-arrete-hautes-alpes-equipements-hivernaux
   - securite-routiere-arrete-aveyron-equipements-hivernaux
   - securite-routiere-arrete-cantal-equipements-hivernaux
   - securite-routiere-arrete-correze-equipements-hivernaux
@@ -154,15 +156,18 @@ sources:
   - securite-routiere-arrete-territoire-de-belfort-vosges-equipements-hivernaux
 auteur: houssem-jeddou
 date_publication: 2026-11-03
-date_modification: 2026-11-30
-date_revue: 2026-11-10
+date_modification: 2026-12-25
+date_revue: 2026-12-24
 prochaine_revue: 2027-05-10
 # Encadré de décision (question, quatre lignes et leurs citations, coût probable et pièces) validé par Houssem le
 # 03/11/2026 (21 h 44), avec les sources, la fiche, le tableau, les faits du texte et les sept décisions du paquet
 # (travaux/etape-6/paquet-6.6c-loi-montagne.md), demande de changement n° 10 comprise. Ligne 4 précisée d'après l'article 4
 # de l'arrêté du 24/11/1967 et validée par Houssem le 30/11/2026 (18 h 57) sur le texte exact du paquet du lot loi
 # montagne de l'audit n° 2 (travaux/etape-12/loi-montagne/paquet-loi-montagne.md, 2.4) ; empreinte recalculée ensuite.
-validation: e15ff775c530a2fdaccca227cbcfb050175b32c2c855f5be78b4f68fabb0c1b2
+# Coût probable (35 € : l'amende d'un panneau non respecté), section sur l'amende et ligne des Hautes-Alpes validés par
+# Houssem le 25/12/2026 (20 h 11) sur le texte exact du paquet de la correction (travaux/etape-12/loi-montagne/
+# paquet-correction-mesures-locales.md, 2.1 à 2.3) ; empreinte recalculée ensuite.
+validation: c2907397376ff0d09626d2a80e24cd4b5bbe44fd8623851f413fee1dfb1c00aa
 format: 2
 illustration:
   fichier: loi-montagne-flanc-du-pneu
@@ -182,7 +187,7 @@ La période est la même chaque année : du 1er novembre au 31 mars de l'année 
 
 La Sécurité routière liste 48 départements de montagne où le préfet a pris un arrêté ({{cite:securite-routiere-equipements-hivernaux-departements|rubrique « arrêtés préfectoraux dans les départements concernés »}}). Selon l'arrêté, l'obligation vaut dans tout le département, dans les communes qu'il liste, parfois sur certaines routes seulement, ou dans aucune commune.
 
-Arrêtés lus en entier le 30/11/2026, sur les sites des préfectures ou dans leurs copies publiées par la Sécurité routière. Un arrêté peut changer : la préfecture fait foi.
+Arrêtés lus en entier le 30/11/2026 (celui des Hautes-Alpes le 24/12/2026), sur les sites des préfectures ou dans leurs copies publiées par la Sécurité routière. Un arrêté peut changer : la préfecture fait foi.
 
 {{tableau:compact}}
 
@@ -191,7 +196,7 @@ Arrêtés lus en entier le 30/11/2026, sur les sites des préfectures ou dans le
 | Ain (01) | Communes listées | Arrêté du 05/07/2021, modifié le 20/09/2021 et rectifié le 18/10/2021 | [préfecture](https://www.ain.gouv.fr/Actions-de-l-Etat/Securite-et-education-routieres.-transports-et-deplacements/Infrastructures-routieres-et-transports/Transports-et-deplacements/Obligation-d-equipement-de-certains-vehicules-en-periode-hivernale) |
 | Allier (03) | Communes listées | Arrêté du 28/09/2021 | [Sécurité routière](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/03-ap.pdf) |
 | Alpes-de-Haute-Provence (04) | 182 communes listées | Arrêté du 27/09/2021 | [Sécurité routière](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/04-ap.pdf) |
-| Hautes-Alpes (05) | Tout le département | Arrêté du 07/10/2021 | [Sécurité routière](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/05-ap.pdf) |
+| Hautes-Alpes (05) | Tout le département | Arrêté du 17/12/2026 | [préfecture](https://www.hautes-alpes.gouv.fr/contenu/telechargement/31507/258741/file/recueil-05-2026-502-recueil-des-actes-administratifs-special.pdf) |
 | Alpes-Maritimes (06) | Communes listées | Arrêté du 04/10/2021, modifié le 10/10/2022 | [préfecture](https://www.alpes-maritimes.gouv.fr/Actions-de-l-Etat/Securite-routiere-et-deplacements/La-Securite-Routiere/Obligation-d-equipement-de-certains-vehicules-en-periode-hivernale/Obligation-d-equipement-de-certains-vehicules-en-periode-hivernale) |
 | Ardèche (07) | Communes listées | Arrêté du 01/10/2021 | [préfecture](https://www.ardeche.gouv.fr/Actions-de-l-Etat/Transports.-deplacements-et-securite-routiere/Securite-routiere-et-circulation/Obligation-d-equipement-de-certains-vehicules-en-periode-hivernale) |
 | Ariège (09) | 46 communes listées, sauf certaines voies | Arrêté du 04/10/2021 | [préfecture](https://www.ariege.gouv.fr/Publications/Espace-presse/Communiques-de-presse/Tournee-de-prevention-Bon-ete-bons-reflexes-sante/Conduite-hivernale-s-equiper-pour-rouler-en-toute-securite) |
@@ -285,13 +290,20 @@ Un pneu 4 saisons, ou toutes saisons, n'a pas de définition réglementaire : il
 
 ## Quelle amende pour la loi montagne : peut-on être verbalisé ?
 
-{{montant:aucune-amende-loi-montagne}}. La date de la dernière vérification est indiquée en haut de page.
+{{montant:amende-loi-montagne}}.
 
-L'obligation d'équipement s'applique quand même. Selon le ministère de l'Intérieur, instituer une sanction demande un décret ({{cite:reponse-ministerielle-senat-2026-02-12|réponse publiée le 12/02/2026}}) ; aucun décret de ce type n'était publié à la date de la dernière revue indiquée en haut de page.
+Cas par cas, à la date donnée dans l'encadré en haut de page :
 
-Le panneau B26, qui impose des chaînes ou, pour une voiture ou un utilitaire léger, des pneus hiver sur route enneigée, relève d'une autre règle : c'est une signalisation routière. Sauf disposition différente, le code de la route punit le conducteur qui ne respecte pas la signalisation de l'amende des contraventions de 2e classe ({{cite:code-de-la-route-r411-26|article R411-26}}), soit 150 euros au plus ({{cite:code-penal-131-13|article 131-13, 2°}}).
+- **Zone annoncée par le panneau B58, sans équipement** : 35 €, sans retrait de points. C'est l'amende générale d'un panneau non respecté ; le ministère de l'Intérieur ne l'a confirmée que pour le panneau B26 ({{cite:arrete-2021-06-23-signalisation|articles 2 et 7}} ; {{cite:code-de-la-route-r411-26|article R411-26}} ; {{cite:code-de-procedure-penale-r49|article R49, 3°}} ; {{cite:reponse-ministerielle-an-2023-03-21|question n° 3489}}).
+- **Panneau B26 non respecté** (route enneigée, ni chaînes montées ni pneus hiver) : la même amende. Devant un juge, les deux peuvent monter à 150 € ({{cite:code-penal-131-13|article 131-13, 2°}}).
+- **Équipement imposé sur une route par un arrêté du préfet ou du maire** : c'est possible en plus de la loi montagne. L'amende dépend alors du texte visé par l'arrêté ({{cite:code-de-la-route-d314-8|article D314-8, VI}}).
+- **Route fermée ou interdite pour danger, par le préfet ou le maire** : 135 € et 3 points de permis en moins. L'amende est plus lourde si la route mène, sans autre itinéraire, à une descente dangereuse ou à un tunnel ({{cite:code-de-la-route-d314-8|article D314-8, VI}} ; {{cite:code-de-la-route-r411-21-1|article R411-21-1}} ; {{cite:code-de-procedure-penale-r49|article R49, 5°}}).
 
-Le ministère de l'Intérieur l'a confirmé dans une réponse publiée au Journal officiel le 21 mars 2023 : l'amende est plafonnée à 150 euros ({{cite:reponse-ministerielle-an-2023-03-21|question n° 3489}}). Ce plafond n'est pas le montant de l'amende forfaitaire.
+Une amende propre à la loi montagne demande un décret, selon le ministère de l'Intérieur, et aucun n'est paru à ce jour ({{cite:reponse-ministerielle-senat-2026-02-12|réponse publiée le 12/02/2026}}). Les 135 € que l'on voit parfois annoncés ne s'appliquent donc pas au seul défaut d'équipement.
+
+En février 2026, le ministère écrivait que la mesure avait été appliquée jusque-là sans sanction. Aucune source officielle lue ne dit si c'est encore le cas cet hiver : demandez à la préfecture du département où vous allez.
+
+Avec ou sans amende, peut-on y aller sans équipement ? {{verdict:ligne-1}}.
 
 ## Loi Montagne II, loi Montagne III : de quel texte parle-t-on ?
 

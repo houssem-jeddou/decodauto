@@ -170,9 +170,9 @@ describe('modèles de pages (livrable 6.6)', () => {
 
   test('références de 6.6c : verdict d’une ligne de l’encadré (« ligne-n »), montant déclaré, tableau élément unique ; mal placées : la construction échoue', async () => {
     const { page, site } = await exemplePneus();
-    const html = corpsRedige('<p>{{verdict:ligne-1}} ; {{verdict:ligne-2}} ; {{montant:aucune-amende-loi-montagne}}</p>', page, site);
+    const html = corpsRedige('<p>{{verdict:ligne-1}} ; {{verdict:ligne-2}} ; {{montant:amende-loi-montagne}}</p>', page, site);
     assert.ok(html.includes('Non, ne poursuivez pas votre trajet') && html.includes('Oui, avec précautions'), html);
-    assert.ok(html.includes('Aucune amende n’est prévue'), html);
+    assert.ok(html.includes('Sans équipement, vous risquez 35'), html);
     const tableau = '<p>{{tableau}}</p><table><tbody><tr><td>x</td></tr></tbody></table>';
     const permis = { tableauDuTexte: true };
     assert.match(texteRedige(tableau, page, site, permis).html, /data-element-unique="tableau"/);

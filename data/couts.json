@@ -382,15 +382,17 @@
       "validation": "6c00ede4912aef6a3859920f8daec1cb4e5c2fa3d52616f0da266664e74bbe25"
     },
     {
-      "id": "aucune-amende-loi-montagne",
-      "texte": "Aucune amende n'est prévue à ce jour pour défaut d'équipement",
+      "id": "amende-loi-montagne",
+      "texte": "Sans équipement, vous risquez 35 € d'amende, celle d'un panneau non respecté. Aucune amende propre à la loi montagne n'existe à ce jour",
       "sources": [
-        "code-de-la-route-d314-8",
+        "arrete-2021-06-23-signalisation",
+        "code-de-la-route-r411-26",
+        "code-de-procedure-penale-r49",
         "reponse-ministerielle-senat-2026-02-12"
       ],
-      "verifie_le": "2026-11-10",
+      "verifie_le": "2026-12-24",
       "reverifier_apres_jours": 30,
-      "validation": "7ff3f6ac58e0efca69614c485c58a6586c5851d0c88768d1cf59b3a366e1c316"
+      "validation": "97c41572c557e12a5f17f9a4ae604e7b2eefb51194b64e9778f96cf465fc6292"
     }
   ],
   "prises_en_charge": [
