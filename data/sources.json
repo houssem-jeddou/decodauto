@@ -1016,5 +1016,45 @@
     "nature": "releve-de-prix",
     "url": "https://mecazen.fr/reparation-mecanique/remplacement-du-catalyseur",
     "date_consultation": "2026-12-23"
+  },
+  {
+    "id": "notice-ford-fiesta-2009",
+    "titre": "Ford Fiesta — Manuel du conducteur (CG3545fr, 08/2009)",
+    "editeur": "Ford Motor Company",
+    "categorie": "notice-constructeur",
+    "url": "https://www.fordservicecontent.com/Ford_Content/catalog/owner_guides/FRFRA_CG3545_FTA_og_200908.pdf",
+    "date_consultation": "2026-12-29",
+    "marque": "ford",
+    "modele": "Fiesta, notice d'août 2009"
+  },
+  {
+    "id": "notice-ford-fusion-2011",
+    "titre": "Ford Fusion — Manuel du conducteur (CG3441fr, 03/2011)",
+    "editeur": "Ford Motor Company",
+    "categorie": "notice-constructeur",
+    "url": "https://www.fordservicecontent.com/Ford_Content/catalog/owner_guides/FRFRA_CG3441_Fusion_og_201103.pdf",
+    "date_consultation": "2026-12-29",
+    "marque": "ford",
+    "modele": "Fusion, notice de mars 2011"
+  },
+  {
+    "id": "notice-ford-kuga-2009",
+    "titre": "Ford Kuga — Manuel du conducteur (CG3542fr, 12/2009)",
+    "editeur": "Ford Motor Company",
+    "categorie": "notice-constructeur",
+    "url": "https://www.fordservicecontent.com/Ford_Content/catalog/owner_guides/FRFRA_CG3542_KGA_og_200912.pdf",
+    "date_consultation": "2026-12-29",
+    "marque": "ford",
+    "modele": "Kuga, notice de décembre 2009"
+  },
+  {
+    "id": "notice-opel-corsa-2012",
+    "titre": "Opel Corsa — Manuel d'utilisation (KTA-2656/10-fr, 01/2012)",
+    "editeur": "Opel (Stellantis)",
+    "categorie": "notice-constructeur",
+    "url": "https://public.servicebox.peugeot.com/OVddb/OV/fr_FR/Corsa_D/2010_2016/2012_5/manual_user/om_corsa_KTA-2656_10-fr_eu_my12_ed0112_14_fr_FR_online.pdf",
+    "date_consultation": "2026-12-29",
+    "marque": "opel",
+    "modele": "Corsa, notice de janvier 2012"
   }
 ]
