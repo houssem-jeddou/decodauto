@@ -42,10 +42,10 @@ situations:
         extrait: "Avant d'effectuer un complément d'huile ou une vidange du moteur, vérifier que l'huile correspond à la motorisation et est conforme aux recommandations du constructeur."
         verdict: oui avec précautions
         urgence: aucune
-  - situation: "Votre notice cite la 10W40 seulement pour l'appoint, si l'huile prévue est introuvable (Ford Fiesta, Fusion, Kuga)"
+  - situation: "Votre notice cite la 10W40 seulement pour l'appoint, si l'huile prévue est introuvable (Ford Fiesta et Kuga de 2009, Fusion de 2011)"
     verdict: oui avec précautions
     urgence: aucune
-    action: "Vous pouvez rouler. Faites l'appoint avec une 10W40 à la norme ACEA que cite votre notice, jamais s'il fait moins de -20 °C. Si vous trouvez l'huile prévue, ou une 5W30 à cette norme, préférez-la."
+    action: "Vous pouvez rouler. Si un appoint est nécessaire, prenez d'abord l'huile prévue, sinon une 5W30 à la norme ACEA que cite votre notice. À défaut, une 10W40 à cette norme convient, jamais s'il fait moins de -20 °C."
     citations:
       - source: notice-ford-fiesta-2009
         emplacement: "p. 138, « Spécifications techniques », « Appoint d'huile »"
@@ -118,11 +118,9 @@ validation: c8584fcc990b918304552c17670bcb7a6c1b2d5c847f800620b268c5c8bbb9a5
 
 ## Huile 10W40 : pour quelle voiture ?
 
-{{repere:ligne-2}}
+Une voiture dont la notice cite ce grade. Parmi les notices de voitures lues, trois Ford l'admettent, en essence comme en diesel, pour l'appoint seulement : si l'huile prévue est difficile à trouver, Ford accepte une 5W-30 (de préférence), une 5W-40 (sauf véhicules E85) ou une 10W-40 à la norme ACEA citée ({{cite:notice-ford-fiesta-2009|p. 138}} ; {{cite:notice-ford-fusion-2011|p. 117}} ; {{cite:notice-ford-kuga-2009|p. 159}}).
 
-Une voiture dont la notice cite ce grade. Parmi les notices lues, trois Ford l'admettent, en essence comme en diesel, pour l'appoint seulement : si l'huile prévue est difficile à trouver, Ford accepte une 5W-30 (de préférence), une 5W-40 ou une 10W-40 à la norme ACEA citée ({{cite:notice-ford-fiesta-2009|p. 138}} ; {{cite:notice-ford-fusion-2011|p. 117}} ; {{cite:notice-ford-kuga-2009|p. 159}}).
-
-Ford prévient que ces huiles peuvent allonger le démarrage, réduire les performances et augmenter la consommation de carburant et la pollution. Aucune notice lue ne fait de la 10W-40 l'huile normale d'une voiture vendue en France.
+Ford prévient que ces huiles peuvent allonger le démarrage, réduire les performances et augmenter la consommation de carburant et la pollution ; la notice Fusion ajoute que des huiles inappropriées risquent d'endommager le moteur, hors garantie Ford ({{cite:notice-ford-fusion-2011|p. 117}}). Aucune notice lue ne fait de la 10W-40 l'huile normale d'une voiture vendue en France.
 
 {{tableau}}
 
@@ -179,7 +177,7 @@ Pas une 10W40 prise au hasard : chez Toyota, l'appoint se fait avec une huile du
 
 Le nombre avant le W : 10 au lieu de 5. Selon le sens que donne la notice Toyota Yaris, plus ce nombre est petit, plus le démarrage par temps froid est facile ({{cite:notice-toyota-yaris|p. 330}}). Ce n'est pas une raison de changer de grade : seule la notice de votre voiture dit lequel convient.
 
-Les notices Fiat lues citent la 5W-40 pour des moteurs essence, jamais la 10W-40 ; les notices Ford admettent les deux pour l'appoint. La page [huile 5W40](/huile-moteur/5w40/) les présente.
+Les notices Fiat lues citent la 5W-40 pour des moteurs essence, jamais la 10W-40 ; les notices Ford admettent les deux pour l'appoint. La page [huile 5W40](/huile-moteur/5w40/) présente les moteurs Fiat concernés.
 
 ## Ce qu'on lit sur un bidon de 10W40
 

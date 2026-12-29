@@ -96,9 +96,10 @@ sources:
   - notice-fiat-500
   - notice-fiat-500l
   - notice-fiat-punto
+  - notice-opel-corsa-2012
 auteur: houssem-jeddou
 date_publication: 2026-11-17
-date_modification: 2026-11-30
+date_modification: 2026-12-29
 date_revue: 2026-11-17
 prochaine_revue: 2027-11-17
 # Encadré de décision (question, réponse directe, lignes, coût probable) validé par Houssem le 17/11/2026 à 22 h 44
@@ -133,7 +134,7 @@ Si vous avez déjà versé une autre huile que celle de la notice, voyez la page
 
 ## Huile 5W40 et température
 
-Aucune des notices lues ne relie la 5W-40 à une plage de températures ; le graphique Toyota s'arrête à la 5W-30 ({{cite:notice-toyota-yaris|p. 330}}). Selon le document de l'ACEA, en anglais (traduction decodauto), un constructeur peut indiquer des exigences de viscosité selon la température ambiante : c'est la notice de votre voiture qui le dit ({{cite:acea-oil-sequences-2023|p. 6-7}}).
+La notice Opel Corsa de janvier 2012 admet la 5W-30 ou la 5W-40 jusqu'à -25 °C, et une 0W-30 ou une 0W-40 en dessous ({{cite:notice-opel-corsa-2012|p. 205}}). Le graphique Toyota s'arrête à la 5W-30 ({{cite:notice-toyota-yaris|p. 330}}). Selon le document de l'ACEA, en anglais (traduction decodauto), un constructeur peut indiquer des exigences de viscosité selon la température ambiante : c'est la notice de votre voiture qui le dit ({{cite:acea-oil-sequences-2023|p. 6-7}}).
 
 ## Huile 5W40 diesel ou essence ?
 
