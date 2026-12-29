@@ -1,6 +1,6 @@
 # Registre des activités de traitement de decodauto.com (RGPD, article 30, paragraphe 1)
 
-**Version 1.1 du 01/12/2026 (soir), validée par Houssem le 01/12/2026 à 18 h 58 (« Je valide et fusionne (Recommandé) »). Version 1.2 (01/12, nuit) : écarts E2, E3 et E7 corrigés par le lot « politique de confidentialité » (choix V-B, branche `etape-12/politique-confidentialite`, validé par Houssem le 01/12 vers 22 h 58 ; en ligne à sa fusion), qui la porte.** Préparé par Claude sur la décision de Houssem
+**Version 1.1 du 01/12/2026 (soir), validée par Houssem le 01/12/2026 à 18 h 58 (« Je valide et fusionne (Recommandé) »). Version 1.2 (01/12, nuit) : écarts E2, E3 et E7 corrigés par le lot « politique de confidentialité » (choix V-B, branche `etape-12/politique-confidentialite`, validé par Houssem le 01/12 vers 22 h 58 ; en ligne à sa fusion), qui la porte. Version 1.3 (29/12/2026) : fiche 5, messages de présentation du site ; elle vaut à la fusion de sa pull request, que Houssem décide.** Préparé par Claude sur la décision de Houssem
 du 01/12/2026 (vers 17 h 13) : « Registre des traitements (Recommandé) ». La version 1 a eu sa revue indépendante ; la
 version 1.1 reporte les décisions de Houssem du 01/12 (vers 18 h 19) et ses vérifications du jour : **non relue**
 (historique en fin de document). Claude n'est pas juriste : ce registre reprend ce
@@ -36,6 +36,10 @@ Les points à vérifier sont repris à part à la fin (§ « Faits à vérifier 
 | Demande 38 | `travaux/etape-12/demande-changement-38.md` (publicité AdSense en deux temps, acceptée le 18/11/2026) |
 | Mentions légales | Bloc « Mentions légales » de la même page, généré depuis `src/lib/editeur.ts` (éditeur, adresse, téléphone, hébergeur) |
 | Journal | `docs/04_journal_avancement.md` et ses archives |
+| Kit N1 | Tableau de la campagne de notoriété « loi montagne » (cibles, messages, règles d'envoi, suivi), privé, dans le compte Claude de Houssem, validé par lui le 03/12/2026 ; hors du dépôt |
+| CNIL, prospection | https://www.cnil.fr/fr/la-prospection-commerciale-par-courrier-electronique-sms-mms-et-automate-dappel (page du 10/06/2026, lue le 29/12/2026) |
+| CNIL, liste repoussoir | https://www.cnil.fr/fr/comment-utiliser-une-liste-repoussoir-pour-respecter-lopposition-la-prospection (page du 10/06/2026, lue le 29/12/2026) |
+| CNIL, adresses reconstituées | https://www.cnil.fr/fr/reconstitution-adresses-professionnelles-quel-cadre (page du 16/10/2026, lue le 29/12/2026) |
 | Vérifications du 01/12 | Lectures de Houssem du 01/12/2026 dans le chat de pilotage, citées avec leur adresse dans chaque fiche (Claude n'a pas pu relire ces pages : hôtes refusés par le réseau de son environnement) |
 
 ## Responsable du traitement, représentant, délégué (commun à toutes les fiches, point a)
@@ -43,7 +47,7 @@ Les points à vérifier sont repris à part à la fin (§ « Faits à vérifier 
 | Rôle | Qui | Coordonnées |
 |---|---|---|
 | Responsable du traitement | Houssem Jeddou, éditeur du site (Politique, « Qui est responsable »), entrepreneur individuel établi en Tunisie (Mentions légales, `src/lib/editeur.ts`) | Celles du bloc « Mentions légales » (adresse, téléphone : `src/lib/editeur.ts`, publiées sur le site) ; courriel `erreur@decodauto.com` (`ADRESSE_SIGNALEMENT`, `src/lib/site.ts`). Elles ne sont pas recopiées ici pour ne pas avoir deux sources ; l'exemplaire remis à la CNIL ou au représentant les reprend depuis `src/lib/editeur.ts`. |
-| Représentant dans l'Union (article 27) | [à compléter à sa désignation] (décision T1-b du 01/12 : désignation dès que la personne de confiance en France accepte ; note et projet de mandat envoyés par Houssem, réponse attendue au 01/12, 18 h 36) | [à compléter à sa désignation] |
+| Représentant dans l'Union (article 27) | [à compléter à la prise d'effet du mandat] (décision T1-b du 01/12 : désignation dès que la personne de confiance en France accepte ; accord et mandat signé le 03/12/2026, d'après Houssem ; prise d'effet avec le lot E1, qui publie ses coordonnées dans la politique) | [à compléter à la prise d'effet du mandat] |
 | Délégué à la protection des données | Aucun n'est désigné (Paquet 7.2, §4). | – |
 | Responsable conjoint | Aucun aujourd'hui. Au temps 2 de la publicité, voir la fiche 4. | – |
 
@@ -112,6 +116,27 @@ d'affichage, sa porte et la décision de Houssem, et sera alors revue.
 | f) Délais d'effacement | Durées des cookies et des données chez Google : **à vérifier** au lot (V13). Choix de consentement : durée fixée par le message de Google, **à vérifier** (V13). | – |
 | g) Mesures de sécurité | Double clé avant tout affichage (`annonces` à `true` dans `config/adsense.json` et variable `SITE_PUBLICITE` à `true`) ; script et bloc acceptés par TIERS-RESSOURCE sur les seules pages éditoriales ; test du refus en vrai navigateur (PROD-REFUS) ; lien « Gérer mes cookies » sur chaque page qui charge le script. Tout cela est **prévu, pas construit**. | Demande 38, §4, temps 2, points 3, 7 et 8 |
 
+## Fiche 5. Messages de présentation du site
+
+**En vigueur au premier envoi** (aucun message parti au 29/12/2026). Aucun envoi avant la validation de cette fiche par
+Houssem, que porte la fusion de la version 1.3.
+Elle couvre les messages que Houssem Jeddou envoie lui-même à des organismes (offices de tourisme, communes, médias,
+clubs) pour leur présenter une page du site, et leurs réponses. Première campagne : la page « loi montagne » (N1).
+
+| Point de l'article 30 | Contenu | Source |
+|---|---|---|
+| b) Finalités | Présenter à un organisme une page utile à ses visiteurs, à ses lecteurs ou à ses adhérents ; répondre à ceux qui écrivent ; ne plus écrire à ceux qui refusent. Base légale : intérêt légitime de l'éditeur à faire connaître son site (article 6, paragraphe 1, f). Conditions tenues : le message est en rapport avec l'activité de l'organisme, il dit qui écrit et comment refuser d'un mot (« stop »). Un refus vaut opposition (article 21) et arrête tout envoi. | Kit N1 ; CNIL, prospection |
+| c) Personnes concernées | Les personnes qui lisent la boîte ou le formulaire général d'un organisme, et celles qui répondent. Aucun particulier n'est démarché. | Kit N1 |
+| c) Catégories de données | Tableau de suivi : organisme, adresse générique ou formulaire que l'organisme publie lui-même, dates d'envoi et de relance, sens de la réponse ; aucun nom de personne. Boîte de l'éditeur : le message, la réponse, l'adresse d'où elle part, le nom de la personne qui répond si elle le donne. Jamais d'adresse au nom d'une personne, ni devinée, ni achetée. Selon la CNIL, les adresses génériques d'une personne morale (« contact@ ») ne sont pas soumises aux règles de la prospection électronique ; la fiche les couvre par prudence, puisqu'une personne les lit et peut répondre. | Kit N1 ; CNIL, prospection ; CNIL, adresses reconstituées |
+| d) Destinataires | L'organisme, et le prestataire de son site pour un formulaire. Google, qui héberge la boîte (Gmail, offre gratuite, sans contrat de sous-traitance : fiche 3, d ; écart E8, connu et accepté). Anthropic, qui héberge le tableau de suivi et les textes préparés avec Claude (V18). Claude relève les adresses publiées et prépare les textes ; il n'envoie rien, ne remplit aucun formulaire et ne lit pas la boîte (règle de la fiche 3, d). | Kit N1 ; fiche 3 |
+| e) Transferts hors de l'Union | Vers les États-Unis : Google (fiche 3, e) et Anthropic, garantie **à vérifier** (V18). Envoi et lecture depuis la Tunisie, pays sans décision d'adéquation ; base du transfert **à faire qualifier par un professionnel** (V8). | Fiche 3 |
+| f) Délais d'effacement | Messages, réponses et lignes du tableau : 12 mois après le dernier message envoyé ou reçu, comme la fiche 3. Refus : l'organisme et la date du refus seulement, gardés 3 ans au moins (durée minimale donnée par la CNIL), puis tant que l'éditeur envoie de tels messages, pour ne plus lui écrire et pour rien d'autre. Effacement à la main. | CNIL, liste repoussoir ; fiche 3 |
+| g) Mesures de sécurité | Un message par organisme, sans envoi groupé ni copie visible ; une relance au plus. Compte Google avec double authentification, déclarée par Houssem le 11/11/2026 (fiche 3, g). Tableau et textes privés, hors du dépôt public : ce registre ne donne ni adresse ni nom d'organisme. | Kit N1 ; fiche 3 |
+
+Information des personnes : chaque message dit qui écrit, pourquoi et comment ne plus être contacté ; un e-mail dit
+aussi où l'adresse a été trouvée. Il ne donne ni la durée, ni les destinataires, ni les autres droits. La politique en
+ligne (« Quand vous contactez l'éditeur ») le fait pour les réponses reçues, sauf sur deux points : voir E9.
+
 ---
 
 ## Traitements examinés et non inscrits
@@ -121,13 +146,14 @@ d'affichage, sa porte et la décision de Houssem, et sera alors revue.
   personnelles publiées sont celles de l'éditeur, qu'il publie lui-même sur le site.
 - **Outils de travail de l'éditeur** (Claude, comptes des moteurs de recherche) : les messages des lecteurs n'entrent
   jamais dans Claude (règle de la décision 8 du Paquet 7.2) ; Claude a vu les statistiques de Cloudflare le
-  09/11 et ne les lit plus par adresse IP (règle du 01/12, fiche 2, d). Pour les rapports des moteurs, voir V7.
+  09/11 et ne les lit plus par adresse IP (règle du 01/12, fiche 2, d). Pour les rapports des moteurs, voir V7. Le
+  tableau de suivi des messages de présentation, tenu dans Claude, est dans la fiche 5.
 
 ## Écarts entre ce registre et la politique en ligne
 
 | # | Écart | Proposition |
 |---|---|---|
-| E1 | Pas un écart aujourd'hui, une action à venir : la politique ne nomme aucun représentant, et aucun n'est désigné. L'article 13, paragraphe 1, a, demande ses coordonnées « le cas échéant ». | À sa désignation, l'ajouter à la politique (section « Qui est responsable ») et au registre, dans la même pull request. |
+| E1 | Pas un écart aujourd'hui, une action à venir : la politique ne nomme aucun représentant. Un mandat est signé depuis le 03/12/2026, sans effet tant que la politique ne le publie pas (lot E1). L'article 13, paragraphe 1, a, demande ses coordonnées « le cas échéant ». | À la prise d'effet, l'ajouter à la politique (section « Qui est responsable ») et au registre, dans la même pull request. |
 | E2 | La politique ne dit pas que les statistiques de Cloudflare, qui montrent les adresses IP les plus fréquentes, sont consultées depuis la Tunisie. Elle ne nomme la Tunisie que pour les messages. | **Corrigé** (résolu à la fusion) par le lot « politique de confidentialité » (choix V-B, branche `etape-12/politique-confidentialite`, validé par Houssem le 01/12 vers 22 h 58 ; en ligne à sa fusion) : « Il y consulte aussi les statistiques de Cloudflare, adresses IP les plus fréquentes comprises. » La base du transfert reste à qualifier (V8, E5). |
 | E3 | La politique dit, pour les appels, que « votre opérateur reçoit les données de l'appel ». Elle ne nomme pas l'opérateur de la ligne de l'éditeur, qui en reçoit aussi. | **Corrigé** (résolu à la fusion) par le lot « politique de confidentialité » (choix V-B, branche `etape-12/politique-confidentialite`, validé par Houssem le 01/12 vers 22 h 58 ; en ligne à sa fusion) : « Pour un appel ou un message au téléphone, les opérateurs téléphoniques de l'appel. », dans « Qui les reçoit » (choix V9 du 01/12). |
 | E4 | La politique ne dit rien du rôle de Cloudflare et de Google. Établi depuis le 01/12 : Cloudflare et OVHcloud sont sous-traitants (V1, V11) ; Google n'a aucun contrat de sous-traitance pour la boîte Gmail (V10, E8). | Rien à changer dans la politique pour cela : le registre le documente. |
@@ -135,11 +161,12 @@ d'affichage, sa porte et la décision de Houssem, et sera alors revue.
 | E6 | La politique dit des statistiques que « l'éditeur consulte » et ne nomme pas Anthropic ; Claude a vu le tableau de bord, adresses IP comprises (fiche 2, d). | Clos le 01/12 : règle d'usage V17, choix du chat de pilotage (Claude) du 01/12, validé par Houssem avec la version 1.1 (18 h 58) (Claude ne lit plus les statistiques par adresse IP) ; la politique n'a pas à nommer Anthropic. |
 | E8 | Pas un écart avec la politique, un écart avec l'article 28 : la boîte de réception (Gmail gratuit) n'est couverte par aucun contrat de sous-traitance (V10). | **Décision de Houssem du 01/12/2026 (18 h 36), mot pour mot : « Garder Gmail »** (options écartées : boîte e-mail incluse avec le domaine chez OVHcloud, sous contrat de sous-traitance, recommandée ; Google Workspace payant). Écart connu et accepté ; aucun changement de la politique pour cela. |
 | E7 | La section « Quand vous contactez l'éditeur » donne pour finalités « corriger une page et vous répondre » ; le traitement des demandes d'exercice des droits, qui arrivent à la même adresse, repose sur une obligation légale non citée. | **Corrigé** (résolu à la fusion) par le lot « politique de confidentialité » (choix V-B, branche `etape-12/politique-confidentialite`, validé par Houssem le 01/12 vers 22 h 58 ; en ligne à sa fusion) : finalité « traiter vos demandes sur vos droits » et base légale « une obligation légale (articles 12 à 22 du règlement général sur la protection des données, RGPD) ». |
+| E9 | La politique (« En bref ») dit que les données ne sont traitées que dans deux cas : une page demandée, un message reçu. Elle ne parle ni des messages que l'éditeur envoie à des organismes (fiche 5), ni du tableau de suivi hébergé par Anthropic (elle ne nomme qu'OVHcloud et Google), ni du refus gardé 3 ans au moins (elle dit 12 mois). | Écart limité : le tableau et la liste des refus nomment des organismes, jamais une personne. **Proposition** : premier envoi possible sans attendre, et ces trois points ajoutés à la politique avec le lot du représentant (E1), qui la modifie déjà. |
 
 Pour le reste (données, destinataires, durée des messages, droits, absence de publicité), le registre reprend la
 politique.
 
-## Faits à vérifier : état au 01/12/2026 (soir)
+## Faits à vérifier : état au 01/12/2026 (soir), V18 ajouté le 29/12/2026
 
 Vérifications de Houssem du 01/12 (chat de pilotage), citées dans les fiches avec leur adresse.
 
@@ -162,9 +189,11 @@ Vérifications de Houssem du 01/12 (chat de pilotage), citées dans les fiches a
 | V15 | « Occasionnel » pour les articles 30 et 27 | **Tranché** par la décision T1-b du 01/12 (vers 18 h 19) ; la question juridique reste pour un professionnel, trace gardée |
 | V16 | Statistiques fondées sur l'adresse IP et article 82 | **Pour un professionnel** |
 | V17 | Rôle d'Anthropic, règle d'usage | **Décidé** (choix du chat de pilotage (Claude) du 01/12, validé par Houssem avec la version 1.1 (18 h 58)) : Claude ne lit plus les statistiques par adresse IP |
+| V18 | Anthropic, qui héberge le tableau de suivi et les textes de la fiche 5 : rôle et garantie du transfert | **Rôle connu, selon l'offre du compte** : responsable de traitement pour les offres grand public (https://www.anthropic.com/legal/privacy, en vigueur le 10/12/2026), sous-traitant pour les offres d'entreprise (https://privacy.claude.com/en/articles/9267385-does-anthropic-act-as-a-data-processor-or-controller, 30/10/2026). **Restent à vérifier** : l'offre du compte de Houssem, et la garantie du transfert qui s'y applique (la politique d'Anthropic cite les décisions d'adéquation et les clauses contractuelles types ; à voir avec V8). Ces données ne contiennent aucun nom de personne |
 
 **Représentant** : d'après Houssem (01/12/2026, 18 h 36, « Déjà envoyé »), la note et le projet de mandat sont partis à
-son contact en France ; réponse attendue. Aucune donnée de cette personne dans ce registre ni dans le dépôt.
+son contact en France. Le 03/12/2026, d'après lui, la personne a accepté et le mandat est signé ; il prend effet avec le
+lot E1. Aucune donnée de cette personne dans ce registre ni dans le dépôt.
 
 ## Tenue du registre
 
@@ -175,4 +204,9 @@ son contact en France ; réponse attendue. Aucune donnée de cette personne dans
 - Remis au représentant dès sa désignation.
 - **Historique** : version 1 (01/12, revue indépendante « acceptable après corrections », corrections non relues) ;
   version 1.1 (01/12, soir) : décision de Houssem du 01/12 (T1-b), choix du chat de pilotage (V9, V17) et ses vérifications du jour (V1 à V7, V10,
-  V11), et ses réponses de 18 h 36 (« Garder Gmail » ; représentant : « Déjà envoyé »), **non relue** ; version 1.2 (01/12, nuit) : écarts E2, E3 et E7 corrigés par le lot « politique de confidentialité » (choix V-B, branche `etape-12/politique-confidentialite`, validé par Houssem le 01/12 vers 22 h 58 ; en ligne à sa fusion); revue indépendante du lot : « acceptable après corrections », corrections non relues.
+  V11), et ses réponses de 18 h 36 (« Garder Gmail » ; représentant : « Déjà envoyé »), **non relue** ; version 1.2 (01/12, nuit) : écarts E2, E3 et E7 corrigés par le lot « politique de confidentialité » (choix V-B, branche `etape-12/politique-confidentialite`, validé par Houssem le 01/12 vers 22 h 58 ; en ligne à sa fusion); revue indépendante du lot : « acceptable après corrections », corrections non relues ;
+  version 1.3 (29/12) : fiche 5, écart E9, point V18, état du mandat au 03/12, sur la décision de Houssem du 29/12
+  (« Oui, tout préparer ») ; revue indépendante du lot (fiche et messages) le 29/12 : « à corriger ». Pour ce registre,
+  elle a fait préciser E9 (tableau chez Anthropic, durée d'un refus), l'information des personnes, V18 et l'état du
+  mandat ; corrections non relues. Le brief du lot E1 prévoyait cette fiche dans sa propre version 1.3 : le lot E1
+  portera la version 1.4.
