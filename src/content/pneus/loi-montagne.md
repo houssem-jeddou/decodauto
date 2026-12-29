@@ -167,7 +167,9 @@ prochaine_revue: 2027-05-10
 # montagne de l'audit n° 2 (travaux/etape-12/loi-montagne/paquet-loi-montagne.md, 2.4) ; empreinte recalculée ensuite.
 # Coût probable (35 € : l'amende d'un panneau non respecté), section sur l'amende et ligne des Hautes-Alpes validés par
 # Houssem le 25/12/2026 (20 h 11) sur le texte exact du paquet de la correction (travaux/etape-12/loi-montagne/
-# paquet-correction-mesures-locales.md, 2.1 à 2.3) ; empreinte recalculée ensuite.
+# paquet-correction-mesures-locales.md, 2.1 à 2.3) ; empreinte recalculée ensuite. Lignes des Vosges et des
+# Pyrénées-Orientales du tableau des départements précisées et validées par Houssem le 29/12/2026 (15 h 30), avec la pull
+# request n° 141 (travaux/etape-12/loi-montagne/paquet-precisions-29-12.md) ; l'encadré et l'empreinte ne changent pas.
 validation: c2907397376ff0d09626d2a80e24cd4b5bbe44fd8623851f413fee1dfb1c00aa
 format: 2
 illustration:

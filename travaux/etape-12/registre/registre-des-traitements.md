@@ -1,6 +1,6 @@
 # Registre des activités de traitement de decodauto.com (RGPD, article 30, paragraphe 1)
 
-**Version 1.1 du 01/12/2026 (soir), validée par Houssem le 01/12/2026 à 18 h 58 (« Je valide et fusionne (Recommandé) »). Version 1.2 (01/12, nuit) : écarts E2, E3 et E7 corrigés par le lot « politique de confidentialité » (choix V-B, branche `etape-12/politique-confidentialite`, validé par Houssem le 01/12 vers 22 h 58 ; en ligne à sa fusion), qui la porte. Version 1.3 (29/12/2026) : fiche 5, messages de présentation du site ; elle vaut à la fusion de sa pull request, que Houssem décide.** Préparé par Claude sur la décision de Houssem
+**Version 1.1 du 01/12/2026 (soir), validée par Houssem le 01/12/2026 à 18 h 58 (« Je valide et fusionne (Recommandé) »). Version 1.2 (01/12, nuit) : écarts E2, E3 et E7 corrigés par le lot « politique de confidentialité » (choix V-B, branche `etape-12/politique-confidentialite`, validé par Houssem le 01/12 vers 22 h 58 ; en ligne à sa fusion), qui la porte. Version 1.3 (29/12/2026) : fiche 5, messages de présentation du site ; validée par Houssem le 29/12/2026 à 15 h 30 (« Oui, avec des brouillons dans Gmail »).** Préparé par Claude sur la décision de Houssem
 du 01/12/2026 (vers 17 h 13) : « Registre des traitements (Recommandé) ». La version 1 a eu sa revue indépendante ; la
 version 1.1 reporte les décisions de Houssem du 01/12 (vers 18 h 19) et ses vérifications du jour : **non relue**
 (historique en fin de document). Claude n'est pas juriste : ce registre reprend ce
@@ -118,8 +118,8 @@ d'affichage, sa porte et la décision de Houssem, et sera alors revue.
 
 ## Fiche 5. Messages de présentation du site
 
-**En vigueur au premier envoi** (aucun message parti au 29/12/2026). Aucun envoi avant la validation de cette fiche par
-Houssem, que porte la fusion de la version 1.3.
+**En vigueur au premier envoi** (aucun message parti au 29/12/2026). Fiche validée par Houssem le 29/12/2026 à 15 h 30 ;
+aucun envoi avant la fusion de la version 1.3.
 Elle couvre les messages que Houssem Jeddou envoie lui-même à des organismes (offices de tourisme, communes, médias,
 clubs) pour leur présenter une page du site, et leurs réponses. Première campagne : la page « loi montagne » (N1).
 

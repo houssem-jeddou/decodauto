@@ -1,6 +1,7 @@
 # Page loi montagne : deux précisions du tableau des départements (29/12/2026)
 
-À valider par Houssem. Rien n'est en ligne tant que la pull request n'est pas fusionnée.
+Validé par Houssem le 29/12/2026 à 15 h 30 (carte du fil, « Oui, avec des brouillons dans Gmail » : « Je publie la fiche
+et deux précisions de la page »). En ligne à la fusion de la pull request n° 141.
 
 **Pourquoi** : la revue indépendante des messages de la campagne N1 (29/12/2026) a relevé que deux messages annoncent un
 fait que la page ne montre pas. Elle a proposé ces deux corrections. L'encadré de décision, les verdicts, l'amende et le
