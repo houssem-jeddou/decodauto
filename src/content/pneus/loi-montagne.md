@@ -140,6 +140,7 @@ sources:
   - prefecture-puy-de-dome-equipements-hivernaux
   - prefecture-hautes-pyrenees-equipements-hivernaux
   - prefecture-pyrenees-orientales-equipements-hivernaux
+  - securite-routiere-arrete-pyrenees-orientales-equipements-hivernaux
   - securite-routiere-arrete-bas-rhin-equipements-hivernaux
   - securite-routiere-arrete-haut-rhin-equipements-hivernaux
   - securite-routiere-arrete-rhone-equipements-hivernaux
@@ -156,7 +157,7 @@ sources:
   - securite-routiere-arrete-territoire-de-belfort-vosges-equipements-hivernaux
 auteur: houssem-jeddou
 date_publication: 2026-11-03
-date_modification: 2026-12-25
+date_modification: 2026-12-29
 date_revue: 2026-12-24
 prochaine_revue: 2027-05-10
 # Encadré de décision (question, quatre lignes et leurs citations, coût probable et pièces) validé par Houssem le
@@ -166,7 +167,9 @@ prochaine_revue: 2027-05-10
 # montagne de l'audit n° 2 (travaux/etape-12/loi-montagne/paquet-loi-montagne.md, 2.4) ; empreinte recalculée ensuite.
 # Coût probable (35 € : l'amende d'un panneau non respecté), section sur l'amende et ligne des Hautes-Alpes validés par
 # Houssem le 25/12/2026 (20 h 11) sur le texte exact du paquet de la correction (travaux/etape-12/loi-montagne/
-# paquet-correction-mesures-locales.md, 2.1 à 2.3) ; empreinte recalculée ensuite.
+# paquet-correction-mesures-locales.md, 2.1 à 2.3) ; empreinte recalculée ensuite. Lignes des Vosges et des
+# Pyrénées-Orientales du tableau des départements précisées et validées par Houssem le 29/12/2026 (15 h 30), avec la pull
+# request n° 141 (travaux/etape-12/loi-montagne/paquet-precisions-29-12.md) ; l'encadré et l'empreinte ne changent pas.
 validation: c2907397376ff0d09626d2a80e24cd4b5bbe44fd8623851f413fee1dfb1c00aa
 format: 2
 illustration:
@@ -225,7 +228,7 @@ Arrêtés lus en entier le 30/11/2026 (celui des Hautes-Alpes le 24/12/2026), su
 | Puy-de-Dôme (63) | Communes listées | Arrêté du 11/10/2022 | [préfecture](https://www.puy-de-dome.gouv.fr/contenu/telechargement/24128/201139/file/63_ap_HIVER.pdf) |
 | Pyrénées-Atlantiques (64) | Communes et voies listées | Arrêté du 26/10/2023 | [préfecture](https://www.pyrenees-atlantiques.gouv.fr/Actions-de-l-Etat/Securite-routiere/Equipements-hivernaux-les-obligations-du-1er-novembre-au-31-mars) |
 | Hautes-Pyrénées (65) | Communes et voies listées | Arrêté du 28/09/2021 | [préfecture](https://www.hautes-pyrenees.gouv.fr/contenu/telechargement/11533/83704/file/recueil-65-2021-223-recueil-des-actes-administratifs.pdf) |
-| Pyrénées-Orientales (66) | Communes listées et routes qui y mènent | Arrêté du 05/10/2021, modifié le 18/10/2021 | [préfecture](https://www.pyrenees-orientales.gouv.fr/contenu/telechargement/33824/240671/file/RS+20211020-01.pdf) |
+| Pyrénées-Orientales (66) | Communes listées et routes qui y mènent | Arrêté du 05/10/2021, modifié le 18/10/2021 | [Sécurité routière (liste)](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/66-ap.pdf) ; [préfecture (modification)](https://www.pyrenees-orientales.gouv.fr/contenu/telechargement/33824/240671/file/RS+20211020-01.pdf) |
 | Bas-Rhin (67) | Communes listées | Arrêté du 11/10/2021 | [Sécurité routière](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/67-ap.pdf) |
 | Haut-Rhin (68) | Communes listées | Arrêté du 29/10/2021 | [Sécurité routière](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/68-ap.pdf) |
 | Rhône (69) | Communes listées | Arrêté du 05/10/2021 | [Sécurité routière](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/69-ap.pdf) |
@@ -238,7 +241,7 @@ Arrêtés lus en entier le 30/11/2026 (celui des Hautes-Alpes le 24/12/2026), su
 | Var (83) | Communes listées | Arrêté du 23/09/2021 | [Sécurité routière](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/83-ap.pdf) |
 | Vaucluse (84) | 9 communes listées, en entier ou sur certains axes | Arrêté du 17/10/2022 | [Sécurité routière](https://www.securite-routiere.gouv.fr/sites/default/files/2022-11/84_ap.pdf) |
 | Haute-Vienne (87) | Aucune commune | Arrêté du 27/09/2021 | [Sécurité routière](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/87-ap.pdf) |
-| Vosges (88) | Communes listées | Arrêté du 20/09/2021 | [Sécurité routière](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/88-ap.pdf) |
+| Vosges (88) | Communes listées, sauf les RN 59 et 159 | Arrêté du 20/09/2021 | [Sécurité routière](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/88-ap.pdf) |
 | Yonne (89) | Aucune commune | Arrêté d'octobre 2021 | [Sécurité routière](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/89-ap.pdf) |
 | Territoire de Belfort (90) | Communes listées, sauf la RD 83 (Vosges) | Arrêtés du 26/08/2021 (massif du Jura) et du 04/10/2021 (massif des Vosges) | [Sécurité routière (Jura)](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/90-ap-massif1.pdf) ; [Sécurité routière (Vosges)](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/90-ap-massif2.pdf) |
 
