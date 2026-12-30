@@ -42,8 +42,8 @@ Voyants de la base rattachés à la page (lignes reprises telles quelles, jamais
 
 | Voyant | Couleur | Verdict | Urgence | Action (base) | Notices citées | Écart entre marques |
 |---|---|---|---|---|---|---|
-| `frein-rouge` Voyant de freinage rouge (liquide de frein ou circuit de freinage) | rouge | Non, arrêtez-vous immédiatement | À faire tout de suite | Arrêtez-vous dès que vous pouvez le faire sans danger. Ne repartez pas : faites appel à un garage ou à l'assistance. Le niveau de liquide de frein peut être complété avec le liquide préconisé, mais si le voyant reste allumé, le véhicule ne doit pas rouler. | 5 | non |
-| `frein-stationnement` Voyant de frein de stationnement (frein à main serré) | rouge | Oui, vous pouvez rouler | Aucune action nécessaire | Desserrez complètement le frein de stationnement avant de rouler : le voyant doit s'éteindre. | 5 | non |
+| `frein-rouge` Voyant de freinage rouge (liquide de frein ou circuit de freinage) | rouge | Non, arrêtez-vous immédiatement | À faire tout de suite | Arrêtez-vous dès que vous pouvez le faire sans danger. Ne repartez pas : faites appel à un garage ou à l'assistance. Le niveau de liquide de frein peut être complété avec le liquide préconisé, mais si le voyant reste allumé, le véhicule ne doit pas rouler. | 6 | non |
+| `frein-stationnement` Voyant de frein de stationnement (frein à main serré) | rouge | Oui, vous pouvez rouler | Aucune action nécessaire | Desserrez complètement le frein de stationnement avant de rouler : le voyant doit s'éteindre. | 6 | non |
 
 ## Ce que montre Google France (relevé du 28/10/2026 à 07:35 UTC, requête « voyant frein »)
 

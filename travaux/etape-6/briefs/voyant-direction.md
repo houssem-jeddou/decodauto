@@ -29,7 +29,7 @@ Voyants de la base rattachés à la page (lignes reprises telles quelles, jamais
 | Voyant | Couleur | Verdict | Urgence | Action (base) | Notices citées | Écart entre marques |
 |---|---|---|---|---|---|---|
 | `direction-orange` Voyant de direction assistée orange ou jaune (volant et point d'exclamation) | orange | Oui, avec précautions | À faire tout de suite | Vous pouvez rouler prudemment, à allure modérée : le volant peut être plus dur. Faites vérifier la direction sans attendre. Si le voyant passe au rouge ou s'accompagne du témoin STOP, arrêtez-vous. | 3 | oui |
-| `direction-rouge` Voyant de direction rouge, ou STOP avec une alerte de direction | rouge | Non, arrêtez-vous immédiatement | À faire tout de suite | Tenez fermement le volant et arrêtez-vous dès que vous pouvez le faire sans danger. Ne repartez pas : faites appel à un garage ou à l'assistance. | 5 | oui |
+| `direction-rouge` Voyant de direction rouge, ou STOP avec une alerte de direction | rouge | Non, arrêtez-vous immédiatement | À faire tout de suite | Tenez fermement le volant et arrêtez-vous dès que vous pouvez le faire sans danger. Ne repartez pas : faites appel à un garage ou à l'assistance. | 6 | oui |
 
 ## Ce que montre Google France (relevé du 28/10/2026 à 07:40 UTC, requête « voyant volant orange »)
 

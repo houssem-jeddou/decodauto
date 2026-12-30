@@ -42,8 +42,8 @@ Voyants de la base rattachés à la page (lignes reprises telles quelles, jamais
 
 | Voyant | Couleur | Verdict | Urgence | Action (base) | Notices citées | Écart entre marques |
 |---|---|---|---|---|---|---|
-| `airbag-defaut` Voyant airbag allumé (défaut des airbags ou des prétensionneurs) | orange | Oui, avec précautions | À faire tout de suite | Vous pouvez rouler, mais faites contrôler le système sans attendre : en cas de choc, les airbags risquent de ne pas se déclencher, ou de se déclencher sans raison. En attendant, n'installez pas de siège enfant sur le siège passager avant. | 5 | oui |
-| `airbag-passager-desactive` Témoin « airbag passager désactivé » (OFF) allumé | orange | Oui, vous pouvez rouler | Aucune action nécessaire | C'est normal si un siège enfant dos à la route est installé à l'avant. Sinon, réactivez l'airbag (position ON) voiture à l'arrêt et contact coupé, car il ne se déclencherait pas en cas de choc. | 5 | non |
+| `airbag-defaut` Voyant airbag allumé (défaut des airbags ou des prétensionneurs) | orange | Oui, avec précautions | À faire tout de suite | Vous pouvez rouler, mais faites contrôler le système sans attendre : en cas de choc, les airbags risquent de ne pas se déclencher, ou de se déclencher sans raison. En attendant, n'installez pas de siège enfant sur le siège passager avant. | 6 | oui |
+| `airbag-passager-desactive` Témoin « airbag passager désactivé » (OFF) allumé | orange | Oui, vous pouvez rouler | Aucune action nécessaire | C'est normal si un siège enfant dos à la route est installé à l'avant. Sinon, réactivez l'airbag (position ON) voiture à l'arrêt et contact coupé, car il ne se déclencherait pas en cas de choc. | 6 | non |
 
 ## Ce que montre Google France (relevé du 28/10/2026 à 07:37 UTC, requête « voyant airbag »)
 
