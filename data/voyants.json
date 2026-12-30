@@ -718,8 +718,8 @@
     "citations": [
       {
         "source": "notice-seat-ibiza",
-        "emplacement": "p. 286, « AdBlue », Témoins d'alerte et de contrôle",
-        "extrait": "S'allume en rouge. Il est impossible de redémarrer le moteur ! Le niveau d'AdBlue est trop faible. Arrêtez le véhicule dans un endroit adéquat, sûr et plat, puis faites l'appoint avec la quantité minimale nécessaire d'additif AdBlue",
+        "emplacement": "p. 286-287, « AdBlue », Témoins d'alerte et de contrôle ; quantité minimale p. 287",
+        "extrait": "S'allume en rouge. Il est impossible de redémarrer le moteur ! Le niveau d'AdBlue est trop faible. Arrêtez le véhicule dans un endroit adéquat, sûr et plat, puis faites l'appoint avec la quantité minimale nécessaire d'additif AdBlue […] (environ 5 litres).",
         "verdict": "non, arrêt immédiat",
         "urgence": "immédiate",
         "demande": "S’arrêter en lieu sûr et plat pour l’appoint"
@@ -734,8 +734,8 @@
       },
       {
         "source": "notice-peugeot-208",
-        "emplacement": "p. 15-16, « AdBlue (BlueHDi) » et « Système d'antipollution SCR » ; renvoi (2) p. 13",
-        "extrait": "Le réservoir d'AdBlue est vide : le dispositif d'antidémarrage réglementaire empêche le redémarrage du moteur. Pour redémarrer le moteur, faire un appoint en AdBlue, ou effectuer (2). […] Le dispositif d'antidémarrage empêche le redémarrage du moteur (…). Pour redémarrer le moteur, effectuer (2). […] (2) : Faire appel au réseau PEUGEOT ou à un atelier qualifié.",
+        "emplacement": "p. 15-16, « AdBlue (BlueHDi) » et « Système d'antipollution SCR » ; renvoi (2) p. 13 ; quantité minimale p. 22",
+        "extrait": "Le réservoir d'AdBlue est vide : le dispositif d'antidémarrage réglementaire empêche le redémarrage du moteur. Pour redémarrer le moteur, faire un appoint en AdBlue, ou effectuer (2). […] Pour redémarrer le moteur, effectuer (2). […] (2) : Faire appel au réseau PEUGEOT ou à un atelier qualifié. […] (p. 22) verser une quantité minimale de 5 litres d'AdBlue dans son réservoir.",
         "verdict": "non, arrêt dès que possible",
         "urgence": "immédiate",
         "demande": "Faire un appoint, ou appeler le réseau, pour redémarrer"
@@ -743,7 +743,7 @@
       {
         "source": "notice-citroen-c3",
         "emplacement": "p. 12-13, « AdBlue » et « Système d'antipollution SCR » ; renvoi (2) p. 9",
-        "extrait": "Le réservoir d'AdBlue est vide : le dispositif d'antidémarrage réglementaire empêche le redémarrage du moteur. Pour redémarrer le moteur, faire un appoint en AdBlue, ou effectuer (2). Il est impératif de verser dans son réservoir une quantité minimale de 5 litres d'AdBlue. […] Le dispositif d'antidémarrage empêche le redémarrage du moteur (…). Pour redémarrer le moteur, effectuer (2). […] (2) : Faire appel au réseau CITROËN ou à un atelier qualifié.",
+        "extrait": "Le réservoir d'AdBlue est vide : le dispositif d'antidémarrage réglementaire empêche le redémarrage du moteur. Pour redémarrer le moteur, faire un appoint en AdBlue, ou effectuer (2). Il est impératif de verser dans son réservoir une quantité minimale de 5 litres d'AdBlue. […] Pour redémarrer le moteur, effectuer (2). […] (2) : Faire appel au réseau CITROËN ou à un atelier qualifié.",
         "verdict": "non, arrêt dès que possible",
         "urgence": "immédiate",
         "demande": "Faire un appoint, ou appeler le réseau, pour redémarrer"
@@ -855,12 +855,28 @@
         "demande": "Continuer à rouler jusqu’à l’extinction du témoin"
       },
       {
+        "source": "notice-renault-clio-5",
+        "emplacement": "p. 188, « Particularités des versions Essence », Filtre à particules",
+        "extrait": "Pour cela, à l'apparition du témoin, roulez dès que possible à une vitesse comprise entre 50 km/h et 110 km/h environ compatible avec les conditions de circulation et le respect des limitations de vitesse jusqu'à l'extinction du témoin. Le témoin doit s'éteindre au bout de 5 à 20 minutes environ.",
+        "verdict": "oui avec précautions",
+        "urgence": "immédiate",
+        "demande": "Essence : dès que possible, rouler entre 50 et 110 km/h"
+      },
+      {
         "source": "notice-dacia-sandero-3",
         "emplacement": "p. 160, « Particularités des versions Diesel », Filtre à particules",
         "extrait": "Pour cela, à l'apparition du témoin, continuez à rouler suivant les conditions de circulation et le respect des limitations de vitesse jusqu'à l'extinction du témoin. Si possible, ne laissez pas le régime moteur descendre en dessous de 2000 tours/mn.",
         "verdict": "oui avec précautions",
         "urgence": "immédiate",
         "demande": "Continuer à rouler jusqu’à l’extinction du témoin"
+      },
+      {
+        "source": "notice-dacia-sandero-3",
+        "emplacement": "p. 162, « Particularités des versions Essence », Filtre à particules",
+        "extrait": "Pour cela, à l'apparition du témoin, roulez dès que possible à une vitesse comprise entre 50 km/h et 110 km/h environ compatible avec les conditions de circulation et le respect des limitations de vitesse jusqu'à l'extinction du témoin. Le témoin doit s'éteindre au bout de 5 à 20 minutes environ.",
+        "verdict": "oui avec précautions",
+        "urgence": "immédiate",
+        "demande": "Essence : dès que possible, rouler entre 50 et 110 km/h"
       }
     ],
     "ecart_marques": "Seat ne donne pas de délai pour la régénération ; Peugeot, Citroën, Renault et Dacia demandent de la faire dès que la circulation le permet.",
@@ -1564,7 +1580,7 @@
       {
         "source": "notice-citroen-c3",
         "emplacement": "p. 10, « Témoins de couleur rouge », STOP ; renvois (1) et (2) p. 9",
-        "extrait": "STOP Fixe, associé à un autre témoin d'alerte, accompagné de l'affichage d'un message et d'un signal sonore. Un dysfonctionnement grave du moteur, du système de freinage, de la direction assistée ou une anomalie électrique majeure a été détectée. Effectuer (1), puis (2). […] (1) : L'arrêt du véhicule est impératif. Stationner dans les meilleures conditions de sécurité et couper le contact. (2) : Faire appel au réseau CITROËN ou à un atelier qualifié.",
+        "extrait": "STOP Fixe, associé à un autre témoin d'alerte […]. Un dysfonctionnement grave du moteur, du système de freinage, de la direction assistée ou une anomalie électrique majeure a été détectée. Effectuer (1), puis (2). […] (1) : L'arrêt du véhicule est impératif. Stationner dans les meilleures conditions de sécurité et couper le contact. (2) : Faire appel au réseau CITROËN ou à un atelier qualifié.",
         "verdict": "non, arrêt immédiat",
         "urgence": "immédiate",
         "demande": "Avec le témoin STOP : s’arrêter impérativement, appeler le réseau"
