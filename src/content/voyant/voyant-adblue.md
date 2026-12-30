@@ -1,10 +1,12 @@
 ---
 # Page « voyant AdBlue » de la vague A (étape 8, lot 5c), rédigée le 14/11/2026 et validée par Houssem le 14/11/2026 (19 h 53) ;
 # mise à jour par la demande de changement n° 25 (lignes AdBlue de la base), validée par Houssem le 14/11/2026 (22 h 45).
+# Format 3 le 30/12/2026 (demande de changement n° 51, travaux/etape-12/demande-changement-51.md) : mêmes title, H1, situations et
+# verdicts ; textes, causes et consignes par voiture réécrits, jamais validés : à valider par Houssem avec le lot 1 des voyants.
 id: voyant-adblue
 title: "Voyant AdBlue allumé : peut-on rouler, que faire ?"
 h1: "Voyant AdBlue : réserve basse, défaut antipollution ou démarrage impossible"
-description: "Voyant AdBlue : faites l'appoint sans attendre, avant la fin de l'autonomie affichée. Défaut : garage au plus tôt ; avec le voyant moteur, arrêtez-vous."
+description: "Voyant AdBlue : ajoutez-en avant 0 km, sinon la voiture ne redémarre plus. Défaut : garage au plus tôt. Avec le voyant moteur : arrêtez-vous."
 libelle_court: Voyant AdBlue
 question_decision: Puis-je continuer à rouler avec le voyant AdBlue allumé ?
 situations:
@@ -18,7 +20,9 @@ voyants:
   - moteur-orange-fixe
   - adblue-demarrage-impossible
 cout_probable:
-  base_de_calcul: "Chaque cause est classée d'après la pièce la plus lourde qu'elle peut toucher (liste des pièces du site) : de l'appoint déjà fait mais pas encore pris en compte, sans dépense, à la grosse réparation du système AdBlue (réservoir, pompe ou injecteur), en passant par l'appoint d'AdBlue, que vous pouvez faire vous-même."
+  base_de_calcul: "Chaque cause est classée d'après la pièce la plus lourde qu'elle peut toucher (liste des pièces du site) : du plein d'AdBlue, que vous pouvez faire vous-même, à la panne du système (réservoir, pompe ou injecteur)."
+  prise_en_charge:
+    - couverture-reservoir-adblue
   sources:
     - notice-dacia-sandero-3
     - notice-peugeot-208
@@ -30,10 +34,12 @@ sources:
   - notice-peugeot-208
   - notice-renault-clio-5
   - notice-seat-ibiza
+  - stellantis-reservoir-adblue
+  - commission-ue-reservoir-adblue
 element_unique: tableau
 auteur: houssem-jeddou
 date_publication: 2026-11-14
-date_modification: 2026-11-21
+date_modification: 2026-12-30
 date_revue: 2026-11-14
 prochaine_revue: 2027-11-14
 # Encadré de décision (question, lignes, coût probable et pièces des causes) revalidé par Houssem le 14/11/2026 (22 h 45),
@@ -42,87 +48,253 @@ prochaine_revue: 2027-11-14
 #   alignée sur sa notice ; paquet travaux/etape-12/format-3/paquet-format-3.md, §7).
 validation: af0ecb4190ad215598cbfe68f927a4ad613e2fe71a57f1d05f6bc344a730c994
 causes:
-  - cause: Appoint pas encore pris en compte par le système
-    explication: "Selon les notices Renault Clio 5 phase 2 et Dacia Sandero 3, si l'on ne laisse pas tourner le moteur 10 secondes à l'arrêt après le remplissage, le système ne prend en compte l'appoint qu'après plusieurs dizaines de minutes de roulage."
-    pieces:
-      - fonctionnement-normal
-  - cause: Réserve d'AdBlue basse ou réservoir vide
-    explication: "Les notices Peugeot 208, Renault Clio 5 phase 2, Dacia Sandero 3 et Seat Ibiza préviennent à partir d'environ 2 400 km d'autonomie ; réservoir vide, le moteur ne redémarre plus tant qu'on n'a pas fait l'appoint. Selon la notice Peugeot 208, un appoint de moins de 5 litres n'est pas pris en compte : il faut en verser davantage."
+  - cause: "Le réservoir d'AdBlue est presque vide"
+    explication: "C'est le cas quand des kilomètres s'affichent sans message de défaut. Mettez au moins 5 litres : en dessous, certaines voitures ne comptent pas le remplissage."
     pieces:
       - appoint-adblue
-  - cause: Système AdBlue défaillant ou liquide non conforme
-    explication: "Les notices Peugeot 208, Renault Clio 5 phase 2 et Dacia Sandero 3 signalent une défaillance du système d'antipollution ; selon la notice Seat Ibiza, l'alerte peut aussi venir d'un liquide AdBlue rajouté non conforme. Aucune notice ne nomme la pièce en cause : le diagnostic au garage le dit."
+    prix: le prix du bidon
+  - cause: "Le plein est fait, la voiture ne l'a pas encore vu"
+    explication: "Laissez tourner le moteur 10 secondes à l'arrêt avant de repartir. Sinon, le message peut rester plusieurs dizaines de minutes."
+    pieces:
+      - fonctionnement-normal
+    prix: rien à payer
+  - cause: "D'abord : lire le code au garage"
+    explication: "C'est la première étape quand un message de défaut s'affiche. Un diagnostic plus poussé peut coûter davantage : demandez le prix avant."
+    pieces:
+      - lecture-du-code
+  - cause: "Réservoir, pompe ou injecteur en panne, ou mauvais liquide"
+    explication: "Les notices parlent d'un défaut du système, sans dire quelle pièce lâche. C'est le garage qui la trouve : demandez un devis."
     pieces:
       - systeme-adblue
-format: 2
+    prix: selon la panne
+format: 3
+format3:
+  cas:
+    - place: haut
+      ligne: 1
+      titre: "Voyant AdBlue, avec des kilomètres affichés"
+      consigne: "Ajoutez de l'AdBlue sans attendre, avant d'arriver à 0 km."
+      suite: "À la pompe ou avec un bidon, au moins la quantité minimale indiquée par votre notice. À zéro, le moteur ne redémarre plus."
+      lien:
+        vers: "Peut-on rouler avec le voyant AdBlue allumé ?"
+        libelle: "Voir pour ma voiture"
+    - place: haut
+      ligne: 2
+      titre: "Voyant AdBlue, avec un message de défaut"
+      consigne: "Allez au garage au plus tôt, avant d'arriver à 0 km."
+      suite: "Par exemple « Antipollution à contrôler ». Vous venez d'ajouter de l'AdBlue ? Dites-le au garage : un mauvais liquide peut déclencher l'alerte."
+    - place: haut
+      ligne: 3
+      lampes:
+        - voyant: adblue-defaut
+        - voyant: moteur-orange-fixe
+      titre: "Voyant AdBlue et voyant moteur ensemble"
+      consigne: "Arrêtez-vous dès que c'est sans danger. La suite dépend de votre voiture."
+      suite: "Ne repartez que si votre notice le permet, prudemment et droit au garage ; sinon, appelez un garage ou l'assistance. Les cinq notices lues ici le permettent."
+    - place: haut
+      ligne: 4
+      titre: "« 0 km », ou « démarrage impossible »"
+      consigne: "Arrêtez-vous dans un endroit sûr et plat, et ajoutez de l'AdBlue avant de repartir."
+      suite: "Au moins la quantité minimale indiquée par votre notice. Ce n'est pas un réservoir vide, mais une panne ? Appelez un garage ou l'assistance."
+  voitures:
+    titre: "Peut-on rouler avec le voyant AdBlue allumé ?"
+    introduction: "Avec des kilomètres affichés : oui, le temps d'aller faire le plein d'AdBlue ou de rejoindre un garage. À 0 km : non. Touchez votre voiture, si c'est un diesel."
+    liste:
+      - id: peugeot
+        notice: notice-peugeot-208
+        marque: Peugeot
+        modele: "208"
+        releve: pages 13, 15, 16 et 22
+        consignes:
+          - ligne: 1
+            libelle: "Réserve"
+            texte: "Entre 2 400 et 800 km : ajoutez de l'AdBlue. Sous 800 km : faites-le rapidement. Sous 100 km : c'est impératif, sinon la voiture ne redémarre plus."
+          - ligne: 2
+            libelle: "Défaut"
+          - ligne: 3
+            libelle: "Avec le voyant moteur"
+            texte: "Allez rapidement dans le réseau Peugeot ou un atelier qualifié."
+          - ligne: 4
+            libelle: "À 0 km"
+            texte: "Réservoir vide : ajoutez au moins 5 litres d'AdBlue pour redémarrer. Si c'est une panne, appelez le réseau Peugeot ou un atelier qualifié."
+      - id: citroen
+        notice: notice-citroen-c3
+        marque: Citroën
+        modele: C3
+        releve: pages 9, 11, 12 et 13
+        consignes:
+          - ligne: 1
+            libelle: "Réserve"
+            texte: "Moteur 1.5 BlueHDi : ajoutez de l'AdBlue dès 2 400 km, rapidement sous 800 km, impérativement sous 100 km. Moteur 1.6 BlueHDi : rapidement dès 2 400 km, impérativement sous 600 km."
+          - ligne: 2
+            libelle: "Défaut"
+          - ligne: 3
+            libelle: "Avec le voyant moteur"
+            texte: "Allez rapidement dans le réseau Citroën ou un atelier qualifié."
+          - ligne: 4
+            libelle: "À 0 km"
+            texte: "Réservoir vide : ajoutez au moins 5 litres d'AdBlue pour redémarrer. Si c'est une panne, appelez le réseau Citroën ou un atelier qualifié."
+      - id: renault
+        notice: notice-renault-clio-5
+        marque: Renault
+        modele: Clio 5
+        releve: pages 139, 166 et 167
+        consignes:
+          - ligne: 1
+            libelle: "Réserve"
+            texte: "« Remplir AdBlue avant 1200 km » : prévoyez le plein d'AdBlue. « … KM blocage remplir AdBlue » : faites-le dès que possible."
+          - ligne: 2
+            libelle: "Défaut"
+            texte: "« Antipollution », « Qualité AdBlue » ou « Injection AdBlue à contrôler » : allez chez un représentant de la marque le plus tôt possible. « … KM blocage antipollution » : il reste moins de 800 km avant le blocage."
+          - ligne: 3
+            libelle: "Avec le voyant moteur"
+            texte: "Consultez au plus tôt un représentant de la marque."
+          - ligne: 4
+            libelle: "À 0 km"
+            texte: "« 0 KM blocage remplir AdBlue » : faites vous-même le plein d'AdBlue pour pouvoir redémarrer. « 0 KM blocage antipollution » : c'est une panne, appelez un représentant de la marque."
+      - id: dacia
+        notice: notice-dacia-sandero-3
+        marque: Dacia
+        modele: Sandero 3
+        releve: pages 113, 138 et 139
+        consignes:
+          - ligne: 1
+            libelle: "Réserve"
+            texte: "« Remplir AdBlue avant 1200 km » : prévoyez le plein d'AdBlue. « … KM blocage remplir AdBlue » : faites-le dès que possible."
+          - ligne: 2
+            libelle: "Défaut"
+            texte: "« Antipollution », « Qualité AdBlue » ou « Injection AdBlue à contrôler » : allez chez un représentant de la marque le plus tôt possible. « … KM blocage antipollution » : il reste moins de 800 km avant le blocage."
+          - ligne: 3
+            libelle: "Avec le voyant moteur"
+            texte: "Consultez au plus tôt un représentant de la marque."
+          - ligne: 4
+            libelle: "À 0 km"
+            texte: "« 0 KM blocage remplir AdBlue » : faites vous-même le plein d'AdBlue pour pouvoir redémarrer. « 0 KM blocage antipollution » : c'est une panne, appelez un représentant de la marque."
+      - id: seat
+        notice: notice-seat-ibiza
+        marque: Seat
+        modele: Ibiza
+        releve: pages 286, 287 et 288
+        consignes:
+          - ligne: 1
+            libelle: "Réserve"
+            texte: "Le voyant est jaune. Ajoutez de l'AdBlue dans les kilomètres indiqués ; la notice recommande de le faire faire dans un atelier spécialisé."
+          - ligne: 2
+            libelle: "Défaut"
+            texte: "Le voyant AdBlue et la clé sont jaunes. Allez dans un atelier spécialisé et faites réviser le système."
+          - ligne: 3
+            libelle: "Avec le voyant moteur"
+            texte: "Levez le pied et roulez prudemment jusqu'à l'atelier spécialisé le plus proche."
+          - ligne: 4
+            libelle: "À 0 km"
+            texte: "Le voyant est rouge. Arrêtez-vous dans un endroit sûr et plat, et ajoutez environ 5 litres d'AdBlue. Avec la clé, rouge aussi, c'est une panne : appelez un atelier spécialisé."
+    autre:
+      introduction: "Une 308, une 3008, une C4, une DS3, une Clio 4, une Mégane, une 208 plus ancienne : leur notice n'est pas encore relevée ici. Voici la consigne la plus prudente."
+      consignes:
+        - ligne: 1
+          libelle: "Réserve"
+          texte: "Ajoutez de l'AdBlue sans attendre, à la pompe ou avec un bidon, au moins la quantité minimale indiquée par votre notice, avant d'arriver à 0 km."
+        - ligne: 2
+          libelle: "Défaut"
+          texte: "Allez au garage au plus tôt, avant d'arriver à 0 km. Vous venez d'ajouter de l'AdBlue ? Dites-le au garage."
+        - ligne: 3
+          libelle: "Avec le voyant moteur"
+          texte: "Arrêtez-vous dès que c'est sans danger. Ne repartez que si votre notice le permet, prudemment et droit au garage ; sinon, appelez un garage ou l'assistance."
+        - ligne: 4
+          libelle: "À 0 km"
+          texte: "Arrêtez-vous dans un endroit sûr et plat. Ajoutez de l'AdBlue, au moins la quantité minimale indiquée par votre notice, avant de repartir. Si c'est une panne, appelez un garage ou l'assistance."
+      fin: "Le compteur arrive à zéro et vous n'avez pas la notice ? Ajoutez de l'AdBlue ou allez au garage avant, tant que la voiture démarre."
+  note_prix: "Montant relevé en décembre 2026 chez deux éditeurs. « Selon la panne » : tout dépend de la pièce, demandez un devis avant d'accepter."
+  sommaire:
+    - vers: "Peut-on rouler avec le voyant AdBlue allumé ?"
+      libelle: "Peut-on rouler ?"
+    - vers: "Ce que le voyant veut dire"
+      libelle: "Ce que le voyant veut dire"
+    - vers: "Les pannes possibles, et ce qu'elles coûtent"
+      libelle: "Les pannes et leur prix"
+    - vers: "À dire au garage"
+      libelle: "À dire au garage"
+    - vers: "Vous vous demandez aussi"
+      libelle: "1 100 km, remplissage, messages"
+  ensuite:
+    voyant-moteur: "Voyant moteur allumé : que faire"
+    voiture-ne-demarre-pas: "La voiture ne démarre pas : trouver pourquoi"
 illustration:
   fichier: voyant-adblue-autonomie
   alt: "Le voyant AdBlue allumé avec un message d’autonomie"
   legende: "Exemple d’écran : sous 800 km d’autonomie, le message « XXX KM blocage remplir AdBlue » se répète (notices Renault Clio 5 phase 2 et Dacia Sandero 3)."
 ---
 
-## Peut-on rouler avec le voyant AdBlue allumé ?
+## Ce que le voyant veut dire
 
-Tout dépend du message qui l'accompagne.
+L'AdBlue est un liquide à base d'urée. Les diesels récents s'en servent pour nettoyer leurs gaz d'échappement ({{cite:notice-peugeot-208|p. 170}}).
 
-**Réserve basse, avec un message d'autonomie, sans le voyant moteur** : {{verdict:adblue-reserve}}. Le voyant prévient que le réservoir d'AdBlue se vide : une fois l'autonomie affichée à zéro, le moteur ne redémarre plus. Faites l'appoint avant : les seuils de chaque marque sont détaillés plus bas.
+Quand le réservoir est vide, ou quand le système est en panne trop longtemps, un dispositif réglementaire empêche le moteur de redémarrer ({{cite:notice-peugeot-208|p. 170}}). La voiture vous prévient avant, en comptant les kilomètres qui restent. Le blocage se fait quand vous coupez le contact, pas en roulant ({{cite:notice-renault-clio-5|p. 167}}).
 
-**Avec un message de défaut antipollution, sans le voyant moteur** : {{verdict:adblue-defaut}}. Selon les notices Renault Clio 5 phase 2 et Dacia Sandero 3 (voyants AdBlue et Service, messages « … à contrôler ») et Seat Ibiza (voyant AdBlue jaune avec la clé), le système d'antipollution est en défaut ; chez Renault et Dacia, un compte à rebours peut s'afficher avant que le démarrage soit bloqué : allez au garage au plus tôt.
+Regardez donc le message, pas seulement le dessin :
 
-Le voyant Service ne suffit pas à distinguer ce défaut : sur la Citroën C3 à moteur 1.6 BlueHDi, le voyant AdBlue qui clignote avec le voyant Service annonce une réserve basse ({{cite:notice-citroen-c3|p. 12}}). Lisez le message affiché.
+- **Des kilomètres, et rien d'autre** : le réservoir se vide. Il suffit de le remplir à temps.
+- **« Antipollution à contrôler » ou « Défaut antipollution »** : quelque chose ne marche pas. Remplir le réservoir ne suffira pas.
+- **« 0 km » ou « démarrage impossible »** : si vous coupez le moteur, il ne redémarrera pas.
 
-**Avec le voyant moteur** : c'est la consigne du [voyant moteur](/voyants/moteur/), plus prudente, qui s'applique : {{verdict:moteur-orange-fixe}}. Elle laisse repartir jusqu'au garage si la notice de votre voiture le permet, comme celle de la Peugeot 208 (voir plus bas).
+## Les pannes possibles, et ce qu'elles coûtent
 
-**Démarrage impossible (autonomie à 0 km)** : {{verdict:adblue-demarrage-impossible}}. La notice Seat Ibiza demande d'arrêter la voiture dans un endroit adéquat, sûr et plat, puis de faire l'appoint avec la quantité minimale d'AdBlue ; si c'est le circuit d'AdBlue qui est défaillant (voyant AdBlue rouge avec la clé), de s'adresser à un atelier spécialisé ({{cite:notice-seat-ibiza|p. 286}}). Selon les notices Peugeot 208, Renault Clio 5 phase 2 et Dacia Sandero 3, le moteur ne redémarre pas sans appoint ou sans intervention du réseau.
+{{pannes}}
 
-Les notices lues pour cette page sont celles de ces modèles ; pour une autre génération ou un autre modèle, c'est la notice de votre voiture qui fait foi :
+## À dire au garage
 
-- {{notice:notice-citroen-c3}}
-- {{notice:notice-dacia-sandero-3}}
-- {{notice:notice-peugeot-208}}
-- {{notice:notice-renault-clio-5}}
-- {{notice:notice-seat-ibiza}}
+- Le message exact, et les kilomètres affichés.
+- La date du dernier plein d'AdBlue, la quantité versée et la marque du bidon ou de la station.
+- Les autres voyants allumés : moteur, Service, clé.
+- Si le message a disparu au trajet suivant, puis est revenu.
 
-La notice Toyota Yaris lue pour les autres pages du site ne décrit pas de moteur Diesel : elle ne parle pas d'AdBlue.
+## Vous vous demandez aussi
 
-## Les messages d'autonomie, marque par marque
+### Défaut antipollution, démarrage impossible dans 1 100 km : que faire ?
 
-- **Peugeot 208** : entre 2 400 et 800 km d'autonomie, le témoin s'allume environ 30 secondes à chaque démarrage, avec un message : faites un appoint. Entre 800 et 100 km, il reste allumé avec un signal sonore : appoint rapide. Sous 100 km, il clignote : l'appoint est impératif pour éviter le blocage du démarrage ({{cite:notice-peugeot-208|p. 15 et 21}}).
-- **Renault Clio 5 phase 2 et Dacia Sandero 3** : sous 2 400 km, un message demande de prévoir l'appoint, sans témoin ; entre 1 200 et 800 km, le témoin s'allume ; ensuite, le message « XXX KM blocage remplir AdBlue » se répète tous les 100 km environ, puis tous les 50 km sous 200 km : faites le plein de réactif dès que possible. À « 0 KM », le témoin clignote (Renault) ou reste allumé (Dacia) et le démarrage est impossible : il faut faire soi-même le plein de réactif pour redémarrer ({{cite:notice-renault-clio-5|p. 166}}, {{cite:notice-dacia-sandero-3|p. 138}}).
-- **Seat Ibiza** : un message s'affiche sous 2 400 km ; le témoin jaune s'allume à 1 000 km, avec la distance avant que le moteur ne puisse plus redémarrer ; il passe au rouge à 0 km ({{cite:notice-seat-ibiza|p. 286}}).
-- **Citroën C3** : avec le moteur 1.5 BlueHDi, mêmes seuils que la Peugeot 208. Avec le 1.6 BlueHDi (Euro 6.1), le voyant reste allumé entre 2 400 et 600 km : appoint rapide ; sous 600 km, il clignote avec le voyant Service allumé : l'appoint est impératif pour éviter la panne ({{cite:notice-citroen-c3|p. 12}}).
+C'est une panne du système, pas un manque d'AdBlue. Sur une Peugeot 208 ou une Citroën C3, le voyant AdBlue et le voyant moteur s'allument alors ensemble ({{cite:notice-peugeot-208|p. 16}} ; {{cite:notice-citroen-c3|p. 13}}).
 
-À 0 km, il faut verser au moins la quantité minimale indiquée par la notice : 5 litres pour la Peugeot 208 ({{cite:notice-peugeot-208|p. 22}}), environ 5 litres pour la Seat Ibiza ({{cite:notice-seat-ibiza|p. 287}}). Consigne de l'encadré pour la réserve basse, avant 0 km : {{verdict:adblue-reserve}} ; à 0 km, celle du démarrage impossible : {{verdict:adblue-demarrage-impossible}}.
+Si le défaut était passager, l'alerte disparaît au trajet suivant. S'il dure 50 km, il est confirmé, et la voiture ne redémarrera plus après 1 100 km au plus ({{cite:notice-peugeot-208|p. 22}}).
 
-## Défaut antipollution, démarrage impossible dans 1 100 km : que faire ?
+N'attendez pas la fin du compteur. La consigne est celle du [voyant moteur](/voyants/moteur/) : arrêtez-vous dès que c'est sans danger. La notice de ces deux voitures laisse ensuite rejoindre un garage : allez-y tout de suite.
 
-Ces messages sont ceux de la Peugeot 208, où le témoin AdBlue s'allume avec le voyant moteur ({{cite:notice-peugeot-208|p. 16}}) : la consigne de l'encadré est donc celle du voyant moteur, la plus prudente : {{verdict:moteur-orange-fixe}}. Selon la notice, le message « Défaut antipollution » signale un dysfonctionnement du système d'antipollution ; si le défaut était passager, l'alerte disparaît au trajet suivant. S'il persiste pendant 50 km, il est confirmé : le témoin AdBlue clignote, et le message « Démarrage interdit dans X km » annonce la distance qui reste avant que le dispositif d'antidémarrage se déclenche, au plus tard après 1 100 km.
+Sur une Renault Clio 5 ou une Dacia Sandero 3, le compteur part de 800 km. Le message est « … KM blocage antipollution » ({{cite:notice-renault-clio-5|p. 167}} ; {{cite:notice-dacia-sandero-3|p. 139}}).
 
-La notice Peugeot 208 demande de faire vérifier la voiture par le réseau Peugeot ou un atelier qualifié ({{cite:notice-peugeot-208|p. 22}}) : elle permet donc de rouler jusqu'au réseau, à rejoindre sans attendre. La notice Citroën C3 décrit le même cas, avec en plus le voyant Service ({{cite:notice-citroen-c3|p. 13}}).
+### Le voyant AdBlue reste allumé après le remplissage
 
-Selon les notices Renault Clio 5 phase 2 et Dacia Sandero 3, les témoins AdBlue et Service s'allument avec les messages « Antipollution à contrôler », « Qualité AdBlue à contrôler » ou « Injection AdBlue à contrôler » : consultez un représentant de la marque le plus tôt possible. Le message « XXX KM blocage antipollution » indique qu'il reste moins de 800 km avant que le redémarrage soit impossible ; à « 0 KM », le moteur ne redémarre plus après la coupure du contact ({{cite:notice-renault-clio-5|p. 167}}, {{cite:notice-dacia-sandero-3|p. 139}}). Sans le voyant moteur, et tant que l'autonomie affichée n'est pas à 0 km, la consigne de l'encadré est : {{verdict:adblue-defaut}} ; à « 0 KM », c'est celle du démarrage impossible : {{verdict:adblue-demarrage-impossible}}.
+Avez-vous mis assez de liquide ? Sur une Peugeot 208 ou une Seat Ibiza, moins de 5 litres ne comptent pas ({{cite:notice-peugeot-208|p. 171}} ; {{cite:notice-seat-ibiza|p. 287}}).
 
-Le message « défaut de consommation du réactif », que cherchent aussi les lecteurs, n'apparaît dans aucune des notices lues pour cette page : c'est la notice de votre voiture qui dit ce qu'il signale.
+La voiture a aussi besoin d'un peu de temps :
 
-## Voyant AdBlue allumé après le remplissage
+- **Renault Clio 5, Dacia Sandero 3** : démarrez et attendez 10 secondes à l'arrêt. Sinon, le message reste plusieurs dizaines de minutes ({{cite:notice-renault-clio-5|p. 164}} ; {{cite:notice-dacia-sandero-3|p. 136}}).
+- **Seat Ibiza** : mettez le contact et attendez au moins 30 secondes avant de démarrer ({{cite:notice-seat-ibiza|p. 287}}).
+- **Peugeot 208, Citroën C3, si le réservoir était vide** : attendez 5 minutes sans ouvrir la porte du conducteur ni remettre le contact. Mettez ensuite le contact, patientez 10 secondes, puis démarrez ({{cite:notice-peugeot-208|p. 171}} ; {{cite:notice-citroen-c3|p. 117}}).
 
-Le remplissage n'est pas toujours pris en compte tout de suite. Selon les notices Renault Clio 5 phase 2 et Dacia Sandero 3, il faut démarrer le moteur et attendre 10 secondes, voiture à l'arrêt, avant de repartir ; sinon, le système ne prend en compte le remplissage qu'après plusieurs dizaines de minutes de roulage, et le message ou les voyants restent affichés jusque-là ({{cite:notice-renault-clio-5|p. 164}}, {{cite:notice-dacia-sandero-3|p. 136}}).
+Un message de défaut est toujours là ? Allez au garage au plus tôt : le liquide versé n'est peut-être pas le bon ({{cite:notice-seat-ibiza|p. 286}}).
 
-Selon la notice Peugeot 208, un appoint doit être d'au moins 5 litres pour être pris en compte ; après une panne d'AdBlue, il faut attendre environ 5 minutes avant de remettre le contact, sans ouvrir la porte du conducteur ni déverrouiller la voiture, puis attendre 10 secondes contact mis avant de démarrer ({{cite:notice-peugeot-208|p. 171}}).
+### À combien de kilomètres le voyant s'allume-t-il ?
 
-Si le voyant reste allumé avec un message de défaut, sans le voyant moteur : {{verdict:adblue-defaut}} ; avec le voyant moteur, c'est la consigne du voyant moteur qui s'applique. Selon la notice Seat Ibiza, un liquide AdBlue rajouté non conforme peut déclencher l'alerte ({{cite:notice-seat-ibiza|p. 286}}).
+- **Peugeot 208, et Citroën C3 à moteur 1.5** : dès 2 400 km, pendant 30 secondes à chaque démarrage. Sous 800 km, il reste allumé. Sous 100 km, il clignote ({{cite:notice-peugeot-208|p. 15}} ; {{cite:notice-citroen-c3|p. 12-13}}).
+- **Citroën C3 à moteur 1.6** : il reste allumé dès 2 400 km et clignote sous 600 km. Le voyant Service s'allume alors aussi, sans que ce soit une panne ({{cite:notice-citroen-c3|p. 12}}).
+- **Renault Clio 5, Dacia Sandero 3** : un message à 2 400 km, le voyant à 1 200 km. Sous 800 km, le message revient tous les 100 km, puis tous les 50 km ({{cite:notice-renault-clio-5|p. 166}} ; {{cite:notice-dacia-sandero-3|p. 138}}).
+- **Seat Ibiza** : un message à 2 400 km, le voyant jaune à 1 000 km, puis rouge à 0 km ({{cite:notice-seat-ibiza|p. 286}}).
 
-## Qu'est-ce que l'AdBlue, et combien en reste-t-il ?
+Sur une Peugeot 208, l'autonomie se lit aussi à l'écran tactile : menu Conduite / Véhicule, touche « Check » ({{cite:notice-peugeot-208|p. 21}}).
 
-C'est une solution à base d'urée, qui sert au système d'antipollution des moteurs Diesel : selon la notice Peugeot 208, un catalyseur transforme avec elle jusqu'à 85 % des oxydes d'azote en azote et en eau ({{cite:notice-peugeot-208|p. 170}}). Selon la même notice, les moteurs Diesel BlueHDi ne peuvent pas fonctionner sans AdBlue ({{cite:notice-peugeot-208|p. 21}}) : quand le réservoir est vide, un dispositif réglementaire empêche le moteur de redémarrer ({{cite:notice-peugeot-208|p. 170}}). Les notices demandent un liquide conforme à la norme ISO 22241 ({{cite:notice-peugeot-208|p. 170}}, {{cite:notice-renault-clio-5|p. 163}}, {{cite:notice-dacia-sandero-3|p. 135}}).
+### Peut-on mettre de l'AdBlue soi-même ?
 
-Le réservoir contient environ 15 litres sur la Peugeot 208 ({{cite:notice-peugeot-208|p. 170}}) ; sa capacité utilisable est d'environ 11 litres sur la Renault Clio 5 phase 2 et la Dacia Sandero 3 ({{cite:notice-renault-clio-5|p. 163}}, {{cite:notice-dacia-sandero-3|p. 135}}). Sur la Peugeot 208 à combiné matrice ou numérique, l'autonomie qui reste s'affiche à la demande, par la touche « Check » du menu Conduite / Véhicule de l'écran tactile ; sous 2 400 km, elle s'affiche d'elle-même à la mise du contact ({{cite:notice-peugeot-208|p. 21}}).
+Oui. Garez-vous à plat, coupez le contact, et prenez un liquide à la norme ISO 22241, écrite sur le bidon ({{cite:notice-peugeot-208|p. 170-171}} ; {{cite:notice-renault-clio-5|p. 163}}).
 
-## Faire l'appoint : les précautions des notices
+- **Jamais dans le réservoir de gazole.** Le moteur peut être endommagé ({{cite:notice-seat-ibiza|p. 288}}).
+- **Pas d'eau, pas de bidon de récupération** : le liquide doit rester pur ({{cite:notice-peugeot-208|p. 170}}).
+- **À la pompe, arrêtez au premier déclic**, et n'utilisez pas celle des poids lourds ({{cite:notice-citroen-c3|p. 116 et p. 118}}).
+- **Au bidon, 10 à 13 litres** suffisent sur une Peugeot 208 ou une Citroën C3 ({{cite:notice-peugeot-208|p. 171}} ; {{cite:notice-citroen-c3|p. 118}}). La Seat Ibiza n'en prend pas plus de 11 ({{cite:notice-seat-ibiza|p. 287}}).
+- **Par grand froid** : l'AdBlue gèle vers -11 °C. Laissez la voiture quelques heures dans un endroit moins froid avant de remplir ({{cite:notice-peugeot-208|p. 171}}).
+- **Sur la peau**, lavez à l'eau et au savon. **Dans les yeux**, rincez au moins 15 minutes et voyez un médecin si la brûlure persiste. **Avalé**, rincez la bouche et buvez beaucoup d'eau ({{cite:notice-peugeot-208|p. 171}}).
+- **Sur la carrosserie**, rincez tout de suite à l'eau froide ({{cite:notice-peugeot-208|p. 171}}).
 
-- Selon les notices Renault Clio 5 phase 2 et Dacia Sandero 3, faites l'appoint moteur arrêté et contact coupé ({{cite:notice-renault-clio-5|p. 163}}, {{cite:notice-dacia-sandero-3|p. 135}}) ; selon la notice Peugeot 208, voiture sur un sol plat et horizontal ({{cite:notice-peugeot-208|p. 171}}).
-- Selon la notice Peugeot 208, ne versez jamais l'AdBlue dans le réservoir de gazole, et ne le diluez ni ne le transvasez jamais ({{cite:notice-peugeot-208|p. 170-171}}).
-- Il gèle vers -11 °C selon la notice Peugeot 208 ({{cite:notice-peugeot-208|p. 170}}), vers -10 °C selon les notices Renault Clio 5 phase 2 et Dacia Sandero 3 ({{cite:notice-renault-clio-5|p. 164}}, {{cite:notice-dacia-sandero-3|p. 135-136}}).
-- Selon la notice Peugeot 208, c'est un liquide ininflammable, incolore et inodore. En cas de contact avec les yeux, rincez-les immédiatement et abondamment pendant au moins 15 minutes, et consultez un médecin si la brûlure ou l'irritation persiste ; avec la peau, lavez à l'eau et au savon ; en cas d'ingestion, rincez la bouche et buvez beaucoup d'eau. Gardez les bidons hors de portée des enfants ({{cite:notice-peugeot-208|p. 171}}).
-- Par forte température, selon la notice Peugeot 208, des vapeurs d'ammoniac peuvent se dégager : ne les inhalez pas ({{cite:notice-peugeot-208|p. 171}}). Selon la notice Renault Clio 5 phase 2, il peut s'en dégager à l'ouverture du bouchon quand le réservoir est chaud ({{cite:notice-renault-clio-5|p. 163}}).
-- Selon la notice Renault Clio 5 phase 2, le réactif est agressif pour les vêtements, les chaussures et la carrosserie ({{cite:notice-renault-clio-5|p. 164}}) ; la notice Dacia Sandero 3 le dit aussi pour les vêtements et la carrosserie ({{cite:notice-dacia-sandero-3|p. 136}}). Selon les deux notices, il ne doit pas entrer en contact avec les yeux ou la peau : en cas de contact, rincez abondamment à l'eau, et consultez un médecin si besoin ({{cite:notice-renault-clio-5|p. 163}}, {{cite:notice-dacia-sandero-3|p. 135}}).
+Gardez le bidon hors de portée des enfants, et pas dans la voiture ({{cite:notice-peugeot-208|p. 171}}).
+
+### « Défaut de consommation du réactif » : c'est quoi ?
+
+« Réactif », c'est l'AdBlue : les notices de la Renault Clio 5 et de la Dacia Sandero 3 l'appellent ainsi ({{cite:notice-renault-clio-5|p. 163}} ; {{cite:notice-dacia-sandero-3|p. 135}}). Ce message n'est dans aucune des cinq notices lues ici. Par prudence, traitez-le comme un défaut : allez au garage au plus tôt, avant d'arriver à 0 km.

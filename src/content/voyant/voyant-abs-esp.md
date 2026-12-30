@@ -1,10 +1,12 @@
 ---
 # Page « voyants ABS et ESP » de la vague A (étape 8, lot 5a), rédigée le 14/11/2026 et validée par Houssem le 14/11/2026.
 # Passée de exemples/ à src/content par la pull request du lot 5a (règle de passage, travaux/etape-8/regle-de-passage.md).
+# Format 3 le 30/12/2026 (demande de changement n° 51, travaux/etape-12/demande-changement-51.md) : mêmes title, H1, situations et
+# verdicts ; textes, causes et consignes par voiture réécrits, jamais validés : à valider par Houssem avec le lot 1 des voyants.
 id: voyant-abs-esp
 title: "Voyant ABS ou ESP allumé : peut-on rouler, que faire ?"
 h1: "Voyants ABS et ESP : que faire quand ils s'allument ?"
-description: "Voyant ABS seul : roulez prudemment et faites vérifier sans attendre ; avec le voyant de freinage rouge, arrêtez-vous. Voyant ESP fixe ou qui clignote."
+description: "Voyant ABS seul : roulez prudemment, au garage sans attendre. Avec le voyant de freinage rouge : arrêtez-vous. Voyant ESP fixe ou qui clignote : que faire."
 libelle_court: Voyants ABS et ESP
 question_decision: Puis-je continuer à rouler avec le voyant ABS ou ESP allumé ?
 situations:
@@ -33,105 +35,284 @@ sources:
   - notice-toyota-yaris
   - arrete-1991-06-18-controle-technique
   - reglement-onu-121
+  - notice-citroen-c3
 element_unique: tableau
 auteur: houssem-jeddou
 date_publication: 2026-11-14
-date_modification: 2026-11-21
+date_modification: 2026-12-30
 date_revue: 2026-11-14
 prochaine_revue: 2027-11-14
 # Encadré de décision (question, lignes, coût probable et pièces des causes) validé par Houssem le 14/11/2026 (18 h 23),
 # avec les faits du texte (paquet travaux/etape-8/paquet-lot-5a.md).
 validation: ecf2522880932e0d44ac2431af895cd5d1af720557378cafa10f05caac952d73
 causes:
-  - cause: Contrôle de stabilité en action sur route glissante
-    explication: "Selon les notices Peugeot 208, Renault Clio 5 phase 2, Dacia Sandero 3, Seat Ibiza et Toyota Yaris, le voyant ESP clignote quand le système corrige une perte d'adhérence ou de trajectoire : c'est son fonctionnement normal."
+  - cause: "La route glisse"
+    explication: "L'ESP clignote parce qu'il travaille. Ce n'est pas une panne."
     pieces:
       - fonctionnement-normal
-  - cause: Contrôle de stabilité désactivé
-    explication: "Chez Peugeot, un témoin à part, marqué OFF, signale le système désactivé, qui se réactive de lui-même au démarrage et à partir d'environ 50 km/h selon la notice Peugeot 208 ; la notice Seat Ibiza décrit l'antipatinage désactivé à la main, ou le contrôle de stabilité en mode Sport."
+    prix: rien à payer
+  - cause: "L'ESP est désactivé"
+    explication: "C'est ce que dit le voyant marqué OFF. Réactivez-le avec le bouton ou le menu de la voiture."
     pieces:
       - systeme-desactive
-  - cause: Défaillance de l'ABS (capteur de roue, câblage ou autre composant)
-    explication: "Les notices disent que le système d'antiblocage est défaillant sans nommer la pièce. Le contrôle technique vérifie notamment le capteur de vitesse de roue et le câblage de l'ABS (annexe I de l'arrêté du 18 juin 1991, point 1.6.1). Selon la notice Seat Ibiza, un ABS défaillant allume aussi le voyant ESP."
+    prix: rien à payer
+  - cause: "D'abord : lire le code au garage"
+    explication: "C'est la première étape quand le voyant ABS ou ESP reste allumé. Un diagnostic plus poussé peut coûter davantage : demandez le prix avant."
+    pieces:
+      - lecture-du-code
+  - cause: "Capteur ABS d'une roue"
+    explication: "Il mesure la vitesse de la roue."
     pieces:
       - capteur-abs
+  - cause: "Fil ou connecteur abîmé"
+    explication: "Le garage le voit en cherchant la panne du capteur."
+    pieces:
       - faisceau-et-connecteurs
-      - bloc-abs
-  - cause: Défaillance du répartiteur de freinage ou des dispositifs de freinage
-    explication: "Quand les voyants ABS et freinage s'allument ensemble, la notice Peugeot 208 indique une défaillance du répartiteur électronique de freinage, et les notices Renault Clio 5 phase 2 et Dacia Sandero 3 une défaillance des dispositifs de freinage, sans nommer la pièce."
+    prix: selon la panne
+  - cause: "Bloc ABS"
+    explication: "C'est la partie hydraulique de l'ABS et son calculateur : la réparation la plus lourde de cette liste."
     pieces:
       - bloc-abs
-format: 2
+    prix: selon la voiture
+format: 3
+format3:
+  enseigne: abs
+  cas:
+    - place: haut
+      ligne: 1
+      lampes:
+        - voyant: abs
+        - voyant: frein-rouge
+      titre: "Voyants ABS et frein rouge ensemble"
+      consigne: "Arrêtez-vous dès que c'est sans danger, en freinant doucement."
+      suite: "La voiture peut devenir instable au freinage. Ne repartez pas : appelez un garage ou l'assistance."
+    - place: haut
+      ligne: 2
+      titre: "Voyant ABS seul"
+      consigne: "Vous pouvez rouler prudemment, mais faites vérifier l'ABS sans attendre."
+      suite: "Restez à allure modérée : les roues peuvent se bloquer si vous freinez fort. Si le voyant de freinage rouge s'allume aussi, arrêtez-vous."
+      lien:
+        vers: "Peut-on rouler avec le voyant ABS ou ESP allumé ?"
+        libelle: "Voir pour ma voiture"
+    - place: haut
+      ligne: 3
+      titre: "Voyant ESP allumé fixe"
+      consigne: "Vous pouvez rouler prudemment, mais faites vérifier l'ESP sans attendre."
+      suite: "La voiture ne corrige plus les dérapages : méfiez-vous des routes mouillées ou glissantes."
+    - place: haut
+      ligne: 4
+      titre: "Voyant ESP qui clignote"
+      consigne: "Levez le pied et adaptez tout de suite votre vitesse à la route."
+      suite: "Ce n'est pas une panne : la route glisse, et l'ESP vous aide à garder la trajectoire."
+  voitures:
+    titre: "Peut-on rouler avec le voyant ABS ou ESP allumé ?"
+    introduction: "Oui pour l'un ou l'autre, prudemment. Non si le voyant de freinage rouge est allumé aussi. Touchez votre voiture."
+    liste:
+      - id: peugeot
+        notice: notice-peugeot-208
+        marque: Peugeot
+        modele: "208"
+        releve: pages 13, 14 et 17
+        consignes:
+          - ligne: 1
+            libelle: "ABS et frein"
+            texte: "Arrêt impératif. Garez-vous en sécurité, coupez le contact et appelez le réseau Peugeot ou un atelier qualifié."
+          - ligne: 2
+            libelle: "ABS seul"
+            texte: "La voiture freine toujours, sans l'ABS. Roulez prudemment, à allure modérée, jusqu'au réseau Peugeot ou à un atelier qualifié."
+          - ligne: 3
+            libelle: "ESP fixe"
+            texte: "Allez dans le réseau Peugeot ou un atelier qualifié. La notice ne donne pas de délai ; par prudence, faites-le sans attendre."
+          - ligne: 4
+            libelle: "ESP clignote"
+            texte: "L'ESP corrige une perte d'adhérence, ce n'est pas une panne. Par prudence, levez le pied, même si la notice ne le demande pas."
+      - id: citroen
+        notice: notice-citroen-c3
+        marque: Citroën
+        modele: C3
+        releve: pages 9, 10 et 11
+        consignes:
+          - ligne: 1
+            libelle: "ABS et frein"
+            texte: "Arrêt impératif. Garez-vous en sécurité, coupez le contact et appelez le réseau Citroën ou un atelier qualifié."
+          - ligne: 2
+            libelle: "ABS seul"
+            texte: "La voiture freine toujours, sans l'ABS. Roulez prudemment, à allure modérée, jusqu'au réseau Citroën ou à un atelier qualifié."
+          - ligne: 3
+            libelle: "ESP fixe"
+            texte: "Allez dans le réseau Citroën ou un atelier qualifié. La notice ne donne pas de délai ; par prudence, faites-le sans attendre."
+          - ligne: 4
+            libelle: "ESP clignote"
+            texte: "L'ESP corrige une perte d'adhérence, ce n'est pas une panne. Par prudence, levez le pied, même si la notice ne le demande pas."
+      - id: renault
+        notice: notice-renault-clio-5
+        marque: Renault
+        modele: Clio 5
+        releve: pages 136, 138, 212 et 213
+        consignes:
+          - ligne: 1
+            libelle: "ABS et frein"
+            texte: "« Panne du système de freinage » s'affiche. Arrêtez-vous tout de suite, dès que la circulation le permet, sans freiner brusquement. Appelez un représentant de la marque."
+          - ligne: 2
+            libelle: "ABS seul"
+            texte: "Consultez rapidement un représentant de la marque. Si le voyant Service est allumé aussi, allez-y au plus tôt, en conduisant avec ménagement."
+          - ligne: 3
+            libelle: "ESP fixe"
+            texte: "« ESC à contrôler » s'affiche. Allez au plus tôt chez un représentant de la marque, en conduisant avec ménagement."
+          - ligne: 4
+            libelle: "ESP clignote"
+            texte: "L'ESP corrige une perte d'adhérence, ce n'est pas une panne. Par prudence, levez le pied, même si la notice ne le demande pas."
+      - id: dacia
+        notice: notice-dacia-sandero-3
+        marque: Dacia
+        modele: Sandero 3
+        releve: pages 110, 112, 184 et 185
+        consignes:
+          - ligne: 1
+            libelle: "ABS et frein"
+            texte: "« Panne du système de freinage » s'affiche. Arrêtez-vous tout de suite, dès que la circulation le permet, sans freiner brusquement. Appelez un représentant de la marque."
+          - ligne: 2
+            libelle: "ABS seul"
+            texte: "Consultez rapidement un représentant de la marque. Si le voyant Service est allumé aussi, allez-y au plus tôt, en conduisant avec ménagement."
+          - ligne: 3
+            libelle: "ESP fixe"
+            texte: "« ESC à contrôler » s'affiche. Allez au plus tôt chez un représentant de la marque, en conduisant avec ménagement."
+          - ligne: 4
+            libelle: "ESP clignote"
+            texte: "L'ESP corrige une perte d'adhérence, ce n'est pas une panne. Par prudence, levez le pied, même si la notice ne le demande pas."
+      - id: seat
+        notice: notice-seat-ibiza
+        marque: Seat
+        modele: Ibiza
+        releve: pages 84, 251, 254 et 255
+        consignes:
+          - ligne: 1
+            libelle: "ABS et frein"
+            texte: "Arrêtez-vous et demandez l'aide d'un technicien : les roues arrière peuvent se bloquer, et la voiture déraper."
+          - ligne: 2
+            libelle: "ABS seul"
+            texte: "Faites vérifier l'ABS dès que possible, par un spécialiste s'il le faut."
+          - ligne: 3
+            libelle: "ESP fixe"
+            texte: "Faites vérifier l'ESP dès que possible, par un spécialiste s'il le faut. Un ABS en panne allume aussi ce voyant."
+          - ligne: 4
+            libelle: "ESP clignote"
+            texte: "L'ESP est en train d'agir. Adaptez tout de suite votre vitesse à l'état de la route et à la circulation."
+      - id: toyota
+        notice: notice-toyota-yaris
+        marque: Toyota
+        modele: Yaris
+        releve: pages 205, 293, 297 et 298
+        consignes:
+          - ligne: 1
+            libelle: "ABS et frein"
+            texte: "Arrêtez-vous immédiatement dans un endroit sûr et contactez un réparateur Toyota ou un autre réparateur qualifié. La voiture devient très instable au freinage."
+          - ligne: 2
+            libelle: "ABS seul"
+            texte: "Faites immédiatement vérifier la voiture par un réparateur Toyota ou un autre réparateur qualifié."
+          - ligne: 3
+            libelle: "ESP fixe"
+            texte: "Faites immédiatement vérifier la voiture par un réparateur Toyota ou un autre réparateur qualifié."
+          - ligne: 4
+            libelle: "ESP clignote"
+            texte: "L'ESP corrige une perte d'adhérence, ce n'est pas une panne. Par prudence, levez le pied, même si la notice ne le demande pas."
+    autre:
+      introduction: "Une 308, une 3008, une C4, une DS3, une Clio 4, une Mégane, une 208 plus ancienne : leur notice n'est pas encore relevée ici. Voici la consigne la plus prudente."
+      consignes:
+        - ligne: 1
+          libelle: "ABS et frein"
+          texte: "Arrêtez-vous dès que c'est sans danger, en freinant progressivement : la voiture peut devenir instable. Ne repartez pas : appelez un garage ou l'assistance."
+        - ligne: 2
+          libelle: "ABS seul"
+          texte: "Roulez prudemment, à allure modérée, et faites vérifier l'ABS sans attendre : les roues peuvent se bloquer si vous freinez fort. Si le voyant de freinage rouge s'allume aussi, arrêtez-vous."
+        - ligne: 3
+          libelle: "ESP fixe"
+          texte: "Roulez prudemment, surtout sur route mouillée ou glissante : la voiture ne corrige plus les dérapages. Faites vérifier l'ESP sans attendre."
+        - ligne: 4
+          libelle: "ESP clignote"
+          texte: "Levez le pied et adaptez tout de suite votre vitesse à la route : elle glisse. Ce n'est pas une panne."
+      fin: "Un voyant de freinage rouge est allumé avec l'ABS ? Ne repartez pas : appelez un garage ou l'assistance."
+  note_prix: "Montants relevés en décembre 2026 chez deux éditeurs au moins, pièce et main-d'œuvre comprises. « Selon la panne » et « selon la voiture » : les prix varient trop pour donner un chiffre, demandez un devis."
+  sommaire:
+    - vers: "Peut-on rouler avec le voyant ABS ou ESP allumé ?"
+      libelle: "Peut-on rouler ?"
+    - vers: "Ce que le voyant veut dire"
+      libelle: "Ce que le voyant veut dire"
+    - vers: "Les pannes possibles, et ce qu'elles coûtent"
+      libelle: "Les pannes et leur prix"
+    - vers: "À dire au garage"
+      libelle: "À dire au garage"
+    - vers: "Vous vous demandez aussi"
+      libelle: "Effacer le voyant, ESP OFF, contrôle technique"
+  ensuite:
+    voyant-frein: "Le voyant de freinage rouge est allumé aussi"
+    contre-visite-controle-technique: "Contre-visite du contrôle technique : délai et prix"
 illustration:
   fichier: voyant-abs-esp-tableau-de-bord
   alt: "Les voyants ABS et ESP allumés en orange, avec le voyant de freinage rouge"
   legende: "ABS : les lettres dans un cercle. ESP : une voiture qui dérape. Le voyant ABS allumé avec le voyant rouge de freinage signale une alerte plus grave : voyez l’encadré."
 ---
 
-## Peut-on rouler avec le voyant ABS allumé ?
+## Ce que le voyant veut dire
 
-Tout dépend du voyant de freinage rouge.
+- **Les lettres ABS dans un cercle** : l'ABS est en panne. Il empêche les roues de se bloquer quand vous freinez fort, et vous laisse diriger la voiture ({{cite:notice-renault-clio-5|p. 212}}). Sans lui, elle freine toujours, mais comme une voiture sans ABS ({{cite:notice-renault-clio-5|p. 138}} ; {{cite:notice-peugeot-208|p. 17}}).
+- **Une voiture qui glisse, avec deux traces en zigzag** : c'est l'ESP. Il freine une roue ou réduit la puissance du moteur pour garder la trajectoire ({{cite:notice-renault-clio-5|p. 213}}).
 
-**Voyant ABS seul** : {{verdict:abs}}. Les notices Peugeot 208, Renault Clio 5 phase 2 et Dacia Sandero 3 disent que le freinage reste assuré comme sur une voiture sans ABS ({{cite:notice-peugeot-208|p. 17}}, {{cite:notice-renault-clio-5|p. 138}}, {{cite:notice-dacia-sandero-3|p. 112}}) : vous pouvez donc rouler, mais sans antiblocage, les roues peuvent se bloquer lors d'un freinage fort. Peugeot demande de rouler prudemment à allure modérée jusqu'au garage, Toyota de faire vérifier la voiture immédiatement ({{cite:notice-toyota-yaris|p. 293}}).
+L'ESP change de nom selon la notice : CDS sur une Peugeot 208 ou une Citroën C3, ESC sur une Renault Clio 5, une Dacia Sandero 3 ou une Seat Ibiza, VSC sur une Toyota Yaris. Les deux voyants sont orange ou jaunes.
 
-L'encadré retient la consigne la plus prudente : faire vérifier sans attendre, en roulant prudemment. Aucune des notices lues ne donne de distance à ne pas dépasser.
+Au démarrage, ils s'allument quelques secondes puis s'éteignent : c'est un contrôle normal ({{cite:notice-seat-ibiza|p. 254}}).
 
-Le voyant ABS montre les lettres ABS dans un cercle. Le règlement ONU n° 121, qui fixe la couleur de certains voyants, le veut jaune ({{cite:reglement-onu-121|tableau, n° 26}}) ; la notice Peugeot 208 le range parmi les témoins orange ({{cite:notice-peugeot-208|p. 14 et 17}}).
+## Les pannes possibles, et ce qu'elles coûtent
 
-**Voyants ABS et freinage rouge allumés ensemble** : {{verdict:abs-et-frein}}. La notice Toyota Yaris prévient que la voiture devient très instable au freinage ({{cite:notice-toyota-yaris|p. 298}}). Selon la notice Seat Ibiza, les roues arrière peuvent se bloquer et l'arrière de la voiture déraper ({{cite:notice-seat-ibiza|p. 251}}).
+{{pannes}}
 
-Les notices Renault et Dacia, quand plusieurs témoins s'allument avec le message « Panne du système de freinage », disent que le freinage n'est plus que partiellement assuré, qu'il est dangereux de freiner brusquement et que l'arrêt est impératif et immédiat ({{cite:notice-renault-clio-5|p. 213}}, {{cite:notice-dacia-sandero-3|p. 184-185}}). Arrêtez-vous en freinant progressivement, puis faites appel à un garage ou à l'assistance.
+## À dire au garage
 
-Les notices lues pour cette page sont celles de ces modèles ; pour une autre génération ou un autre modèle, c'est la notice de votre voiture qui fait foi :
+- Tous les voyants allumés : ABS, ESP, frein, Service, et le message affiché.
+- Quand ils s'allument : dès le démarrage, en roulant, en freinant.
+- Un travail récent sur les freins ou les roues.
+- Un changement de pneus : l'ABS a besoin de quatre pneus identiques ({{cite:notice-seat-ibiza|p. 256}}).
 
-- {{notice:notice-dacia-sandero-3}}
-- {{notice:notice-peugeot-208}}
-- {{notice:notice-renault-clio-5}}
-- {{notice:notice-seat-ibiza}}
-- {{notice:notice-toyota-yaris}}
+## Vous vous demandez aussi
 
-## Voyant ESP qui clignote ou allumé fixe
+### Voyants ABS et ESP allumés en même temps
 
-Le voyant ESP montre une voiture qui glisse, avec deux traces en zigzag derrière elle : jaune dans la notice Seat Ibiza ({{cite:notice-seat-ibiza|p. 93-94}}), orange dans la notice Peugeot 208. Le système appelé ESP sur cette page porte d'autres noms dans les notices : CDS chez Peugeot, ESC chez Renault, Dacia et Seat, VSC chez Toyota.
+Les deux systèmes travaillent ensemble. Sur une Seat Ibiza, un ABS en panne allume aussi le voyant ESP ({{cite:notice-seat-ibiza|p. 254}}). Sur une Renault Clio 5 ou une Dacia Sandero 3, plusieurs messages s'affichent, mais la voiture freine toujours ({{cite:notice-renault-clio-5|p. 212}} ; {{cite:notice-dacia-sandero-3|p. 184}}).
 
-Ce système corrige la trajectoire en agissant sur le freinage de certaines roues ou sur la puissance du moteur ({{cite:notice-renault-clio-5|p. 213}}). Les notices l'associent à l'antipatinage (ASR chez Peugeot et Seat, TRC chez Toyota).
+Faites comme pour le voyant ABS seul : roulez prudemment et faites vérifier sans attendre. Si le [voyant de freinage rouge](/voyants/frein/) s'y ajoute, arrêtez-vous.
 
-- **Il clignote en roulant** : le système est en action, il corrige une perte d'adhérence ou de trajectoire ({{cite:notice-peugeot-208|p. 17}}). Pour Peugeot, Renault, Dacia et Toyota, c'est son fonctionnement normal ; la notice Seat demande d'adapter immédiatement sa vitesse à l'état de la route ({{cite:notice-seat-ibiza|p. 255}}), et c'est la consigne de l'encadré : {{verdict:esp-clignotant}}.
-- **Il reste allumé fixe** : si vous ne l'avez pas désactivé vous-même, ou s'il s'allume avec le témoin Service ou un message, le système est en défaut ({{verdict:esp-defaut}}). La voiture ne corrige plus les dérapages : roulez prudemment, surtout sur route mouillée ou glissante.
-- **Un témoin marqué OFF** : chez Peugeot, ce témoin à part signale le système désactivé, qui se réactive de lui-même au démarrage et à partir d'environ 50 km/h ({{cite:notice-peugeot-208|p. 17}}) ; la notice Seat Ibiza décrit à part l'antipatinage désactivé à la main, ou le contrôle de stabilité en mode Sport ({{cite:notice-seat-ibiza|p. 254}}). Les notices Renault, Dacia et Toyota nomment aussi un témoin propre au système indisponible ou désactivé ({{cite:notice-renault-clio-5|p. 138}}, {{cite:notice-dacia-sandero-3|p. 112}}, {{cite:notice-toyota-yaris|p. 62-64}}), sans toujours dire quand il s'allume : si vous n'avez rien désactivé, c'est la consigne du voyant fixe qui s'applique.
+### Combien de kilomètres peut-on faire avec le voyant ABS allumé ?
 
-## Voyants ABS et ESP allumés en même temps
+Aucune notice lue ne donne de distance. Toutes demandent un contrôle : immédiat pour une Toyota Yaris, au garage en roulant prudemment pour une Peugeot 208 ({{cite:notice-toyota-yaris|p. 293}} ; {{cite:notice-peugeot-208|p. 17}}).
 
-{{repere:abs}}
+### Système ABS défaillant : d'où vient la panne ?
 
-C'est un cas prévu par les notices. Selon la notice Seat Ibiza, le contrôle de stabilité fonctionne avec l'ABS : si l'ABS est défaillant, le voyant ESP s'allume aussi ({{cite:notice-seat-ibiza|p. 254}}). Dans les notices Renault Clio 5 phase 2 et Dacia Sandero 3, les voyants ABS et Service s'allument avec des messages sur l'ABS, le système de freinage (« Système freinage à contrôler ») et l'ESC : l'ABS, le contrôle de stabilité et l'aide au freinage d'urgence sont désactivés, et le freinage est toujours assuré ({{cite:notice-renault-clio-5|p. 212}}, {{cite:notice-dacia-sandero-3|p. 184}}).
+Les notices ne nomment pas la pièce. Le contrôle technique, lui, regarde les capteurs des roues, les câbles et les autres composants de l'ABS ({{cite:arrete-1991-06-18-controle-technique|annexe I, point 1.6.1}}). Seul le diagnostic au garage peut dire lequel est en cause.
 
-La consigne est alors celle du voyant ABS : {{verdict:abs}}. Si le voyant de freinage rouge s'y ajoute, c'est celle de l'arrêt.
+Le voyant de freinage rouge est allumé aussi ? Sur une Peugeot 208 ou une Citroën C3, c'est le répartiteur électronique de freinage qui est en panne ({{cite:notice-peugeot-208|p. 14}} ; {{cite:notice-citroen-c3|p. 10}}). Arrêtez-vous.
 
-## Voyant ESP et message « Défaut frein de parking » (Peugeot 208)
+### Comment effacer le voyant ABS sans valise ?
 
-Dans la notice Peugeot 208, sur les versions à frein de stationnement électrique, ce message accompagne plusieurs témoins, avec des consignes différentes :
+Il s'éteint quand la panne est réparée. Aucune notice lue ne donne de manipulation pour l'effacer, avec ou sans la « valise », l'appareil de diagnostic du garage.
 
-- **témoins du contrôle de stabilité et Service, allumés fixes** : anomalie du freinage de secours, qui ne dispose plus de ses performances optimales ; si le desserrage automatique ne fonctionne pas, la notice demande d'utiliser le desserrage manuel, ou de se rendre dans le réseau Peugeot ou dans un atelier qualifié ({{cite:notice-peugeot-208|p. 17 ; renvoi (3) p. 13}}). La consigne est alors celle du voyant ESP allumé fixe : {{verdict:esp-defaut}} ;
-- **témoin Service seul, ou témoins du frein de stationnement électrique** (desserrage automatique indisponible, voiture qui ne peut pas être immobilisée moteur tournant, frein défaillant) : la notice demande de faire appel au réseau Peugeot ou à un atelier qualifié ({{cite:notice-peugeot-208|p. 14 et 16 ; renvoi (2) p. 13}}) ;
-- **témoin rouge du frein de stationnement électrique qui clignote** : le serrage ou le desserrage est défaillant ; la notice impose l'arrêt sur un terrain plat, avec un rapport engagé ou le mode P, puis de couper le contact et de faire appel au réseau Peugeot ou à un atelier qualifié ({{cite:notice-peugeot-208|p. 14 ; renvois (1) et (2) p. 13}}).
+L'effacer sans réparer, c'est rouler sans ABS et sans rien pour vous prévenir.
 
-Pour une autre voiture, cherchez « frein de stationnement » dans sa notice.
+### Voyant ESP OFF allumé : que veut-il dire ?
 
-## Comment éteindre le voyant ABS ?
+L'ESP, ou l'antipatinage qui va avec, est désactivé. Sur une Peugeot 208, il revient tout seul au démarrage, et à partir d'environ 50 km/h ({{cite:notice-peugeot-208|p. 17}}). Sur une Seat Ibiza, il se réactive par l'écran de la voiture ({{cite:notice-seat-ibiza|p. 254 et 256}}).
 
-Le voyant ABS ne s'éteint pas sans corriger la cause : il s'éteint quand le système est réparé. Les notices lues ne décrivent aucune manipulation pour l'éteindre, et effacer le défaut sans le réparer laisserait rouler sans antiblocage sans plus rien qui le signale. Les notices Peugeot et Seat décrivent une désactivation à la main du contrôle de stabilité ou de l'antipatinage, pas de l'ABS.
+Vous n'avez rien désactivé ? Faites comme pour le voyant ESP fixe : roulez prudemment et faites vérifier sans attendre.
 
-À la mise du contact, les voyants s'allument quelques secondes puis s'éteignent : c'est le contrôle normal. Selon la notice Seat, ils doivent s'éteindre au bout de 2 secondes environ ({{cite:notice-seat-ibiza|p. 254}}) ; selon la notice Dacia, un voyant ABS qui ne s'éteint pas après la mise sous contact signale une défaillance ({{cite:notice-dacia-sandero-3|p. 112}}).
+### « Défaut frein de parking » sur une Peugeot 208
 
-## Problème d'ABS : d'où vient le défaut ?
+Ce message s'affiche avec le frein à main électrique. Regardez quel voyant l'accompagne :
 
-Les notices disent que le système est défaillant, sans nommer la pièce. L'annexe I du contrôle technique range parmi les défaillances de l'ABS celles du capteur de vitesse de roue, du câblage et des autres composants ({{cite:arrete-1991-06-18-controle-technique|annexe I, point 1.6.1}}). Seul le diagnostic au garage dit lequel est en cause sur votre voiture ; le coût probable, en haut de page, dit la nature de la dépense.
+- **Voyants ESP et Service, fixes** : le freinage de secours est moins efficace. Roulez prudemment et faites vérifier sans attendre. Si le frein ne se desserre plus tout seul, desserrez-le avec sa commande ({{cite:notice-peugeot-208|p. 17}}).
+- **Voyant Service seul, ou voyants du frein à main** : appelez le réseau Peugeot ou un atelier qualifié ({{cite:notice-peugeot-208|p. 14 et 16 ; renvoi (2) p. 13}}).
+- **Voyant rouge du frein à main qui clignote** : arrêtez-vous sur un terrain plat, engagez une vitesse ou le mode P, coupez le contact et appelez le réseau Peugeot ou un atelier qualifié ({{cite:notice-peugeot-208|p. 14 ; renvois (1) et (2) p. 13}}).
 
-## Voyants ABS et ESP au contrôle technique
+Pour une autre voiture, cherchez « frein de stationnement » dans la notice.
 
-L'annexe I de l'arrêté du 18 juin 1991 classe en défaillance majeure le dispositif d'alerte de l'ABS qui indique un mauvais fonctionnement du système, comme un dispositif d'alerte qui fonctionne mal ({{cite:arrete-1991-06-18-controle-technique|annexe I, point 1.6.1}}). Une défaillance majeure impose une contre-visite dans les deux mois ({{cite:arrete-1991-06-18-controle-technique|article 7}}). Le contrôle électronique de stabilité a son propre point : un indicateur de dysfonctionnement qui fait état d'une défaillance du système, ou un commutateur endommagé ou qui ne fonctionne pas correctement, y sont aussi des défaillances majeures ({{cite:arrete-1991-06-18-controle-technique|annexe I, point 7.12.1}}).
+### Voyant ABS ou ESP allumé : contrôle technique refusé ?
 
-Faire réparer avant le rendez-vous évite une contre-visite pour ce point. La consigne de l'encadré ne change pas.
-
-Voyant ABS : {{verdict:abs}}. Voyant ESP fixe : {{verdict:esp-defaut}}.
+Oui. L'un comme l'autre est une défaillance majeure, et il faut une [contre-visite](/contre-visite-controle-technique/) dans les deux mois ({{cite:arrete-1991-06-18-controle-technique|annexe I, points 1.6.1 et 7.12.1}} ; {{cite:arrete-1991-06-18-controle-technique|article 7}}). Faites réparer avant le rendez-vous.

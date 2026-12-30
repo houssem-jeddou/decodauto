@@ -1,10 +1,12 @@
 ---
 # Page « voyant frein » de la vague A (étape 8, lot 5d), rédigée le 14/11/2026 et validée par Houssem le 15/11/2026.
 # Passée de exemples/ à src/content par la pull request du lot 5d (règle de passage, travaux/etape-8/regle-de-passage.md).
+# Format 3 le 30/12/2026 (demande de changement n° 51, travaux/etape-12/demande-changement-51.md) : mêmes title, H1, situations et
+# verdicts ; textes, causes et consignes par voiture réécrits, jamais validés : à valider par Houssem avec le lot 1 des voyants.
 id: voyant-frein
 title: "Voyant frein : liquide, plaquettes, frein à main, peut-on rouler ?"
 h1: "Voyant frein : liquide de frein bas, plaquettes usées ou frein à main serré ?"
-description: "Voyant de freinage rouge, frein à main desserré : arrêtez-vous. Témoin d'usure des plaquettes : garage sans attendre. Frein à main serré : desserrez-le."
+description: "Voyant de freinage rouge, frein à main desserré : arrêtez-vous. Voyant des plaquettes : au garage sans attendre. Consignes par voiture, pannes et prix."
 libelle_court: Voyant de frein
 question_decision: Puis-je continuer à rouler avec le voyant de frein allumé ?
 situations:
@@ -40,121 +42,242 @@ sources:
   - notice-seat-leon
   - notice-toyota-yaris
   - arrete-1991-06-18-controle-technique
+  - notice-citroen-c3
 element_unique: tableau
 auteur: houssem-jeddou
 date_publication: 2026-11-15
-date_modification: 2026-11-21
+date_modification: 2026-12-30
 date_revue: 2026-11-15
 prochaine_revue: 2027-11-15
 # Encadré de décision (question, lignes, coût probable et pièces des causes) validé par Houssem le 15/11/2026 (vers 0 h 05),
 # avec les faits du texte (paquet travaux/etape-8/paquet-lot-5d.md ; consigne propre au témoin d'usure retenue).
 validation: 740100a502da89de695ae7bd6cf1aa65339d38f956758caa3f23989f96b2c1e3
 causes:
-  - cause: Frein de stationnement serré ou mal desserré
-    explication: "Selon la notice Peugeot 208, le témoin du frein de stationnement manuel signale un frein serré ou mal desserré ; selon les notices Seat Ibiza et Toyota Yaris, il s'éteint quand on desserre le frein."
+  - cause: "Frein à main serré, ou mal desserré"
+    explication: "Desserrez-le à fond : c'est la première chose à vérifier."
     pieces:
       - frein-de-stationnement-serre
-  - cause: Plaquettes de frein usées (témoin d'usure)
-    explication: "Selon la notice Seat Leon, le témoin jaune signale des plaquettes de frein avant usées, que le garage contrôle et remplace. Les autres notices lues ne décrivent pas ce témoin."
+    prix: rien à payer
+  - cause: "Plaquettes usées"
+    explication: "Prix pour les deux roues avant, disques compris. Des plaquettes seules coûtent moins cher."
     pieces:
       - plaquettes-et-disques
-  - cause: Circuit de freinage qui n'est plus étanche (niveau de liquide de frein bas)
-    explication: "Selon la notice Seat Leon, un niveau de liquide de frein qui baisse sensiblement en peu de temps, ou qui passe sous le repère du réservoir, peut signifier que le système de freinage n'est plus étanche. La notice Peugeot 208 parle d'une baisse importante du niveau dans le circuit de freinage."
+  - cause: "Fuite de liquide de frein"
+    explication: "Le niveau baisse vite, ou passe sous le repère du réservoir. Rajouter du liquide ne répare pas la fuite."
     pieces:
       - circuit-de-freinage
-  - cause: Défaut du circuit ou du système de freinage, dont le servofrein
-    explication: "Les notices Seat Ibiza, Renault Clio 5 phase 2, Dacia Sandero 3 et Toyota Yaris parlent d'un dysfonctionnement ou d'un incident du circuit ou du système de freinage, sans nommer la pièce. Selon la notice Seat Leon, une panne du servofrein électromécanique affiche le symbole rouge de panne du système de freinage."
+    prix: selon la panne
+  - cause: "Servofrein en panne"
+    explication: "C'est lui qui vous aide à freiner. En panne, il faut appuyer bien plus fort, et la voiture s'arrête plus loin."
     pieces:
-      - circuit-de-freinage
       - servofrein
-format: 2
+    prix: selon la voiture
+format: 3
+format3:
+  cas:
+    - place: haut
+      ligne: 1
+      titre: "Voyant de freinage rouge, frein à main desserré"
+      consigne: "Arrêtez-vous dès que c'est sans danger, et ne repartez pas."
+      suite: "Appelez un garage ou l'assistance. Même si vous rajoutez du liquide de frein, la voiture ne doit pas rouler tant que ce voyant reste allumé."
+    - place: haut
+      ligne: 2
+      lampes:
+        - pictogramme: plaquettes
+          couleur: orange
+      titre: "Voyant des plaquettes, jaune ou orange"
+      consigne: "Allez au garage sans attendre : les plaquettes sont usées."
+      suite: "Faites-les contrôler et remplacer. Toutes les voitures n'ont pas ce voyant. Si le voyant rouge s'allume aussi, arrêtez-vous."
+    - place: haut
+      ligne: 3
+      titre: "Voyant du frein à main"
+      consigne: "Desserrez complètement le frein à main avant de rouler."
+      suite: "Le voyant doit s'éteindre. S'il reste allumé, faites comme pour le voyant de freinage rouge : arrêtez-vous et appelez un garage."
+  voitures:
+    titre: "Peut-on rouler avec le voyant frein allumé ?"
+    introduction: "Voyant de freinage rouge : non, sur aucune des six voitures lues ici. Touchez la vôtre."
+    liste:
+      - id: peugeot
+        notice: notice-peugeot-208
+        marque: Peugeot
+        modele: "208"
+        releve: pages 13 et 14
+        consignes:
+          - ligne: 1
+            libelle: "Rouge"
+            texte: "Arrêt impératif : garez-vous en sécurité et coupez le contact. Ajoutez le liquide de frein que demande la notice. Si le voyant reste allumé, ne repartez pas : appelez le réseau Peugeot ou un atelier qualifié."
+          - ligne: 2
+            libelle: "Plaquettes"
+          - ligne: 3
+            libelle: "Frein à main"
+            texte: "Le frein à main est serré, ou mal desserré. Desserrez-le à fond."
+      - id: citroen
+        notice: notice-citroen-c3
+        marque: Citroën
+        modele: C3
+        releve: pages 9 et 10
+        consignes:
+          - ligne: 1
+            libelle: "Rouge"
+            texte: "Arrêt impératif : garez-vous en sécurité et coupez le contact. Ajoutez le liquide de frein que demande la notice. Si le voyant reste allumé, ne repartez pas : appelez le réseau Citroën ou un atelier qualifié."
+          - ligne: 2
+            libelle: "Plaquettes"
+          - ligne: 3
+            libelle: "Frein à main"
+            texte: "Le frein à main est serré, ou mal desserré. Desserrez-le à fond."
+      - id: renault
+        notice: notice-renault-clio-5
+        marque: Renault
+        modele: Clio 5
+        releve: pages 137 et 190
+        consignes:
+          - ligne: 1
+            libelle: "STOP"
+            texte: "Il s'allume quand vous freinez, avec STOP et un signal sonore. Arrêtez-vous dès que c'est sans danger, coupez le moteur, ne redémarrez pas et appelez un représentant de la marque."
+          - ligne: 2
+            libelle: "Plaquettes"
+          - ligne: 3
+            libelle: "Frein à main"
+            texte: "« Frein de parking serré » s'affiche avec le voyant. Desserrez-le avant de rouler."
+      - id: dacia
+        notice: notice-dacia-sandero-3
+        marque: Dacia
+        modele: Sandero 3
+        releve: pages 110, 111 et 155
+        consignes:
+          - ligne: 1
+            libelle: "STOP"
+            texte: "Il s'allume quand vous freinez, avec STOP et un signal sonore. Arrêtez-vous dès que c'est sans danger, coupez le moteur, ne redémarrez pas et appelez un représentant de la marque."
+          - ligne: 2
+            libelle: "Plaquettes"
+          - ligne: 3
+            libelle: "Frein à main"
+            texte: "« Frein de parking serré » s'affiche avec le voyant. Desserrez-le avant de rouler."
+      - id: seat
+        notice: notice-seat-ibiza
+        marque: Seat
+        modele: Ibiza
+        releve: page 251
+        consignes:
+          - ligne: 1
+            libelle: "Rouge"
+            texte: "Arrêtez-vous et ne continuez pas de rouler : le liquide de frein est trop bas, ou le circuit de freinage a un défaut. Demandez l'aide d'un professionnel."
+          - ligne: 2
+            libelle: "Plaquettes"
+          - ligne: 3
+            libelle: "Frein à main"
+            texte: "Le frein à main est serré. Le voyant s'éteint quand vous le desserrez."
+      - id: toyota
+        notice: notice-toyota-yaris
+        marque: Toyota
+        modele: Yaris
+        releve: pages 118 et 292
+        consignes:
+          - ligne: 1
+            libelle: "Rouge"
+            texte: "Arrêtez-vous immédiatement dans un endroit sûr et contactez un réparateur Toyota ou un autre réparateur qualifié. Continuer à conduire pourrait être dangereux."
+          - ligne: 2
+            libelle: "Plaquettes"
+          - ligne: 3
+            libelle: "Frein à main"
+            texte: "Le frein est serré : desserrez-le. Si vous roulez ainsi, un signal sonore retentit."
+    autre:
+      introduction: "Une 308, une 3008, une C4, une DS3, une Clio 4, une Mégane, une 208 plus ancienne : leur notice n'est pas encore relevée ici. Voici la consigne la plus prudente."
+      consignes:
+        - ligne: 1
+          libelle: "Rouge"
+          texte: "Arrêtez-vous dès que c'est sans danger et ne repartez pas : appelez un garage ou l'assistance. Même avec du liquide rajouté, la voiture ne doit pas rouler tant que le voyant reste allumé."
+        - ligne: 2
+          libelle: "Plaquettes"
+          texte: "Allez au garage sans attendre pour faire contrôler les plaquettes et remplacer celles qui sont usées. Si le voyant rouge s'allume aussi, arrêtez-vous."
+        - ligne: 3
+          libelle: "Frein à main"
+          texte: "Desserrez complètement le frein à main avant de rouler. Si le voyant reste allumé, arrêtez-vous et appelez un garage."
+      fin: "Le voyant est rouge et vous n'avez pas la notice ? Ne repartez pas : appelez un garage ou l'assistance."
+  note_prix: "Montants relevés en décembre 2026 chez deux éditeurs au moins, pièce et main-d'œuvre comprises. « Selon la panne » et « selon la voiture » : les prix varient trop pour donner un chiffre, demandez un devis."
+  sommaire:
+    - vers: "Peut-on rouler avec le voyant frein allumé ?"
+      libelle: "Peut-on rouler ?"
+    - vers: "Ce que le voyant veut dire"
+      libelle: "Ce que le voyant veut dire"
+    - vers: "Les pannes possibles, et ce qu'elles coûtent"
+      libelle: "Les pannes et leur prix"
+    - vers: "À dire au garage"
+      libelle: "À dire au garage"
+    - vers: "Vous vous demandez aussi"
+      libelle: "Liquide, plaquettes, contrôle technique"
+  ensuite:
+    liquide-de-frein: "Vérifier le liquide de frein"
+    voyant-abs-esp: "Le voyant ABS s'est allumé aussi"
 illustration:
   fichier: voyant-frein-tableau-de-bord
   alt: "Deux voyants rouges au tableau de bord : le point d’exclamation dans un cercle et la lettre P dans un cercle"
   legende: "Deux voyants rouges à distinguer : le point d’exclamation dans un cercle concerne le liquide ou le circuit de freinage, frein de stationnement desserré ; la lettre P, le frein de stationnement serré."
 ---
 
-## Peut-on rouler avec le voyant frein allumé ?
+## Ce que le voyant veut dire
 
-Tout dépend du voyant qui s'allume : sous le nom de voyant frein, on trouve trois voyants principaux.
+On appelle « voyant frein » trois voyants différents :
 
-**Voyant de freinage rouge, frein de stationnement desserré** : {{verdict:frein-rouge}}. Il signale un niveau de liquide de frein trop bas ou un défaut du circuit de freinage. Toutes les notices citées sur cette page demandent l'arrêt.
+- **Un point d'exclamation dans un cercle, en rouge** : le liquide de frein est trop bas, ou le circuit de freinage a un défaut. C'est l'alerte grave ({{cite:notice-seat-ibiza|p. 251}} ; {{cite:notice-toyota-yaris|p. 292}}).
+- **Un cercle entre deux arcs en pointillés** : les plaquettes sont usées. Il est jaune sur une Seat Leon ({{cite:notice-seat-leon|p. 297-298}}).
+- **Un P dans un cercle, en rouge** : le frein à main est serré ({{cite:notice-seat-ibiza|p. 251}}).
 
-La notice Seat Ibiza demande de ne pas continuer à rouler ({{cite:notice-seat-ibiza|p. 251}}), la notice Toyota Yaris de s'arrêter immédiatement dans un endroit sûr ({{cite:notice-toyota-yaris|p. 292}}). Selon les notices Renault Clio 5 phase 2 et Dacia Sandero 3, s'il s'allume au freinage avec le témoin STOP et un signal sonore, arrêtez-vous et faites appel à un représentant de la marque ({{cite:notice-renault-clio-5|p. 137}}, {{cite:notice-dacia-sandero-3|p. 110-111}}).
+Dans le doute, desserrez d'abord le frein à main. Si un voyant de frein rouge reste allumé, arrêtez-vous.
 
-**Témoin d'usure des plaquettes** : {{verdict:ligne-2}}. Cette ligne repose sur une seule notice, celle de la Seat Leon : le témoin jaune signale des plaquettes de frein avant usées, et elle demande de s'adresser immédiatement à un garage spécialisé ({{cite:notice-seat-leon|p. 297}}).
+## Les pannes possibles, et ce qu'elles coûtent
 
-**Voyant du frein de stationnement (frein à main)** : {{verdict:frein-stationnement}}. Il signale que le frein est serré ; la notice Peugeot 208 ajoute : ou mal desserré ({{cite:notice-peugeot-208|p. 14}}).
+{{pannes}}
 
-Si le voyant de freinage rouge s'allume en même temps qu'un autre voyant, ABS ou plaquettes par exemple, c'est sa consigne, l'arrêt, qui s'applique.
+## À dire au garage
 
-Les notices lues pour cette page sont celles de ces modèles ; pour une autre génération ou un autre modèle, c'est la notice de votre voiture qui fait foi :
+- Le voyant allumé : sa couleur et son dessin.
+- Quand il s'allume : dès le démarrage, en freinant, dans les virages.
+- La pédale : dure, molle, ou plus basse que d'habitude.
+- Le niveau du liquide de frein, et ce que vous avez rajouté.
 
-- {{notice:notice-dacia-sandero-3}}
-- {{notice:notice-peugeot-208}}
-- {{notice:notice-renault-clio-5}}
-- {{notice:notice-seat-ibiza}}
-- {{notice:notice-seat-leon}}
-- {{notice:notice-toyota-yaris}}
+## Vous vous demandez aussi
 
-Pour une autre marque, BMW, Mini ou Volkswagen par exemple, cherchez « frein » dans la notice de votre voiture.
+### Voyant de liquide de frein : peut-on rouler ?
 
-## Voyant liquide de frein : peut-on rouler ?
+Non. C'est le voyant de freinage rouge. Une fois arrêté, vous pouvez rajouter le liquide que demande la notice ; si le voyant reste allumé, la voiture ne doit pas rouler ({{cite:notice-peugeot-208|p. 14}} ; {{cite:notice-citroen-c3|p. 10}}).
 
-{{repere:frein-rouge}}
+Un niveau qui baisse vite peut venir d'une fuite ({{cite:notice-seat-leon|p. 370}}). La page [liquide de frein](/liquide-de-frein/) montre où lire le niveau.
 
-Le voyant du liquide de frein est le voyant de freinage rouge. Selon la notice Seat Leon, si le niveau du liquide baisse sensiblement en peu de temps, ou passe sous le repère du réservoir, le système de freinage n'est peut-être plus étanche : elle demande alors de faire appel à un spécialiste ({{cite:notice-seat-leon|p. 370}}). La notice Peugeot 208 prévoit, une fois la voiture arrêtée, un appoint avec un liquide conforme aux recommandations du constructeur ; si le problème persiste, elle demande de faire appel au réseau Peugeot ou à un atelier qualifié ({{cite:notice-peugeot-208|p. 14 ; renvois p. 13}}).
+### Voyant plaquette de frein : combien de kilomètres peut-on faire ?
 
-Son dessin : un point d'exclamation dans un cercle. La [liste des voyants](/voyants/) montre les dessins de tous les voyants.
+Aucune notice lue ne donne de distance. Celle de la Seat Leon demande d'aller immédiatement au garage ({{cite:notice-seat-leon|p. 297-298}}).
 
-## Voyant plaquette de frein : peut-on rouler ?
+Les notices des six voitures ci-dessus ne parlent pas de ce voyant. Si la vôtre en a un, sa notice dit sa couleur et ce qu'il demande.
 
-{{repere:ligne-2}}
+### Le voyant des plaquettes reste allumé après leur changement
 
-Dans la notice Seat Leon, ce témoin s'allume en jaune quand les plaquettes de frein avant sont usées. Qu'il s'allume seul ou avec un message au tableau de bord, elle demande d'aller immédiatement dans un atelier spécialisé, pour qu'il contrôle les plaquettes et remplace celles qui sont usées ({{cite:notice-seat-leon|p. 298}}).
+Retournez au garage qui les a changées, et faites vérifier le câble du voyant. Débranché ou abîmé, il compte d'ailleurs comme défaillance mineure au contrôle technique ({{cite:arrete-1991-06-18-controle-technique|annexe I, point 1.1.13}}).
 
-Combien de kilomètres peut-on faire ? Aucune des notices lues ne donne de distance à ne pas dépasser : la Seat Leon demande d'aller au garage immédiatement.
+### Le voyant du frein à main reste allumé, ou clignote
 
-Les autres notices lues pour le site (Peugeot 208, Renault Clio 5 phase 2, Dacia Sandero 3, Toyota Yaris, Seat Ibiza et Citroën C3) ne décrivent pas ce témoin. Si votre voiture en a un, sa notice dit sa couleur et sa consigne ; à défaut, c'est la consigne de l'encadré qui s'applique.
+S'il reste allumé frein desserré, arrêtez-vous et appelez un garage.
 
-**Le témoin reste allumé après le changement des plaquettes** : les notices lues n'en donnent pas la raison. Faites vérifier le témoin et son câblage par le garage qui a fait le remplacement : au contrôle technique, un faisceau électrique du témoin d'usure déconnecté ou détérioré est une défaillance ({{cite:arrete-1991-06-18-controle-technique|annexe I, point 1.1.13}}).
+Avec un frein à main électrique, le voyant peut aussi clignoter : le frein ne se serre plus, ou ne se desserre plus. Sur une Peugeot 208, arrêtez-vous sur un terrain plat, engagez une vitesse ou le mode P, coupez le contact et appelez le réseau Peugeot ou un atelier qualifié ({{cite:notice-peugeot-208|p. 14 ; renvois p. 13}}).
 
-## Voyant frein à main allumé
+### Voyant frein orange ou jaune
 
-**Frein à main serré** : {{verdict:frein-stationnement}}. Selon la notice Toyota Yaris, un signal sonore retentit si la voiture roule avec le frein de stationnement serré ({{cite:notice-toyota-yaris|p. 118}}).
+Ce n'est pas l'alerte de freinage rouge. Selon la voiture, c'est le voyant des plaquettes, celui de [l'ABS](/voyants/abs-esp/) ou un défaut du frein à main électrique ({{cite:notice-seat-leon|p. 97}} ; {{cite:notice-peugeot-208|p. 14 et p. 17}}).
 
-Si un voyant de frein rouge reste allumé une fois le frein complètement desserré, ou s'allume en roulant, c'est la ligne du voyant de freinage qui s'applique : {{verdict:frein-rouge}}.
+Roulez prudemment et faites vérifier la voiture sans attendre. Si le voyant rouge s'allume aussi, arrêtez-vous.
 
-Avec un frein de stationnement électrique, d'autres cas existent. Selon la notice Peugeot 208, le témoin rouge de ce frein qui clignote signale un serrage ou un desserrage défaillant : elle impose l'arrêt sur un terrain plat, avec un rapport engagé ou le mode P, puis de couper le contact et de faire appel au réseau Peugeot ou à un atelier qualifié ({{cite:notice-peugeot-208|p. 14 ; renvois p. 13}}).
+### Pédale dure, ou message « système de freinage »
 
-La même notice décrit aussi d'autres témoins et le message « Défaut frein de parking », avec des consignes différentes : la [page des voyants ABS et ESP](/voyants/abs-esp/) les détaille. La notice Seat Leon range un défaut de ce frein parmi ses témoins jaunes ({{cite:notice-seat-leon|p. 97}}), sans consigne propre : demandez l'avis d'un professionnel.
+Une pédale devenue dure, avec le voyant rouge, peut venir du servofrein : la distance pour s'arrêter augmente ({{cite:notice-seat-leon|p. 304-305}}). Arrêtez-vous dès que c'est sans danger et ne repartez pas.
 
-## Voyant frein orange ou jaune
+Sur une Renault Clio 5 ou une Dacia Sandero 3, « Panne du système de freinage » demande aussi de s'arrêter ({{cite:notice-renault-clio-5|p. 213}} ; {{cite:notice-dacia-sandero-3|p. 184-185}}). « Système freinage à contrôler » s'affiche, lui, avec le [voyant ABS](/voyants/abs-esp/).
 
-Ce n'est pas le voyant de freinage rouge. Selon la voiture, ce peut être :
+### Comment éteindre le voyant frein ?
 
-- le témoin d'usure des plaquettes, jaune dans la notice Seat Leon : {{verdict:ligne-2}} ;
-- le voyant ABS, jaune dans la notice Seat Leon ({{cite:notice-seat-leon|p. 97}}), orange dans la notice Peugeot 208 ({{cite:notice-peugeot-208|p. 14 et 17}}) : sa consigne est sur la [page des voyants ABS et ESP](/voyants/abs-esp/) ;
-- un témoin de défaut du frein de stationnement électrique (partie précédente).
+En réglant sa cause : desserrer le frein à main, réparer la fuite, changer les plaquettes. Aucune notice lue ne donne de manipulation pour l'éteindre.
 
-Si le voyant de freinage rouge s'allume aussi, c'est l'arrêt : {{verdict:frein-rouge}}.
+### Contrôle technique avec un voyant de frein allumé : ça passe ?
 
-## Système de freinage défaillant, pédale de frein dure : que faire ?
+Le voyant du liquide de frein allumé est une défaillance mineure ({{cite:arrete-1991-06-18-controle-technique|annexe I, point 1.1.10}}). Un frein à main que son voyant signale en panne est une défaillance majeure ({{cite:arrete-1991-06-18-controle-technique|annexe I, point 1.1.6}}).
 
-Selon la notice Seat Leon, en cas de panne du servofrein électromécanique, le symbole rouge de panne du système de freinage s'affiche, la pédale peut vibrer, et il faut appuyer plus fort sur la pédale de frein : la distance de freinage augmente ({{cite:notice-seat-leon|p. 304-305}}). C'est le voyant de freinage : {{verdict:frein-rouge}}.
-
-Les notices Renault Clio 5 phase 2 et Dacia Sandero 3 décrivent deux messages : « Système freinage à contrôler », avec les voyants ABS et Service, et « Panne du système de freinage », avec plusieurs voyants ({{cite:notice-renault-clio-5|p. 212-213}}, {{cite:notice-dacia-sandero-3|p. 184-185}}). La [page des voyants ABS et ESP](/voyants/abs-esp/) donne la consigne de chacun.
-
-## Comment éteindre le voyant frein ?
-
-Les notices lues ne décrivent aucune manipulation pour éteindre un voyant de frein : il s'éteint quand la cause est corrigée. Le voyant du frein de stationnement s'éteint quand on desserre le frein ({{cite:notice-seat-ibiza|p. 251}}). Pour le voyant de freinage, la notice Peugeot 208 prévoit un appoint de liquide de frein une fois la voiture arrêtée, puis l'appel au réseau ou à un atelier qualifié si le problème persiste ({{cite:notice-peugeot-208|p. 14}}).
-
-Pour le témoin d'usure des plaquettes, c'est le garage qui contrôle les plaquettes et remplace celles qui sont usées. Pour une Mini, ou une autre marque dont la notice n'a pas été lue ici, c'est la notice de la voiture qui fait foi.
-
-## Voyants de frein au contrôle technique
-
-L'annexe I de l'arrêté du 18 juin 1991 classe en défaillance mineure le témoin du liquide des freins allumé ou défectueux ({{cite:arrete-1991-06-18-controle-technique|annexe I, point 1.1.10}}). Elle contrôle aussi l'usure des plaquettes : usure importante, défaillance mineure ; usure excessive, marque minimale atteinte, défaillance majeure ; marque minimale non visible, défaillance critique ; le faisceau électrique du témoin d'usure déconnecté ou détérioré est une défaillance mineure ({{cite:arrete-1991-06-18-controle-technique|annexe I, point 1.1.13}}). Pour le frein de stationnement, un signal avertisseur qui indique un dysfonctionnement est une défaillance majeure ({{cite:arrete-1991-06-18-controle-technique|annexe I, point 1.1.6}}).
-
-Une défaillance majeure impose une contre-visite dans les deux mois ; avec une défaillance critique, la validité du contrôle est limitée au jour du contrôle ({{cite:arrete-1991-06-18-controle-technique|article 7}}). La consigne de l'encadré ne change pas.
-
-Voyant de freinage rouge : {{verdict:frein-rouge}}. Témoin d'usure des plaquettes : {{verdict:ligne-2}}.
+Pour les plaquettes, tout dépend de l'usure : mineure si elle est importante, majeure si la marque minimale est atteinte, critique si cette marque n'est plus visible ({{cite:arrete-1991-06-18-controle-technique|annexe I, point 1.1.13}}). Une défaillance majeure impose une contre-visite dans les deux mois ; avec une critique, le contrôle n'est valable que le jour même ({{cite:arrete-1991-06-18-controle-technique|article 7}}).

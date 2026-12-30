@@ -2,6 +2,16 @@
   "pages": [
     "accueil",
     "voyant-moteur",
-    "niveau-huile"
+    "niveau-huile",
+    "voyant-huile",
+    "voyant-batterie",
+    "voyant-frein",
+    "voyant-adblue",
+    "voyant-fap",
+    "voyant-prechauffage",
+    "voyant-airbag",
+    "voyant-abs-esp",
+    "voyant-pression-pneus",
+    "voyant-direction"
   ]
 }

@@ -1,10 +1,12 @@
 ---
 # Page « voyant batterie » de la vague A (étape 8, lot 5b), rédigée le 14/11/2026 et validée par Houssem le 14/11/2026.
 # Passée de exemples/ à src/content par la pull request du lot 5b (règle de passage, travaux/etape-8/regle-de-passage.md).
+# Format 3 le 30/12/2026 (demande de changement n° 51, travaux/etape-12/demande-changement-51.md) : mêmes title, H1, situations et
+# verdicts ; textes, causes et consignes par voiture réécrits, jamais validés : à valider par Houssem avec le lot 1 des voyants.
 id: voyant-batterie
 title: "Voyant batterie allumé : peut-on rouler, que faire ?"
 h1: "Voyant de batterie rouge : que faire quand il s'allume en roulant ?"
-description: "Voyant de batterie allumé moteur tournant : arrêtez-vous immédiatement, dès que c'est sans danger : la batterie n'est plus rechargée. Notices et causes."
+description: "Voyant batterie allumé moteur en marche : arrêtez-vous dès que c'est sans danger. La suite pour une 208, C3, Clio 5, Ibiza ou Yaris, les pannes, leur prix."
 libelle_court: Voyant batterie
 question_decision: Puis-je continuer à rouler avec le voyant de batterie allumé ?
 situations:
@@ -23,89 +25,169 @@ sources:
   - notice-renault-clio-5
   - notice-seat-ibiza
   - notice-toyota-yaris
+  - notice-citroen-c3
 element_unique: tableau
 auteur: houssem-jeddou
 date_publication: 2026-11-14
-date_modification: 2026-11-21
+date_modification: 2026-12-30
 date_revue: 2026-11-14
 prochaine_revue: 2027-11-14
 # Encadré de décision (question, lignes, coût probable et pièces des causes) validé par Houssem le 14/11/2026 (18 h 23),
 # avec les faits du texte (paquet travaux/etape-8/paquet-lot-5b.md).
 validation: 5aaa19ffa8eb6296036db3bc2465c026971af9b1265da091c87a698411570cf9
 causes:
-  - cause: Cosses de batterie sales ou desserrées
-    explication: "La notice Peugeot 208 cite les cosses sales parmi les causes d'un circuit de charge défaillant ; elle demande de nettoyer et de resserrer les cosses, puis, si le témoin ne s'éteint pas au démarrage du moteur, de faire appel au réseau ou à un atelier qualifié."
+  - cause: "Cosses de la batterie sales ou desserrées"
+    explication: "Ce sont les deux pinces fixées sur la batterie. Contact coupé, nettoyez-les et resserrez-les : c'est la première chose à faire."
     pieces:
       - cosses-de-batterie
-  - cause: Courroie d'alternateur détendue ou cassée
-    explication: "La notice Peugeot 208 cite une courroie d'alternateur détendue ou sectionnée parmi les causes d'un circuit de charge défaillant."
+    prix: gratuit
+  - cause: "Courroie d'alternateur détendue ou cassée"
+    explication: "Elle fait tourner l'alternateur. Si les galets qui la guident sont usés aussi, comptez plus."
     pieces:
       - courroie-d-alternateur
-  - cause: Alternateur ou circuit de charge défaillant
-    explication: "Selon la notice Seat Ibiza, le témoin signale un dysfonctionnement de l'alternateur : la batterie n'est plus rechargée. Les notices Renault Clio 5 phase 2 et Dacia Sandero 3 associent le message « Panne électrique » à un problème du circuit de charge (alternateur…)."
+  - cause: "Alternateur en panne"
+    explication: "C'est lui qui recharge la batterie quand le moteur tourne. Changer la batterie n'y fait rien : elle se videra aussi."
     pieces:
       - alternateur
-format: 2
+format: 3
+format3:
+  cas:
+    - place: haut
+      ligne: 1
+      titre: "Voyant batterie allumé, moteur en marche"
+      consigne: "Arrêtez-vous dès que c'est sans danger et coupez le contact."
+      suite: "La batterie ne se recharge plus. Ne repartez que si votre notice le permet : éteignez alors tout ce qui n'est pas indispensable et allez droit à l'atelier le plus proche. Sinon, appelez un garage ou l'assistance. Sur les six notices lues ici, seule celle de la Seat Ibiza le permet."
+      lien:
+        vers: "Peut-on rouler avec le voyant batterie allumé ?"
+        libelle: "Choisir ma voiture"
+  voitures:
+    titre: "Peut-on rouler avec le voyant batterie allumé ?"
+    introduction: "D'abord, arrêtez-vous dès que c'est sans danger. La suite dépend de la voiture : touchez la vôtre."
+    liste:
+      - id: peugeot
+        notice: notice-peugeot-208
+        marque: Peugeot
+        modele: "208"
+        releve: page 13
+        consignes:
+          - ligne: 1
+            libelle: "Rouge"
+            texte: "Arrêt impératif. Garez-vous en sécurité et coupez le contact. Nettoyez et resserrez les cosses de la batterie. Si le voyant ne s'éteint pas quand vous redémarrez, appelez le réseau Peugeot ou un atelier qualifié."
+      - id: citroen
+        notice: notice-citroen-c3
+        marque: Citroën
+        modele: C3
+        releve: pages 9 et 10
+        consignes:
+          - ligne: 1
+            libelle: "Rouge"
+            texte: "Par prudence, arrêtez-vous dès que c'est sans danger et coupez le contact, même si la notice ne le demande pas. Nettoyez et resserrez les cosses de la batterie. Si le voyant ne s'éteint pas quand vous redémarrez, appelez le réseau Citroën ou un atelier qualifié."
+      - id: renault
+        notice: notice-renault-clio-5
+        marque: Renault
+        modele: Clio 5
+        releve: page 137
+        consignes:
+          - ligne: 1
+            libelle: "STOP"
+            texte: "Le voyant batterie s'allume avec STOP et un signal sonore. Arrêtez-vous dès que c'est sans danger, coupez le moteur, ne redémarrez pas et appelez un représentant de la marque."
+      - id: dacia
+        notice: notice-dacia-sandero-3
+        marque: Dacia
+        modele: Sandero 3
+        releve: pages 110 et 112
+        consignes:
+          - ligne: 1
+            libelle: "STOP"
+            texte: "Le voyant batterie s'allume avec STOP et un signal sonore. Arrêtez-vous dès que c'est sans danger, coupez le moteur, ne redémarrez pas et appelez un représentant de la marque."
+      - id: seat
+        notice: notice-seat-ibiza
+        marque: Seat
+        modele: Ibiza
+        releve: page 302
+        consignes:
+          - ligne: 1
+            libelle: "Rouge"
+            texte: "Allez immédiatement à l'atelier spécialisé le plus proche. La batterie se vide : éteignez tout ce qui n'est pas indispensable."
+      - id: toyota
+        notice: notice-toyota-yaris
+        marque: Toyota
+        modele: Yaris
+        releve: page 292
+        consignes:
+          - ligne: 1
+            libelle: "Rouge"
+            texte: "Arrêtez-vous immédiatement dans un endroit sûr et contactez un réparateur Toyota ou un autre réparateur qualifié."
+    autre:
+      introduction: "Une 308, une 3008, une C4, une DS3, une Clio 4, une Mégane, une 208 plus ancienne : leur notice n'est pas encore relevée ici. Voici la consigne la plus prudente."
+      consignes:
+        - ligne: 1
+          libelle: "Rouge"
+          texte: "Arrêtez-vous dès que c'est sans danger et coupez le contact. Ne repartez que si votre notice le permet : éteignez alors tout ce qui n'est pas indispensable et allez droit à l'atelier le plus proche. Sinon, appelez un garage ou l'assistance."
+      fin: "Pas de notice sous la main ? Appelez un garage ou l'assistance avant de repartir."
+  note_prix: "Montants relevés en décembre 2026 chez deux éditeurs au moins, pièce et main-d'œuvre comprises. D'autres pannes sont possibles, comme un câble abîmé : faites mesurer la charge avant de changer une pièce."
+  sommaire:
+    - vers: "Peut-on rouler avec le voyant batterie allumé ?"
+      libelle: "Peut-on rouler ?"
+    - vers: "Ce que le voyant veut dire"
+      libelle: "Ce que le voyant veut dire"
+    - vers: "Les pannes possibles, et ce qu'elles coûtent"
+      libelle: "Les pannes et leur prix"
+    - vers: "À dire au garage"
+      libelle: "À dire au garage"
+    - vers: "Vous vous demandez aussi"
+      libelle: "Batterie neuve, STOP, clignotement"
+  ensuite:
+    batterie-voiture: "La batterie est faible, ou se vide vite"
+    voiture-ne-demarre-pas: "La voiture ne démarre plus"
+    voyant-direction: "Le voyant de direction s'est allumé aussi"
 illustration:
   fichier: voyant-batterie-tableau-de-bord
   alt: "Le voyant de charge de la batterie allumé en rouge au tableau de bord"
   legende: "Le voyant de charge a la forme d’une batterie, avec ses bornes + et −. Allumé en rouge moteur tournant, il signale que la batterie n’est plus rechargée normalement."
 ---
 
-## Peut-on rouler avec le voyant de batterie allumé ?
+## Ce que le voyant veut dire
 
-{{repere:batterie-rouge}}
+Quand le moteur tourne, l'alternateur recharge la batterie. Ce voyant dit que ça ne se fait plus : la voiture roule sur la réserve de la batterie, et celle-ci se vide ({{cite:notice-seat-ibiza|p. 302}}). On l'appelle aussi voyant d'alternateur, ou témoin de charge.
 
-Quand ce voyant s'allume moteur tournant, la batterie n'est plus rechargée normalement : selon la notice Seat Ibiza, elle se décharge ({{cite:notice-seat-ibiza|p. 302}}). Aucune des notices lues ne donne de distance à ne pas dépasser.
+Avant le démarrage, il s'allume en rouge et c'est normal. Il doit s'éteindre une fois le moteur en marche ({{cite:notice-peugeot-208|p. 12}} ; {{cite:notice-seat-ibiza|p. 302}} ; {{cite:notice-renault-clio-5|p. 137}}). S'il reste allumé, ou s'il s'allume en roulant, il y a une panne.
 
-Quatre des cinq notices lues imposent l'arrêt. La notice Peugeot 208 demande l'arrêt impératif du véhicule, stationné dans les meilleures conditions de sécurité, contact coupé ; si le frein de stationnement électrique ne fonctionne plus, elle demande d'immobiliser la voiture autrement : un rapport engagé en boîte manuelle, la position P en boîte automatique EAT6, une cale contre une roue en boîte EAT8 ou avec le sélecteur de marche ({{cite:notice-peugeot-208|p. 13}}).
+## Les pannes possibles, et ce qu'elles coûtent
 
-La notice Toyota Yaris demande d'arrêter immédiatement le véhicule dans un endroit sûr ({{cite:notice-toyota-yaris|p. 292}}). Pour Renault et Dacia, le voyant allumé sur route avec le témoin STOP et un signal sonore indique une surcharge ou une décharge du circuit électrique : arrêtez-vous ({{cite:notice-renault-clio-5|p. 137}}, {{cite:notice-dacia-sandero-3|p. 112}}).
+{{pannes}}
 
-La notice Seat Ibiza est la seule à laisser rouler : elle demande de se rendre immédiatement dans l'atelier spécialisé le plus proche, en éteignant tous les équipements électriques qui ne sont pas indispensables. L'encadré retient la consigne la plus prudente, l'arrêt ; si la notice de votre voiture permet de rejoindre l'atelier, éteignez ces équipements.
+## À dire au garage
 
-Les notices lues pour cette page sont celles de ces modèles ; pour une autre génération ou un autre modèle, c'est la notice de votre voiture qui fait foi :
+- Quand il s'est allumé : au démarrage, en roulant, ou par moments.
+- Les autres voyants allumés avec lui, comme STOP ou la direction.
+- L'âge de la batterie, et si elle vient d'être changée.
+- Un bruit nouveau sous le capot.
 
-- {{notice:notice-dacia-sandero-3}}
-- {{notice:notice-peugeot-208}}
-- {{notice:notice-renault-clio-5}}
-- {{notice:notice-seat-ibiza}}
-- {{notice:notice-toyota-yaris}}
+## Vous vous demandez aussi
 
-## Voyant batterie rouge avant le démarrage : est-ce normal ?
+### Voyant batterie allumé avec une batterie neuve
 
-Oui. Selon la notice Peugeot 208, certains témoins rouges ou orange s'allument quelques secondes à la mise du contact et doivent s'éteindre dès le démarrage du moteur ({{cite:notice-peugeot-208|p. 12}}).
+Une batterie neuve ne répare pas la charge. Regardez d'abord les cosses, contact coupé : l'une d'elles est peut-être mal serrée depuis le changement. Si le voyant reste, faites contrôler la courroie et l'alternateur ({{cite:notice-peugeot-208|p. 13}} ; {{cite:notice-citroen-c3|p. 10}} ; {{cite:notice-seat-ibiza|p. 302}}).
 
-La notice Seat Ibiza dit la même chose du témoin de batterie : il s'allume après la mise du contact et doit s'éteindre après le démarrage du moteur. Selon la notice Renault Clio 5 phase 2, il s'éteint quelques secondes après la mise sous contact ou le démarrage ({{cite:notice-renault-clio-5|p. 137}}).
+### Le voyant batterie clignote, ou s'allume puis s'éteint
 
-C'est donc le voyant qui reste allumé une fois le moteur démarré, ou qui s'allume en roulant, qui signale une panne : {{verdict:batterie-rouge}}.
+La notice de la Toyota Yaris est la seule des six à en parler. S'il s'éteint aussitôt, ce n'est pas forcément une panne ; si ça recommence, faites vérifier la voiture ({{cite:notice-toyota-yaris|p. 292}}).
 
-## Voyant batterie ou voyant d'alternateur : que signale-t-il ?
+Avec une autre voiture, arrêtez-vous s'il se rallume moteur en marche.
 
-Les notices lues le décrivent comme un témoin du circuit de charge : circuit de charge défaillant (Peugeot 208), dysfonctionnement de l'alternateur (Seat Ibiza, qui le nomme ainsi), dysfonctionnement du système de charge (Toyota Yaris), surcharge ou décharge du circuit électrique (Renault et Dacia).
+### Voyants STOP et batterie allumés ensemble
 
-Les notices Renault et Dacia ont aussi un message d'alerte, « Panne électrique DANGER » chez Renault, « Panne électrique » chez Dacia, qui indique un problème dans le circuit de charge de la batterie (alternateur…). Il s'affiche avec le témoin STOP, qui impose un arrêt impératif et immédiat : arrêtez le moteur et ne le redémarrez pas ({{cite:notice-renault-clio-5|p. 125}}, {{cite:notice-dacia-sandero-3|p. 102}}).
+Arrêtez-vous dès que c'est sans danger, coupez le moteur et ne redémarrez pas. Le message « Panne électrique » veut dire la même chose sur une Renault Clio 5 ou une Dacia Sandero 3 ({{cite:notice-renault-clio-5|p. 125 et p. 136-137}} ; {{cite:notice-dacia-sandero-3|p. 102 et p. 110-112}}).
 
-Selon la notice Toyota Yaris, une charge insuffisante de la batterie, ou une chute provisoire de sa tension, peut aussi allumer le voyant de [direction assistée](/voyants/direction/) ({{cite:notice-toyota-yaris|p. 297}}). Pour la direction assistée, les notices Renault Clio 5 phase 2 et Dacia Sandero 3 demandent de ne jamais rouler avec une batterie faiblement chargée ({{cite:notice-renault-clio-5|p. 143}}, {{cite:notice-dacia-sandero-3|p. 115}}).
+### Combien de temps peut-on rouler avec le voyant batterie allumé ?
 
-## Voyant batterie allumé avec une batterie neuve ou un alternateur en bon état
+Aucune des six notices ne donne de durée ni de distance. Celle de la Seat Ibiza laisse seulement rejoindre l'atelier le plus proche ; les autres demandent de s'arrêter, ou de ne pas continuer si le voyant reste allumé.
 
-La notice Peugeot 208 donne deux exemples de causes : des cosses sales, une courroie d'alternateur détendue ou sectionnée. Elle demande de nettoyer et de resserrer les cosses ; si le témoin ne s'éteint pas au démarrage du moteur, de faire appel au réseau Peugeot ou à un atelier qualifié ({{cite:notice-peugeot-208|p. 13}}). Après un changement de batterie, la consigne de cette notice revient à vérifier les cosses, contact coupé.
+### La direction devient dure en même temps
 
-Si les cosses sont propres et serrées, les autres causes citées sont la courroie d'alternateur (Peugeot 208) et l'alternateur lui-même (Seat Ibiza). Même avec un alternateur jugé en bon état, seul un diagnostic du circuit de charge par un professionnel dit d'où vient le défaut.
+Une batterie trop faible peut aussi allumer le [voyant de direction assistée](/voyants/direction/) ({{cite:notice-toyota-yaris|p. 297}}). Tenez bien le volant, et arrêtez-vous.
 
-## Voyant batterie qui clignote ou s'allume par intermittence
+### La voiture ne démarre pas, alors que la batterie est bonne
 
-Aucune des notices lues ne décrit de clignotement propre à ce voyant. La notice Toyota Yaris applique ses consignes à tout voyant qui « s'allume ou clignote » : pour le voyant du système de charge, arrêter immédiatement le véhicule dans un endroit sûr. Elle précise qu'un voyant qui s'allume ou clignote, puis s'éteint aussitôt, ne signale pas forcément un dysfonctionnement ; si cela se reproduit, elle demande de faire vérifier la voiture ({{cite:notice-toyota-yaris|p. 292}}).
-
-Pour une autre voiture, un voyant de charge qui clignote ou se rallume moteur tournant relève de la consigne de l'encadré : {{verdict:batterie-rouge}}. S'il s'est allumé puis éteint aussitôt, demandez l'avis d'un professionnel.
-
-## Voyants STOP et batterie allumés ensemble
-
-{{repere:batterie-rouge}}
-
-Pour Renault et Dacia, c'est le cas décrit plus haut : le voyant de batterie allumé sur route avec le témoin STOP et un signal sonore signale une surcharge ou une décharge du circuit électrique, et le témoin STOP impose un arrêt impératif et immédiat ; il faut arrêter le moteur, ne pas le redémarrer et faire appel à un représentant de la marque ({{cite:notice-renault-clio-5|p. 136-137}}, {{cite:notice-dacia-sandero-3|p. 110-112}}). La notice lue est celle de la Clio 5 phase 2 : pour une Clio 3 ou une autre génération, c'est sa propre notice qui fait foi.
-
-## La voiture ne démarre pas, alors que la batterie est bonne
-
-Ce voyant signale un défaut de charge moteur tournant : une voiture qui ne démarre pas avec une batterie en bon état relève d'un autre diagnostic.
+Ce voyant ne parle que de la charge, moteur en marche. Pour une voiture qui refuse de partir, voyez [les causes d'une voiture qui ne démarre pas](/voiture-ne-demarre-pas/).
