@@ -98,7 +98,7 @@ causes:
       - faisceau-et-connecteurs
     prix: selon la voiture
   - cause: Logiciel à mettre à jour
-    explication: "Audi et Kia ont réglé ainsi ce défaut sur des modèles vendus aux États-Unis. Demandez au réseau de votre marque si une mise à jour existe pour votre voiture."
+    explication: "Audi et Kia ont réglé ainsi ce défaut sur certains modèles, d'après des documents publiés aux États-Unis. Demandez au réseau de votre marque si une mise à jour existe pour votre voiture."
     pieces:
       - calculateur
     prix: selon la voiture
@@ -184,6 +184,6 @@ Le texte ne dit pas dans quel cas se range le code P0420. Mieux vaut chercher la
 
 Aucun document lu ne décrit de cas sur une Peugeot, une Citroën, une Renault, une Nissan ou un moteur 1.2 PureTech. Sur votre voiture, seul le diagnostic dit d'où vient la panne.
 
-Voici ceux que des constructeurs ont décrits, sur des voitures vendues aux États-Unis. Ils ne valent que pour ces modèles, mais ils le montrent bien : le catalyseur n'est pas toujours en cause.
+Voici ceux que des constructeurs ont décrits, dans des documents publiés aux États-Unis. Ils ne valent que pour ces modèles, mais ils le montrent bien : le catalyseur n'est pas toujours en cause.
 
 {{marques}}

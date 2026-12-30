@@ -576,7 +576,9 @@ function ensuiteHtml(c: Contexte, texte: string): string {
   const parUneSituation = new Set(c.format3.cas.flatMap((cas) => (cas.lien !== undefined && 'page' in cas.lien ? [cas.lien.page] : [])));
   const oubliees = liees.filter((id) => c.format3.ensuite[id] === undefined && !parLaListe.has(id) && !parUneSituation.has(id) && !texte.includes(`href="${c.site.plan.get(id)?.adresse ?? ''}"`));
   if (oubliees.length > 0) echec(c.page, `page(s) liée(s) dans le plan, ni dans « ensuite » ni dans le texte : ${oubliees.join(', ')}`);
-  const liens = Object.entries(c.format3.ensuite).map(([id, libelle]) => `<li><a href="${attributHtml(c.site.plan.get(id)?.adresse ?? '')}">${texteHtml(libelle)}</a></li>`);
+  // Page mère : ses pages enfants portent leur repère dans la même liste (data-pages-enfants, contrôle PAGES-ENFANTS-ABSENTES).
+  const enfants = new Set(indexerPlan(c.site.plan).enfants.get(c.page.id) ?? []);
+  const liens = Object.entries(c.format3.ensuite).map(([id, libelle]) => `<li${enfants.has(id) ? ' data-pages-enfants' : ''}><a href="${attributHtml(c.site.plan.get(id)?.adresse ?? '')}">${texteHtml(libelle)}</a></li>`);
   if (liens.length === 0) return '';
   return `<section data-pages-liees aria-labelledby="${IDENTIFIANTS.liees}"><h2 id="${IDENTIFIANTS.liees}">${texteHtml(FORMAT3.ensuite)}</h2><ul class="suite">${liens.join('')}</ul></section>`;
 }

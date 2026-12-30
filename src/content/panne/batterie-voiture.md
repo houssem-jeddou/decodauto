@@ -157,8 +157,8 @@ format3:
     voiture-ne-demarre-pas: "La voiture ne démarre pas : toutes les causes"
 illustration:
   fichier: batterie-etiquette
-  alt: "Le dessus d'une batterie de 12 volts : son étiquette indique la tension et la capacité, et un regard rond, l'indicateur coloré, montre le niveau d'électrolyte"
-  legende: "La tension (12 V) et la capacité (Ah) sont écrites sur la batterie. Certaines batteries ont un indicateur coloré : sur la Seat Ibiza, jaune clair ou incolore signale un niveau trop bas, noir un niveau correct."
+  alt: "Le dessus d'une batterie de 12 volts : l'étiquette donne la tension et la capacité, un petit rond de couleur montre l'état"
+  legende: "L'étiquette donne la tension (12 V) et la capacité (Ah). Le petit rond de couleur n'existe pas sur toutes les batteries."
 symptome: "Démarrages difficiles, voyants faibles quand vous mettez le contact, message « Batterie faible » ou voyant batterie allumé."
 carburant: essence et diesel
 contexte:

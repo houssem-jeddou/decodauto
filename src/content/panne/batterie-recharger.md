@@ -129,8 +129,8 @@ format3:
     voyant-direction: "Un voyant de direction s'est allumé"
 illustration:
   fichier: batterie-chargeur
-  alt: "Un chargeur de batterie branché : la pince rouge sur la borne positive de la batterie, la pince noire sur un point de masse de la voiture"
-  legende: "Chargeur éteint pendant le branchement : pince rouge (+) sur la borne (+) de la batterie, pince noire (-) sur le point de masse indiqué par la notice. Sur la Peugeot 208 et la Citroën C3, il n'est pas nécessaire de débrancher la batterie."
+  alt: "Un chargeur branché : pince rouge sur la borne positive de la batterie, pince noire sur un point de masse de la voiture"
+  legende: "Pince rouge (+) sur la borne (+) de la batterie, pince noire (-) sur le point de masse que donne votre notice. Le chargeur reste éteint pendant le branchement."
 symptome: "La batterie est à plat, ou la voiture sert surtout pour de petits trajets ou reste longtemps immobilisée."
 tutoriel:
   outils:

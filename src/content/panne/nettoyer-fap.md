@@ -11,10 +11,12 @@
 # - Consigne du brief : les nettoyages proposés en ligne (sans démontage, hydrogène, karcher) n'ont aucune source
 #   admise ; la page le dit, sans les décrire ni les recommander.
 # - Illustration dessinée pour le site : fap-regeneration (travaux/etape-10/generer-illustrations-b3.py).
+# Format 3 le 30/12/2026 (demande de changement n° 51, lot 2) : mêmes title et H1 ; situations, tableau, étapes, pannes et textes
+#   récrits, jamais validés : à valider par Houssem avec le lot 2.
 id: nettoyer-fap
 title: "Nettoyer FAP : régénérer le filtre à particules en roulant"
 h1: "Nettoyer le filtre à particules (FAP) : que faire soi-même ?"
-description: "Nettoyer un FAP soi-même ? Les notices ne décrivent qu'une méthode, la régénération en roulant : vitesse, durée, additif, que faire si le voyant reste."
+description: "Nettoyer un filtre à particules soi-même : roulez une vingtaine de minutes à bonne allure. La vitesse pour votre voiture, et quand aller au garage."
 libelle_court: Nettoyer le FAP
 question_decision: "Puis-je nettoyer moi-même le filtre à particules, et comment ?"
 situations:
@@ -43,18 +45,67 @@ voyants:
   - moteur-orange-fixe
   - moteur-rouge
 element_unique: tableau
-format: 2
+format: 3
+format3:
+  cas:
+    - place: haut
+      ligne: 1
+      titre: "Voyant FAP orange, allumé seul"
+      consigne: "Vous pouvez rouler. Dès que la circulation le permet, faites une vingtaine de minutes à plus de 60 km/h, sans couper le moteur : le filtre se nettoie."
+      suite: "Gardez une allure régulière, régime moteur pas trop bas, jusqu'à ce que le voyant s'éteigne. Il reste allumé, le voyant Service s'allume, ou un message parle d'additif ? Allez au garage."
+      lien:
+        vers: "À quelle vitesse, et combien de temps ?"
+        libelle: "La vitesse pour ma voiture"
+    - place: haut
+      ligne: 4
+      dessin: bocal
+      titre: "Un message parle d'additif"
+      consigne: "Vous pouvez rouler, mais faites faire l'appoint sans attendre."
+      suite: "Allez dans le réseau de la marque ou un atelier qualifié. Rouler vite n'y changera rien."
+    - place: haut
+      ligne: 2
+      lampes:
+        - voyant: fap
+        - voyant: moteur-orange-fixe
+      titre: "Voyant FAP et voyant moteur ensemble"
+      consigne: "Arrêtez-vous dès que c'est sans danger. La suite dépend de votre voiture."
+      suite: "Ne repartez que si votre notice le permet, prudemment et droit au garage ; sinon, appelez un garage ou l'assistance."
+      lien:
+        page: voyant-fap
+        libelle: "Choisir ma voiture"
+    - place: haut
+      ligne: 3
+      titre: "Voyant moteur rouge, ou STOP affiché"
+      consigne: "Arrêtez-vous dès que c'est sans danger, coupez le moteur, ne redémarrez pas."
+      suite: "Appelez un garage ou l'assistance. Même consigne si la voiture affiche « Risque casse moteur »."
+  note_prix: "Montants relevés en décembre 2026 chez deux éditeurs au moins, pièce et main-d'œuvre comprises. « Selon la panne » et « selon la voiture » : les prix varient trop pour donner un chiffre, demandez un devis. Faites aussi chercher pourquoi le filtre se bouche."
+  sommaire:
+    - vers: "Peut-on nettoyer un FAP soi-même ?"
+      libelle: "Peut-on le faire soi-même ?"
+    - vers: "À quelle vitesse, et combien de temps ?"
+      libelle: "La vitesse pour votre voiture"
+    - vers: "Nettoyer le filtre en roulant, étape par étape"
+      libelle: "Les étapes"
+    - vers: "Quand rouler ne suffit pas"
+      libelle: "Quand rouler ne suffit pas"
+    - vers: "Les pannes possibles, et ce qu'elles coûtent"
+      libelle: "Les pannes et leur prix"
+    - vers: "Comment éviter qu'il se bouche ?"
+      libelle: "Éviter qu'il se bouche"
+  ensuite:
+    voyant-moteur: "Voyant moteur allumé : que faire"
+    code-p0420: "Code P0420 : le catalyseur en cause ?"
 illustration:
   fichier: fap-regeneration
-  alt: "Un compteur de vitesse sans chiffres : pour régénérer le filtre, on roule à allure soutenue et régulière, à la vitesse ou au régime que donne sa notice, jusqu'à l'extinction du voyant"
-  legende: "La régénération décrite par les notices : rouler à allure soutenue et régulière, à la vitesse ou au régime que donne la notice de votre voiture (tableau plus bas), dans le respect des limitations, jusqu'à ce que le voyant du filtre s'éteigne."
+  alt: "Un compteur de vitesse sans chiffres, l'aiguille à une allure soutenue et régulière"
+  legende: "Gardez une allure régulière, à la vitesse ou au régime que demande votre notice, jusqu'à ce que le voyant s'éteigne."
 symptome: "Le voyant du filtre à particules s'allume, ou un message signale un risque de colmatage du filtre."
 tutoriel:
   outils:
-    - une voie rapide où rouler à allure régulière
-  duree: "Jusqu'à l'extinction du voyant : 10 à 20 minutes environ selon les notices Renault et Dacia (Diesel) ; la notice Seat Ibiza demande d'aller à l'atelier s'il reste allumé après 30 minutes"
+    - "une route où vous pouvez garder une allure régulière, comme une voie rapide"
+  duree: "20 minutes environ ; 30 au plus"
   difficulte: facile
-  quand_ne_pas_le_faire_soi_meme: "Si le voyant moteur s'allume aussi : suivez la consigne de sa ligne dans l'encadré, en tête de page. Si le voyant du filtre reste allumé après la régénération, si le voyant Service s'y ajoute, ou si l'additif est au minimum : faites intervenir un garage."
+  quand_ne_pas_le_faire_soi_meme: "Le voyant moteur ou le voyant Service est allumé aussi, ou un message parle d'additif."
 carburant: essence et diesel
 contexte:
   - après des trajets toujours courts
@@ -79,63 +130,93 @@ prochaine_revue: 2027-11-16
 #   alignée sur sa notice ; paquet travaux/etape-12/format-3/paquet-format-3.md, §7).
 validation: dd4ee2c92d0fdb3f82d6bd2a132c18020c186f8970c73e1a427fb86d9aa3da65
 causes:
-  - cause: Filtre qui commence à se saturer
-    explication: "C'est ce que signale le voyant du filtre à particules : selon les notices lues, la régénération en roulant l'éteint. La notice Seat Ibiza conseille d'éviter les trajets toujours courts, qui réduisent la durée de vie du filtre."
+  - cause: "Le filtre commence à se boucher"
+    explication: "Le voyant est allumé seul. Vous nettoyez le filtre vous-même, en roulant."
     pieces:
       - regeneration-fap
-  - cause: Additif du filtre à particules au minimum
-    explication: "Les notices Peugeot 208 et Citroën C3 décrivent, sur leurs versions Diesel, un réservoir d'additif du filtre à particules : quand son niveau est au minimum, elles demandent d'en faire faire l'appoint par le réseau ou un atelier qualifié."
+    prix: rien à payer
+  - cause: "Il manque de l'additif"
+    explication: "Certains diesels en ont un réservoir, comme la Peugeot 208 et la Citroën C3. C'est un garage qui fait l'appoint."
     pieces:
       - appoint-additif-fap
-  - cause: Filtre que la régénération ne suffit plus à nettoyer
-    explication: "Si le voyant reste allumé après 30 minutes de régénération, la notice Seat Ibiza demande de faire réparer le défaut par un atelier spécialisé. Aucune notice lue ne nomme la pièce en cause : la tranche retenue est celle du filtre à remplacer, la plus lourde."
+  - cause: "Filtre bouché, à nettoyer au garage"
+    explication: "Rouler ne suffit plus. Demandez si un nettoyage suffit avant d'accepter un filtre neuf."
+    pieces:
+      - nettoyage-fap
+    prix: selon la panne
+  - cause: "Filtre à remplacer"
+    explication: "C'est la réparation la plus chère de cette page. Demandez deux devis, et le prix d'un nettoyage à côté."
     pieces:
       - filtre-a-particules
+    prix: selon la voiture
 ---
 
-## Nettoyer le FAP soi-même : ce que décrivent les notices
+## Peut-on nettoyer un FAP soi-même ?
 
-Les notices lues décrivent une seule façon de nettoyer le filtre à particules soi-même : la régénération en roulant. À allure soutenue, la température monte dans le filtre et brûle la suie qui s'y accumule ; le voyant s'éteint quand c'est fait. Aucune ne décrit de nettoyage avec ou sans démontage, ni de produit à verser pour le nettoyer.
+Oui, en roulant. À bonne allure, l'échappement chauffe et brûle la suie qui bouche le filtre ({{cite:notice-seat-ibiza|p. 289}}).
 
-## Régénérer le filtre en roulant, étape par étape
+En conduite normale, il se nettoie même tout seul. Ce sont les petits trajets répétés qui l'encrassent : la suie s'accumule, puis le voyant s'allume ({{cite:notice-seat-ibiza|p. 289}}).
 
-{{repere:fap}}
+## À quelle vitesse, et combien de temps ?
 
-Ces étapes suivent les notices lues ; la vitesse ou le régime à tenir change selon la marque, et le tableau plus bas les donne.
-
-{{etapes}}
-
-1. Attendez que la circulation le permette : une voie rapide où vous pourrez rouler à allure régulière, dans le respect des limitations.
-2. Roulez à la vitesse ou au régime que donne la notice de votre voiture, sans couper le moteur.
-3. Continuez jusqu'à l'extinction du voyant du filtre à particules.
-4. S'il reste allumé après le temps que donne votre notice (30 minutes chez Seat ; 10 à 20 minutes environ chez Renault et Dacia, en Diesel), ou si le voyant Service s'y ajoute, faites contrôler la voiture au garage, comme le demande la ligne du voyant FAP : {{verdict:fap}}.
-5. Si le voyant moteur s'allume, c'est sa consigne, plus prudente, qui compte : {{verdict:moteur-orange-fixe}} pour le voyant moteur orange fixe ; {{verdict:moteur-rouge}} pour le voyant moteur rouge, ou le témoin STOP avec le message « Risque casse moteur ».
-
-Pendant la régénération, du bruit, des odeurs et un ralenti plus élevé peuvent se produire, selon la notice {{notice:notice-seat-ibiza}} ({{cite:notice-seat-ibiza|p. 290}}). Sur une voiture neuve, les notices {{notice:notice-peugeot-208}} et {{notice:notice-citroen-c3}} jugent normale une odeur de brûlé lors des premières régénérations ({{cite:notice-peugeot-208|p. 168}} ; {{cite:notice-citroen-c3|p. 115}}).
-
-## Vitesse et durée selon la notice
+L'allure change d'une voiture à l'autre. Roulez ainsi jusqu'à ce que le voyant s'éteigne, dans le respect des limitations.
 
 {{tableau}}
 
-| Notice | Vitesse ou régime | Jusqu'à quand |
-|---|---|---|
-| Peugeot 208, Citroën C3 (Diesel) | Au moins 60 km/h | Extinction du voyant |
-| Renault Clio 5, Dacia Sandero 3 (Diesel) | Régime de préférence au-dessus de 2 000 tours par minute | Extinction du voyant, au bout de 10 à 20 minutes environ |
-| Renault Clio 5, Dacia Sandero 3 (essence) | Environ 50 à 110 km/h | Extinction du voyant, au bout de 5 à 20 minutes environ selon Dacia |
-| Seat Ibiza | Entre 50 et 120 km/h | Extinction du voyant ; à l'atelier s'il reste allumé après 30 minutes |
+| Votre voiture | Comment rouler |
+|---|---|
+| Peugeot 208 diesel (2e génération) | À 60 km/h au moins |
+| Citroën C3 diesel (3e génération) | À 60 km/h au moins |
+| Renault Clio 5 diesel (phase 2) | Si possible au-dessus de 2 000 tours par minute, 10 à 20 minutes environ |
+| Renault Clio 5 essence (phase 2) | Entre 50 et 110 km/h, 5 à 20 minutes environ |
+| Dacia Sandero 3 diesel (depuis octobre 2025) | Si possible au-dessus de 2 000 tours par minute, 10 à 20 minutes environ |
+| Dacia Sandero 3 essence (depuis octobre 2025) | Entre 50 et 110 km/h, 5 à 20 minutes environ |
+| Seat Ibiza, essence ou diesel (5e génération) | Entre 50 et 120 km/h, 30 minutes au plus |
 
-Le tableau résume les notices lues ({{cite:notice-peugeot-208|p. 14-15}} ; {{cite:notice-citroen-c3|p. 114-115}} ; {{cite:notice-renault-clio-5|p. 186 et 188}} ; {{cite:notice-dacia-sandero-3|p. 160 et 162}} ; {{cite:notice-seat-ibiza|p. 288-290}}). La page du [voyant FAP](/voyants/fap/) cite, dans son tableau des notices, la consigne exacte de chaque marque pour le voyant.
+Ces allures viennent des notices ({{cite:notice-peugeot-208|p. 14-15 et 168}} ; {{cite:notice-citroen-c3|p. 114}} ; {{cite:notice-renault-clio-5|p. 186 et 188}} ; {{cite:notice-dacia-sandero-3|p. 160 et 162}} ; {{cite:notice-seat-ibiza|p. 289-290}}).
 
-## Additif du filtre à particules : un appoint au garage
+Votre voiture n'est pas dans la liste ? Cherchez « filtre à particules » dans sa notice.
 
-{{repere:ligne-4}}
+## Nettoyer le filtre en roulant, étape par étape
 
-La notice {{notice:notice-peugeot-208}} décrit, en Diesel, un réservoir d'additif du filtre à particules : quand son niveau minimum est atteint, un message s'affiche avec le témoin, et elle demande de faire réaliser l'appoint rapidement dans le réseau ou un atelier qualifié ({{cite:notice-peugeot-208|p. 15}}). La notice {{notice:notice-citroen-c3}} demande cette mise à niveau impérativement et rapidement ; chez elle, un témoin du filtre qui reste affiché signale un manque d'additif ({{cite:notice-citroen-c3|p. 113-115}}). Dans ce cas, le geste à faire est l'appoint, pas la régénération.
+{{tutoriel}}
 
-## Nettoyage sans démontage, hydrogène, karcher ?
+{{etapes}}
 
-Aucune des notices lues ne décrit ces nettoyages, ni d'autre nettoyage à faire soi-même que la régénération en roulant. Aucune autre source admise par le site ne les décrit non plus : ils ne sont donc ni décrits ni recommandés ici. Si la régénération ne suffit pas, c'est au garage de trouver la cause.
+1. Choisissez une route où vous pourrez rouler sans vous arrêter.
+2. Moteur chaud, prenez l'allure du tableau et gardez-la, sans couper le moteur.
+3. Continuez jusqu'à ce que le voyant s'éteigne. Si vous vous arrêtez avant, il faut parfois recommencer.
+4. Il est encore allumé au bout de 30 minutes, ou le voyant Service s'allume ? Allez au garage.
+5. Le voyant moteur s'allume ? Arrêtez-vous dès que c'est sans danger, et suivez sa consigne en haut de la page.
 
-## Éviter que le filtre se bouche
+Pendant ce trajet, un bruit, une odeur ou un ralenti plus élevé sont normaux ({{cite:notice-seat-ibiza|p. 290}}). Sur une voiture neuve, une odeur de brûlé l'est aussi les premières fois ({{cite:notice-peugeot-208|p. 168}} ; {{cite:notice-citroen-c3|p. 115}}).
 
-La notice Seat Ibiza conseille d'utiliser toujours la bonne huile moteur et le bon carburant, et d'éviter les trajets toujours courts, pour ne pas réduire la durée de vie du filtre ({{cite:notice-seat-ibiza|p. 290}}). En Diesel, la notice {{notice:notice-dacia-sandero-3}} conseille, pour faciliter la régénération, un long trajet de plus de 20 minutes environ sur des axes routiers tous les 200 km ({{cite:notice-dacia-sandero-3|p. 161}}).
+L'échappement est alors très chaud. Ne vous garez pas sur de l'herbe ou des feuilles sèches ({{cite:notice-renault-clio-5|p. 186}} ; {{cite:notice-dacia-sandero-3|p. 160}}).
+
+## Quand rouler ne suffit pas
+
+### Le voyant reste allumé
+
+N'insistez pas : le filtre est peut-être trop bouché. La notice de la Seat Ibiza demande de faire réparer la voiture s'il est encore allumé après 30 minutes ({{cite:notice-seat-ibiza|p. 290}}).
+
+Sur une Renault Clio 5 ou une Dacia Sandero 3, un filtre saturé allume aussi le voyant Service, avec le message « Injection à contrôler ». Allez chez un représentant de la marque ({{cite:notice-renault-clio-5|p. 187}} ; {{cite:notice-dacia-sandero-3|p. 161}}).
+
+### Un message parle d'additif
+
+Certains diesels ajoutent un additif au gazole pour nettoyer le filtre. Quand le réservoir d'additif est presque vide, il faut faire l'appoint, dans le réseau de la marque ou un atelier qualifié ({{cite:notice-peugeot-208|p. 15}} ; {{cite:notice-citroen-c3|p. 113-114}}).
+
+### Hydrogène, karcher, sans démontage : ça marche ?
+
+Aucune des cinq notices lues ne parle de ces nettoyages, ni d'un produit à verser, ni d'un filtre à démonter soi-même. Rien ne permet donc de les recommander ici.
+
+Un garage vous en propose un ? Demandez ce qui se passe si le voyant revient, et le prix d'un filtre neuf à côté.
+
+## Les pannes possibles, et ce qu'elles coûtent
+
+{{pannes}}
+
+## Comment éviter qu'il se bouche ?
+
+- Faites de temps en temps un long trajet sur route : plus de 20 minutes tous les 200 km, pour une Renault Clio 5 ou une Dacia Sandero 3 diesel ({{cite:notice-renault-clio-5|p. 187}} ; {{cite:notice-dacia-sandero-3|p. 161}}).
+- Évitez de ne faire que des petits trajets.
+- Utilisez l'huile et le carburant que demande votre notice ({{cite:notice-seat-ibiza|p. 290}}).

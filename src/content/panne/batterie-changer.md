@@ -136,8 +136,8 @@ format3:
     voiture-ne-demarre-pas: La voiture ne démarre toujours pas
 illustration:
   fichier: batterie-ordre-bornes
-  alt: "Une batterie et ses deux câbles : on débranche d'abord le câble négatif, puis le positif ; on rebranche d'abord le positif, puis le négatif"
-  legende: "L'ordre de la notice Seat Ibiza : débrancher d'abord le câble négatif (-), rebrancher d'abord le positif (+). La notice Toyota Yaris fait aussi commencer le débranchement par la borne négative."
+  alt: "Une batterie et ses deux câbles : le négatif se débranche en premier et se rebranche en dernier"
+  legende: "Débranchez d'abord le câble négatif (-). Rebranchez d'abord le positif (+)."
 symptome: "La batterie est en fin de vie, endommagée, ou ne tient plus la charge malgré les recharges."
 tutoriel:
   outils:
