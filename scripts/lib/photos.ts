@@ -190,12 +190,17 @@ export function constatsPhotoDeLaPage(html: string, fichier: string, photo: Phot
   const format3 = AU_FORMAT3.test(html);
   if (figure.attr('data-photo') !== photo.id) e('PHOTO-RENDU', `figure de la photo « ${figure.attr('data-photo') ?? ''} » au lieu de « ${photo.id} »`);
   if (format3) {
-    if ($('[data-visuel], figure[data-illustration], .photo-titre').length > 0 || !figure.is('.vue, .photo')) e('PHOTO-RENDU', "au format 3, la photo tient la place de l'illustration, seule et sans petit titre (figure .vue ou .photo)");
+    // Dans le texte rédigé, l'illustration de la page peut montrer autre chose (« {{illustration}} », FORMAT3-VISUEL) ; ailleurs, jamais.
+    const dessinsHorsTexte = $('figure[data-illustration]').toArray().filter((el) => $(el).closest('[data-corps]').length === 0);
+    if ($('[data-visuel], .photo-titre').length > 0 || dessinsHorsTexte.length > 0 || !figure.is('.vue, .photo') || figure.closest('[data-corps]').length > 0) e('PHOTO-RENDU', "au format 3, la photo tient la place de l'illustration, seule et sans petit titre (figure .vue ou .photo), hors du texte rédigé");
   } else if (!visuel.is('[data-visuel]') || !figure.prev().is('figure[data-illustration]') || visuel.children().length !== 2) {
     e('PHOTO-RENDU', "la photo suit l'illustration, dans le bloc du visuel (data-visuel : l'illustration puis la photo, rien d'autre)");
   }
   const img = figure.children('img').first();
-  const place = format3 ? PLACES_PHOTO[figure.is('.vue') ? 'vue' : 'photo'] : { tailles: TAILLES_PHOTO, principale: false };
+  const place = format3 ? PLACES_PHOTO[figure.is('.vue') ? 'vue' : figure.is('.dessous') ? 'dessous' : 'photo'] : { tailles: TAILLES_PHOTO, principale: false };
+  // Image principale (chargée la première) si et seulement si elle précède la première situation de la page.
+  const avantLesSituations = $('figure[data-photo], [data-encadre-ligne]').first().is('figure');
+  if (format3 && place.principale !== avantLesSituations) e('PHOTO-RENDU', `la photo ${avantLesSituations ? 'précède' : 'suit'} la première situation : figure ${avantLesSituations ? '.photo, image principale' : '.vue ou .photo.dessous, chargement différé'}`);
   if (img.length !== 1) e('PHOTO-RENDU', "l'image est un enfant direct de la figure de la photo");
   else for (const p of problemesImage(img, photo, place.tailles, photo.alt, place.principale)) e('PHOTO-RENDU', p);
   if (!format3 && (brut(figure.children('.photo-titre').first().text()) !== affiche(titrePhoto(photo)) || !figure.children().first().is('.photo-titre'))) e('PHOTO-RENDU', `petit titre « ${titrePhoto(photo)} » attendu en tête de la figure`);

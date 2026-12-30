@@ -30,7 +30,8 @@
 //  - FORMAT3-EXTRAITS : l'extrait de chaque notice, mot pour mot, avec sa page, dans une partie repliée ;
 //  - FORMAT3-SOURCES : « Sources » repliée, son titre compte les sources par nature ;
 //  - FORMAT3-SOMMAIRE : le sommaire mène à chaque titre du texte et rappelle que le texte est rédigé par une IA ;
-//  - FORMAT3-VISUEL : une photo du registre ou une illustration du site, nommée, et une seule ;
+//  - FORMAT3-VISUEL : une photo du registre ou une illustration du site, nommée, et une seule ; avec une photo, l'illustration de la
+//    page peut s'y ajouter une fois, dans le texte ;
 //  - FORMAT2-METHODE et FORMAT2-PARAGRAPHES : mêmes règles qu'au format 2 sur le texte rédigé.
 // Page de tous les voyants (outil) : FORMAT3-TOUS-VOYANTS et FORMAT3-DESSINS, dans controle-outil-format3.ts. Page d'un code, tutoriel et
 // dossier : FORMAT3-CODE, FORMAT3-TUTORIEL et FORMAT3-HISTORIQUE, dans controle-types-format3.ts.
@@ -689,9 +690,11 @@ export function controlerFormat3(page: PageEditoriale, html: string, fichier: st
   }
 
   // Visuel (FORMAT3-VISUEL) : le contenu d'une photo est contrôlé par PHOTO-RENDU et PHOTO-CREDIT.
+  // Une page qui a une photo peut aussi montrer son illustration, une fois, dans le texte (« {{illustration}} »).
   const visuels = elements('figure[data-photo], figure[data-illustration]');
-  if (visuels.length !== 1) e('FORMAT3-VISUEL', `une photo du registre ou une illustration du site, une seule ; trouvé : ${visuels.length}`);
-  const dessin = visuels[0]?.is('[data-illustration]') === true ? visuels[0] : undefined;
+  const dansLeTexte = visuels.filter((v) => v.is('[data-illustration]') && v.closest('[data-corps]').length > 0 && visuels.some((x) => x.is('[data-photo]')));
+  if (visuels.length - dansLeTexte.length !== 1 || dansLeTexte.length > 1) e('FORMAT3-VISUEL', `une photo du registre ou une illustration du site, une seule, et au plus l'illustration de la page dans le texte quand la page a une photo ; trouvé : ${visuels.length}`);
+  const dessin = visuels.find((v) => v.is('[data-illustration]'));
   if (dessin !== undefined) {
     const svg = dessin.children('svg, img').first();
     const nomme = svg.is('svg') ? svg.attr('role') === 'img' && (svg.attr('aria-label') ?? '').trim() !== '' : (svg.attr('alt') ?? '').trim() !== '';

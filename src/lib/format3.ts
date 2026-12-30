@@ -103,12 +103,15 @@ export const PAGES_UNE_COLONNE = 9;
 
 /**
  * Places de la photo d'une page, par classe de sa figure, avec leur `sizes`. `vue` : bandeau du voyant, moitié droite sur
- * ordinateur ; au téléphone, elle suit les situations, hors du premier écran, et se charge en différé. `photo` : page fluide,
- * sous la réponse, dans le premier écran du téléphone ; image principale de la page, chargée la première (IMAGE-CHARGEMENT).
+ * ordinateur ; au téléphone, elle suit les situations, hors du premier écran, et se charge en différé. `photo` : page « niveau
+ * d'huile », sous la réponse, dans le premier écran du téléphone ; image principale de la page, chargée la première
+ * (IMAGE-CHARGEMENT). `dessous` : page informative, même place sur ordinateur, sous les situations au téléphone, donc en différé.
+ * L'image est la principale si et seulement si elle précède la première situation (PHOTO-RENDU).
  */
 export const PLACES_PHOTO = {
-  vue: { tailles: '(min-width: 60rem) 45vw, 100vw', principale: false },
-  photo: { tailles: '(min-width: 60rem) 26rem, calc(100vw - 2rem)', principale: true },
+  vue: { classe: 'vue', tailles: '(min-width: 60rem) 45vw, 100vw', principale: false },
+  photo: { classe: 'photo', tailles: '(min-width: 60rem) 26rem, calc(100vw - 2rem)', principale: true },
+  dessous: { classe: 'photo dessous', tailles: '(min-width: 60rem) 26rem, calc(100vw - 2rem)', principale: false },
 } as const;
 
 /** Le texte rédigé d'une page, références remplacées (modeles.ts, texteRedige), reçu en paramètre : pas de cycle d'imports. */
@@ -351,21 +354,19 @@ export function imgPhotoFormat3(photo: Pick<Photo, 'id' | 'alt'>, tailles: strin
 }
 
 /**
- * Visuel de la page : la photo du registre, avec sa légende et son crédit ; sans photo, l'illustration de la page. `dansLeTexte` : loin du
- * premier écran, chargée en différé.
+ * Visuel de la page : la photo du registre, avec sa légende et son crédit ; sans photo, l'illustration de la page.
  */
-export function visuel(c: Contexte, classe: keyof typeof PLACES_PHOTO, dansLeTexte = false): string {
+export function visuel(c: Contexte, place: keyof typeof PLACES_PHOTO): string {
   const photo = c.site.photos?.get(c.page.id);
   if (photo !== undefined) {
-    const { tailles } = PLACES_PHOTO[classe];
-    const principale = PLACES_PHOTO[classe].principale && !dansLeTexte;
+    const { classe, tailles, principale } = PLACES_PHOTO[place];
     return `<figure class="${classe}" data-photo="${attributHtml(photo.id)}">${imgPhotoFormat3(photo, tailles, principale ? 'principale' : 'differee')}<figcaption><span class="photo-legende">${texteHtml(legendePhoto(photo))}</span> ${creditPhoto(photo)}</figcaption></figure>`;
   }
-  return illustrationHtml(c, classe);
+  return illustrationHtml(c, place);
 }
 
 /** L'illustration dessinée pour la page, avec sa légende : son visuel, ou un dessin de plus dans le texte quand une photo l'est déjà. */
-function illustrationHtml(c: Contexte, classe: keyof typeof PLACES_PHOTO): string {
+function illustrationHtml(c: Contexte, place: keyof typeof PLACES_PHOTO): string {
   const { illustration } = c.page;
   if (illustration === undefined) return echec(c.page, 'ni photo au registre, ni illustration (règle 2i)');
   const svg = c.site.illustrations?.get(illustration.fichier) ?? echec(c.page, `illustration « ${illustration.fichier} » introuvable`);
@@ -374,7 +375,7 @@ function illustrationHtml(c: Contexte, classe: keyof typeof PLACES_PHOTO): strin
   const enLigne = illustrationEnLigne(svg, illustration.alt, illustration.fichier);
   const dimensions = c.site.imagesEnFichiers?.has(c.page.id) === true ? dimensionsDessin(svg) : undefined;
   const dessin = dimensions !== undefined ? imgIllustration(illustration.fichier, illustration.alt, dimensions) : enLigne;
-  return `<figure class="${classe}" data-illustration>${dessin}<figcaption>${texteHtml(illustration.legende)} <span class="credit">${texteHtml(FORMAT2.credit)}</span></figcaption></figure>`;
+  return `<figure class="${PLACES_PHOTO[place].classe}" data-illustration>${dessin}<figcaption>${texteHtml(illustration.legende)} <span class="credit">${texteHtml(FORMAT2.credit)}</span></figcaption></figure>`;
 }
 
 // ---- Votre voiture --------------------------------------------------------------------------------------------
@@ -522,7 +523,7 @@ function blocDuMarqueur(c: Contexte, marqueur: string, duType: BlocsDuType): str
   if (estDuType(marqueur)) return duType[marqueur] ?? echec(c.page, `« {{${marqueur}}} » : ce type de page n'a pas ce bloc, ou la page n'a pas de quoi l'écrire`);
   if (marqueur === 'pannes') return pannesHtml(c);
   if (marqueur === 'voyants') return voyantsHtml(c);
-  if (marqueur === 'visuel') return visuel(c, 'photo', true);
+  if (marqueur === 'visuel') return visuel(c, 'photo');
   if (marqueur === 'illustration') {
     if (c.site.photos?.get(c.page.id) === undefined) echec(c.page, '« {{illustration}} » : sans photo au registre, l\'illustration est déjà le visuel de la page');
     return illustrationHtml(c, 'photo');
