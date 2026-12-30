@@ -109,12 +109,14 @@ export const PAGES_UNE_COLONNE = 9;
  * ordinateur ; au téléphone, elle suit les situations, hors du premier écran, et se charge en différé. `photo` : page « niveau
  * d'huile », sous la réponse, dans le premier écran du téléphone ; image principale de la page, chargée la première
  * (IMAGE-CHARGEMENT). `dessous` : page informative, même place sur ordinateur, sous les situations au téléphone, donc en différé.
- * L'image est la principale si et seulement si elle précède la première situation (PHOTO-RENDU).
+ * L'image est la principale si et seulement si elle précède la première situation (PHOTO-RENDU). `texte` : l'illustration d'une page qui a
+ * une photo, posée dans le texte rédigé (« {{illustration}} ») ; sa largeur est limitée, pour que ses mots ne dépassent pas les titres.
  */
 export const PLACES_PHOTO = {
   vue: { classe: 'vue', tailles: '(min-width: 60rem) 45vw, 100vw', principale: false },
   photo: { classe: 'photo', tailles: '(min-width: 60rem) 26rem, calc(100vw - 2rem)', principale: true },
   dessous: { classe: 'photo dessous', tailles: '(min-width: 60rem) 26rem, calc(100vw - 2rem)', principale: false },
+  texte: { classe: 'photo dans-texte', tailles: '(min-width: 32rem) 30rem, calc(100vw - 2rem)', principale: false },
 } as const;
 
 /** Le texte rédigé d'une page, références remplacées (modeles.ts, texteRedige), reçu en paramètre : pas de cycle d'imports. */
@@ -544,7 +546,7 @@ function blocDuMarqueur(c: Contexte, marqueur: string, duType: BlocsDuType): str
   if (marqueur === 'visuel') return visuel(c, 'photo');
   if (marqueur === 'illustration') {
     if (c.site.photos?.get(c.page.id) === undefined) echec(c.page, '« {{illustration}} » : sans photo au registre, l\'illustration est déjà le visuel de la page');
-    return illustrationHtml(c, 'photo');
+    return illustrationHtml(c, 'texte');
   }
   return questionHtml(c, Number(marqueur.slice('cas:'.length)));
 }
@@ -672,12 +674,24 @@ export function titreDesExtraits(groupes: readonly { citations: readonly Pick<Ex
   return surNotice.some(Boolean) ? FORMAT3.extraitsMeles : FORMAT3.extraitsTextes;
 }
 
+/**
+ * Nom d'une source suivi de l'endroit cité. Le registre nomme déjà l'article d'un texte officiel : « Code de la route, article R323-22 »
+ * puis « I, 1° », jamais « article R323-22 » deux fois.
+ */
+export function sansArticleRepete(nom: string, emplacement: string): string {
+  const article = /^article\s+[^\s,;]+/iu.exec(emplacement)?.[0];
+  if (article === undefined || !nom.toLowerCase().endsWith(article.toLowerCase())) return emplacement;
+  return emplacement.slice(article.length).replace(/^[\s,;]+/, '');
+}
+
 function extraitsHtml(c: Contexte): string {
   const groupes = extraitsDeLaPage(c.page, c.format3, c.lignes, c.site.voyants);
   if (groupes.length === 0) return '';
   const nom = (e: ExtraitCite): string => {
     const source = c.site.sources.get(e.source) ?? echec(c.page, `source « ${e.source} » absente du registre`);
-    return `<span data-source-id="${attributHtml(e.source)}"><b>${texteHtml(nomCourtSource(source))}</b>, ${texteHtml(pageCourte(e.emplacement))}</span>`;
+    const court = nomCourtSource(source);
+    const endroit = sansArticleRepete(court, pageCourte(e.emplacement));
+    return `<span data-source-id="${attributHtml(e.source)}"><b>${texteHtml(court)}</b>${endroit === '' ? '' : `, ${texteHtml(endroit)}`}</span>`;
   };
   const html = groupes.map((g) => {
     // Deux notices au texte identique (Renault et Dacia, par exemple) : un seul extrait, sous leurs deux noms.

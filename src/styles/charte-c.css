@@ -325,6 +325,8 @@ details.sources+details.sources{margin-top:0;border-top:0}
 .attendre th{font-weight:600;padding-right:.8rem;width:46%}
 .photo :is(img,svg){display:block;width:100%;height:auto}
 .photo[data-illustration] svg{background:#0d1116}
+/* Illustration posée dans le texte d'une page qui a une photo : ses mots restent sous la taille des titres. */
+.dans-texte{max-width:30rem}
 .photo figcaption{font-size:.8125rem;color:var(--gris);margin-top:.3rem;line-height:1.35}
 .lecture{background:var(--creux);padding:1.5rem 0 1rem;margin-top:.6rem}
 .resultats{list-style:none;margin:.8rem 0 0;padding:0;border-top:2px solid var(--encre)}

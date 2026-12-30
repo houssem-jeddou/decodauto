@@ -37,7 +37,7 @@ export const DESSINS_ORGANES: Readonly<Record<DessinOrgane, string>> = {
   rappel: trait('<rect x="8" y="15" width="48" height="35" rx="3"/><path d="M9 19l23 18 23-18"/>'),
   // Niveaux et fluides : ce que l'on lit sur le bocal, le bidon ou la notice.
   'bocal-bas': trait(`${BOCAL}<path d="M13 48h38"/><path d="M42 39h9M42 30h9"/>`),
-  'bocal-vide': trait(`${BOCAL}<path d="M42 42h9M42 32h9"/>`),
+  'bocal-vide': trait(`${BOCAL}<path d="M42 42h9M42 32h9"/><path d="M22 32l12 12M34 32L22 44"/>`),
   'bocal-baisse': trait(`${BOCAL}<path d="M13 45h38"/><path d="M32 26v12M27 33l5 5 5-5"/>`),
   goutte: trait('<path d="M32 8q-16 21-16 31a16 16 0 0 0 32 0q0-10-16-31z"/><path d="M25 40a7 7 0 0 0 7 7"/>'),
   bidon: trait(`${BIDON}<path d="M32 28q-7 9-7 13a7 7 0 0 0 14 0q0-4-7-13z"/>`),

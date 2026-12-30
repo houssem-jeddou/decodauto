@@ -312,7 +312,7 @@ L’urgence dit quand agir. La consigne la contient :
 
 #### Le coût probable
 
-Le coût est donné panne par panne, avec un prix quand il est connu. Sans prix, la page le dit : « selon la voiture », « selon la panne ».
+Le coût est donné dépense par dépense, avec un prix quand il est connu. Sans prix, la page le dit : « selon la voiture », « selon la panne », « le prix du bidon » ou « gratuit ou presque », par exemple.
 
 #### Les montants en euros
 
