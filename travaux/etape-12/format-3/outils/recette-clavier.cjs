@@ -68,7 +68,7 @@ const DIFFERENCE = `async ([a, b]) => {
   await page.goto(`http://127.0.0.1:${port}${adresses[0]}`, { waitUntil: 'networkidle' });
   const radios = page.locator('input[type=radio]');
   console.log('boutons radio :', await radios.count());
-  await radios.first().focus();
+  if (await radios.count() > 0) await radios.first().focus(); // une page de panne ou de code n'a pas de choix de voiture
   const visibles = [];
   for (let i = 0; i < await radios.count(); i++) {
     visibles.push(await page.evaluate(() => [...document.querySelectorAll('main h3')].filter((h) => h.offsetParent !== null && h.getClientRects().length).map((h) => h.textContent.trim().replace(/\s+/g, ' ')).slice(0, 3).join(' / ') + ' ← ' + (document.activeElement.labels?.[0]?.textContent.trim().replace(/\s+/g, ' ') ?? '?') + (document.activeElement.checked ? ' (coché)' : '')));

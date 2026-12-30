@@ -111,7 +111,7 @@ format3:
       suite: "Contact coupé et yeux protégés, nettoyez-les si elles sont oxydées. Pour les câbles ou le booster, suivez votre notice. Rien n'y fait ? Faites contrôler la batterie et le circuit électrique par un garage."
       lien:
         vers: "Les cosses : peut-on les resserrer soi-même ?"
-        libelle: "Les cosses : vous, ou un garage ?"
+        libelle: "Qui peut les resserrer ?"
     - place: haut
       ligne: 2
       dessin: batterie
