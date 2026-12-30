@@ -73,7 +73,7 @@ format3:
       ligne: 1
       titre: "Voyant FAP orange, allumé seul"
       consigne: "Vous pouvez rouler. Dès que la circulation le permet, faites une vingtaine de minutes à plus de 60 km/h, sans couper le moteur."
-      suite: "Gardez une allure régulière, jusqu'à ce que le voyant s'éteigne : le filtre se nettoie en roulant. Il reste allumé, ou le voyant Service s'allume aussi ? Allez au garage."
+      suite: "Gardez une allure régulière, régime moteur pas trop bas, jusqu'à ce que le voyant s'éteigne : le filtre se nettoie en roulant. Il reste allumé, ou le voyant Service s'allume aussi ? Allez au garage."
       lien:
         vers: "Peut-on rouler avec le voyant FAP allumé ?"
         libelle: "Voir pour ma voiture"
@@ -173,7 +173,7 @@ format3:
       consignes:
         - ligne: 1
           libelle: "Seul"
-          texte: "Vous pouvez rouler. Dès que la circulation le permet, faites une vingtaine de minutes à allure soutenue et régulière, à plus de 60 km/h par exemple, sans couper le moteur, jusqu'à ce qu'il s'éteigne. Il reste allumé, ou le voyant Service s'allume aussi ? Allez au garage."
+          texte: "Vous pouvez rouler. Dès que la circulation le permet, faites une vingtaine de minutes à allure soutenue et régulière, à plus de 60 km/h par exemple, régime moteur pas trop bas, sans couper le moteur, jusqu'à ce qu'il s'éteigne. Il reste allumé, ou le voyant Service s'allume aussi ? Allez au garage."
         - ligne: 2
           libelle: "Avec le voyant moteur"
           texte: "Arrêtez-vous dès que c'est sans danger. Ne repartez que si votre notice le permet, prudemment et droit au garage ; sinon, appelez un garage ou l'assistance."

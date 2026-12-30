@@ -7,7 +7,7 @@
 // Sur les données de la page (constatsTextesFormat3) :
 //  - FORMAT3-PRUDENCE : une situation dont le niveau est « non » dit de s'arrêter ou de ne pas démarrer, dans la phrase affichée
 //    en grand ; de même la réponse directe d'une page dont la première situation est à « non » ; le texte affiché d'une situation
-//    dit chaque geste que demande l'action validée (GESTES) ;
+//    dit chaque geste que demande l'action validée (GESTES), et d'agir sans attendre quand l'urgence validée est immédiate ;
 //  - FORMAT3-LAMPE : un des voyants dessinés à côté d'une situation a la couleur de sa ligne ; une situation saisie dit les siens ;
 //  - FORMAT3-VOITURE : chaque voiture a une consigne par situation, dans l'ordre, avec le libellé de l'état du voyant (fixe,
 //    clignotant, rouge, STOP…) ; elle a un texte si et seulement si sa notice est citée pour cette situation ; une notice qui
@@ -119,7 +119,7 @@ export const GESTES: readonly { geste: string; demande: RegExp; dit: RegExp }[] 
   { geste: 'jusqu\'à ce que le voyant s\'éteigne', demande: /\bjusqu a l extinction\b/, dit: /\bjusqu a (?:l extinction|ce qu il s eteigne|ce que le voyant s eteigne)\b/ },
   { geste: 'attendez que le voyant s\'éteigne', demande: /\battendez que le voyant s eteigne\b/, dit: /\battendez (?:que le voyant|qu il) s eteigne\b/ },
   { geste: 'allez droit au garage', demande: /\bgarage le plus proche\b|\bjusqu au garage\b/, dit: /\b(?:garage le plus proche|droit au garage|ne (?:le )?redemarrez pas)\b/ },
-  { geste: 'allez au garage', demande: /\ballez au garage\b/, dit: /\b(?:garage|atelier|reparateur|reseau)\b/ },
+  { geste: 'allez au garage', demande: /\ballez (?:\S+ ){0,3}(?:au|dans un) garage\b/, dit: /\b(?:garage|atelier|reparateur|reseau)\b/ },
   { geste: 'appelez un garage ou l\'assistance', demande: /\bfaites appel\b/, dit: /\b(?:appelez|faites (?:imperativement )?appel)\b/ },
   { geste: 'vérifiez le niveau', demande: /\bverifiez (?:\S+ ){0,3}le niveau\b/, dit: /\b(?:verifiez|controlez) (?:\S+ ){0,3}le niveau\b/ },
   { geste: 'faites l\'appoint', demande: /\b(?:completez|faites l appoint|fait l appoint)\b/, dit: /\b(?:completez|ajoutez|faites l appoint)\b/ },
@@ -137,13 +137,22 @@ export const GESTES: readonly { geste: string; demande: RegExp; dit: RegExp }[] 
   { geste: 'éteignez les équipements électriques', demande: /\beteignez les equipements\b/, dit: /\b(?:eteignez|ne (?:le )?redemarrez pas)\b/ },
   { geste: 'pas de siège enfant à l\'avant', demande: /\bn installez pas de siege enfant\b/, dit: /\bpas de siege enfant\b/ },
   { geste: 'réactivez l\'airbag', demande: /\breactivez l airbag\b/, dit: /\b(?:reactivez|remettez) (?:l airbag|le)\b/ },
-  { geste: 'faites vérifier la voiture', demande: /\bfaites (?:verifier|controler)\b/, dit: /\b(?:faites|passez) (?:la )?(?:verifier|controler|voir)\b/ },
+  { geste: 'faites vérifier la voiture', demande: /\b(?:faites|faire) (?:verifier|controler)\b/, dit: /\b(?:faites|faire|passez) (?:la |les )?(?:verifier|controler|voir)\b/ },
+  { geste: 'faites remplacer les plaquettes usées', demande: /\bremplacer celles qui sont usees\b/, dit: /\bremplacer\b/ },
+  { geste: 'régime pas trop bas', demande: /\bregime moteur pas trop bas\b/, dit: /\b(?:regime (?:moteur )?pas trop bas|moteur tourner trop (?:bas|lentement)|sous regime)\b/ },
+  { geste: 'suivez la consigne de l\'autre voyant, plus prudente', demande: /\bc est sa consigne plus prudente\b/, dit: /\b(?:arretez vous|consigne (?:d apres )?plus prudente)\b/ },
 ];
 /** Gestes de l'action validée que le texte affiché ne dit pas. */
 export function gestesTus(action: string, affiche: string): string[] {
   const [demande, dit] = [n(action), n(affiche)];
   return GESTES.filter((g) => g.demande.test(demande) && !g.dit.test(dit)).map((g) => g.geste);
 }
+/**
+ * Mots qui disent d'agir sans attendre. Le format 3 n'écrit plus l'urgence de la grille à côté du verdict : quand elle est
+ * « immédiate » et que la voiture peut rouler, la consigne doit la dire. (À « non », la consigne dit déjà de s'arrêter.)
+ */
+const SANS_ATTENDRE = /\b(?:sans attendre|au plus tot|au plus vite|tout de suite|immediatement|des que possible|des que la circulation le permet)\b/;
+export const urgenceTue = (ligne: Pick<LigneResolue, 'verdict' | 'urgence'>, affiche: string): boolean => ligne.urgence === 'immédiate' && !interdit(ligne.verdict) && !SANS_ATTENDRE.test(n(affiche));
 /** Montant en euros écrit à la main. */
 const EUROS = /\d[\s\u00a0\u202f]*(?:€|euros?\b)/i;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'] as const;
@@ -187,6 +196,7 @@ function constatsPrudence(page: PageEditoriale, format3: Format3, lignes: readon
         constats.push(erreur('FORMAT3-PRUDENCE', `cas « ${cas.titre} » : le niveau de sa ligne est « ${ligne.verdict} », sa consigne dit de s'arrêter ou de ne pas démarrer ; écrite : « ${cas.consigne} »`, fichier));
       }
       tus(`cas « ${cas.titre} »`, ligne.action, `${cas.consigne} ${cas.suite}`);
+      if (urgenceTue(ligne, `${cas.consigne} ${cas.suite}`)) constats.push(erreur('FORMAT3-PRUDENCE', `cas « ${cas.titre} » : l'urgence de sa ligne est « ${ligne.urgence} », le texte affiché dit d'agir sans attendre ; écrit : « ${cas.consigne} ${cas.suite} »`, fichier));
     }
   });
   const enTrop = format3.cas.filter((c) => c.ligne !== undefined && c.ligne > lignes.length);
@@ -312,6 +322,7 @@ function constatsVoitures(format3: Format3, lignes: readonly LigneResolue[], don
     if (interdit(ligne.verdict) && !ditDeSArreter(k.texte)) a(`« ${k.libelle} » : la consigne la plus prudente dit de s'arrêter ou de ne pas démarrer ; écrite : « ${k.texte} »`);
     const gestes = gestesTus(ligne.action, k.texte);
     if (gestes.length > 0) a(`« ${k.libelle} » : l'action validée demande aussi ${gestes.map((g) => `« ${g} »`).join(', ')} ; écrite : « ${k.texte} »`);
+    if (urgenceTue(ligne, k.texte)) a(`« ${k.libelle} » : l'urgence de la situation est « ${ligne.urgence} », la consigne dit d'agir sans attendre ; écrite : « ${k.texte} »`);
   }
   return constats;
 }
