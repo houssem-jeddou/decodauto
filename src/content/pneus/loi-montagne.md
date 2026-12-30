@@ -348,7 +348,7 @@ Dès que vous voyez ce panneau et que la route est enneigée, même en dehors de
 
 Les pneus hiver ne suffisent plus si un panonceau précise que seules les chaînes sont admises ({{cite:arrete-1967-11-24-signalisation|article 4, version en vigueur depuis le 24/03/2024}} ; {{cite:securite-routiere-equipements-hivernaux|rubrique « Le panneau de signalisation B26 »}}).
 
-Il y a de la neige ou du verglas, mais pas ce panneau ? Aucun des textes lus n'impose alors de monter les chaînes. La Sécurité routière ne prévoit pourtant de les laisser dans le coffre que sur une route sans neige ni verglas.
+Il y a de la neige ou du verglas, mais pas ce panneau ? Sans pneus hiver, montez vos chaînes ou vos chaussettes par prudence, même si aucun des textes lus ne l'impose. La Sécurité routière ne parle de les garder dans le coffre que sur une route sans neige ni verglas ({{cite:securite-routiere-equipements-hivernaux|rubrique « Pourquoi cette réglementation ? »}}).
 
 ## Que faire avant de partir en montagne ?
 

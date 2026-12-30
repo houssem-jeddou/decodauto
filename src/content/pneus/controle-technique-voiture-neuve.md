@@ -151,6 +151,8 @@ causes:
 
 Partez du mois de première mise en circulation de la voiture. Le tableau vaut pour une voiture de 2023 : retirez un an pour 2022, ajoutez-en un pour 2024.
 
+Elle a été mise en circulation un 1er du mois ? La limite est le dernier jour du mois d'avant.
+
 {{tableau}}
 
 | Mise en circulation | Au plus tôt | Au plus tard |
@@ -196,7 +198,7 @@ La voiture peut aussi être immobilisée, et mise en fourrière si elle n'est pa
 
 {{pannes}}
 
-Pour comparer les centres près de chez vous, l'administration publie une carte de leurs tarifs sur prix.conso.gouv.fr ({{cite:dgccrf-prix-controle-technique|carte des centres}}).
+Pour comparer les centres près de chez vous, l'administration publie une carte de leurs tarifs, prix.conso.gouv.fr : le lien est dans « Sources », en bas de page ({{cite:dgccrf-prix-controle-technique|carte des centres}}).
 
 ## Contrôle défavorable : que faire ?
 

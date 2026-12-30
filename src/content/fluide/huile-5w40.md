@@ -65,17 +65,17 @@ format3:
     - place: haut
       ligne: 1
       dessin: notice
-      titre: "Ma notice cite la 5W40"
-      consigne: "Vous pouvez rouler, et mettre de la 5W40 si le bidon porte aussi la norme demandée."
-      suite: "Cette norme est écrite dans la notice, avec le grade : ACEA C3 pour toutes les voitures du tableau."
+      titre: "Ma notice ou mon carnet d'entretien cite la 5W40"
+      consigne: "Vous pouvez en mettre si le bidon porte aussi la norme demandée."
+      suite: "Cette norme est écrite dans la notice, avec le grade. Pour les Fiat Panda, Punto, 500 et 500L du tableau : ACEA C3 et 9.55535-S2, ou 9.55535-T2 au GPL ou au méthane."
       lien:
         vers: "Huile 5W40 : pour quelles voitures ?"
         libelle: Voir pour ma voiture
     - place: haut
       ligne: 2
       dessin: notice-non
-      titre: "Ma notice ne la cite pas"
-      consigne: "Vous pouvez rouler, mais ne versez pas de 5W40."
+      titre: "Ni ma notice ni mon carnet d'entretien ne la citent"
+      consigne: "N'en versez pas."
       suite: "Prenez l'huile que demande votre notice ou votre carnet d'entretien, même si la 5W40 convient à une autre version du même modèle. Un doute ? Demandez à un garage de la marque."
   note_prix: "Montant relevé en décembre 2026 chez deux éditeurs, pièce et main-d'œuvre comprises."
   sommaire:
@@ -143,8 +143,8 @@ prochaine_revue: 2027-11-17
 # Encadré revalidé par Houssem le 30/11/2026 à 16 h 10 (lot P1, point V1 du paquet travaux/etape-12/lot-p1-grades-huile/paquet-p1.md).
 validation: f297323fe51eb00034bbd1581b0f423e6e1af0f4d588c8cefc5474dbcbc77564
 causes:
-  - cause: "Un bidon, pour en rajouter"
-    explication: "Vous versez l'huile vous-même."
+  - cause: "Rajouter de l'huile vous-même"
+    explication: "Vous ne payez que l'huile : pas de main-d'œuvre."
     pieces:
       - appoint-huile
     prix: le prix du bidon
@@ -195,7 +195,7 @@ Trois choses, dans cet ordre.
 
 Sur une Fiat 500 ou 500L, si la bonne 5W-40 manque, vous pouvez compléter avec une huile qui a les caractéristiques écrites dans la notice. Le moteur risque alors de ne plus donner le meilleur de lui-même ({{cite:notice-fiat-500|p. 182}} ; {{cite:notice-fiat-500l|p. 226}}).
 
-Les Ford Fiesta et Kuga de 2009 et Fusion de 2011 admettent une 5W-40 en dépannage, sauf si elles roulent à l'E85 ({{cite:notice-ford-fiesta-2009|p. 138}} ; {{cite:notice-ford-kuga-2009|p. 159}} ; {{cite:notice-ford-fusion-2011|p. 117}}). La Seat Ibiza, elle, admet une huile ACEA C3 en dépannage, un demi-litre au plus ({{cite:notice-seat-ibiza|p. 293}}).
+Les Ford Fiesta et Kuga de 2009 et Fusion de 2011 admettent une 5W-40 en dépannage, à la norme ACEA que cite la notice, sauf si elles roulent à l'E85. Leur notice préfère toutefois une 5W-30 ({{cite:notice-ford-fiesta-2009|p. 138}} ; {{cite:notice-ford-kuga-2009|p. 159}} ; {{cite:notice-ford-fusion-2011|p. 117}}). La Seat Ibiza, elle, admet une huile ACEA C3 en dépannage, un demi-litre au plus ({{cite:notice-seat-ibiza|p. 293}}).
 
 Vous avez déjà versé une huile que votre notice ne cite pas ? La page [huile moteur](/huile-moteur/) dit si vous pouvez rouler, et mène à la vérification du niveau.
 
@@ -205,7 +205,7 @@ Vous avez déjà versé une huile que votre notice ne cite pas ? La page [huile 
 
 ## Vous vous demandez aussi
 
-### Ma notice ne cite pas la 5W40 : puis-je en mettre quand même ?
+### Ni ma notice ni mon carnet ne citent la 5W40 : puis-je en mettre quand même ?
 
 Non, même si une autre version de votre voiture en prend. Les notices des Peugeot 208 et Citroën C3 demandent de vérifier, avant chaque appoint, que l'huile est bien celle prévue pour le moteur ({{cite:notice-peugeot-208|p. 166}} ; {{cite:notice-citroen-c3|p. 113}}). Sur la Peugeot 208, une huile non recommandée peut faire perdre la garantie.
 

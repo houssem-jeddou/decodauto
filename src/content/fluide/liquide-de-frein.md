@@ -21,7 +21,7 @@ h1: "Liquide de frein : niveau bas, quel liquide mettre et quand le remplacer ?"
 description: "Niveau de liquide de frein bas : quand s'arrêter, quel liquide mettre (DOT 4 ou autre, selon votre voiture), quand le changer et à quel prix."
 libelle_court: Liquide de frein
 question_decision: "Puis-je rouler si le niveau de liquide de frein baisse, et quand faut-il le changer ?"
-reponse_directe: "Le niveau est sous le repère MIN, ou il baisse vite ? Arrêtez-vous : le circuit de freinage fuit peut-être. Mettez seulement le liquide que demande votre notice, et faites-le changer quand le carnet d'entretien le prévoit."
+reponse_directe: "Le niveau est sous le repère MIN, ou il baisse vite ? Arrêtez-vous : le circuit de freinage fuit peut-être. Mettez seulement le liquide indiqué dans votre notice, et faites-le changer quand le carnet d'entretien le prévoit."
 situations:
   - situation: "Au réservoir, le niveau de liquide de frein est sous le repère mini, ou il a nettement baissé en peu de temps"
     voyant_lie: frein-rouge
@@ -172,7 +172,7 @@ causes:
     pieces:
       - liquide-de-frein
   - cause: "Des plaquettes usées"
-    explication: "Le niveau baisse à mesure qu'elles s'usent."
+    explication: "Le niveau baisse à mesure qu'elles s'usent. Prix pour les deux roues avant, disques compris. Des plaquettes seules coûtent moins cher ; sur une grosse voiture, comptez plus."
     pieces:
       - plaquettes-et-disques
   - cause: "Une fuite du circuit de freinage"
@@ -184,7 +184,7 @@ causes:
 
 ## Quel liquide de frein pour votre voiture ?
 
-Celui que demande sa notice, et pas un autre. DOT 4 est une norme : cherchez la même sur le bidon.
+Celui qu'indique sa notice, et pas un autre. DOT 4 est une norme : cherchez la même sur le bidon.
 
 {{tableau}}
 
@@ -206,10 +206,10 @@ Sous le capot, sur le côté d'un petit réservoir. Pas besoin de l'ouvrir.
 {{illustration}}
 
 1. Garez-vous à plat et coupez le contact.
-2. Ouvrez le capot et cherchez le réservoir : votre notice montre où il est. Ne touchez pas le moteur, il peut être brûlant.
+2. Ouvrez le capot et cherchez le réservoir : votre notice montre où il est. Ne touchez pas le moteur, il peut être brûlant. Gardez aussi les mains loin du ventilateur, qui peut démarrer à tout moment ({{cite:notice-renault-clio-5|p. 337}}).
 3. Lisez le niveau sur la paroi. Il doit être entre MIN et MAX, et même près du MAX sur une Peugeot 208 ou une Citroën C3 ({{cite:notice-peugeot-208|p. 166}} ; {{cite:notice-citroen-c3|p. 113}}).
 
-Faites ce contrôle souvent, et tout de suite si la voiture freine un peu moins bien, même à peine ({{cite:notice-renault-clio-5|p. 336}} ; {{cite:notice-dacia-sandero-3|p. 299}}). Dans ce cas, par prudence, faites aussi contrôler les freins, même si la notice ne le demande pas.
+Faites ce contrôle souvent, et tout de suite si la voiture freine un peu moins bien, même à peine ({{cite:notice-renault-clio-5|p. 336}} ; {{cite:notice-dacia-sandero-3|p. 299}}). Dans ce cas, par prudence, faites aussi contrôler les freins avant de repartir, même si la notice ne le demande pas.
 
 ## Le niveau baisse : est-ce normal ?
 
@@ -230,7 +230,7 @@ Sous le MIN, ou si le niveau baisse vite, en rajouter ne suffit pas : une fuite 
 Pour un simple complément, entre MIN et MAX :
 
 1. Nettoyez le bouchon avant de l'ouvrir ({{cite:notice-peugeot-208|p. 166}} ; {{cite:notice-citroen-c3|p. 113}}).
-2. Versez le liquide que demande votre notice, sans dépasser le MAX.
+2. Versez le liquide indiqué dans votre notice, sans dépasser le MAX.
 3. Refermez le réservoir, puis le bidon.
 
 Ce liquide est toxique : gardez-le dans son bidon d'origine, hors de portée des enfants. Il attaque aussi la peinture de la voiture ({{cite:notice-seat-ibiza|p. 299}}).

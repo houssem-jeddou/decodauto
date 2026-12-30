@@ -24,7 +24,7 @@ h1: "Liquide de refroidissement : quel liquide mettre, comment lire le niveau, q
 description: "Quel liquide de refroidissement mettre, où lire le niveau et comment en rajouter sans se brûler. Bocal vide, niveau qui baisse, liquide marron : que faire."
 libelle_court: Liquide de refroidissement
 question_decision: "Quel liquide de refroidissement mettre, et puis-je rouler s'il en manque ?"
-reponse_directe: "Mettez le liquide que demande votre notice ou un garage de la marque. Le niveau se lit moteur froid, entre MIN et MAX : s'il est bas, complétez. Bocal vide : arrêtez-vous et faites-vous dépanner."
+reponse_directe: "Mettez le liquide indiqué dans votre notice, sinon demandez à un garage de la marque. Le niveau se lit moteur froid, entre MIN et MAX : s'il est bas, complétez. Bocal vide : ne démarrez pas et faites-vous dépanner."
 situations:
   - situation: "Moteur froid, le niveau est proche du repère mini ou en dessous, et il reste du liquide dans le vase d'expansion"
     verdict: oui avec précautions
@@ -113,9 +113,9 @@ format3:
     - place: haut
       ligne: 1
       dessin: bocal-bas
-      titre: "Le niveau est au MIN ou en dessous"
+      titre: "Le niveau est près du MIN, ou en dessous"
       consigne: "Moteur froid, complétez sans attendre jusqu'au MAX."
-      suite: "Il doit rester un peu de liquide dans le bocal. Prenez celui que demande votre notice, ne dépassez pas le MAX, et n'ouvrez jamais le bouchon moteur chaud."
+      suite: "Il doit rester un peu de liquide dans le bocal. Prenez celui qu'indique votre notice, ne dépassez pas le MAX, et n'ouvrez jamais le bouchon moteur chaud."
       lien:
         vers: Rajouter du liquide de refroidissement
         libelle: Comment en rajouter
@@ -123,13 +123,13 @@ format3:
       ligne: 2
       dessin: bocal-vide
       titre: "Le bocal est vide"
-      consigne: "Arrêtez-vous dès que c'est sans danger et coupez le moteur."
-      suite: "Ne repartez pas et n'ajoutez pas de liquide vous-même : le moteur pourrait s'abîmer. Appelez un garage ou l'assistance pour un dépannage."
+      consigne: "Ne démarrez pas : faites-vous dépanner."
+      suite: "Vous roulez ? Arrêtez-vous dès que c'est sans danger et coupez le moteur. N'ajoutez pas de liquide vous-même : le moteur pourrait s'abîmer. Appelez un garage ou l'assistance."
     - place: haut
       ligne: 5
       titre: "Voyant de température rouge"
       consigne: "Arrêtez-vous dès que c'est sans danger, et laissez refroidir le moteur."
-      suite: "Faut-il le couper tout de suite ? Cela dépend de la voiture. Une fois froid, vérifiez le bocal. Le voyant reste allumé ou se rallume ? Ne repartez pas : appelez un garage ou l'assistance."
+      suite: "Coupez-le, sauf si votre notice dit de le laisser d'abord tourner au ralenti. Une fois froid, vérifiez le bocal. Le voyant reste allumé ou se rallume ? Ne repartez pas : appelez un garage ou l'assistance."
       lien:
         page: surchauffe-moteur
         libelle: Voir pour ma voiture
@@ -138,7 +138,7 @@ format3:
       dessin: bocal-baisse
       titre: "Le niveau baisse souvent, ou la voiture perd du liquide"
       consigne: "Vous pouvez rouler. Faites vérifier le circuit au garage dans les jours qui viennent."
-      suite: "D'ici là, surveillez le niveau moteur froid, et complétez-le s'il le faut."
+      suite: "D'ici là, surveillez le niveau moteur froid, et complétez-le s'il le faut. Une grosse fuite ? Ne repartez pas : appelez un garage ou l'assistance."
     - place: question
       ligne: 4
       titre: "Le liquide est devenu marron"
@@ -233,7 +233,7 @@ causes:
 
 ## Quel liquide de refroidissement pour votre voiture ?
 
-Celui que demande sa notice. Elle ne le nomme pas ? Demandez la référence à un garage de la marque ({{cite:notice-seat-ibiza|p. 297}} ; {{cite:notice-renault-clio-5|p. 334-335}} ; {{cite:notice-dacia-sandero-3|p. 298}} ; {{cite:notice-peugeot-208|p. 167}} ; {{cite:notice-citroen-c3|p. 113}}).
+Celui qu'indique sa notice. Elle ne le nomme pas ? Demandez la référence à un garage de la marque ({{cite:notice-seat-ibiza|p. 297}} ; {{cite:notice-renault-clio-5|p. 334-335}} ; {{cite:notice-dacia-sandero-3|p. 298}} ; {{cite:notice-peugeot-208|p. 167}} ; {{cite:notice-citroen-c3|p. 113}}).
 
 {{tableau}}
 
@@ -261,7 +261,7 @@ Seulement s'il en reste dans le bocal. S'il est vide, n'ajoutez rien : la notice
 
 1. Attendez que le moteur soit froid, au moins une heure après l'avoir coupé ({{cite:notice-peugeot-208|p. 167}}). Le circuit est sous pression : ouvert à chaud, il peut vous brûler.
 2. Couvrez le bouchon d'un chiffon, et dévissez-le doucement.
-3. Versez le liquide que demande votre notice, jusqu'au MAX, sans le dépasser.
+3. Versez le liquide indiqué dans votre notice, jusqu'au MAX, sans le dépasser.
 4. Le niveau ne bouge plus ? Revissez bien le bouchon ({{cite:notice-seat-ibiza|p. 298}}).
 
 N'attendez pas que le liquide passe sous le MIN : les notices des Renault Clio 5 et Dacia Sandero 3 demandent de compléter avant ({{cite:notice-renault-clio-5|p. 334}} ; {{cite:notice-dacia-sandero-3|p. 298}}). Et ne versez jamais de liquide froid dans un moteur très chaud ({{cite:notice-renault-clio-5|p. 387}} ; {{cite:notice-dacia-sandero-3|p. 350}}).
@@ -271,6 +271,8 @@ N'attendez pas que le liquide passe sous le MIN : les notices des Renault Clio 5
 Un appoint de temps en temps, oui. Sur une Peugeot 208, la notice trouve normal d'en faire un entre deux révisions ({{cite:notice-peugeot-208|p. 167}}).
 
 S'il baisse encore et encore, ou si la voiture perd du liquide, montrez-la à un garage de la marque ou à un atelier spécialisé ({{cite:notice-renault-clio-5|p. 335}} ; {{cite:notice-dacia-sandero-3|p. 298}} ; {{cite:notice-seat-ibiza|p. 298}}). En attendant, moteur refroidi, regardez si les durites, ces tuyaux en caoutchouc, ou le radiateur fuient ({{cite:notice-toyota-yaris|p. 322-323}}).
+
+Elle en perd beaucoup ? Par prudence, ne repartez pas : appelez un garage ou l'assistance. La notice de la Toyota Yaris demande, dans ce cas, de joindre tout de suite un concessionnaire ({{cite:notice-toyota-yaris|p. 323}}).
 
 Le liquide bouillonne dans le bocal, ou le moteur chauffe ? Suivez la page [moteur qui surchauffe](/moteur-qui-surchauffe/), pas à pas.
 

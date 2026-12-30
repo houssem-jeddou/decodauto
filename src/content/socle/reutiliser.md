@@ -43,7 +43,7 @@ Plusieurs dessins représentent un symbole qui n'appartient pas au site : les sy
 ## Ce que la licence ne couvre pas
 
 - **Les textes** : citez un court passage entre guillemets, avec le lien de la page.
-- **Les verdicts** : un verdict sans sa page peut devenir faux, car il change quand une notice ou un texte officiel change. Donnez toujours le lien de la page et sa date « Mis à jour le ».
+- **Les consignes** (rouler ou s'arrêter, par exemple) : sans sa page, une consigne peut devenir fausse, car elle change quand une notice ou un texte officiel change. Donnez toujours le lien de la page et sa date « Mis à jour le ».
 - **Les photos** : elles viennent de Wikimedia Commons, sous leur propre licence, indiquée sous chaque photo avec son auteur.
 - **Les extraits de notices** : ils appartiennent aux constructeurs, et le site n'en cite que de courts passages. Reprenez-les depuis la notice.
 - **Le dessin de la marque** : le logo et les icônes de decodauto.com restent réservés.
@@ -52,7 +52,7 @@ Plusieurs dessins représentent un symbole qui n'appartient pas au site : les sy
 
 Donnez le titre de la page, le nom du site, sa date « Mis à jour le » et son adresse. Par exemple : « Titre de la page », decodauto.com, mis à jour le JJ/MM/AAAA, suivi de l'adresse de la page.
 
-Pour une fiche à garder dans la voiture ou à afficher dans un atelier, imprimez la page depuis votre navigateur. La version imprimée garde la décision et les verdicts écrits en toutes lettres, et indique l'adresse de la page.
+Pour une fiche à garder dans la voiture ou à afficher dans un atelier, imprimez la page depuis votre navigateur. La version imprimée garde la consigne de chaque situation, et indique l'adresse de la page.
 
 ## Pour un autre usage
 

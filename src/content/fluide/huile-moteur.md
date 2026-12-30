@@ -85,7 +85,7 @@ format3:
       dessin: bidon
       titre: "J'ai mis une autre huile que celle prévue"
       consigne: "Faites changer l'huile dès que possible par un garage."
-      suite: "Sur une Seat Ibiza, vous pouvez rouler si vous en avez versé un demi-litre au plus. Au-delà, ne forcez pas le moteur : 80 km/h au plus, et pas plus de 300 km. Une autre voiture ? Demandez d'abord à un garage de la marque."
+      suite: "Sur une Seat Ibiza, vous pouvez rouler si vous en avez versé un demi-litre au plus. Au-delà, ne forcez pas le moteur : 80 km/h au plus, et pas plus de 300 km. Une autre voiture ? Demandez à un garage de la marque avant de rouler."
     - place: haut
       ligne: 3
       dessin: bidon-doute
@@ -235,7 +235,7 @@ Le grade ne suffit pas. La Toyota Yaris essence et la Fiat Panda diesel accepten
 | ACEA C2, C3 ou C4 | Une huile faite pour les voitures à catalyseur et à filtre à particules |
 | API SERVICE et un code, comme SP | Le niveau de qualité, selon l'institut américain du pétrole |
 | Resource-Conserving | Une huile qui aide à moins consommer de carburant |
-| ILSAC | Une autre certification, elle aussi internationale |
+| ILSAC | La certification d'un comité international sur les lubrifiants |
 
 Ces mentions sont expliquées par la notice de la Toyota Yaris et par l'ACEA, l'association des constructeurs européens, dont le texte est en anglais (traduction decodauto) ({{cite:notice-toyota-yaris|p. 330-331}} ; {{cite:acea-oil-sequences-2023|p. 4}} ; {{cite:notice-fiat-panda|p. 204}} ; {{cite:notice-seat-ibiza|p. 293}}).
 
@@ -246,11 +246,11 @@ Attention à « C3 » : sur un bidon, c'est une classe d'huile, pas la Citroën 
 Quand votre carnet d'entretien le prévoit. Le tableau de bord vous le rappelle, par une clé ou un message.
 
 - **Renault Clio 5, Dacia Sandero 3** : sur certaines versions, la date se rapproche si vous roulez souvent lentement, faites du porte-à-porte, laissez tourner au ralenti ou tirez une remorque ({{cite:notice-renault-clio-5|p. 122}} ; {{cite:notice-dacia-sandero-3|p. 99}}).
-- **Seat Ibiza** : avec l'entretien flexible, tous les 2 ans au plus tard, et plus tôt selon votre façon de rouler. Il faut alors une huile longue durée, dite LongLife ({{cite:notice-seat-ibiza|p. 90 et 316}}).
+- **Seat Ibiza** : avec l'entretien flexible, tous les 2 ans au plus tard, et plus tôt selon votre façon de rouler. Il faut alors une huile longue durée, dite LongLife. Avec l'entretien fixe, la notice prévoit un passage au bout d'un an, ou plus tôt : tous les 5 000 à 15 000 km selon la voiture ({{cite:notice-seat-ibiza|p. 90 et 316}}).
 - **Toyota Yaris** : le message « Entretien d'huile requis » demande une vidange et un filtre neuf ({{cite:notice-toyota-yaris|p. 300}}).
 - **Peugeot 208, Citroën C3** : le filtre à huile se change à chaque vidange ({{cite:notice-peugeot-208|p. 168}} ; {{cite:notice-citroen-c3|p. 114}}).
 
-Petits trajets, embouteillages, poussière, froid, remorque : la notice de la Seat Ibiza avance alors certains entretiens, sans dire si la vidange en fait partie ({{cite:notice-seat-ibiza|p. 316}}).
+Petits trajets, embouteillages, poussière, froid, remorque : la notice de la Seat Ibiza avance alors certains entretiens, et l'huile moteur est sur sa liste. Demandez à votre garage s'il faut la changer plus tôt ({{cite:notice-seat-ibiza|p. 316-317}}).
 
 ### Faire la vidange soi-même
 

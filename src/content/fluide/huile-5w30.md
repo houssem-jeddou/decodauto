@@ -64,8 +64,8 @@ format3:
     - place: haut
       ligne: 1
       dessin: notice
-      titre: "Ma notice cite la 5W30"
-      consigne: "Vous pouvez rouler, et mettre de la 5W30 si le bidon porte aussi la norme demandée."
+      titre: "Ma notice ou mon carnet d'entretien cite la 5W30"
+      consigne: "Vous pouvez en mettre si le bidon porte aussi la norme demandée."
       suite: "Cette norme est écrite dans la notice, avec le grade."
       lien:
         vers: "Huile 5W30 : pour quelles voitures ?"
@@ -73,8 +73,8 @@ format3:
     - place: haut
       ligne: 2
       dessin: notice-non
-      titre: "Ma notice ne la cite pas"
-      consigne: "Vous pouvez rouler, mais ne versez pas de 5W30."
+      titre: "Ni ma notice ni mon carnet d'entretien ne la citent"
+      consigne: "N'en versez pas."
       suite: "Prenez l'huile que demande votre notice ou votre carnet d'entretien. Un doute ? Demandez à un garage de la marque."
   note_prix: "Montant relevé en décembre 2026 chez deux éditeurs, pièce et main-d'œuvre comprises."
   sommaire:
@@ -142,8 +142,8 @@ prochaine_revue: 2027-11-17
 # Encadré revalidé par Houssem le 30/11/2026 à 16 h 10 (lot P1, point V2 du paquet travaux/etape-12/lot-p1-grades-huile/paquet-p1.md).
 validation: 668ccdc155d8213076de67cda7d5384a6c423e8781d4628d6fdf52925168a54b
 causes:
-  - cause: "Un bidon, pour en rajouter"
-    explication: "Vous versez l'huile vous-même."
+  - cause: "Rajouter de l'huile vous-même"
+    explication: "Vous ne payez que l'huile : pas de main-d'œuvre."
     pieces:
       - appoint-huile
     prix: le prix du bidon
@@ -190,7 +190,7 @@ Sur les Fiat Panda, 500 et Punto, ce n'est pas le même moteur : la 5W40 va dans
 
 Ce sont trois classes d'huiles faites pour les voitures à catalyseur et à filtre à particules. Prenez celle que cite votre notice : l'ACEA, l'association des constructeurs européens qui les a définies, prévient que certaines ne conviennent pas à certains moteurs ({{cite:acea-oil-sequences-2023|p. 4}}).
 
-Ce qui les distingue, c'est leur teneur en « SAPS », le mot de ce document en anglais : moyenne pour C2 et C3, faible pour C4. La C2 vise aussi des moteurs conçus pour une huile de faible viscosité.
+Ce qui les distingue, c'est leur teneur en cendres sulfatées, phosphore et soufre (« SAPS » dans ce document en anglais) : moyenne pour C2 et C3, faible pour C4. La C2 vise aussi des moteurs conçus pour une huile de faible viscosité.
 
 Deux exemples : la Fiat 500 diesel Euro 5 demande une C2, et la Seat Ibiza n'admet une C3 que pour un dépannage ({{cite:notice-fiat-500|p. 182}} ; {{cite:notice-seat-ibiza|p. 293}}). Et « C3 » n'a rien à voir avec la Citroën C3.
 
@@ -198,7 +198,7 @@ Deux exemples : la Fiat 500 diesel Euro 5 demande une C2, et la Seat Ibiza n'adm
 
 Versez une huile du même type que celle qui est déjà dans le moteur, demande la notice de la Toyota Yaris ({{cite:notice-toyota-yaris|p. 248}}). La page [huile moteur](/huile-moteur/) mène à la vérification du niveau, et dit quoi faire si vous avez déjà versé une autre huile.
 
-L'huile prévue est introuvable ? Deux notices prévoient un dépannage.
+L'huile prévue est introuvable ? Plusieurs notices prévoient un dépannage.
 
 - **Fiat Panda et Fiat Punto diesel** : une huile ACEA C2 au moins, à remplacer dès que possible ({{cite:notice-fiat-panda|p. 204}} ; {{cite:notice-fiat-punto|p. 252}}).
 - **Ford Fiesta et Kuga de 2009, Fusion de 2011** : de préférence une 5W-30, à la norme ACEA que cite la notice ({{cite:notice-ford-fiesta-2009|p. 138}} ; {{cite:notice-ford-kuga-2009|p. 159}} ; {{cite:notice-ford-fusion-2011|p. 117}}).
@@ -209,7 +209,7 @@ L'huile prévue est introuvable ? Deux notices prévoient un dépannage.
 
 ## Vous vous demandez aussi
 
-### Ma notice ne cite pas la 5W30 : puis-je en mettre quand même ?
+### Ni ma notice ni mon carnet ne citent la 5W30 : puis-je en mettre quand même ?
 
 Non. Avant chaque appoint et chaque vidange, les notices des Peugeot 208 et Citroën C3 demandent de vérifier que l'huile est bien celle prévue pour le moteur ({{cite:notice-peugeot-208|p. 166}} ; {{cite:notice-citroen-c3|p. 113}}). Sur la Peugeot 208, une huile non recommandée peut faire perdre la garantie si le moteur casse.
 

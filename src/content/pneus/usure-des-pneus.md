@@ -73,11 +73,17 @@ situations:
     verdict: non, arrêt immédiat
     urgence: immédiate
     action: "Arrêtez-vous dès que vous pouvez le faire sans danger et vérifiez l'état des pneus. Si l'un d'eux est endommagé, ne repartez pas avec."
+    ecart_marques: "Une seule notice, celle de la Seat Ibiza, et deux consignes à suivre dans l'ordre : s'arrêter immédiatement et vérifier les pneus (p. 305) ; si aucun dégât n'est visible, rejoindre lentement et prudemment l'atelier spécialisé le plus proche (p. 304)."
     citations:
       - source: notice-seat-ibiza
         emplacement: "p. 305, « Pneus », AVERTISSEMENT"
         extrait: "Si, en cours de route, vous constatez des vibrations inhabituelles ou un tirage latéral de la direction, arrêtez-vous immédiatement et vérifiez l'état des pneus."
         verdict: non, arrêt immédiat
+        urgence: immédiate
+      - source: notice-seat-ibiza
+        emplacement: "p. 304, « Dégâts non apparents »"
+        extrait: "Si vous supposez qu'une roue est endommagée, réduisez immédiatement votre vitesse. Vérifiez si les pneus sont endommagés. Si aucun endommagement extérieur ne peut être décelé, rendez-vous à l'atelier spécialisé le plus proche en roulant lentement et prudemment pour faire contrôler le véhicule."
+        verdict: oui avec précautions
         urgence: immédiate
   - situation: "Après un choc contre un trottoir ou un obstacle"
     verdict: oui avec précautions
@@ -118,7 +124,7 @@ format3:
       dessin: volant
       titre: "En roulant, la voiture vibre ou tire d'un côté"
       consigne: "Arrêtez-vous dès que c'est sans danger et regardez les pneus."
-      suite: "Un pneu est abîmé ? Ne repartez pas avec : appelez un garage ou l'assistance. Rien à voir ? Allez lentement au garage le plus proche."
+      suite: "Un pneu est abîmé ? Ne repartez pas avec : appelez un garage ou l'assistance. Vous ne voyez rien ? Allez lentement au garage le plus proche. Mais si ça vibre au freinage, faites contrôler les freins avant de repartir."
     - place: haut
       ligne: 4
       dessin: trottoir
@@ -160,8 +166,8 @@ defaillances:
   - niveau: critique
     signification: "La profondeur des sculptures n'est pas conforme aux exigences (point 5.2.3.e.3) ; corde visible ou endommagée (point 5.2.3.d.3)"
 contre_visite:
-  delai: "Deux mois après le contrôle technique"
-  demarche: "La contre-visite se fait dans les deux mois qui suivent le contrôle, faute de quoi un nouveau contrôle complet est à refaire (article 7). Ce délai sert à remplacer les pneus et repasser : il n'autorise pas à rouler avec des pneus usés."
+  delai: "Dans les deux mois qui suivent le contrôle"
+  demarche: "Ce délai sert à remplacer les pneus et à repasser : il n'autorise pas à rouler avec des pneus usés. Passé les deux mois, un nouveau contrôle complet est à refaire (article 7)."
 illustration:
   fichier: usure-pneu-temoin
   alt: "Coupe de la bande de roulement : neuve, le témoin d'usure est en retrait au fond de la rainure ; usée, la bande arrive au niveau du témoin, il reste 1,6 mm. Sur le flanc, « TWI » ou un triangle repère l'emplacement des témoins"
@@ -171,10 +177,13 @@ cout_probable:
   sources:
     - notice-peugeot-208
     - notice-seat-ibiza
+  montants:
+    - amende-pneus
 sources:
   - arrete-2019-07-18-pneumatiques
   - arrete-1991-06-18-controle-technique
   - code-de-la-route-r314-1
+  - code-de-procedure-penale-r49
   - notice-peugeot-208
   - notice-citroen-c3
   - notice-renault-clio-5
@@ -195,7 +204,7 @@ causes:
       - regonflage
     prix: gratuit ou presque
   - cause: "Changer deux pneus"
-    explication: "Les deux d'un même essieu, posés."
+    explication: "Les deux d'un même essieu, posés. Sur une grosse voiture, comptez plus."
     pieces:
       - pneus
 ---
@@ -262,7 +271,7 @@ La première se règle en quelques minutes : la page [pression des pneus](/press
 
 Au contrôle technique, un témoin atteint impose une contre-visite. Elle se fait dans les deux mois : ce délai sert à changer les pneus, pas à rouler avec ({{cite:arrete-1991-06-18-controle-technique|annexe I, point 5.2.3, et article 7}}).
 
-Sur la route, le pneu doit garder ses dessins sur toute sa surface, sans toile visible ni déchirure profonde sur le flanc. Sinon, vous risquez une amende de la quatrième classe, et la voiture peut être immobilisée ({{cite:code-de-la-route-r314-1|article R314-1}}).
+Sur la route, le pneu doit garder ses dessins sur toute sa surface, sans toile visible ni déchirure profonde sur le flanc. {{montant:amende-pneus}}. La voiture peut aussi être immobilisée ({{cite:code-de-la-route-r314-1|article R314-1}} ; {{cite:code-de-procedure-penale-r49|article R49, 5°}}).
 
 {{loi}}
 

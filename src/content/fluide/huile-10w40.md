@@ -27,7 +27,7 @@ h1: "Huile 10W40 : que veut dire 10W40, et puis-je en mettre dans ma voiture ?"
 description: "Pour quelle voiture, l'huile 10W40 ? Celles dont la notice la cite, essence ou diesel : trois Ford l'admettent pour l'appoint. Ce que veut dire 10W40."
 libelle_court: Huile 10W40
 question_decision: "Puis-je mettre de l'huile 10W40 dans ma voiture ?"
-reponse_directe: "Seulement si la notice ou le carnet d'entretien de votre voiture la cite. Les Ford Fiesta et Kuga de 2009 et Fusion de 2011 l'admettent, essence et diesel, pour un appoint si l'huile prévue est introuvable."
+reponse_directe: "Le 10W dit comment l'huile coule à froid, le 40 à chaud. Mettez-en seulement si votre notice ou votre carnet d'entretien la cite. Les Ford Fiesta et Kuga de 2009 et Fusion de 2011 l'admettent pour dépanner, essence et diesel."
 situations:
   - situation: "Ni la notice ni le plan d'entretien de votre voiture ne citent la 10W40"
     verdict: oui avec précautions
@@ -71,14 +71,14 @@ format3:
     - place: haut
       ligne: 1
       dessin: notice-non
-      titre: "Ma notice ne cite pas la 10W40"
-      consigne: "Vous pouvez rouler, mais ne versez pas de 10W40."
+      titre: "Ni ma notice ni mon carnet d'entretien ne citent la 10W40"
+      consigne: "N'en versez pas."
       suite: "Prenez l'huile que demande votre notice ou votre carnet d'entretien. Un doute ? Demandez à un garage de la marque."
     - place: haut
       ligne: 2
       dessin: bidon
       titre: "Ma notice ne la cite que pour un appoint"
-      consigne: "Vous pouvez rouler. La 10W40 ne sert qu'à dépanner, et jamais s'il fait moins de -20 °C."
+      consigne: "Elle ne sert qu'à dépanner, et jamais s'il fait moins de -20 °C."
       suite: "C'est le cas des Ford Fiesta et Kuga de 2009 et Fusion de 2011. Prenez d'abord l'huile prévue, sinon une 5W30, et la 10W40 en dernier, toujours à la norme ACEA que cite la notice."
   note_prix: "Montant relevé en décembre 2026 chez deux éditeurs, pièce et main-d'œuvre comprises."
   sommaire:
@@ -147,8 +147,8 @@ prochaine_revue: 2027-11-17
 # travaux/etape-12/demande-50/lot-1/paquet-lot-1.md).
 validation: 3796855eb39c26b1b05c779c84eed4da045e07894c82e52d894d23d1121c4124
 causes:
-  - cause: "Un bidon, pour en rajouter"
-    explication: "Vous versez l'huile vous-même."
+  - cause: "Rajouter de l'huile vous-même"
+    explication: "Vous ne payez que l'huile : pas de main-d'œuvre."
     pieces:
       - appoint-huile
     prix: le prix du bidon
@@ -207,7 +207,7 @@ Une huile qui ne convient pas peut abîmer le moteur, et la garantie ne joue pas
 
 ## Vous vous demandez aussi
 
-### Ma notice ne cite pas la 10W40 : que faire du bidon ?
+### Ni ma notice ni mon carnet ne citent la 10W40 : que faire du bidon ?
 
 Gardez-le pour une voiture dont la notice la cite. Les notices des Peugeot 208 et Citroën C3 demandent de vérifier, avant un appoint ou une vidange, que l'huile est bien celle prévue pour le moteur ({{cite:notice-peugeot-208|p. 166}} ; {{cite:notice-citroen-c3|p. 113}}). Sur la Peugeot 208, une huile non recommandée peut faire perdre la garantie.
 

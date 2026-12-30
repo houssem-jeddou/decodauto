@@ -132,7 +132,7 @@ defaillances:
   - niveau: critique
     signification: "Un danger direct et immédiat sur la route, ou une atteinte grave à l'environnement. Résultat R : le contrôle ne vaut que le jour même."
 contre_visite:
-  delai: "Deux mois après le contrôle technique"
+  delai: "Dans les deux mois qui suivent le contrôle"
   demarche: "Faites réparer, puis présentez de nouveau la voiture. Il reste une défaillance majeure ou critique ? Une autre contre-visite se fait dans les mêmes deux mois. Ce délai n'autorise pas à rouler avec le défaut."
 illustration:
   fichier: contre-visite-delais
@@ -164,7 +164,7 @@ causes:
     pieces:
       - contre-visite
   - cause: "Des pneus usés"
-    explication: "Prix de deux pneus, posés : les deux d'un même essieu."
+    explication: "Prix de deux pneus, posés : les deux d'un même essieu. Sur une grosse voiture, comptez plus."
     pieces:
       - pneus
   - cause: "Des plaquettes de frein usées"
@@ -212,7 +212,7 @@ Non. C'est un danger direct et immédiat sur la route, ou une atteinte grave à 
 
 Une seule suffit pour avoir un R, et le contrôle ne vaut alors que le jour même. La contre-visite, elle, se fait dans les deux mois.
 
-Depuis le 1er janvier 2026, un rappel grave jamais fait donne aussi un R, quand le constructeur a classé la voiture « stop drive », par exemple à cause d'un airbag Takata ({{cite:service-public-controle-technique|points vérifiés}}).
+Depuis le 1er janvier 2026, un rappel grave jamais fait donne aussi un R, par exemple pour un airbag Takata. C'est le cas quand le constructeur a classé la voiture « stop drive », ce qui veut dire « ne roulez plus ». Elle ne peut alors plus circuler dès le lendemain du contrôle, tant qu'elle n'est pas réparée ({{cite:service-public-controle-technique|points vérifiés}}).
 
 ## Délai de contre-visite dépassé
 

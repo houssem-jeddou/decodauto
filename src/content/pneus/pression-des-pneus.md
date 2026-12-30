@@ -25,8 +25,8 @@ defaillances:
   - niveau: majeure
     signification: "Système de contrôle de la pression des pneus manifestement inopérant (point 5.2.3.h.2)"
 contre_visite:
-  delai: "Deux mois après le contrôle technique"
-  demarche: "Une défaillance majeure donne un résultat défavorable : la contre-visite se fait dans les deux mois, faute de quoi un nouveau contrôle complet est à refaire (article 7)."
+  delai: "Dans les deux mois qui suivent le contrôle"
+  demarche: "Elle est à faire si le résultat est défavorable, donc avec une défaillance majeure. Passé les deux mois, un nouveau contrôle complet est à refaire (article 7)."
 cout_probable:
   base_de_calcul: "La dépense va du regonflage, que vous faites vous-même, au pneu à remplacer s'il est crevé ou endommagé (liste des pièces du site)."
   sources:
@@ -90,7 +90,7 @@ causes:
     pieces:
       - reparation-crevaison
   - cause: "Changer deux pneus"
-    explication: "S'ils sont trop abîmés pour être réparés. Prix de deux pneus, posés."
+    explication: "S'ils sont trop abîmés pour être réparés. Prix de deux pneus, posés ; sur une grosse voiture, comptez plus."
     pieces:
       - pneus
 ---
@@ -109,7 +109,7 @@ Celle que donne l'étiquette de votre voiture, et aucune autre : elle dépend du
 | Seat Ibiza (5e génération) | Sur le cadre de la porte avant gauche, face arrière | Au moins une fois par mois, et avant tout long trajet |
 | Toyota Yaris (depuis 2020) | Sur le cadre de la porte du conducteur. La notice donne aussi les valeurs | Toutes les deux semaines de préférence, au moins une fois par mois |
 
-Vous avez une autre voiture ? Cherchez l'étiquette au même endroit, sinon dans sa notice.
+Vous avez une autre voiture ? Cherchez l'étiquette au même endroit ; sinon, votre notice dit où elle est.
 
 ### Pression avant et arrière, à vide ou en charge
 
@@ -134,13 +134,13 @@ Vous n'avez pas de quoi gonfler ? Un garage peut le faire.
 Vous venez de rouler ? Il faut viser un peu plus haut que l'étiquette. Deux notices disent de combien ({{cite:notice-peugeot-208|p. 110}} ; {{cite:notice-renault-clio-5|p. 348}}) :
 
 - **Peugeot 208** : ajoutez 0,3 bar aux valeurs de l'étiquette ;
-- **Renault Clio 5** : ajoutez 0,2 à 0,3 bar, et ne dégonflez jamais un pneu chaud.
+- **Renault Clio 5** : ajoutez 0,2 à 0,3 bar.
 
-Pour une autre voiture, suivez sa notice, ou attendez que les pneus refroidissent.
+Pour une autre voiture, suivez sa notice, ou attendez que les pneus refroidissent. Et ne dégonflez jamais un pneu chaud, même si sa pression dépasse celle de l'étiquette ({{cite:notice-renault-clio-5|p. 348}} ; {{cite:notice-seat-ibiza|p. 306}}).
 
 ## Pneus sous-gonflés : ce que vous risquez
 
-La voiture tient moins bien la route et freine moins court. Les pneus s'usent plus vite, et vous consommez plus. C'est pire si vous roulez chargé, vite ou longtemps, dit la notice de la Peugeot 208 ({{cite:notice-peugeot-208|p. 110}}).
+La voiture tient moins bien la route et s'arrête moins vite. Les pneus s'usent plus vite, et vous consommez plus. C'est pire si vous roulez chargé, vite ou longtemps, dit la notice de la Peugeot 208 ({{cite:notice-peugeot-208|p. 110}}).
 
 Des pneus trop peu gonflés, ou gonflés différemment, peuvent aussi s'abîmer et vous faire perdre le contrôle, prévient celle de la Seat Ibiza ({{cite:notice-seat-ibiza|p. 312}}). Ne vous fiez pas à l'œil : un pneu peut manquer d'air sans que cela se voie. Seule la mesure le dit ({{cite:notice-peugeot-208|p. 110}}).
 
