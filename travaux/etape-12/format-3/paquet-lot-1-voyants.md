@@ -10,10 +10,13 @@ n° 51 (`travaux/etape-12/demande-changement-51.md`), après la réponse de Hous
    ESP, pression des pneus, direction. Elles ont deux fois moins de mots à lire, et disent quoi faire voiture par voiture.
 2. **Aucun verdict ne change**, ni aucune urgence, ni aucune action validée. Titres, adresses et questions traitées restent aussi.
 3. **La Citroën C3 rejoint les cinq autres voitures** sur tous les voyants que sa notice décrit.
-4. **À regarder de près : les neuf choix du §2.** Ce sont les endroits où la page est plus prudente que la notice d'une voiture, ou
+4. **À regarder de près : les treize choix du §2.** Ce sont les endroits où la page est plus prudente que la notice d'une voiture, ou
    réunit deux passages d'une notice.
-5. **Douze réparations ont maintenant un prix** (§3). Deux n'en ont pas, parce que les sites ne sont pas d'accord.
-6. **Réservoir d'AdBlue** : la page signale que Stellantis peut payer une partie des pièces (§3).
+5. **Dix réparations ont maintenant un prix** (§3). Quatre n'en ont pas : les sites ne sont pas d'accord, ou le prix change trop d'une
+   voiture à l'autre.
+6. **Réservoir d'AdBlue** : la page signale que Stellantis peut payer une partie de la réparation (§3).
+7. **Une revue indépendante a relu le lot** : 24 remarques, dont 2 bloquantes, toutes traitées (§9). Ce qui a été réécrit ensuite n'a pas
+   été relu.
 
 Tout le reste se vérifie dans [les tableaux du lot](lot-1/consignes-et-notices.md) : chaque consigne affichée y est face à l'extrait de sa
 notice, avec la page. Ils sont tirés des données du dépôt, pas recopiés à la main.
@@ -42,30 +45,40 @@ pas décrit dans les pages relevées. », suivies de la consigne la plus prudent
 | 5 | ESP qui clignote, toutes **sauf la Seat** | Le système travaille ; aucune consigne | « Par prudence, levez le pied, même si la notice ne le demande pas. » | La base retient la consigne de Seat : adapter sa vitesse tout de suite |
 | 6 | Airbag OFF, **Peugeot 208 et Citroën C3** | L'airbag du passager est coupé ; siège enfant dos à la route possible | « Par prudence, remettez la commande sur ON dès que vous retirez le siège, même si la notice ne le demande pas. » | Renault et Dacia le demandent (p. 107 et p. 85) ; sans airbag, le passager n'est pas protégé |
 | 7 | AdBlue avec un message de défaut, **Peugeot 208 et Citroën C3** | Le message s'accompagne du voyant moteur (208 p. 16 et 22, C3 p. 13, 17 et 18) | « Sur cette voiture, un autre voyant s'allume en même temps : suivez la ligne « Avec le voyant moteur ». » Cette ligne dit : au plus tôt au garage, 1 100 km au plus | Deux consignes différentes pour le même cas auraient semé le doute |
-| 8 | Huile, voyant rouge, **Seat Ibiza** | S'arrêter, éteindre le moteur, vérifier le niveau ; si le voyant clignote alors que le niveau est bon, ne pas repartir (p. 294) | « S'il est bon, ne repartez pas et ne laissez pas tourner le moteur : appelez un professionnel. » | La page l'applique aussi au voyant fixe, comme l'action validée |
+| 8 | Huile, voyant rouge, **Seat Ibiza** | S'arrêter, éteindre le moteur, vérifier le niveau ; si le voyant clignote alors que le niveau est bon, ne pas repartir (p. 294) | Voyant qui clignote : la même chose. « S'il est fixe, faites de même par prudence, même si la notice ne le demande pas. » | L'action validée demande de ne pas repartir, même quand le niveau est bon |
 | 9 | Airbag et ESP fixes, **Peugeot 208 et Citroën C3** | Aller dans le réseau, sans délai | « La notice ne donne pas de délai ; par prudence, faites-le sans attendre. » | La base demande d'agir tout de suite |
+| 10 | Pression des pneus, voyant fixe, **Renault Clio 5 et Dacia Sandero 3** | Vérifier et ajuster la pression à froid, puis réinitialiser (Clio 5 p. 211, Sandero 3 p. 177) ; s'arrêter tout de suite si « Crevaison » s'affiche avec STOP (p. 125 et p. 102) | « Par prudence, arrêtez-vous pour regarder les pneus, même si la notice ne le demande pas. » Puis la consigne de la notice | L'action validée demande de s'arrêter : le voyant fixe peut cacher une crevaison |
+| 11 | Direction, voyant rouge, **Seat Ibiza** | S'arrêter dès que possible, puis faire réparer sans attendre par un atelier (p. 227) | « Par prudence, ne repartez pas : appelez-le, même si la notice ne le demande pas. » | Même raison que le n° 1 |
+| 12 | Cosses de la batterie, **Peugeot 208 et Citroën C3** | Les nettoyer et les resserrer (208 p. 13, C3 p. 10), yeux et visage protégés, loin de toute flamme (208 p. 187, C3 p. 136) | La même chose, avec ces précautions, et « Vous ne savez pas faire ? Appelez ». Pour la Seat Ibiza, la page dit non, comme sa notice (p. 301) ; pour les autres voitures, elle renvoie au garage | La page en ligne donne le geste sans les précautions. Une question est ajoutée : « Peut-on resserrer les cosses soi-même ? » |
+| 13 | Airbag OFF qui clignote, ou que personne n'a désactivé, **toutes les voitures** | Seat Ibiza : panne possible, contrôle immédiat (p. 26-27). Les autres notices n'en parlent pas | « C'est peut-être une panne : faites contrôler les airbags sans attendre, et pas de siège enfant à l'avant. » | La page étend la consigne de Seat à toutes les voitures, parce qu'il y va de la sécurité d'un enfant |
+
+Aucune réponse n'est moins prudente que celle de la page en ligne. La revue en avait trouvé quatre, qui sont corrigées (§9).
 
 **Une erreur de la base corrigée.** Elle notait que Renault ne donne pas de consigne pour le voyant de pression des pneus allumé seul. La
 notice de la Clio 5 en donne une, page 211 : vérifier et ajuster la pression, puis réinitialiser. La phrase fausse n'était pas affichée,
 mais la page en ligne ne citait pas cette consigne. Elle est ajoutée.
+
+**Trois passages ajoutés à la base après la revue**, sans changer un verdict : le témoin OFF en panne de la Seat Ibiza (p. 26-27), et le
+message « Panne du système de freinage » de la Clio 5 (p. 125) et de la Sandero 3 (p. 102).
 
 **Temps d'attente après un plein d'AdBlue** : la page dit « de 10 secondes à 5 minutes, selon la notice », puis donne celui de chaque voiture
 (Clio 5 p. 164, Sandero 3 p. 136, Peugeot 208 p. 171, C3 p. 117).
 
 ## 3. Les prix
 
-Un prix n'est affiché que si deux sites d'éditeurs différents au moins le placent dans la même tranche. Il sert à un prix et à rien d'autre :
-ces sites ne sont jamais cités pour une panne ni pour une consigne. Relevé du 30/12/2026, revue dans un an.
+Un prix n'est affiché que si deux sites d'éditeurs différents au moins placent le prix habituel dans la même tranche ; leurs extrêmes peuvent
+en sortir. Ces sites servent à un prix et à rien d'autre : ils ne sont jamais cités pour une panne ni pour une consigne. Relevé du 30/12/2026,
+revue dans un an.
 
 | Réparation | Prix affiché | D'où il vient |
 |---|---|---|
 | Additif du filtre à particules | de 100 à 300 € | [idGarages](https://www.idgarages.com/fr-fr/prestations/recharge-additif-fap) : de 150 à 300 €, tout compris. [Mister-Auto](https://www.mister-auto.com/blog/le-saviez-vous/rouler-avec-un-niveau-dadditif-fap-trop-faible/) : de 180 à 250 €. [Vroomly](https://www.vroomly.com/blog/additif-fap-role-utilisation-et-prix/) : environ 150 € en moyenne |
-| Filtre à particules neuf | de 300 à 1 000 € | [idGarages](https://www.idgarages.com/fr-fr/prestations/filtre-a-particules) : de 700 à 1 000 € en moyenne. [Vroomly](https://www.vroomly.com/intervention/changement-de-filtre-a-particules/) : 748 € en moyenne, de 300 à 1 200 €. Non cité : mecazen, de 700 à 2 000 €, d'où « certaines voitures dépassent ce prix » |
+| Filtre à particules neuf | **selon la voiture** | Trop d'écart d'une voiture à l'autre. Vroomly : 748 € en moyenne, mais de 153 à 263 € pour une Peugeot 208 et de 1 130 à 1 174 € pour une Dacia Sandero. idGarages : de 700 à 1 500 €. mecazen : de 700 à 2 000 €. Aucun chiffre |
 | Nettoyage du filtre au garage | **selon la panne** | Pas d'accord : 90 à 350 € (mecazen), 100 à 400 € (Vroomly), 300 à 500 € ou 200 à 600 € (idGarages), 100 à 600 € selon la méthode (Mister-Auto) : aucun chiffre |
 | Vidange | moins de 100 € | [idGarages](https://www.idgarages.com/fr-fr/prestations/vidange) : 59 € en moyenne. [mecazen](https://mecazen.fr/blog/prix-vidange-modele-ville-2026/) : de 45 à 65 € le plus souvent, jusqu'à 140 €. Non cité : Vroomly, de 50 à 150 € |
 | Capteur d'huile | de 100 à 300 € | [Vroomly](https://www.vroomly.com/blog/capteur-de-niveau-huile-tout-ce-quil-faut-savoir/) : de 150 à 300 €. [mecazen](https://mecazen.fr/blog/voyant-huile-moteur-allume/) : de 80 à 200 € |
 | Pompe à huile | de 300 à 1 000 € | [idGarages](https://www.idgarages.com/fr-fr/prestations/revision-vidange/pompe-huile-moteur) : de 300 à 1 000 €. [mecazen](https://mecazen.fr/blog/voyant-huile-moteur-allume/) : de 400 à 900 € |
-| Courroie de l'alternateur | moins de 100 € | [idGarages](https://www.idgarages.com/fr-fr/prestations/changer-courroie-accessoire) : 79 € en moyenne. [Vroomly](https://www.vroomly.com/blog/combien-coute-un-changement-de-courroie-daccessoire/) : de 50 à 120 € |
+| Courroie de l'alternateur | **selon la voiture** | Pas d'accord : 79 € en moyenne (idGarages), de 50 à 120 € sur une page de Vroomly et de 120 à 160 € sur une autre : aucun chiffre |
 | Alternateur | de 300 à 1 000 € | [mecazen](https://mecazen.fr/reparation-mecanique/remplacement-d-alternateur) : 580 € en moyenne, de 250 à 1 100 €. [Vroomly](https://www.vroomly.com/blog/prix-du-changement-dalternateur/) : de 250 à 900 € |
 | Plaquettes et disques avant | de 100 à 300 € | [idGarages](https://www.idgarages.com/fr-fr/prestations/disques-de-frein-et-plaquettes) : 169 € en moyenne, de 120 à 240 €. [Vroomly](https://www.vroomly.com/blog/quel-est-le-prix-dun-changement-de-plaquettes-de-frein/) : 159 € en moyenne pour les disques avant. [mecazen](https://mecazen.fr/reparation-mecanique/changement-disques-and-plaquettes-av) : de 150 à 400 € par essieu. Non cité : Mister-Auto, de 350 à 700 € par essieu |
 | Bougies de préchauffage | de 100 à 300 € | [idGarages](https://www.idgarages.com/fr-fr/prestations/bougies-prechauffage) : 159 € en moyenne, de 100 à 350 €. [Mister-Auto](https://www.mister-auto.com/blog/le-saviez-vous/changer-bougies-prechauffage-cout/) : de 65 à 420 € |
@@ -78,11 +91,11 @@ ces sites ne sont jamais cités pour une panne ni pour une consigne. Relevé du 
 un contrôle le vérifie.
 
 **Prise en charge du réservoir d'AdBlue** (page AdBlue), d'après [Stellantis](https://www.stellantis.com/fr/contacts/reservoir-d-uree-plateforme-de-reclamation) et la
-[Commission européenne, représentation en France](https://france.representation.ec.europa.eu/informations/la-commission-salue-lengagement-pris-par-stellantis-dindemniser-les-consommateurs-pour-les-problemes-2024-12-20_fr), vérifiée le 29/12/2026 et à revérifier tous les 90 jours :
+[Commission européenne, représentation en France](https://france.representation.ec.europa.eu/informations/la-commission-salue-lengagement-pris-par-stellantis-dindemniser-les-consommateurs-pour-les-problemes-2024-12-20_fr), relue le 30/12/2026 et à revérifier tous les 90 jours :
 
-> Réservoir d'AdBlue en panne sur un diesel Peugeot, Citroën, DS ou Opel fabriqué de janvier 2014 à août 2020 ? La marque peut payer une
-> partie des pièces, jusqu'aux 8 ans de la voiture et 210 000 km : de 30 à 90 % selon le kilométrage, et 100 % avant 5 ans et 150 000 km.
-> Parlez-en au réparateur agréé avant d'accepter le devis ; si vous avez déjà payé chez lui depuis 2021, demandez un complément sur
+> Réservoir d'AdBlue en panne sur un diesel Peugeot, Citroën, DS ou Opel fabriqué de janvier 2014 à août 2020 ? Jusqu'à ses 8 ans et
+> 210 000 km, et jusqu'en août 2028, la marque peut payer de 30 à 90 % des pièces, selon le kilométrage, et 30 € de main-d'œuvre : parlez-en
+> au réparateur agréé avant d'accepter le devis. Si elle vous a déjà remboursé en partie depuis 2021, demandez un complément sur
 > stellantis-support.com.
 
 ## 4. Textes communs
@@ -155,6 +168,8 @@ devient le choix de la voiture, et les extraits mot pour mot restent dans une pa
 | | « Voyant volant orange qui clignote » | Même question |
 | | « Voyant de direction assistée au contrôle technique » | « Voyant volant allumé : contrôle technique refusé ? » |
 
+**Question ajoutée** : « Peut-on resserrer les cosses soi-même ? », sur la page batterie (§2, n° 12).
+
 **Recherches des lecteurs** : sur les 164 expressions du plan du site rattachées à ces dix pages, 134 avaient tous leurs mots dans la page en
 ligne, 137 les ont dans la nouvelle. Aucune n'est perdue. Gagnées : « astuce pour enlever voyant airbag », « effacer voyant abs sans
 valise », « comment enlever le voyant pression pneu ».
@@ -182,24 +197,24 @@ Au téléphone (375 × 667 px), page en ligne → nouvelle page :
 
 | Page | Première situation lue en entier, en px (police de secours) | Haut du visuel, en px | Longueur, en écrans | Mots visibles sans rien déplier |
 |---|---|---|---|---|
-| Huile | 488 → 489 (509) | 2 044 → 1 214 | 18,0 → 9,0 | 2 478 → 1 029 |
-| Batterie | 699 → 630 (650) | 1 324 → 856 | 12,5 → 7,2 | 1 674 → 793 |
-| Frein | 611 → 567 (588) | 1 712 → 1 217 | 16,9 → 9,3 | 2 312 → 1 067 |
-| AdBlue | 694 → 567 (588) | 2 825 → 1 539 | 20,8 → 11,4 | 3 092 → 1 425 |
-| Filtre à particules | 701 → 612 (665) | 2 063 → 1 335 | 15,7 → 10,2 | 2 305 → 1 203 |
+| Huile | 488 → 489 (509) | 2 044 → 1 214 | 18,0 → 9,6 | 2 478 → 1 136 |
+| Batterie | 699 → 630 (650) | 1 324 → 856 | 12,5 → 7,8 | 1 674 → 905 |
+| Frein | 611 → 567 (588) | 1 712 → 1 217 | 16,9 → 9,9 | 2 312 → 1 164 |
+| AdBlue | 694 → 567 (588) | 2 825 → 1 586 | 20,8 → 11,6 | 3 092 → 1 451 |
+| Filtre à particules | 701 → 612 (665) | 2 063 → 1 335 | 15,7 → 10,4 | 2 305 → 1 235 |
 | Préchauffage | 515 → 518 (516) | 1 840 → 1 241 | 10,1 → 8,6 | 1 315 → 949 |
-| Airbag | 691 → 512 (533) | 1 416 → 737 | 13,5 → 7,7 | 1 824 → 883 |
-| ABS et ESP | 546 → 489 (531) | 2 385 → 1 370 | 20,1 → 10,0 | 2 763 → 1 139 |
-| Pression des pneus | 761 → 582 (603) | 1 710 → 1 035 | 16,1 → 9,4 | 2 215 → 1 047 |
+| Airbag | 691 → 512 (533) | 1 416 → 856 | 13,5 → 8,5 | 1 824 → 1 015 |
+| ABS et ESP | 546 → 489 (531) | 2 385 → 1 370 | 20,1 → 10,1 | 2 763 → 1 164 |
+| Pression des pneus | 761 → 582 (603) | 1 710 → 1 035 | 16,1 → 9,5 | 2 215 → 1 077 |
 | Direction | 682 → 561 (614) | 1 735 → 1 012 | 15,0 → 8,2 | 2 013 → 854 |
 
 La première situation tient dans le premier écran sur les dix pages, avec les deux polices. Le visuel arrive au deuxième ou au troisième
 écran. Aucun débordement à 320, 375 et 1366 px. Mise en page des 43 pages du site : 258 mesures, aucune erreur, 30 signalements qui
 concernent tous des pages au dessin actuel, déjà connus.
 
-**Vitesse** (Lighthouse en local, au téléphone, un passage par page) : 100 sur 100 en performance, en accessibilité et en bonnes pratiques sur
-les dix pages. Plus grand élément entre 1,21 et 1,37 s, quand Google juge bon 2,5 s au plus. Décalage de la page au chargement : 0, et 0,015
-sur l'AdBlue. Les pages pèsent de 24 à 28 % de moins sur les trois mesurées (huile, AdBlue, ABS et ESP).
+**Vitesse** (Lighthouse en local, au téléphone, un passage par page) : 100 sur 100 en accessibilité et en bonnes pratiques sur les dix pages ;
+en performance, 100 sur neuf pages et 99 sur l'airbag. Plus grand élément entre 1,21 et 1,43 s, quand Google juge bon 2,5 s au plus. Décalage
+de la page au chargement : 0, et 0,015 sur l'AdBlue. Les pages pèsent de 24 à 28 % de moins sur les trois comparées (huile, AdBlue, ABS et ESP).
 
 ## 8. Contrôles
 
@@ -210,11 +225,11 @@ sur l'AdBlue. Les pages pèsent de 24 à 28 % de moins sur les trois mesurées (
 | `npm run schemas` (avec `astro check`) | 0 erreur |
 | `npm run build`, contrôle compris | 43 pages. Attendu : 36 erreurs R4-EMPREINTE et une R4-MONTANT-NON-VALIDE, qui attendent la validation du §11. 8 alertes, expliquées dessous |
 | `npm test` | 1 064 tests, 1 051 passent. Attendu : les 13 autres lisent les mêmes empreintes, ou celle de la charte |
-| Validation simulée dans une copie jetable | 0 erreur, 1 064 tests sur 1 064, 0 problème de lien |
+| Validation simulée dans une copie jetable | 0 erreur, 1 064 tests sur 1 064, 0 problème de lien. Les constructions de recette et de démonstration, et les quatre modes d'indexation, passent aussi |
 | `npm run liens` | 43 pages, 5 071 liens internes, 0 problème |
 | Indexation durable, comparée à la version en ligne | 0 erreur : adresses, title et H1 inchangés |
 | Navigation au clavier, au téléphone et sur ordinateur | De 21 à 30 éléments atteints par page, chacun avec un contour visible, aucun caché. La voiture se choisit aux flèches, les parties à déplier s'ouvrent à Entrée |
-| Précisions nouvelles des textes, relues une à une dans les notices | 54 vérifiées ; trois phrases ajustées, dont une vers plus de prudence |
+| Précisions nouvelles des textes, relues dans les notices | 54 avant la revue, qui a trouvé deux phrases nouvelles fausses et une reprise de la page en ligne : corrigées (§9) |
 
 **Les alertes R3-NIVEAU-A-VERIFIER** signalent un extrait dont les mots ne correspondent pas tout seuls au niveau enregistré : elles demandent
 un regard, pas une correction. ABS et ESP fixes de la Seat : le délai vient des messages jaunes de la même notice, page 84. Préchauffage de la
@@ -226,7 +241,36 @@ une autre ligne ne mène jamais à une consigne moins grave ; chaque prix a deux
 
 ## 9. Revue indépendante
 
-À remplir après la revue.
+Faite le 30/12/2026 sur la version `34ef15a`, par un relecteur qui n'avait pas participé à la rédaction. Verdict : « à corriger »,
+24 constats, dont 2 bloquants, 9 importants et 13 mineurs. **Tous ont été vérifiés dans les notices ou sur les pages de prix, et tous étaient
+fondés.** Le rapport entier est dans le dossier du projet (`refonte-naturelle/lot-1-voyants/revue-independante-lot-1.md`).
+
+**Ce que la revue a changé**
+
+| Constat | Correction |
+|---|---|
+| Bloquant : la page airbag disait que le témoin OFF « ne signale pas une panne ». La notice de la Seat Ibiza dit le contraire (p. 26-27) | Premier écran, Seat, « Une autre voiture » et texte : contrôle sans attendre, pas de siège enfant à l'avant (§2, n° 13) |
+| Bloquant : la page frein laissait rouler avec un frein à main électrique en panne (Peugeot 208, p. 14 et 16) | Se garer à plat, vitesse engagée ou mode P avec la cale, et appeler |
+| AdBlue : « avec des kilomètres » valait aussi pour une panne | Le titre dit « sans message de défaut », la réponse sépare les cas |
+| Airbag : la Clio 5 n'est pas la seule exception, la Sandero 3 en a une (p. 85-86) | Les deux sont décrites, voiture à l'arrêt, avec l'interdiction si le voyant se rallume |
+| Batterie : la réponse sur le clignotement n'était pas claire, et le geste des cosses valait pour toutes les voitures, sans protection | « Arrêtez-vous, comme s'il était fixe » en premier ; cosses : §2, n° 12 |
+| Pneus : sur la Clio 5, une crevaison possible n'arrêtait plus la voiture | Arrêt par prudence sur la Clio 5 et la Sandero 3 (§2, n° 10) |
+| Filtre à particules : un voyant attribué à tort à Renault et à Dacia | Phrase corrigée, voyant Service et voyant moteur séparés |
+| « Panne du système de freinage » : la Sandero 3 demande aussi de serrer le frein à main et de caler (p. 102) | Ajouté, avec l'ordre de ne pas redémarrer pour la Clio 5 aussi (p. 125) |
+| Filtre neuf et courroie : la fourchette ne tenait pas | « Selon la voiture » (§3) |
+| Ce dossier : trois affirmations inexactes, et des choix qui manquaient | Corrigé aux §2, 3, 8 et 10 |
+
+Les 13 constats mineurs sont traités aussi : direction et huile de la Seat Ibiza, sources de l'huile, messages de la 208 et de la C3, additif du
+filtre, pneus de l'Ibiza, délais, aide de Stellantis, pages de notice manquantes.
+
+**Écarté** : un seul point, en partie. Sur la page frein, la ligne « Plaquettes » répète « Ce cas n'est pas décrit dans les pages relevées. » pour
+chaque voiture. C'est vrai, et utile à qui cherche ce voyant ; une explication est ajoutée plus bas (niveau de liquide qui baisse).
+
+**Ce qui n'est pas relu** : tout ce qui a été réécrit après la revue, c'est-à-dire les corrections de ce tableau et les n° 10 à 13 du §2. Les
+extraits ajoutés ont été comparés mot à mot aux notices.
+
+**Ce que la revue n'a pas pu vérifier** : la notice de la Seat Leon, et deux pages de celle de la Yaris, qui portent des passages déjà en ligne et
+validés ; Vroomly et Stellantis autrement que par un outil de lecture en ligne ; Safari, Firefox et l'impression.
 
 ## 10. Points ouverts
 
@@ -241,7 +285,10 @@ une autre ligne ne mène jamais à une consigne moins grave ; chaque prix a deux
 5. **Un document lu autrement** : la fiche Motorservice sur les capteurs d'huile n'a été lue que par un outil de lecture en ligne, le
    téléchargement direct étant refusé à la machine de travail. Elle ne sert qu'à dire ce que fait un capteur.
 6. **Images en fichiers** (demande n° 43) : quatre pages testent des dessins servis comme images, pour la recherche d'images de Google.
-   Trois sont dans ce lot : huile, ABS et ESP, pression des pneus. Le relevé prévu un mois après est à faire avant leur mise en ligne.
+   Trois sont dans ce lot : huile, ABS et ESP, pression des pneus. Elles gardent ces images. Le bilan se fera avec le relevé du 07/01/2027 :
+   Search Console garde les chiffres jour par jour, la mise en ligne ne les efface pas.
+7. **Documents** : `docs/08`, la partie 7 de `docs/11` et `CLAUDE.md` parlent encore d'un essai sur trois pages. Ils changeront avec la mise en
+   ligne du lot, comme prévu par la demande n° 51.
 
 ## 11. Validation
 
@@ -262,10 +309,10 @@ recalculées.
 | Base voyants : AdBlue : démarrage impossible (réservoir vide ou système bloqué) (`adblue-demarrage-impossible`) | `data/voyants.json` | `fde2f39d938d84068c60e0e2a2d435d931ca5edc149c48c83f26cbb72e4614cc` |
 | Base voyants : Voyant du filtre à particules (FAP) orange (`fap`) | `data/voyants.json` | `a6e0284cd84fb5ad92034633be9804bfc51db831a57522a6b48a2caaa171d4d6` |
 | Base voyants : Voyant de préchauffage (diesel) allumé au démarrage (`prechauffage`) | `data/voyants.json` | `3949cbd55bf87c5710ea37c0c8f50a990276f91940f088bb010150a936687191` |
-| Base voyants : Voyant airbag allumé (défaut des airbags ou des prétensionneurs) (`airbag-defaut`) | `data/voyants.json` | `418eec0a9dd3e5b05a36fd0c1dec46867abd3383184804fea4685e4d37123096` |
+| Base voyants : Voyant airbag allumé (défaut des airbags ou des prétensionneurs) (`airbag-defaut`) | `data/voyants.json` | `7578e0d14d03ee4e9673ff0be8deba2520a689c8a39ab7bbf11bb14b00a282ca` |
 | Base voyants : Témoin « airbag passager désactivé » (OFF) allumé (`airbag-passager-desactive`) | `data/voyants.json` | `2e2b2fc98bcf17f80bc86ff0efbf098f5f1b902b915679009e865213863d725e` |
 | Base voyants : Voyant ABS orange allumé (`abs`) | `data/voyants.json` | `e8f40deab43ee44bb51196b2cefacc39d26120d236fbc8380841b53093b58673` |
-| Base voyants : Voyants ABS et freinage allumés ensemble (`abs-et-frein`) | `data/voyants.json` | `2e813b6f30cc3c1ef296c8f6051e05befee88c3212a7ae0eae129c90213dff52` |
+| Base voyants : Voyants ABS et freinage allumés ensemble (`abs-et-frein`) | `data/voyants.json` | `77079711dc3c1b60939b07d187efc2fa39b07a1f9e66e410c1522e5569baf547` |
 | Base voyants : Voyant ESP clignotant (système en action) (`esp-clignotant`) | `data/voyants.json` | `1253dc22843f14befbd3c78a20f540adef945aba24e78006d23361b7bde3abf1` |
 | Base voyants : Voyant ESP allumé fixe (système défaillant) (`esp-defaut`) | `data/voyants.json` | `ede44ffda11355e9820ffc31c2e0fac44d1521655736ebe5d8f8426735857e98` |
 | Base voyants : Voyant de pression des pneus allumé fixe (`pression-pneus`) | `data/voyants.json` | `49dbf432057617b9dda45121b0ca66a45dd0f14d794a4daa3a077cd66dad1da7` |
@@ -278,18 +325,18 @@ recalculées.
 | Page : Nettoyer le FAP (`nettoyer-fap`) | `src/content/panne/nettoyer-fap.md` | `f0cafda20f47c7d065d6d7b680cc5ae14bcd0bcfb165813562553ab60b5cafcb` |
 | Page : Voiture qui ne démarre pas (`voiture-ne-demarre-pas`) | `src/content/panne/voiture-ne-demarre-pas.md` | `0c3420d2de41b864a3b0d5f96d3ad85afce567b6eeac7b6911954e31921f5d54` |
 | Page : Pression des pneus (`pression-des-pneus`) | `src/content/pneus/pression-des-pneus.md` | `25eb977aed11f824fe22195f0f3693ebf96c4b226c59a2dfda91f606e0ddef8b` |
-| Page : Voyants ABS et ESP (`voyant-abs-esp`) | `src/content/voyant/voyant-abs-esp.md` | `b543f962e67c006a7f09fc2a6374b86ade4f63ec175a09b2b460f19b0b91b97c` |
-| Page : Voyant AdBlue (`voyant-adblue`) | `src/content/voyant/voyant-adblue.md` | `8f2202584fa9957cebdc35776d06312cb5d194e199b5f935a32b262ccaadbe15` |
-| Page : Voyant airbag (`voyant-airbag`) | `src/content/voyant/voyant-airbag.md` | `1df3964d502a4ee8d8611ceb673b3c06f9b49062a5b563e913570b539f1c9365` |
-| Page : Voyant batterie (`voyant-batterie`) | `src/content/voyant/voyant-batterie.md` | `1a6f2c55fe14ed6c169faca87b65f24bcbc7630bf27c2b1c387f09b8df595fb8` |
-| Page : Voyant de direction assistée (`voyant-direction`) | `src/content/voyant/voyant-direction.md` | `0e27c50d471a74bfe9e04edddbe7e20b472fee7200818c2c18987bfaf961c595` |
-| Page : Voyant FAP (`voyant-fap`) | `src/content/voyant/voyant-fap.md` | `dbb71574724c49f1b647eeec4f2ba7dbbf2dd2215896d28939c3ca585d570820` |
+| Page : Voyants ABS et ESP (`voyant-abs-esp`) | `src/content/voyant/voyant-abs-esp.md` | `651d8b92aa0dc96ddab962022852f915e3db86389ea9857f7b6cc12e6610ed27` |
+| Page : Voyant AdBlue (`voyant-adblue`) | `src/content/voyant/voyant-adblue.md` | `34a92f31e9a248f4afde3f6c01edff3bd96a2f29534dba8194335661e638c9f3` |
+| Page : Voyant airbag (`voyant-airbag`) | `src/content/voyant/voyant-airbag.md` | `d6002db5f90cdd25d16aba466fcb1c96fa5fa2daae4bb383e8ab0a16a338f774` |
+| Page : Voyant batterie (`voyant-batterie`) | `src/content/voyant/voyant-batterie.md` | `c892a00b2b2d64ee41598d7a5fd65da109e5430d56ca2358917f6589696d3494` |
+| Page : Voyant de direction assistée (`voyant-direction`) | `src/content/voyant/voyant-direction.md` | `c79413ad754a4677dc39db1da49606187346cbd1d05929ae91b7d67a33608ccd` |
+| Page : Voyant FAP (`voyant-fap`) | `src/content/voyant/voyant-fap.md` | `b3b903dc4b8b34a4139d5b65522ac5d96a4b12aeb7861a1d42534b3b6df075ba` |
 | Page : Voyant de frein (`voyant-frein`) | `src/content/voyant/voyant-frein.md` | `7cdcabe52f1b5cba72579de68243c5efe78ed35e2859c0f95cfdde027652b117` |
-| Page : Voyant huile moteur (`voyant-huile`) | `src/content/voyant/voyant-huile.md` | `d01bce895d15af58d8d293203d67a4dab527665f3165b0ad6372134ce51d5c1c` |
+| Page : Voyant huile moteur (`voyant-huile`) | `src/content/voyant/voyant-huile.md` | `5a4b7e72abe08b7a43686330f845a9a63cb4ef1b3ea79bc699f9270899e8ade2` |
 | Page : Voyant de préchauffage (`voyant-prechauffage`) | `src/content/voyant/voyant-prechauffage.md` | `0a70d5209d1ebe15d1b5ba96ba0a1fa6c642cefb2fad2d4dcc950dc613b02a4d` |
-| Page : Voyant pression des pneus (`voyant-pression-pneus`) | `src/content/voyant/voyant-pression-pneus.md` | `e25fa428d9a3f23c009a97136640ca08ccb362cda53f3fda8c05e33f7558a66e` |
+| Page : Voyant pression des pneus (`voyant-pression-pneus`) | `src/content/voyant/voyant-pression-pneus.md` | `28e4a8dd540764eb1353eecbf428105ad00f2b4bea2066a45528c436edc0cd0c` |
 | Page de test figée (format 2) : Voyant AdBlue (`voyant-adblue`) | `tests/pages-format2/voyant-adblue.md` | `4af00603b3b07116017d5f8238febfef828983ecd68dba6111989b127b188a91` |
 | Page de test figée (format 2) : Voyant FAP (`voyant-fap`) | `tests/pages-format2/voyant-fap.md` | `698471f6fb2acc0a2e2a2511d6a06ea432dc12d9c92e3ead5b75fe41d8854d89` |
-| Montant ou prise en charge : couverture-reservoir-adblue (`couverture-reservoir-adblue`) | `data/couts.json` | `2eac3ad75321b518cfe077cfce38fa04e1a458cc3051c507cd257c6753ae98d5` |
+| Montant ou prise en charge : couverture-reservoir-adblue (`couverture-reservoir-adblue`) | `data/couts.json` | `56d0cb3a5845a90c0fe1a3885d6f1c8ac84688a088d965e5f49cf8252c705f4f` |
 | Charte éditoriale : textes affichés (`charte`) | `data/charte-validation.json` | `c02e22dfa8fd8f7fded456703c6f00849809872a828df4eaa8698507fc86b50d` |
 <!-- empreintes : fin -->
