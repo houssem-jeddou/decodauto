@@ -286,7 +286,10 @@ describe('format 3 : ce que l\'extension ajoute, et ce qu\'elle refuse', () => {
     const $ = cheerio.load(gonflage.html);
     assert.equal(lisible($('[data-causes] tbody tr').first().children('.prix').text()), 'gratuit ou presque');
     // Une panne chiffrée n'affiche pas aussi des mots ; une panne sans prix doit en avoir.
-    refuse(page('voyant-batterie'), 'FORMAT3-PRIX', (b) => void (b['causes'][1].prix = 'selon la voiture'));
+    refuse(page('voyant-batterie'), 'FORMAT3-PRIX', (b) => {
+      const chiffree = b['causes'].find((c: Champs) => c['prix'] === undefined) ?? assert.fail();
+      chiffree.prix = 'selon la voiture';
+    });
     refuse(gonflage, 'FORMAT3-PRIX', (b) => void delete b['causes'][0].prix);
   });
 

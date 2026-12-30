@@ -1084,24 +1084,6 @@
     "date_consultation": "2026-12-30"
   },
   {
-    "id": "idgarages-prix-courroie-accessoire",
-    "titre": "idGarages — Prix du changement de la courroie d'accessoire",
-    "editeur": "idGarages",
-    "categorie": "secondaire",
-    "nature": "releve-de-prix",
-    "url": "https://www.idgarages.com/fr-fr/prestations/changer-courroie-accessoire",
-    "date_consultation": "2026-12-30"
-  },
-  {
-    "id": "vroomly-prix-courroie-accessoire",
-    "titre": "Vroomly — Prix d'un changement de courroie d'accessoire",
-    "editeur": "Vroomly",
-    "categorie": "secondaire",
-    "nature": "releve-de-prix",
-    "url": "https://www.vroomly.com/blog/combien-coute-un-changement-de-courroie-daccessoire/",
-    "date_consultation": "2026-12-30"
-  },
-  {
     "id": "idgarages-prix-plaquettes",
     "titre": "idGarages — Prix des plaquettes et des disques de frein",
     "editeur": "idGarages",
@@ -1162,24 +1144,6 @@
     "categorie": "secondaire",
     "nature": "releve-de-prix",
     "url": "https://www.mister-auto.com/blog/le-saviez-vous/changer-bougies-prechauffage-cout/",
-    "date_consultation": "2026-12-30"
-  },
-  {
-    "id": "idgarages-prix-fap",
-    "titre": "idGarages — Prix du remplacement d'un filtre à particules",
-    "editeur": "idGarages",
-    "categorie": "secondaire",
-    "nature": "releve-de-prix",
-    "url": "https://www.idgarages.com/fr-fr/prestations/filtre-a-particules",
-    "date_consultation": "2026-12-30"
-  },
-  {
-    "id": "vroomly-prix-fap",
-    "titre": "Vroomly — Prix du changement ou du nettoyage d'un filtre à particules",
-    "editeur": "Vroomly",
-    "categorie": "secondaire",
-    "nature": "releve-de-prix",
-    "url": "https://www.vroomly.com/intervention/changement-de-filtre-a-particules/",
     "date_consultation": "2026-12-30"
   },
   {
@@ -1315,7 +1279,7 @@
     "categorie": "secondaire",
     "nature": "communication-constructeur",
     "url": "https://www.stellantis.com/fr/contacts/reservoir-d-uree-plateforme-de-reclamation",
-    "date_consultation": "2026-12-29"
+    "date_consultation": "2026-12-30"
   },
   {
     "id": "commission-ue-reservoir-adblue",

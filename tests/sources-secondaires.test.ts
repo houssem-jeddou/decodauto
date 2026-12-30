@@ -2,7 +2,7 @@
 //  - SOURCE-SECONDAIRE-NATURE : une source de catégorie « secondaire » porte une nature admise (document-technique,
 //    communication-constructeur, administration, et releve-de-prix depuis la demande de changement n° 49) ; un forum, un
 //    article de presse ou un blog n'entre pas au registre ; une autre catégorie ne porte pas de nature ;
-//  - les 68 sources secondaires du registre ont leur nature : 30 documents techniques, 28 relevés de prix, 7 publications de
+//  - les 64 sources secondaires du registre ont leur nature : 30 documents techniques, 24 relevés de prix, 7 publications de
 //    l'administration (deux réponses ministérielles, quatre fiches Service-public.fr, une page de la Commission européenne) et
 //    3 communications du constructeur ;
 //  - SOURCE-PRIX (demande de changement n° 49) : un relevé de prix ne sert qu'à une fourchette de data/couts.json, jamais à une
@@ -35,15 +35,15 @@ describe('sources secondaires : nature obligatoire (SOURCE-SECONDAIRE-NATURE, de
     assert.deepEqual([...NATURES_SOURCE_SECONDAIRE], ['document-technique', 'communication-constructeur', 'administration', 'releve-de-prix']);
   });
 
-  test('registre : les 68 sources secondaires ont une nature admise (30 documents techniques dont VARTA au lot B2, MAHLE au lot B4, ACEA au lot C5, deux fiches Hella au lot P4, deux avec la demande n° 49 et trois avec la n° 51, plus Motorservice ; 28 relevés de prix de quatre éditeurs, demandes n° 49 et 51 ; 7 administration dont trois fiches Service-public.fr avec la demande n° 50 ; 3 communications du constructeur, lots B1 et demande n° 51) ; aucune autre source n\'en a', () => {
+  test('registre : les 64 sources secondaires ont une nature admise (30 documents techniques dont VARTA au lot B2, MAHLE au lot B4, ACEA au lot C5, deux fiches Hella au lot P4, deux avec la demande n° 49 et trois avec la n° 51, plus Motorservice ; 24 relevés de prix de quatre éditeurs, demandes n° 49 et 51 ; 7 administration dont trois fiches Service-public.fr avec la demande n° 50 ; 3 communications du constructeur, lots B1 et demande n° 51) ; aucune autre source n\'en a', () => {
     const secondaires = registre.filter((s) => s.categorie === 'secondaire');
-    assert.equal(secondaires.length, 68);
+    assert.equal(secondaires.length, 64);
     assert.ok(secondaires.every((s) => (NATURES_SOURCE_SECONDAIRE as readonly string[]).includes(s.nature ?? '')), secondaires.filter((s) => s.nature === undefined).map((s) => s.id).join(', '));
     const parNature = (n: string): string[] => secondaires.filter((s) => s.nature === n).map((s) => s.id);
     assert.equal(parNature('document-technique').length, 30);
     // Relevés de prix : quatre éditeurs, un identifiant « <éditeur>-prix-<pièce> », et chacun sert à une fourchette de data/couts.json.
     const releves = secondaires.filter((s) => s.nature === 'releve-de-prix');
-    assert.equal(releves.length, 28);
+    assert.equal(releves.length, 24);
     assert.deepEqual([...new Set(releves.map((s) => s.editeur))].sort(), ['Mister-Auto', 'Vroomly', 'idGarages', 'mecazen']);
     assert.ok(releves.every((s) => /^(idgarages|mecazen|mister-auto|vroomly)-prix-[a-z-]+$/.test(s.id)), releves.map((s) => s.id).join(', '));
     const cites = new Set(pieces.flatMap((p) => p.fourchette?.sources ?? []));

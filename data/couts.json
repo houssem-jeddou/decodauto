@@ -323,18 +323,7 @@
     {
       "id": "courroie-d-alternateur",
       "libelle": "Courroie d'alternateur",
-      "tranche": "reparation",
-      "fourchette": {
-        "valeur": "moins-de-100",
-        "sources": [
-          "idgarages-prix-courroie-accessoire",
-          "vroomly-prix-courroie-accessoire"
-        ],
-        "releve_le": "2026-12-30",
-        "pages": [
-          "voyant-batterie"
-        ]
-      }
+      "tranche": "reparation"
     },
     {
       "id": "demarreur",
@@ -401,18 +390,7 @@
     {
       "id": "filtre-a-particules",
       "libelle": "Filtre à particules à remplacer",
-      "tranche": "organe",
-      "fourchette": {
-        "valeur": "300-1000",
-        "sources": [
-          "idgarages-prix-fap",
-          "vroomly-prix-fap"
-        ],
-        "releve_le": "2026-12-30",
-        "pages": [
-          "voyant-fap"
-        ]
-      }
+      "tranche": "organe"
     },
     {
       "id": "systeme-adblue",
@@ -574,12 +552,12 @@
     },
     {
       "id": "couverture-reservoir-adblue",
-      "texte": "Réservoir d'AdBlue en panne sur un diesel Peugeot, Citroën, DS ou Opel fabriqué de janvier 2014 à août 2020 ? La marque peut payer une partie des pièces, jusqu'aux 8 ans de la voiture et 210 000 km : de 30 à 90 % selon le kilométrage, et 100 % avant 5 ans et 150 000 km. Parlez-en au réparateur agréé avant d'accepter le devis ; si vous avez déjà payé chez lui depuis 2021, demandez un complément sur stellantis-support.com.",
+      "texte": "Réservoir d'AdBlue en panne sur un diesel Peugeot, Citroën, DS ou Opel fabriqué de janvier 2014 à août 2020 ? Jusqu'à ses 8 ans et 210 000 km, et jusqu'en août 2028, la marque peut payer de 30 à 90 % des pièces, selon le kilométrage, et 30 € de main-d'œuvre : parlez-en au réparateur agréé avant d'accepter le devis. Si elle vous a déjà remboursé en partie depuis 2021, demandez un complément sur stellantis-support.com.",
       "sources": [
         "stellantis-reservoir-adblue",
         "commission-ue-reservoir-adblue"
       ],
-      "verifie_le": "2026-12-29",
+      "verifie_le": "2026-12-30",
       "reverifier_apres_jours": 90
     }
   ]
