@@ -78,12 +78,52 @@
     {
       "id": "appoint-additif-fap",
       "libelle": "Appoint d'additif du filtre à particules (au garage)",
-      "tranche": "entretien"
+      "tranche": "entretien",
+      "fourchette": {
+        "valeur": "100-300",
+        "sources": [
+          "idgarages-prix-additif-fap",
+          "vroomly-prix-additif-fap",
+          "mister-auto-prix-additif-fap"
+        ],
+        "releve_le": "2026-12-30",
+        "pages": [
+          "voyant-fap"
+        ]
+      }
+    },
+    {
+      "id": "nettoyage-fap",
+      "libelle": "Nettoyage du filtre à particules au garage",
+      "tranche": "reparation",
+      "fourchette": {
+        "valeur": "100-300",
+        "sources": [
+          "mecazen-prix-fap",
+          "vroomly-prix-fap"
+        ],
+        "releve_le": "2026-12-30",
+        "pages": [
+          "voyant-fap"
+        ]
+      }
     },
     {
       "id": "vidange",
       "libelle": "Vidange",
-      "tranche": "entretien"
+      "tranche": "entretien",
+      "fourchette": {
+        "valeur": "moins-de-100",
+        "sources": [
+          "idgarages-prix-vidange",
+          "mecazen-prix-vidange",
+          "vroomly-prix-vidange"
+        ],
+        "releve_le": "2026-12-30",
+        "pages": [
+          "voyant-huile"
+        ]
+      }
     },
     {
       "id": "filtre-a-air",
@@ -113,12 +153,35 @@
     {
       "id": "bougies-de-prechauffage",
       "libelle": "Bougies de préchauffage",
-      "tranche": "entretien"
+      "tranche": "entretien",
+      "fourchette": {
+        "valeur": "100-300",
+        "sources": [
+          "idgarages-prix-bougies-prechauffage",
+          "mister-auto-prix-bougies-prechauffage"
+        ],
+        "releve_le": "2026-12-30",
+        "pages": [
+          "voyant-prechauffage"
+        ]
+      }
     },
     {
       "id": "plaquettes-et-disques",
       "libelle": "Plaquettes et disques de frein",
-      "tranche": "entretien"
+      "tranche": "entretien",
+      "fourchette": {
+        "valeur": "100-300",
+        "sources": [
+          "idgarages-prix-plaquettes",
+          "vroomly-prix-plaquettes",
+          "mister-auto-prix-plaquettes"
+        ],
+        "releve_le": "2026-12-30",
+        "pages": [
+          "voyant-frein"
+        ]
+      }
     },
     {
       "id": "batterie",
@@ -139,6 +202,22 @@
       "id": "pneus",
       "libelle": "Pneus à remplacer",
       "tranche": "entretien"
+    },
+    {
+      "id": "reparation-crevaison",
+      "libelle": "Réparation d'une crevaison",
+      "tranche": "entretien",
+      "fourchette": {
+        "valeur": "moins-de-100",
+        "sources": [
+          "idgarages-prix-crevaison",
+          "vroomly-prix-crevaison"
+        ],
+        "releve_le": "2026-12-30",
+        "pages": [
+          "voyant-pression-pneus"
+        ]
+      }
     },
     {
       "id": "balais-d-essuie-glace",
@@ -171,6 +250,22 @@
       "tranche": "reparation"
     },
     {
+      "id": "capteur-d-huile",
+      "libelle": "Capteur de pression ou de niveau d'huile",
+      "tranche": "reparation",
+      "fourchette": {
+        "valeur": "100-300",
+        "sources": [
+          "vroomly-prix-capteur-huile",
+          "mecazen-prix-voyant-huile"
+        ],
+        "releve_le": "2026-12-30",
+        "pages": [
+          "voyant-huile"
+        ]
+      }
+    },
+    {
       "id": "sonde-lambda",
       "libelle": "Sonde lambda",
       "tranche": "reparation"
@@ -178,7 +273,18 @@
     {
       "id": "capteur-abs",
       "libelle": "Capteur ABS",
-      "tranche": "reparation"
+      "tranche": "reparation",
+      "fourchette": {
+        "valeur": "100-300",
+        "sources": [
+          "idgarages-prix-capteur-abs",
+          "mister-auto-prix-capteur-abs"
+        ],
+        "releve_le": "2026-12-30",
+        "pages": [
+          "voyant-abs-esp"
+        ]
+      }
     },
     {
       "id": "circuit-de-freinage",
@@ -213,12 +319,35 @@
     {
       "id": "alternateur",
       "libelle": "Alternateur",
-      "tranche": "reparation"
+      "tranche": "reparation",
+      "fourchette": {
+        "valeur": "300-1000",
+        "sources": [
+          "mecazen-prix-alternateur",
+          "vroomly-prix-alternateur",
+          "mister-auto-prix-alternateur"
+        ],
+        "releve_le": "2026-12-30",
+        "pages": [
+          "voyant-batterie"
+        ]
+      }
     },
     {
       "id": "courroie-d-alternateur",
       "libelle": "Courroie d'alternateur",
-      "tranche": "reparation"
+      "tranche": "reparation",
+      "fourchette": {
+        "valeur": "moins-de-100",
+        "sources": [
+          "idgarages-prix-courroie-accessoire",
+          "vroomly-prix-courroie-accessoire"
+        ],
+        "releve_le": "2026-12-30",
+        "pages": [
+          "voyant-batterie"
+        ]
+      }
     },
     {
       "id": "demarreur",
@@ -285,7 +414,19 @@
     {
       "id": "filtre-a-particules",
       "libelle": "Filtre à particules à remplacer",
-      "tranche": "organe"
+      "tranche": "organe",
+      "fourchette": {
+        "valeur": "300-1000",
+        "sources": [
+          "idgarages-prix-fap",
+          "vroomly-prix-fap",
+          "mecazen-prix-fap"
+        ],
+        "releve_le": "2026-12-30",
+        "pages": [
+          "voyant-fap"
+        ]
+      }
     },
     {
       "id": "systeme-adblue",
@@ -323,9 +464,36 @@
       "tranche": "organe"
     },
     {
+      "id": "pompe-a-huile",
+      "libelle": "Pompe à huile",
+      "tranche": "organe",
+      "fourchette": {
+        "valeur": "300-1000",
+        "sources": [
+          "idgarages-prix-pompe-a-huile",
+          "mecazen-prix-voyant-huile"
+        ],
+        "releve_le": "2026-12-30",
+        "pages": [
+          "voyant-huile"
+        ]
+      }
+    },
+    {
       "id": "direction-assistee",
       "libelle": "Direction assistée (crémaillère, moteur d'assistance)",
-      "tranche": "organe"
+      "tranche": "organe",
+      "fourchette": {
+        "valeur": "300-1000",
+        "sources": [
+          "mister-auto-prix-direction",
+          "vroomly-prix-direction"
+        ],
+        "releve_le": "2026-12-30",
+        "pages": [
+          "voyant-direction"
+        ]
+      }
     },
     {
       "id": "moteur",
@@ -359,7 +527,13 @@
         ],
         "releve_le": "2026-12-23",
         "pages": [
-          "voyant-moteur"
+          "voyant-moteur",
+          "voyant-airbag",
+          "voyant-abs-esp",
+          "voyant-adblue",
+          "voyant-fap",
+          "voyant-prechauffage",
+          "voyant-direction"
         ]
       }
     }
@@ -422,6 +596,16 @@
       "verifie_le": "2026-11-16",
       "reverifier_apres_jours": 90,
       "validation": "91e0ad2e48cb847ac26effcd87fe3894f29eab0e4e32b51ab5f4bbbf17852ab8"
+    },
+    {
+      "id": "couverture-reservoir-adblue",
+      "texte": "Réservoir d'AdBlue en panne sur un diesel Peugeot, Citroën, DS ou Opel fabriqué de janvier 2014 à août 2020 ? La marque peut payer une partie des pièces, jusqu'aux 8 ans de la voiture et 210 000 km : de 30 à 90 % selon le kilométrage, et 100 % avant 5 ans et 150 000 km. Parlez-en au réparateur agréé avant d'accepter le devis ; si vous avez déjà payé chez lui depuis 2021, demandez un complément sur stellantis-support.com.",
+      "sources": [
+        "stellantis-reservoir-adblue",
+        "commission-ue-reservoir-adblue"
+      ],
+      "verifie_le": "2026-12-29",
+      "reverifier_apres_jours": 90
     }
   ]
 }

@@ -42,10 +42,10 @@ Voyants de la base rattachés à la page (lignes reprises telles quelles, jamais
 
 | Voyant | Couleur | Verdict | Urgence | Action (base) | Notices citées | Écart entre marques |
 |---|---|---|---|---|---|---|
-| `abs` Voyant ABS orange allumé | orange | Oui, avec précautions | À faire tout de suite | Vous pouvez rouler prudemment, à allure modérée : les roues peuvent se bloquer en cas de freinage fort. Faites vérifier le système sans attendre. Si le voyant de freinage rouge s'allume aussi, arrêtez-vous (ligne « ABS et freinage »). | 4 | oui |
-| `abs-et-frein` Voyants ABS et freinage allumés ensemble | rouge | Non, arrêtez-vous immédiatement | À faire tout de suite | Arrêtez-vous dès que vous pouvez le faire sans danger, en freinant progressivement : le véhicule peut devenir instable au freinage. Ne repartez pas : faites appel à un garage ou à l'assistance. | 5 | non |
-| `esp-clignotant` Voyant ESP clignotant (système en action) | orange | Oui, avec précautions | À faire tout de suite | Levez le pied et adaptez tout de suite votre vitesse à l'état de la route : le système vous aide à garder la trajectoire, mais la route est glissante. | 5 | oui |
-| `esp-defaut` Voyant ESP allumé fixe (système défaillant) | orange | Oui, avec précautions | À faire tout de suite | Vous pouvez rouler prudemment, surtout sur route mouillée ou glissante, car la voiture ne corrige plus les dérapages. Faites vérifier le système sans attendre. | 4 | oui |
+| `abs` Voyant ABS orange allumé | orange | Oui, avec précautions | À faire tout de suite | Vous pouvez rouler prudemment, à allure modérée : les roues peuvent se bloquer en cas de freinage fort. Faites vérifier le système sans attendre. Si le voyant de freinage rouge s'allume aussi, arrêtez-vous (ligne « ABS et freinage »). | 6 | oui |
+| `abs-et-frein` Voyants ABS et freinage allumés ensemble | rouge | Non, arrêtez-vous immédiatement | À faire tout de suite | Arrêtez-vous dès que vous pouvez le faire sans danger, en freinant progressivement : le véhicule peut devenir instable au freinage. Ne repartez pas : faites appel à un garage ou à l'assistance. | 6 | non |
+| `esp-clignotant` Voyant ESP clignotant (système en action) | orange | Oui, avec précautions | À faire tout de suite | Levez le pied et adaptez tout de suite votre vitesse à l'état de la route : le système vous aide à garder la trajectoire, mais la route est glissante. | 6 | oui |
+| `esp-defaut` Voyant ESP allumé fixe (système défaillant) | orange | Oui, avec précautions | À faire tout de suite | Vous pouvez rouler prudemment, surtout sur route mouillée ou glissante, car la voiture ne corrige plus les dérapages. Faites vérifier le système sans attendre. | 6 | oui |
 
 ## Ce que montre Google France (relevé du 28/10/2026 à 07:38 UTC, requête « voyant abs »)
 

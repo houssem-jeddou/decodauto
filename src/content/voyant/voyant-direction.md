@@ -1,10 +1,12 @@
 ---
 # Page « voyant direction » de la vague A (étape 8, lot 5b), rédigée le 14/11/2026 et validée par Houssem le 14/11/2026.
 # Passée de exemples/ à src/content par la pull request du lot 5b (règle de passage, travaux/etape-8/regle-de-passage.md).
+# Format 3 le 30/12/2026 (demande de changement n° 51, travaux/etape-12/demande-changement-51.md) : mêmes title, H1, situations et
+# verdicts ; textes, causes et consignes par voiture réécrits, jamais validés : à valider par Houssem avec le lot 1 des voyants.
 id: voyant-direction
 title: "Voyant volant orange ou rouge : peut-on rouler, que faire ?"
 h1: "Voyant de direction assistée (volant) : que faire quand il s'allume ?"
-description: "Voyant volant orange : roulez prudemment et faites vérifier la direction sans attendre. Rouge, ou avec le témoin STOP : arrêtez-vous."
+description: "Voyant volant orange : roulez prudemment et faites vérifier la direction sans attendre. Rouge, ou avec STOP : arrêtez-vous. Consigne par voiture et prix."
 libelle_court: Voyant de direction assistée
 question_decision: Puis-je continuer à rouler avec le voyant de direction assistée allumé ?
 situations:
@@ -26,90 +28,208 @@ sources:
   - notice-seat-ibiza
   - notice-toyota-yaris
   - arrete-1991-06-18-controle-technique
+  - notice-citroen-c3
 element_unique: tableau
 auteur: houssem-jeddou
 date_publication: 2026-11-14
-date_modification: 2026-11-21
+date_modification: 2026-12-30
 date_revue: 2026-11-14
 prochaine_revue: 2027-11-14
 # Encadré de décision (question, lignes, coût probable et pièces des causes) validé par Houssem le 14/11/2026 (18 h 23),
 # avec les faits du texte (paquet travaux/etape-8/paquet-lot-5b.md).
 validation: 76de9636e7f3b4eba51bdc578d0145877e495dc97be503af6100bf87fb4f632c
 causes:
-  - cause: Batterie débranchée puis rebranchée, ou dépannée
-    explication: "Selon la notice Seat Ibiza, le témoin jaune peut s'allumer quand la batterie 12 volts a été débranchée puis rebranchée : elle demande alors un bref parcours à 15-20 km/h. Selon la notice Dacia Sandero 3, il s'allume, suivant le véhicule, lors d'un dépannage de la batterie, et elle demande alors une réinitialisation de l'angle du volant, à faire soi-même."
+  - cause: "La batterie vient d'être débranchée ou dépannée"
+    explication: "Un court trajet, ou une manœuvre du volant, suffit selon la voiture."
     pieces:
       - reinitialisation-demandee-par-la-notice
-  - cause: Charge de la batterie insuffisante
-    explication: "Selon la notice Toyota Yaris (p. 297), une charge insuffisante de la batterie, ou une chute provisoire de sa tension, peut allumer le voyant de direction assistée."
+    prix: rien à payer
+  - cause: "Batterie trop faible"
+    explication: "La direction assistée électrique a besoin d'une batterie bien chargée."
     pieces:
       - recharge-batterie
       - batterie
-  - cause: Direction assistée défaillante
-    explication: "Les notices Peugeot 208, Seat Ibiza et Toyota Yaris décrivent une direction assistée défaillante, limitée ou perdue, sans nommer la pièce en cause : le diagnostic au garage le dit."
+    prix: selon la voiture
+  - cause: "D'abord : lire le code au garage"
+    explication: "C'est la première étape quand le voyant reste allumé. Un diagnostic plus poussé peut coûter davantage : demandez le prix avant."
+    pieces:
+      - lecture-du-code
+  - cause: "Direction assistée en panne"
+    explication: "Le moteur ou la crémaillère qui vous aide à tourner le volant. Le garage dit lequel est en cause."
     pieces:
       - direction-assistee
-format: 2
+format: 3
+format3:
+  enseigne: direction-orange
+  cas:
+    - place: haut
+      ligne: 1
+      titre: "Voyant volant orange ou jaune"
+      consigne: "Vous pouvez rouler prudemment, mais faites vérifier la direction sans attendre."
+      suite: "Restez à allure modérée : le volant peut devenir plus dur. S'il passe au rouge, ou si STOP s'allume, arrêtez-vous."
+      lien:
+        vers: "Peut-on rouler avec le voyant volant allumé ?"
+        libelle: "Voir pour ma voiture"
+    - place: haut
+      ligne: 2
+      titre: "Voyant volant rouge, ou STOP avec le voyant"
+      consigne: "Tenez bien le volant et arrêtez-vous dès que c'est sans danger."
+      suite: "La direction peut devenir très dure. Ne repartez pas : appelez un garage ou l'assistance."
+  voitures:
+    titre: "Peut-on rouler avec le voyant volant allumé ?"
+    introduction: "En orange, oui, prudemment et jusqu'au garage. En rouge ou avec STOP, non. Touchez votre voiture."
+    liste:
+      - id: peugeot
+        notice: notice-peugeot-208
+        marque: Peugeot
+        modele: "208"
+        releve: pages 13 et 17
+        consignes:
+          - ligne: 1
+            libelle: "Orange"
+            texte: "Roulez prudemment, à allure modérée, puis allez dans le réseau Peugeot ou un atelier qualifié."
+          - ligne: 2
+            libelle: "STOP"
+            texte: "STOP s'allume avec le voyant volant : arrêt impératif. Garez-vous en sécurité, coupez le contact et appelez le réseau Peugeot ou un atelier qualifié."
+      - id: citroen
+        notice: notice-citroen-c3
+        marque: Citroën
+        modele: C3
+        releve: pages 9 et 10
+        consignes:
+          - ligne: 1
+            libelle: "Orange"
+          - ligne: 2
+            libelle: "Rouge"
+            texte: "Le voyant rouge seul : la notice laisse rouler prudemment, à allure modérée, jusqu'au garage ; par prudence, arrêtez-vous et appelez, même si elle ne le demande pas. Avec STOP, l'arrêt est impératif : coupez le contact et appelez le réseau Citroën ou un atelier qualifié."
+      - id: renault
+        notice: notice-renault-clio-5
+        marque: Renault
+        modele: Clio 5
+        releve: pages 125, 136, 137 et 138
+        consignes:
+          - ligne: 1
+            libelle: "Orange"
+          - ligne: 2
+            libelle: "STOP"
+            texte: "STOP avec le voyant volant, ou « Panne de la direction » : arrêtez-vous tout de suite, dès que la circulation le permet. Coupez le moteur, ne redémarrez pas et appelez un représentant de la marque."
+      - id: dacia
+        notice: notice-dacia-sandero-3
+        marque: Dacia
+        modele: Sandero 3
+        releve: pages 102, 110, 111 et 113
+        consignes:
+          - ligne: 1
+            libelle: "Orange"
+          - ligne: 2
+            libelle: "STOP"
+            texte: "STOP avec le voyant volant, ou « Panne de la direction » : arrêtez-vous tout de suite, dès que la circulation le permet. Coupez le moteur, ne redémarrez pas et appelez un représentant de la marque."
+      - id: seat
+        notice: notice-seat-ibiza
+        marque: Seat
+        modele: Ibiza
+        releve: page 227
+        consignes:
+          - ligne: 1
+            libelle: "Orange"
+            texte: "La direction marche moins bien. Allez avec prudence dans un atelier spécialisé pour la faire vérifier."
+          - ligne: 2
+            libelle: "Rouge"
+            texte: "La direction est endommagée. Arrêtez-vous dès que possible, en toute sécurité. Faites-la réparer sans attendre par un atelier spécialisé."
+      - id: toyota
+        notice: notice-toyota-yaris
+        marque: Toyota
+        modele: Yaris
+        releve: pages 294 et 298
+        consignes:
+          - ligne: 1
+            libelle: "Orange"
+            texte: "Faites immédiatement vérifier la voiture par un réparateur Toyota ou un autre réparateur qualifié. L'aide au volant est limitée."
+          - ligne: 2
+            libelle: "Rouge"
+            texte: "L'aide au volant est perdue. Tenez-le fermement et tournez-le avec plus de force. La notice demande une vérification immédiate ; par prudence, arrêtez-vous, même si elle ne le demande pas."
+    autre:
+      introduction: "Une 308, une 3008, une C4, une DS3, une Clio 4, une Mégane, une 208 plus ancienne : leur notice n'est pas encore relevée ici. Voici la consigne la plus prudente."
+      consignes:
+        - ligne: 1
+          libelle: "Orange"
+          texte: "Roulez prudemment, à allure modérée : le volant peut être plus dur. Faites vérifier la direction sans attendre. Si le voyant passe au rouge, ou si STOP s'allume, arrêtez-vous."
+        - ligne: 2
+          libelle: "Rouge ou STOP"
+          texte: "Tenez bien le volant et arrêtez-vous dès que c'est sans danger. Ne repartez pas : appelez un garage ou l'assistance."
+      fin: "Le volant devient dur d'un coup ? Tenez-le fermement et arrêtez-vous dès que c'est sans danger."
+  note_prix: "Montants relevés en décembre 2026 chez deux éditeurs au moins, pièce et main-d'œuvre comprises. « Selon la voiture » : les prix varient trop pour donner un chiffre, demandez un devis."
+  sommaire:
+    - vers: "Peut-on rouler avec le voyant volant allumé ?"
+      libelle: "Peut-on rouler ?"
+    - vers: "Ce que le voyant veut dire"
+      libelle: "Ce que le voyant veut dire"
+    - vers: "Les pannes possibles, et ce qu'elles coûtent"
+      libelle: "Les pannes et leur prix"
+    - vers: "À dire au garage"
+      libelle: "À dire au garage"
+    - vers: "Vous vous demandez aussi"
+      libelle: "Éteindre le voyant, clignote, contrôle technique"
+  ensuite:
+    voyant-batterie: "Le voyant batterie est allumé aussi"
+    batterie-recharger: "Recharger la batterie"
+    batterie-changer: "Changer la batterie"
+    contre-visite-controle-technique: "Contre-visite du contrôle technique : délai et prix"
 illustration:
   fichier: voyant-direction-tableau-de-bord
   alt: "Le voyant de direction assistée allumé en orange et en rouge"
   legende: "Le voyant de direction dessine un volant suivi d’un point d’exclamation. Selon la voiture et la gravité, il s’allume en orange (ou jaune) ou en rouge."
 ---
 
-## Peut-on rouler avec le voyant volant orange ?
+## Ce que le voyant veut dire
 
-{{repere:direction-orange}}
+Le dessin montre un volant, avec un point d'exclamation. Il parle de la direction assistée, qui vous aide à tourner le volant.
 
-L'assistance de direction est défaillante ou limitée : le volant peut être plus dur. La notice Peugeot 208 demande de rouler prudemment à allure modérée, puis de se rendre dans le réseau ou dans un atelier qualifié ({{cite:notice-peugeot-208|p. 17}}). Selon la notice Seat Ibiza, le témoin jaune signale un fonctionnement limité de la direction : elle demande de se rendre avec prudence dans un atelier spécialisé ({{cite:notice-seat-ibiza|p. 227}}).
+- **Orange ou jaune** : cette aide est limitée ou en panne ({{cite:notice-toyota-yaris|p. 298}} ; {{cite:notice-peugeot-208|p. 17}}).
+- **Rouge** : elle est perdue, et le volant devient très dur à tourner ({{cite:notice-toyota-yaris|p. 298}}).
 
-La notice Toyota Yaris demande de faire vérifier immédiatement la voiture ({{cite:notice-toyota-yaris|p. 294}}). L'encadré retient la consigne la plus prudente : faire vérifier sans attendre.
+Même en panne, il est toujours possible de tourner le volant, avec plus d'effort ({{cite:notice-renault-clio-5|p. 144}} ; {{cite:notice-dacia-sandero-3|p. 116}}).
 
-## Voyant volant rouge, ou avec le témoin STOP
+Au démarrage, le voyant s'allume quelques secondes puis s'éteint : c'est un contrôle normal ({{cite:notice-seat-ibiza|p. 227}}).
 
-{{repere:direction-rouge}}
+## Les pannes possibles, et ce qu'elles coûtent
 
-Selon la notice Toyota Yaris, en rouge, l'assistance est perdue et le volant devient très difficile à manœuvrer : tenez-le fermement et tournez-le avec plus de force que d'habitude ({{cite:notice-toyota-yaris|p. 298}}). La notice Seat Ibiza parle d'une direction endommagée et demande de stopper le véhicule dès que possible et en toute sécurité ({{cite:notice-seat-ibiza|p. 227}}).
+{{pannes}}
 
-Chez Peugeot, Renault et Dacia, c'est le témoin STOP qui s'y ajoute. Selon la notice Peugeot 208, le témoin STOP associé à un autre témoin signale notamment un dysfonctionnement grave de la direction assistée, et l'arrêt du véhicule est impératif ({{cite:notice-peugeot-208|p. 13}}). Pour Renault et Dacia, le voyant de direction allumé en roulant avec le témoin STOP indique une défaillance du système ; le message « Panne de la direction », avec le témoin STOP, impose un arrêt impératif et immédiat : arrêtez le moteur et ne le redémarrez pas ({{cite:notice-renault-clio-5|p. 125 et 138}}, {{cite:notice-dacia-sandero-3|p. 102 et 113}}).
+## À dire au garage
 
-Seule la notice Toyota n'impose pas l'arrêt pour le voyant rouge : elle demande une vérification immédiate. L'encadré retient la consigne la plus prudente, l'arrêt.
+- La couleur du voyant, et s'il est fixe ou s'il clignote.
+- Le volant : dur tout le temps, à l'arrêt seulement, ou par moments.
+- Une batterie changée, débranchée ou à plat ces derniers jours.
+- Les autres voyants allumés : batterie, STOP, Service.
 
-Les notices lues pour cette page sont celles de ces modèles ; pour une autre génération ou un autre modèle, c'est la notice de votre voiture qui fait foi :
+## Vous vous demandez aussi
 
-- {{notice:notice-dacia-sandero-3}}
-- {{notice:notice-peugeot-208}}
-- {{notice:notice-renault-clio-5}}
-- {{notice:notice-seat-ibiza}}
-- {{notice:notice-toyota-yaris}}
+### Comment éteindre le voyant volant ?
 
-Pour une autre marque, Volkswagen, Audi ou BMW par exemple, cherchez « direction » dans la notice de votre voiture.
+**La batterie vient d'être débranchée ou dépannée ?** Voici ce que demandent les notices :
 
-## Pourquoi le voyant volant s'allume-t-il ?
+- **Seat Ibiza** : roulez un petit moment à 15-20 km/h. Si le voyant ne revient pas, la direction n'a pas besoin d'être vérifiée ({{cite:notice-seat-ibiza|p. 227}}).
+- **Dacia Sandero 3** : arrêtez-vous sur un sol plat, seul à bord, et démarrez. Tournez le volant à fond à gauche et gardez-le une seconde en butée. Faites de même à droite, puis remettez les roues droites ({{cite:notice-dacia-sandero-3|p. 115-116}}).
 
-À la mise du contact, il s'allume quelques secondes, puis s'éteint : c'est le contrôle normal (notices Seat Ibiza, Renault Clio 5 phase 2 et Dacia Sandero 3). En dehors de ce contrôle, les notices lues donnent trois cas :
+Dans les autres cas, le voyant s'éteint quand la panne est réparée.
 
-- **une défaillance de la direction assistée** : direction défaillante (Peugeot 208), fonctionnement limité ou direction endommagée (Seat Ibiza), dysfonctionnement de la direction assistée électrique (Toyota Yaris) ;
-- **une batterie trop faible** : selon la notice Toyota Yaris, une charge insuffisante de la batterie, ou une chute provisoire de sa tension, peut allumer ce voyant ({{cite:notice-toyota-yaris|p. 297}}) ; les notices Renault Clio 5 phase 2 et Dacia Sandero 3 demandent de ne jamais rouler avec une batterie faiblement chargée ({{cite:notice-renault-clio-5|p. 143}}, {{cite:notice-dacia-sandero-3|p. 115}}) ; le [voyant batterie](/voyants/batterie/) signale, lui, un défaut du circuit de charge ;
-- **une batterie débranchée, rebranchée ou dépannée** : selon la notice Seat Ibiza, le témoin jaune peut s'allumer après le rebranchement de la batterie 12 volts, et il faut alors faire un bref parcours à 15-20 km/h ({{cite:notice-seat-ibiza|p. 227}}) ; selon la notice Dacia Sandero 3, il s'allume, suivant le véhicule, lors d'un dépannage de la batterie ({{cite:notice-dacia-sandero-3|p. 113}}).
+### Voyant volant et batterie faible : quel rapport ?
 
-Le triangle orange est un autre voyant : la [liste des voyants](/voyants/) l'explique.
+La direction assistée est électrique. Sur une Toyota Yaris, une batterie trop faible peut allumer ce voyant ({{cite:notice-toyota-yaris|p. 297}}). Les notices de la Renault Clio 5 et de la Dacia Sandero 3 demandent de ne jamais rouler avec une batterie faiblement chargée ({{cite:notice-renault-clio-5|p. 143}} ; {{cite:notice-dacia-sandero-3|p. 115}}).
 
-## Comment éteindre le voyant de direction assistée ?
+Si le [voyant batterie](/voyants/batterie/) est allumé aussi, suivez d'abord sa consigne.
 
-Deux notices décrivent ce qu'il faut faire après une intervention sur la batterie. Selon la notice Seat Ibiza, si le témoin jaune ne s'allume plus après avoir redémarré le moteur et fait un court trajet, une révision de la direction n'est pas nécessaire ; après le rebranchement de la batterie, elle demande un bref parcours à 15-20 km/h ({{cite:notice-seat-ibiza|p. 227}}). Selon la notice Dacia Sandero 3, suivant le véhicule, après un dépannage de la batterie (batterie débranchée ou déchargée), il faut réinitialiser l'angle du volant : voiture à l'arrêt sur un sol horizontal, conducteur seul à bord, moteur démarré, le témoin ou le message « Tourner volant max droite-gche » s'affiche ; tournez le volant à fond vers la gauche et maintenez-le environ une seconde en butée, faites de même vers la droite, puis remettez les roues droites ({{cite:notice-dacia-sandero-3|p. 115-116}}).
+### Voyant volant orange qui clignote
 
-La notice Dacia Sandero 3 demande aussi de ne pas laisser la direction braquée à fond, en butée, à l'arrêt. La notice Renault Clio 5 phase 2 demande, elle, de ne jamais tourner le volant quand la batterie est débranchée ({{cite:notice-renault-clio-5|p. 144}}).
+Sur une Seat Ibiza, c'est la colonne de direction qui est coincée. À l'arrêt, tournez le volant d'un côté et de l'autre, ou retirez la clé et remettez le contact. Si elle reste bloquée, ne roulez pas et appelez un spécialiste ({{cite:notice-seat-ibiza|p. 227}}).
 
-Pour une autre voiture, c'est la consigne de l'encadré qui s'applique. Hors de ces cas et de celui de la colonne coincée (plus bas), les notices lues ne décrivent aucune manipulation : le voyant s'éteint quand le défaut est réparé.
+Les autres notices lues ne parlent pas de ce clignotement.
 
-## Voyant volant orange qui clignote
+### Voyant volant sur une Volkswagen, une Audi, une BMW
 
-La notice Seat Ibiza décrit un témoin jaune clignotant : la colonne de direction est coincée ; à l'arrêt, tournez le volant d'un côté et de l'autre. Ou bien la colonne ne se verrouille pas ou ne se déverrouille pas : retirez la clé du contact et remettez le contact, en tenant compte des messages du combiné.
+Leurs notices ne sont pas encore lues ici. Cherchez « direction » dans celle de votre voiture. En attendant, suivez la consigne la plus prudente : en orange, au garage sans attendre ; en rouge, arrêtez-vous.
 
-La même notice demande de s'arrêter si la colonne reste bloquée après la mise du contact, et de faire appel à un spécialiste ({{cite:notice-seat-ibiza|p. 227}}). Les autres notices lues ne décrivent pas ce clignotement : pour une autre voiture, c'est sa notice qui fait foi, et à défaut la consigne de l'encadré.
+### Voyant volant allumé : contrôle technique refusé ?
 
-## Voyant de direction assistée au contrôle technique
-
-L'annexe I de l'arrêté du 18 juin 1991 classe en défaillance majeure la direction assistée électronique dont l'indicateur de dysfonctionnement fait état d'une défaillance du système, ainsi que l'assistance qui ne fonctionne pas ({{cite:arrete-1991-06-18-controle-technique|annexe I, point 2.6.1}}). Une défaillance majeure impose une contre-visite dans les deux mois ({{cite:arrete-1991-06-18-controle-technique|article 7}}). La consigne de l'encadré ne change pas.
-
-Voyant orange : {{verdict:direction-orange}}. Voyant rouge, ou avec le témoin STOP : {{verdict:direction-rouge}}.
+Oui. Un voyant qui signale une panne de la direction assistée est une défaillance majeure, et il faut une [contre-visite](/contre-visite-controle-technique/) dans les deux mois ({{cite:arrete-1991-06-18-controle-technique|annexe I, point 2.6.1}} ; {{cite:arrete-1991-06-18-controle-technique|article 7}}). Faites réparer avant le rendez-vous.

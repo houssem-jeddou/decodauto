@@ -1066,6 +1066,312 @@
     "modele": "Corsa, notice de janvier 2012"
   },
   {
+    "id": "mecazen-prix-alternateur",
+    "titre": "mecazen — Prix du remplacement d'un alternateur",
+    "editeur": "mecazen",
+    "categorie": "secondaire",
+    "nature": "releve-de-prix",
+    "url": "https://mecazen.fr/reparation-mecanique/remplacement-d-alternateur",
+    "date_consultation": "2026-12-30"
+  },
+  {
+    "id": "vroomly-prix-alternateur",
+    "titre": "Vroomly — Prix du changement d'alternateur",
+    "editeur": "Vroomly",
+    "categorie": "secondaire",
+    "nature": "releve-de-prix",
+    "url": "https://www.vroomly.com/blog/prix-du-changement-dalternateur/",
+    "date_consultation": "2026-12-30"
+  },
+  {
+    "id": "mister-auto-prix-alternateur",
+    "titre": "Mister-Auto — Prix du remplacement d'un alternateur",
+    "editeur": "Mister-Auto",
+    "categorie": "secondaire",
+    "nature": "releve-de-prix",
+    "url": "https://www.mister-auto.com/blog/malin/combien-ca-coute-le-remplacement-dun-alternateur-de-voiture/",
+    "date_consultation": "2026-12-30"
+  },
+  {
+    "id": "idgarages-prix-courroie-accessoire",
+    "titre": "idGarages — Prix du changement de la courroie d'accessoire",
+    "editeur": "idGarages",
+    "categorie": "secondaire",
+    "nature": "releve-de-prix",
+    "url": "https://www.idgarages.com/fr-fr/prestations/changer-courroie-accessoire",
+    "date_consultation": "2026-12-30"
+  },
+  {
+    "id": "vroomly-prix-courroie-accessoire",
+    "titre": "Vroomly — Prix d'un changement de courroie d'accessoire",
+    "editeur": "Vroomly",
+    "categorie": "secondaire",
+    "nature": "releve-de-prix",
+    "url": "https://www.vroomly.com/blog/combien-coute-un-changement-de-courroie-daccessoire/",
+    "date_consultation": "2026-12-30"
+  },
+  {
+    "id": "idgarages-prix-plaquettes",
+    "titre": "idGarages — Prix des plaquettes et des disques de frein",
+    "editeur": "idGarages",
+    "categorie": "secondaire",
+    "nature": "releve-de-prix",
+    "url": "https://www.idgarages.com/fr-fr/prestations/disques-de-frein-et-plaquettes",
+    "date_consultation": "2026-12-30"
+  },
+  {
+    "id": "vroomly-prix-plaquettes",
+    "titre": "Vroomly — Prix d'un changement de plaquettes de frein",
+    "editeur": "Vroomly",
+    "categorie": "secondaire",
+    "nature": "releve-de-prix",
+    "url": "https://www.vroomly.com/blog/quel-est-le-prix-dun-changement-de-plaquettes-de-frein/",
+    "date_consultation": "2026-12-30"
+  },
+  {
+    "id": "mister-auto-prix-plaquettes",
+    "titre": "Mister-Auto — Tarif du changement des plaquettes et des disques de frein",
+    "editeur": "Mister-Auto",
+    "categorie": "secondaire",
+    "nature": "releve-de-prix",
+    "url": "https://www.mister-auto.com/blog/malin/tarif-pour-le-changement-de-vos-plaquettes-et-disques-de-frein/",
+    "date_consultation": "2026-12-30"
+  },
+  {
+    "id": "idgarages-prix-capteur-abs",
+    "titre": "idGarages — Prix du remplacement d'un capteur ABS",
+    "editeur": "idGarages",
+    "categorie": "secondaire",
+    "nature": "releve-de-prix",
+    "url": "https://www.idgarages.com/fr-fr/prestations/freins/capteur-ou-voyant-abs-hs-que-faire",
+    "date_consultation": "2026-12-30"
+  },
+  {
+    "id": "mister-auto-prix-capteur-abs",
+    "titre": "Mister-Auto — Prix du remplacement d'un capteur ABS",
+    "editeur": "Mister-Auto",
+    "categorie": "secondaire",
+    "nature": "releve-de-prix",
+    "url": "https://www.mister-auto.com/blog/le-saviez-vous/capteur-abs-hs-symptomes-et-prix-de-reparation/",
+    "date_consultation": "2026-12-30"
+  },
+  {
+    "id": "idgarages-prix-bougies-prechauffage",
+    "titre": "idGarages — Prix des bougies de préchauffage",
+    "editeur": "idGarages",
+    "categorie": "secondaire",
+    "nature": "releve-de-prix",
+    "url": "https://www.idgarages.com/fr-fr/prestations/bougies-prechauffage",
+    "date_consultation": "2026-12-30"
+  },
+  {
+    "id": "mister-auto-prix-bougies-prechauffage",
+    "titre": "Mister-Auto — Prix du changement des bougies de préchauffage",
+    "editeur": "Mister-Auto",
+    "categorie": "secondaire",
+    "nature": "releve-de-prix",
+    "url": "https://www.mister-auto.com/blog/le-saviez-vous/changer-bougies-prechauffage-cout/",
+    "date_consultation": "2026-12-30"
+  },
+  {
+    "id": "idgarages-prix-fap",
+    "titre": "idGarages — Prix du remplacement d'un filtre à particules",
+    "editeur": "idGarages",
+    "categorie": "secondaire",
+    "nature": "releve-de-prix",
+    "url": "https://www.idgarages.com/fr-fr/prestations/filtre-a-particules",
+    "date_consultation": "2026-12-30"
+  },
+  {
+    "id": "vroomly-prix-fap",
+    "titre": "Vroomly — Prix du changement ou du nettoyage d'un filtre à particules",
+    "editeur": "Vroomly",
+    "categorie": "secondaire",
+    "nature": "releve-de-prix",
+    "url": "https://www.vroomly.com/intervention/changement-de-filtre-a-particules/",
+    "date_consultation": "2026-12-30"
+  },
+  {
+    "id": "mecazen-prix-fap",
+    "titre": "mecazen — Prix du remplacement ou du nettoyage d'un filtre à particules",
+    "editeur": "mecazen",
+    "categorie": "secondaire",
+    "nature": "releve-de-prix",
+    "url": "https://mecazen.fr/reparation-mecanique/filtre-a-particule",
+    "date_consultation": "2026-12-30"
+  },
+  {
+    "id": "idgarages-prix-additif-fap",
+    "titre": "idGarages — Prix de la recharge d'additif du filtre à particules",
+    "editeur": "idGarages",
+    "categorie": "secondaire",
+    "nature": "releve-de-prix",
+    "url": "https://www.idgarages.com/fr-fr/prestations/recharge-additif-fap",
+    "date_consultation": "2026-12-30"
+  },
+  {
+    "id": "vroomly-prix-additif-fap",
+    "titre": "Vroomly — Prix de l'additif du filtre à particules",
+    "editeur": "Vroomly",
+    "categorie": "secondaire",
+    "nature": "releve-de-prix",
+    "url": "https://www.vroomly.com/blog/additif-fap-role-utilisation-et-prix/",
+    "date_consultation": "2026-12-30"
+  },
+  {
+    "id": "mister-auto-prix-additif-fap",
+    "titre": "Mister-Auto — Prix de l'additif du filtre à particules",
+    "editeur": "Mister-Auto",
+    "categorie": "secondaire",
+    "nature": "releve-de-prix",
+    "url": "https://www.mister-auto.com/blog/le-saviez-vous/rouler-avec-un-niveau-dadditif-fap-trop-faible/",
+    "date_consultation": "2026-12-30"
+  },
+  {
+    "id": "idgarages-prix-vidange",
+    "titre": "idGarages — Prix d'une vidange",
+    "editeur": "idGarages",
+    "categorie": "secondaire",
+    "nature": "releve-de-prix",
+    "url": "https://www.idgarages.com/fr-fr/prestations/vidange",
+    "date_consultation": "2026-12-30"
+  },
+  {
+    "id": "mecazen-prix-vidange",
+    "titre": "mecazen — Prix d'une vidange par modèle et par ville, 2026",
+    "editeur": "mecazen",
+    "categorie": "secondaire",
+    "nature": "releve-de-prix",
+    "url": "https://mecazen.fr/blog/prix-vidange-modele-ville-2026/",
+    "date_consultation": "2026-12-30"
+  },
+  {
+    "id": "vroomly-prix-vidange",
+    "titre": "Vroomly — Prix d'une vidange",
+    "editeur": "Vroomly",
+    "categorie": "secondaire",
+    "nature": "releve-de-prix",
+    "url": "https://www.vroomly.com/blog/combien-coute-une-vidange/",
+    "date_consultation": "2026-12-30"
+  },
+  {
+    "id": "mister-auto-prix-direction",
+    "titre": "Mister-Auto — Prix du changement de la crémaillère de direction",
+    "editeur": "Mister-Auto",
+    "categorie": "secondaire",
+    "nature": "releve-de-prix",
+    "url": "https://www.mister-auto.com/blog/malin/combien-coute-le-changement-de-la-cremaillere-de-direction/",
+    "date_consultation": "2026-12-30"
+  },
+  {
+    "id": "vroomly-prix-direction",
+    "titre": "Vroomly — Prix de la colonne de direction",
+    "editeur": "Vroomly",
+    "categorie": "secondaire",
+    "nature": "releve-de-prix",
+    "url": "https://www.vroomly.com/blog/colonne-de-direction-fonctionnement-entretien-et-prix/",
+    "date_consultation": "2026-12-30"
+  },
+  {
+    "id": "mecazen-prix-voyant-huile",
+    "titre": "mecazen — Prix des réparations quand le voyant d'huile s'allume",
+    "editeur": "mecazen",
+    "categorie": "secondaire",
+    "nature": "releve-de-prix",
+    "url": "https://mecazen.fr/blog/voyant-huile-moteur-allume/",
+    "date_consultation": "2026-12-30"
+  },
+  {
+    "id": "idgarages-prix-pompe-a-huile",
+    "titre": "idGarages — Prix du remplacement d'une pompe à huile",
+    "editeur": "idGarages",
+    "categorie": "secondaire",
+    "nature": "releve-de-prix",
+    "url": "https://www.idgarages.com/fr-fr/prestations/revision-vidange/pompe-huile-moteur",
+    "date_consultation": "2026-12-30"
+  },
+  {
+    "id": "vroomly-prix-capteur-huile",
+    "titre": "Vroomly — Prix du remplacement d'un capteur de niveau d'huile",
+    "editeur": "Vroomly",
+    "categorie": "secondaire",
+    "nature": "releve-de-prix",
+    "url": "https://www.vroomly.com/blog/capteur-de-niveau-huile-tout-ce-quil-faut-savoir/",
+    "date_consultation": "2026-12-30"
+  },
+  {
+    "id": "idgarages-prix-crevaison",
+    "titre": "idGarages — Prix de la réparation d'une crevaison",
+    "editeur": "idGarages",
+    "categorie": "secondaire",
+    "nature": "releve-de-prix",
+    "url": "https://www.idgarages.com/fr-fr/prestations/reparation-et-crevaison-de-pneus",
+    "date_consultation": "2026-12-30"
+  },
+  {
+    "id": "vroomly-prix-crevaison",
+    "titre": "Vroomly — Prix de la réparation d'une crevaison lente",
+    "editeur": "Vroomly",
+    "categorie": "secondaire",
+    "nature": "releve-de-prix",
+    "url": "https://www.vroomly.com/blog/crevaison-lente-detection-reparation-et-prix/",
+    "date_consultation": "2026-12-30"
+  },
+  {
+    "id": "hella-manocontact-huile",
+    "titre": "Hella — Info technique « Manocontacts d'huile » (04/09/2012) : fonction, causes et effets d'une panne",
+    "editeur": "Hella (HELLA KGaA Hueck & Co., Lippstadt)",
+    "categorie": "secondaire",
+    "nature": "document-technique",
+    "url": "https://www.hella.com/tibi/ti/fr/electrics/ti_fr_electrics_oeldruckschalter.pdf",
+    "date_consultation": "2026-12-30"
+  },
+  {
+    "id": "motorservice-capteurs-huile",
+    "titre": "Motorservice — « Capteurs de niveau et de pression d'huile : nouveautés dans la gamme de capteurs » (réf. FL 2226-03, juillet 2026)",
+    "editeur": "MS Motorservice International GmbH, Neuenstadt",
+    "categorie": "secondaire",
+    "nature": "document-technique",
+    "url": "https://www.ms-motorservice.com/MediaAssets/capteurs-de-niveau-et-de-pression-dhuile-nouveautes-dans-la-gamme-de-capteurs_3131297.pdf",
+    "date_consultation": "2026-12-30"
+  },
+  {
+    "id": "hella-bougies-prechauffage",
+    "titre": "Hella — Info technique « Bougies de préchauffage » (15/12/2002) : rôle, effets d'une panne, diagnostic",
+    "editeur": "Hella (HELLA KGaA Hueck & Co., Lippstadt)",
+    "categorie": "secondaire",
+    "nature": "document-technique",
+    "url": "https://www.hella.com/tibi/ti/fr/electrics/ti_fr_electrics_bougie_de_prechauffage.pdf",
+    "date_consultation": "2026-12-30"
+  },
+  {
+    "id": "hella-relais-prechauffage",
+    "titre": "Hella — Info technique « Relais de préchauffage » (15/12/2002) : rôle, effets d'une panne, diagnostic",
+    "editeur": "Hella (HELLA KGaA Hueck & Co., Lippstadt)",
+    "categorie": "secondaire",
+    "nature": "document-technique",
+    "url": "https://www.hella.com/tibi/ti/fr/electrics/ti_fr_electrics_relais_de_prechauffage.pdf",
+    "date_consultation": "2026-12-30"
+  },
+  {
+    "id": "stellantis-reservoir-adblue",
+    "titre": "Stellantis — Réservoir d'urée (AdBlue) : conditions de prise en charge et plateforme de réclamation",
+    "editeur": "Stellantis",
+    "categorie": "secondaire",
+    "nature": "communication-constructeur",
+    "url": "https://www.stellantis.com/fr/contacts/reservoir-d-uree-plateforme-de-reclamation",
+    "date_consultation": "2026-12-29"
+  },
+  {
+    "id": "commission-ue-reservoir-adblue",
+    "titre": "Commission européenne — Stellantis s'engage à indemniser les consommateurs pour les réservoirs d'AdBlue (20/12/2024)",
+    "editeur": "Commission européenne, représentation en France",
+    "categorie": "secondaire",
+    "nature": "administration",
+    "url": "https://france.representation.ec.europa.eu/informations/la-commission-salue-lengagement-pris-par-stellantis-dindemniser-les-consommateurs-pour-les-problemes-2024-12-20_fr",
+    "date_consultation": "2026-11-09"
+  },
+  {
     "id": "code-de-la-route-r323-22",
     "titre": "Code de la route, article R323-22 (dates du contrôle technique ; en vigueur depuis le 24/02/2017)",
     "editeur": "Légifrance",

@@ -2,10 +2,12 @@
 # Page « voyant de pression des pneus » de la vague A (étape 8, lot 3), rédigée le 14/11/2026 et validée par Houssem le 14/11/2026.
 # Passée de exemples/ à src/content par la pull request du lot 3 (règle de passage, travaux/etape-8/regle-de-passage.md).
 # Les lignes de l'encadré viennent de la base voyants validée (ligne pression-pneus : demande de changement n° 22).
+# Format 3 le 30/12/2026 (demande de changement n° 51, travaux/etape-12/demande-changement-51.md) : mêmes title, H1, situations et
+# verdicts ; textes, causes et consignes par voiture réécrits, jamais validés : à valider par Houssem avec le lot 1 des voyants.
 id: voyant-pression-pneus
 title: "Voyant pression pneu allumé : peut-on rouler, que faire ?"
 h1: "Voyant de pression des pneus : que faire quand il s'allume ?"
-description: "Voyant de pression des pneus allumé : ralentissez et arrêtez-vous immédiatement, dès que c'est sans danger. Puis contrôlez, regonflez et réinitialisez."
+description: "Voyant de pression des pneus allumé : ralentissez et arrêtez-vous dès que c'est sans danger. Puis regonflez et réinitialisez : comment faire par voiture."
 libelle_court: Voyant pression des pneus
 question_decision: Puis-je continuer à rouler avec le voyant de pression des pneus allumé ?
 situations:
@@ -15,7 +17,7 @@ voyants:
   - pression-pneus
   - pression-pneus-systeme
 cout_probable:
-  base_de_calcul: "Chaque cause est classée d'après la pièce ou l'opération la plus lourde qu'elle peut toucher (liste des pièces du site) : du regonflage, que vous faites vous-même, à la réparation du système de surveillance au garage."
+  base_de_calcul: "Chaque cause est classée d'après la pièce ou l'opération la plus lourde qu'elle peut toucher (liste des pièces du site) : du regonflage, que vous faites vous-même, au capteur de pression à remplacer au garage."
   sources:
     - notice-dacia-sandero-3
     - notice-peugeot-208
@@ -26,98 +28,224 @@ sources:
   - notice-seat-ibiza
   - notice-toyota-yaris
   - arrete-1991-06-18-controle-technique
+  - notice-citroen-c3
 element_unique: tableau
 auteur: houssem-jeddou
 date_publication: 2026-11-14
-date_modification: 2026-11-21
+date_modification: 2026-12-30
 date_revue: 2026-11-14
 prochaine_revue: 2027-11-14
 # Encadré de décision (question, lignes, coût probable et pièces des causes) validé par Houssem le 14/11/2026 (13 h 08),
 # avec les faits du texte (paquet travaux/etape-8/paquet-lot-3.md).
 validation: e039e6de8ba2c1613145afbb1b8878aa01e590821752fe3d6ba264f8adc0c1a8
 causes:
-  - cause: Pneu sous-gonflé
-    explication: "La pression d'un ou plusieurs pneus a baissé. Les notices Peugeot 208 et Dacia Sandero 3 demandent de contrôler et d'ajuster à froid la pression des quatre pneus, puis de réinitialiser le système."
+  - cause: "Pneu dégonflé"
+    explication: "Regonflez les quatre pneus à la bonne pression, puis réinitialisez le système."
     pieces:
       - regonflage
-  - cause: Pneu crevé ou endommagé
-    explication: "Selon les notices Dacia Sandero 3 et Peugeot 208, un pneu crevé se remplace ou se répare, avec le kit de dépannage provisoire ou la roue de secours selon l'équipement ; la perte de pression ne se voit pas toujours sur le pneu."
+    prix: gratuit ou presque
+  - cause: "Pneu crevé, qui se répare"
+    explication: "Le garage regarde si le pneu peut être réparé. Prix pour un pneu."
+    pieces:
+      - reparation-crevaison
+  - cause: "Pneu à remplacer"
+    explication: "Trop abîmé pour être réparé. Le prix dépend de la taille du pneu."
     pieces:
       - pneus
-  - cause: Système de surveillance en défaut
-    explication: "Quand le voyant clignote puis reste allumé, la surveillance n'est plus assurée : selon la notice Dacia Sandero 3, une roue sans capteur (roue de secours) ou un capteur défaillant ; selon la notice Peugeot 208, un dysfonctionnement à faire vérifier dans le réseau de la marque ou un atelier qualifié."
+    prix: selon la voiture
+  - cause: "Capteur en panne, ou roue sans capteur"
+    explication: "Le voyant clignote, puis reste allumé. Une roue de secours peut suffire à l'allumer."
     pieces:
       - capteur-de-pression-des-pneus
-format: 2
+    prix: selon la voiture
+format: 3
+format3:
+  cas:
+    - place: haut
+      ligne: 1
+      titre: "Voyant allumé fixe"
+      consigne: "Ralentissez sans à-coup et arrêtez-vous dès que c'est sans danger."
+      suite: "Regardez les pneus. Crevé ou à plat : ne roulez pas avec, changez la roue ou utilisez le kit de réparation. Sinon, regonflez à la bonne pression, puis réinitialisez le système."
+      lien:
+        vers: "Comment enlever le voyant de pression des pneus ?"
+        libelle: "Voir comment réinitialiser"
+    - place: haut
+      ligne: 2
+      titre: "Voyant qui clignote, puis reste allumé"
+      consigne: "Vérifiez vous-même la pression des quatre pneus dès que possible."
+      suite: "C'est la surveillance qui est en panne : elle ne vous préviendra plus d'un pneu dégonflé. Faites-la contrôler au garage."
+  voitures:
+    titre: "Peut-on rouler avec le voyant de pression des pneus allumé ?"
+    introduction: "Pas avant d'avoir regardé les pneus. Touchez votre voiture pour lire ce que demande sa notice."
+    liste:
+      - id: peugeot
+        notice: notice-peugeot-208
+        marque: Peugeot
+        modele: "208"
+        releve: pages 13, 18 et 110
+        consignes:
+          - ligne: 1
+            libelle: "Fixe"
+            texte: "Réduisez tout de suite la vitesse, sans coup de volant ni freinage brusque, et arrêtez-vous dès que la circulation le permet. Contrôlez la pression des quatre pneus, puis réinitialisez le système."
+          - ligne: 2
+            libelle: "Clignote, puis fixe"
+            texte: "La surveillance ne marche plus. Vérifiez la pression des pneus dès que possible, puis allez dans le réseau Peugeot ou un atelier qualifié."
+      - id: citroen
+        notice: notice-citroen-c3
+        marque: Citroën
+        modele: C3
+        releve: pages 9, 11, 87 et 88
+        consignes:
+          - ligne: 1
+            libelle: "Fixe"
+            texte: "Réduisez tout de suite la vitesse, sans coup de volant ni freinage brusque, et arrêtez-vous dès que la circulation le permet. Contrôlez la pression des quatre pneus, puis réinitialisez le système."
+          - ligne: 2
+            libelle: "Clignote, puis fixe"
+            texte: "La surveillance ne marche plus. Vérifiez la pression des pneus dès que possible, puis allez dans le réseau Citroën ou un atelier qualifié."
+      - id: renault
+        notice: notice-renault-clio-5
+        marque: Renault
+        modele: Clio 5
+        releve: pages 125, 136 et 211
+        consignes:
+          - ligne: 1
+            libelle: "Fixe"
+            texte: "« Crevaison » s'affiche avec STOP : arrêtez-vous tout de suite, dès que la circulation le permet. « Gonfler pneus et init. » : vérifiez et ajustez la pression des quatre pneus à froid, puis réinitialisez le système."
+          - ligne: 2
+            libelle: "Clignote, puis fixe"
+            texte: "« TPW à contrôler » : allez au plus tôt chez un représentant de la marque, en conduisant avec ménagement. « Ajuster pression pneus et init. » : refaites la pression, puis la réinitialisation."
+      - id: dacia
+        notice: notice-dacia-sandero-3
+        marque: Dacia
+        modele: Sandero 3
+        releve: pages 102, 110 et 177
+        consignes:
+          - ligne: 1
+            libelle: "Fixe"
+            texte: "« Crevaison » s'affiche avec STOP : arrêtez-vous tout de suite, dès que la circulation le permet. « Pression pneus à réajuster » : vérifiez et ajustez la pression des quatre pneus à froid, puis réinitialisez le système."
+          - ligne: 2
+            libelle: "Clignote, puis fixe"
+            texte: "« Capteurs pneus à contrôler » : une roue n'a pas de capteur, ou un capteur est en panne. Allez au plus tôt chez un représentant de la marque, en conduisant avec ménagement."
+      - id: seat
+        notice: notice-seat-ibiza
+        marque: Seat
+        modele: Ibiza
+        releve: pages 311 et 312
+        consignes:
+          - ligne: 1
+            libelle: "Fixe"
+            texte: "Réduisez tout de suite la vitesse, sans virage ni freinage brusque. Arrêtez-vous le plus vite possible et contrôlez la pression et l'état de tous les pneus."
+          - ligne: 2
+            libelle: "Clignote, puis fixe"
+      - id: toyota
+        notice: notice-toyota-yaris
+        marque: Toyota
+        modele: Yaris
+        releve: pages 295, 297 et 298
+        consignes:
+          - ligne: 1
+            libelle: "Fixe"
+            texte: "Arrêtez-vous immédiatement dans un endroit sûr et regardez si un pneu est crevé. Réglez la pression une fois les pneus refroidis."
+          - ligne: 2
+            libelle: "Clignote, puis fixe"
+            texte: "Il clignote environ une minute, puis reste allumé. Faites immédiatement vérifier la voiture par un réparateur Toyota ou un autre réparateur qualifié."
+    autre:
+      introduction: "Une 308, une 3008, une C4, une DS3, une Clio 4, une Mégane, une 208 plus ancienne : leur notice n'est pas encore relevée ici. Voici la consigne la plus prudente."
+      consignes:
+        - ligne: 1
+          libelle: "Fixe"
+          texte: "Ralentissez sans à-coup et arrêtez-vous dès que c'est sans danger pour regarder les pneus. Crevé ou à plat : ne roulez pas avec, changez la roue ou utilisez le kit de réparation. Sinon, regonflez à la bonne pression, puis réinitialisez le système."
+        - ligne: 2
+          libelle: "Clignote, puis fixe"
+          texte: "Vérifiez vous-même la pression des quatre pneus dès que possible : la surveillance ne vous préviendra plus. Puis faites-la contrôler au garage."
+      fin: "Vous ne savez pas quelle pression mettre ? Cherchez l'étiquette sur le bord de la portière du conducteur, ou regardez dans la notice."
+  note_prix: "Montant relevé en décembre 2026 chez deux éditeurs. « Selon la voiture » : les prix varient trop pour donner un chiffre, demandez un devis."
+  sommaire:
+    - vers: "Peut-on rouler avec le voyant de pression des pneus allumé ?"
+      libelle: "Peut-on rouler ?"
+    - vers: "Ce que le voyant veut dire"
+      libelle: "Ce que le voyant veut dire"
+    - vers: "Comment enlever le voyant de pression des pneus ?"
+      libelle: "Enlever le voyant"
+    - vers: "Les pannes possibles, et ce qu'elles coûtent"
+      libelle: "Les pannes et leur prix"
+    - vers: "À dire au garage"
+      libelle: "À dire au garage"
+    - vers: "Vous vous demandez aussi"
+      libelle: "Bonne pression, contrôle technique"
+  ensuite:
+    pression-des-pneus: "Quelle pression mettre, et où la lire"
+    usure-des-pneus: "Vérifier l'usure des pneus"
 illustration:
   fichier: voyant-pression-pneus-tableau-de-bord
   alt: "Le voyant de pression des pneus allumé en orange au tableau de bord"
   legende: "Le voyant de pression des pneus dessine un fer à cheval avec un point d’exclamation. Fixe : un pneu sous-gonflé, voire crevé. Clignotant puis fixe : le système de surveillance est en défaut."
 ---
 
-## Peut-on rouler avec le voyant de pression des pneus allumé ?
+## Ce que le voyant veut dire
 
-{{repere:pression-pneus}}
+Le dessin ressemble à un fer à cheval avec un point d'exclamation, en orange ou en jaune.
 
-Ce voyant est orange, mais la consigne de l'encadré est celle de l'arrêt. Plusieurs notices demandent de s'arrêter dès que possible pour contrôler les pneus : selon la notice Seat Ibiza, des pneus trop peu gonflés peuvent faire perdre le contrôle de la voiture.
+- **Il est fixe** : un ou plusieurs pneus ne sont pas assez gonflés, ou sont crevés ({{cite:notice-renault-clio-5|p. 211}}).
+- **Il clignote, puis reste allumé** : la surveillance est en panne. Elle ne vous préviendra plus si un pneu se dégonfle ({{cite:notice-peugeot-208|p. 18}} ; {{cite:notice-citroen-c3|p. 11}}).
 
-L'encadré signale l'écart entre marques. Si le voyant clignote d'abord, puis reste allumé, c'est le système de surveillance qui est en défaut : {{verdict:pression-pneus-systeme}}.
+## Comment enlever le voyant de pression des pneus ?
 
-Les notices lues pour cette page sont celles de ces modèles ; pour une autre génération ou un autre modèle, c'est la notice de votre voiture qui fait foi :
+1. **Regonflez les quatre pneus, à froid** : voiture à l'arrêt depuis une heure, ou après moins de 10 km à vitesse modérée ({{cite:notice-peugeot-208|p. 110}}). La page [pression des pneus](/pression-des-pneus/) montre où lire la bonne pression.
+2. **Réinitialisez le système**, voiture à l'arrêt. Il ne sait pas si votre pression est bonne : vérifiez-la avant ({{cite:notice-peugeot-208|p. 111}}).
 
-- {{notice:notice-dacia-sandero-3}}
-- {{notice:notice-peugeot-208}}
-- {{notice:notice-renault-clio-5}}
-- {{notice:notice-seat-ibiza}}
-- {{notice:notice-toyota-yaris}}
+La manipulation change d'une voiture à l'autre :
 
-La notice de la Clio 5 phase 2 ne vaut pas pour une Clio 4, ni celle de la Seat Ibiza pour une Volkswagen ou une Audi : leur manipulation de réinitialisation peut être différente.
+- **Peugeot 208, Citroën C3** : par le menu Conduite / Véhicule de l'écran tactile ({{cite:notice-peugeot-208|p. 111}} ; {{cite:notice-citroen-c3|p. 88}}).
+- **Renault Clio 5, Dacia Sandero 3** : contact mis, allez avec les commandes au volant jusqu'à « Pression pneus init. », puis appuyez longuement sur OK jusqu'à « Opération terminée ». Avec un écran multimédia, passez par l'écran ({{cite:notice-renault-clio-5|p. 207-208}} ; {{cite:notice-dacia-sandero-3|p. 180}}).
+- **Seat Ibiza** : contact mis, par le menu Réglages, puis Pneus. Sans écran, appuyez sur la touche du système jusqu'au signal sonore ({{cite:notice-seat-ibiza|p. 312}}).
+- **Toyota Yaris** : seulement dans certains cas, comme un changement de taille de pneus. Moteur coupé depuis 15 minutes, contact mis, par le menu des réglages ({{cite:notice-toyota-yaris|p. 261-262}}).
 
-## Que faire quand le voyant s'allume en roulant
+Une autre voiture, une Clio 4 par exemple ? Cherchez « sous-gonflage » ou « pression des pneus » dans sa notice : la manipulation peut être différente.
 
-{{repere:pression-pneus}}
+## Les pannes possibles, et ce qu'elles coûtent
 
-La notice Peugeot 208 donne la marche à suivre la plus détaillée ({{cite:notice-peugeot-208|p. 110, « Alerte de sous-gonflage »}}) : réduire immédiatement la vitesse, éviter les coups de volant et les freinages brusques, s'arrêter dès que la circulation le permet, puis contrôler à froid la pression des quatre pneus, par exemple avec le compresseur du kit de dépannage. Elle prévient qu'une perte de pression ne déforme pas toujours le pneu de façon visible : un coup d'œil ne suffit pas. Si le contrôle n'est pas possible tout de suite, elle demande de rouler prudemment, à vitesse réduite ; en cas de crevaison, d'utiliser le kit ou la roue de secours.
+{{pannes}}
 
-La notice Seat Ibiza demande aussi de réduire immédiatement la vitesse, d'éviter les virages et freinages brusques, de s'arrêter le plus rapidement possible et de contrôler la pression et l'état de tous les pneus. Elle prévient que des pneus trop peu gonflés peuvent s'endommager et faire perdre le contrôle de la voiture ({{cite:notice-seat-ibiza|p. 312}}).
+## À dire au garage
 
-Dans les notices Renault Clio 5 phase 2 et Dacia Sandero 3, le message « Crevaison », affiché avec le témoin STOP, impose un arrêt impératif et immédiat ; la notice Dacia demande, pour le message « Pression pneus à réajuster », de vérifier et d'ajuster la pression à froid des quatre pneus, puis de réinitialiser le système ({{cite:notice-dacia-sandero-3|p. 177}}).
+- Si le voyant est fixe, ou s'il clignote d'abord, et le message affiché.
+- La pression que vous avez mesurée, pneus froids ou chauds.
+- La réinitialisation : faite ou non.
+- Un changement récent de roue ou de pneu, ou la roue de secours montée.
 
-## Regonfler, puis réinitialiser : la manipulation de chaque notice
+## Vous vous demandez aussi
 
-Une fois les pneus regonflés à la pression du constructeur, pneus froids, le système doit en général être réinitialisé : sinon, il garde ses anciennes valeurs de référence, comme l'explique la notice Peugeot 208. La bonne pression et où la lire sont sur la page [pression des pneus](/pression-des-pneus/).
+### Voyant allumé, mais la pression est bonne
 
-- **Peugeot 208** : réinitialiser après chaque ajustement de la pression d'un pneu et après chaque changement de roue, voiture à l'arrêt, par le menu Conduite / Véhicule de l'écran tactile. La notice demande de vérifier d'abord la pression des quatre pneus : le système ne prévient pas si elle est fausse au moment de la réinitialisation ({{cite:notice-peugeot-208|p. 111}}).
-- **Renault Clio 5 phase 2 et Dacia Sandero 3** : réinitialiser après chaque regonflage, changement ou permutation de roue, toujours après avoir vérifié à froid la pression des quatre pneus. Contact mis et voiture à l'arrêt, la réinitialisation se lance par les commandes au volant ou par l'écran multimédia ; la notice Renault détaille la manipulation au volant : page « Pression pneus init. », puis appui long sur « OK » jusqu'au message « Opération terminée » ({{cite:notice-renault-clio-5|p. 207-208}} ; {{cite:notice-dacia-sandero-3|p. 179-180}}).
-- **Seat Ibiza** : après une modification de la pression ou un changement de roue, le système doit être de nouveau calibré : mémoriser la nouvelle pression dans le système d'infodivertissement, ou, sans ce système, appuyer sur la touche du système jusqu'au signal sonore ({{cite:notice-seat-ibiza|p. 312}}).
-- **Toyota Yaris** : le système, à capteurs, s'initialise dans des cas précis, par exemple une permutation de pneus avant et arrière de pressions différentes, un changement de dimension des pneus, ou une pression changée pour une vitesse ou une charge différente. Voiture garée et moteur coupé depuis au moins 15 minutes, pression réglée à froid, contacteur sur ON : par le menu des réglages du véhicule, réglage du système de surveillance ; l'initialisation est impossible en roulant ({{cite:notice-toyota-yaris|p. 261-262}}).
+Avez-vous réinitialisé le système après avoir regonflé ? Sans cela, le voyant d'une Peugeot 208 ou d'une Citroën C3 reste allumé ({{cite:notice-peugeot-208|p. 111}} ; {{cite:notice-citroen-c3|p. 88}}).
 
-## Le voyant reste allumé alors que la pression est bonne
+Le système peut aussi se tromper avec une voiture très chargée, un seul pneu neuf, une route enneigée ou des chaînes ({{cite:notice-renault-clio-5|p. 207}}). Avec des chaînes, ne réinitialisez pas ({{cite:notice-peugeot-208|p. 110}}).
 
-Selon la notice Peugeot 208, l'alerte reste affichée jusqu'à la réinitialisation du système ({{cite:notice-peugeot-208|p. 111}}) : regonfler ne suffit pas, il faut ensuite réinitialiser. La notice Renault Clio 5 phase 2 cite aussi les cas où le système peut réagir en retard ou mal fonctionner : système non réinitialisé après un regonflage, réinitialisé avec des pressions différentes de celles recommandées, charge très changée, conduite sportive, route enneigée ou glissante, chaînes, un seul pneu neuf, pneus non homologués ({{cite:notice-renault-clio-5|p. 207}}).
+La batterie a été débranchée ? Sur une Seat Ibiza, le voyant s'allume, puis s'éteint après un court trajet ({{cite:notice-seat-ibiza|p. 312}}).
 
-Si le voyant se rallume après une réinitialisation faite pneus froids et à la bonne pression, un pneu perd peut-être de l'air : la consigne de l'encadré s'applique de nouveau.
+Le voyant revient après une réinitialisation bien faite : un pneu perd peut-être de l'air. Arrêtez-vous et regardez les pneus.
 
-## Le voyant clignote, puis reste allumé
+### Combien de temps peut-on rouler avec ce voyant ?
 
-{{repere:pression-pneus-systeme}}
+Aucune notice lue ne donne de distance. Il faut d'abord s'arrêter et regarder les pneus.
 
-Le système de surveillance est en défaut et ne vous préviendra plus d'un sous-gonflage. La notice Peugeot 208 demande de faire vérifier le système dans le réseau de la marque ou un atelier qualifié ; une roue de secours de type « galette », ou de taille différente, peut aussi suspendre la surveillance jusqu'à ce qu'elle soit remplacée ({{cite:notice-peugeot-208|p. 111}}).
+Vous ne pouvez pas mesurer la pression tout de suite ? Roulez prudemment, à vitesse réduite ({{cite:notice-peugeot-208|p. 110}}). Sur une Seat Ibiza, si le pneu n'est ni crevé ni à changer, allez à faible vitesse jusqu'à l'atelier le plus proche ({{cite:notice-seat-ibiza|p. 312}}).
 
-Selon la notice Dacia Sandero 3, une roue sans capteur ou un capteur défaillant affiche « Capteurs pneus à contrôler » ({{cite:notice-dacia-sandero-3|p. 177}}). En attendant, vérifiez vous-même la pression des quatre pneus.
+### Le voyant est orange : pourquoi s'arrêter ?
 
-## Combien de temps peut-on rouler avec ce voyant ?
+Un pneu trop peu gonflé peut vous faire perdre le contrôle de la voiture ({{cite:notice-seat-ibiza|p. 312}}). Il allonge aussi la distance de freinage, et cela ne se voit pas toujours à l'œil ({{cite:notice-peugeot-208|p. 110}}).
 
-{{repere:pression-pneus}}
+### Voyant allumé avec la roue de secours
 
-Les notices lues ne donnent aucune distance. Elles donnent une consigne à la place : ralentir et s'arrêter dès que possible pour contrôler les pneus. Deux notices prévoient ensuite de rouler doucement : la notice Peugeot 208, prudemment et à vitesse réduite quand le contrôle ne peut pas se faire tout de suite ({{cite:notice-peugeot-208|p. 110}}) ; la notice Seat Ibiza, jusqu'à l'atelier spécialisé le plus proche, à faible vitesse, si le pneu n'est pas crevé et ne doit pas être remplacé tout de suite ({{cite:notice-seat-ibiza|p. 312}}).
+Une roue de secours étroite (la « galette »), ou d'une autre taille, peut couper la surveillance. Le voyant s'éteint une fois la bonne roue remontée, les pneus regonflés et le système réinitialisé ({{cite:notice-peugeot-208|p. 111}} ; {{cite:notice-renault-clio-5|p. 211}}).
 
-## Comment le système détecte un pneu dégonflé
+### Comment la voiture sait-elle qu'un pneu est dégonflé ?
 
-Les notices décrivent deux systèmes. Chez Peugeot, Seat et Dacia (avertisseur sans capteurs), le système compare la vitesse des roues, mesurée par leurs capteurs, à des valeurs de référence ({{cite:notice-peugeot-208|p. 110-111}} ; {{cite:notice-seat-ibiza|p. 311}} ; {{cite:notice-dacia-sandero-3|p. 178}}).
+Il y a deux systèmes. Le premier compare la vitesse des roues : il ne mesure pas la pression, d'où la réinitialisation après chaque regonflage ({{cite:notice-peugeot-208|p. 110}} ; {{cite:notice-seat-ibiza|p. 311}}).
 
-Ce système ne mesure donc pas la pression elle-même : d'où la réinitialisation après chaque regonflage, et une alerte qui peut tarder, par exemple sous 40 km/h selon la notice Peugeot. D'autres voitures ont un capteur de pression dans chaque roue : la notice Dacia décrit aussi ce système ({{cite:notice-dacia-sandero-3|p. 177}}), et la notice Toyota parle des émetteurs de pression montés avec les valves ({{cite:notice-toyota-yaris|p. 261}}).
+Le second a un capteur de pression dans chaque roue ({{cite:notice-dacia-sandero-3|p. 177}} ; {{cite:notice-toyota-yaris|p. 261}}).
 
-## Voyant de pression des pneus et contrôle technique
+### Voyant de pression allumé : contrôle technique refusé ?
 
-Au contrôle technique, un système de contrôle de la pression qui fonctionne mal, ou un pneu manifestement sous-gonflé, est une défaillance mineure ; un système manifestement inopérant, une défaillance majeure, qui impose une contre-visite dans les deux mois ({{cite:arrete-1991-06-18-controle-technique|annexe I, point 5.2.3, et article 7}}).
+Pas toujours. Un pneu visiblement dégonflé, ou un système qui fonctionne mal, est une défaillance mineure, sans contre-visite. Un système qui ne marche plus du tout est une défaillance majeure, avec une contre-visite dans les deux mois ({{cite:arrete-1991-06-18-controle-technique|annexe I, point 5.2.3, et article 7}}).

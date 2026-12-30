@@ -63,7 +63,8 @@ const racine = join(dirname(fileURLToPath(import.meta.url)), '..');
 // La page « voyant moteur » du site est au format 3 depuis la demande de changement n° 49 : ces tests portent sur sa dernière
 // version au format 2, gardée telle quelle (page de test, jamais publiée).
 const MOTEUR = 'tests/pages-format2/voyant-moteur.md';
-const ADBLUE = 'src/content/voyant/voyant-adblue.md';
+// Même chose, depuis la demande de changement n° 51, pour les pages AdBlue, FAP et préchauffage.
+const ADBLUE = 'tests/pages-format2/voyant-adblue.md';
 const AUJOURDHUI = await dateDesDonnees(racine, ['data/sources.json', 'data/couts.json', MOTEUR, ADBLUE]);
 const regles = (constats: readonly { regle: string; gravite: string }[]): string[] => constats.filter((c) => c.gravite === 'erreur').map((c) => c.regle).sort();
 const brouillon = await lireBrouillonFormat2(racine);
@@ -339,7 +340,7 @@ describe('format 2 : modèle des pages voyants', () => {
   test('lien « Votre marque » de la ligne du voyant moteur sur les pages AdBlue, FAP et préchauffage (F1.4) : vers la page du voyant moteur ; FORMAT2-ECART vert, et en échec sans ce lien', async () => {
     const { site, contexte } = await siteDemo();
     const ctx = { ...contexte, pagesEcrites: site.libelles };
-    for (const fichier of [ADBLUE, 'src/content/voyant/voyant-fap.md', 'src/content/voyant/voyant-prechauffage.md']) {
+    for (const fichier of [ADBLUE, 'tests/pages-format2/voyant-fap.md', 'tests/pages-format2/voyant-prechauffage.md']) {
       const lu = pageAvecBrouillon(lireFrontmatter(await readFile(join(racine, fichier), 'utf8')) as Record<string, unknown>, brouillon);
       // Au format 2, avec une illustration de la démonstration (le test porte sur le lien, pas sur le dessin de la page).
       const brut = { ...lu, format: 2, illustration: { fichier: 'voyant-moteur-tableau-de-bord', alt: 'Dessin de test', legende: 'Dessin de test. Illustration decodauto.' } };
@@ -569,18 +570,27 @@ describe('format 2 : corrections après la revue (brief F1.2-corrections)', () =
     ];
     assert.deepEqual(clesDesCitations(cites), ['a|p. 1#1', 'a|p. 1#2', 'b|p. 2']);
     const base = JSON.parse(await readFile(join(racine, 'data/voyants.json'), 'utf8')) as { id: string; citations: { source: string; emplacement: string }[] }[];
-    const ligne = base.find((v) => v.id === 'adblue-demarrage-impossible');
+    // Paire répétée dans une ligne de la base : Renault, à la réserve d'AdBlue (deux consignes à la même page). Celle de Seat au
+    // démarrage impossible, prise jusqu'à la demande de changement n° 51, ne l'est plus : la quantité minimale y a ajouté sa page.
+    const LIGNE = 'adblue-reserve';
+    const SOURCE = 'notice-renault-clio-5';
+    const ligne = base.find((v) => v.id === LIGNE);
     assert.ok(ligne !== undefined);
-    const seat = ligne.citations.filter((c) => c.source === 'notice-seat-ibiza');
-    assert.equal(seat.length, 2);
-    assert.equal(cleCitation(seat[0] ?? { source: '', emplacement: '' }), cleCitation(seat[1] ?? { source: '', emplacement: '' }), 'paire répétée dans la ligne');
-    const sansRang = { ...brouillon, voyants: { 'adblue-demarrage-impossible': { demandes: { [cleCitation(seat[0] ?? { source: '', emplacement: '' })]: 'x' } } } };
-    assert.throws(() => voyantsAvecBrouillon(base, sansRang), /ambiguë/);
-    assert.throws(() => voyantsAvecBrouillon(base, { ...brouillon, voyants: { 'adblue-reserve': { demandes: { 'notice-x|p. 9': 'x' } } } }), /inconnue/);
-    // Le brouillon : chaque consigne Seat a sa propre demande, fidèle à son extrait.
-    const completee = voyantsAvecBrouillon(base, brouillon) as typeof base & { citations: { demande?: string }[] }[];
-    const demandes = completee.find((v) => v.id === 'adblue-demarrage-impossible')?.citations.filter((c) => c.source === 'notice-seat-ibiza').map((c) => (c as { demande?: string }).demande);
-    assert.equal(new Set(demandes).size, 2, JSON.stringify(demandes));
+    const repetee = ligne.citations.filter((c) => c.source === SOURCE);
+    assert.equal(repetee.length, 2);
+    const cle = cleCitation(repetee[0] ?? assert.fail());
+    assert.equal(cle, cleCitation(repetee[1] ?? assert.fail()), 'paire répétée dans la ligne');
+    assert.throws(() => voyantsAvecBrouillon(base, { ...brouillon, voyants: { [LIGNE]: { demandes: { [cle]: 'x' } } } }), /ambiguë/);
+    assert.throws(() => voyantsAvecBrouillon(base, { ...brouillon, voyants: { [LIGNE]: { demandes: { 'notice-x|p. 9': 'x' } } } }), /inconnue/);
+    // Avec son rang, chaque consigne reçoit sa propre demande.
+    const completee = voyantsAvecBrouillon(base, { ...brouillon, voyants: { [LIGNE]: { demandes: { [`${cle}#1`]: 'première', [`${cle}#2`]: 'seconde' } } } }) as typeof base;
+    const demandes = completee.find((v) => v.id === LIGNE)?.citations.filter((c) => c.source === SOURCE).map((c) => (c as { demande?: string }).demande);
+    assert.deepEqual(demandes, ['première', 'seconde']);
+    // Dans la base, chaque consigne a sa demande : deux consignes d'une même notice ne se confondent pas.
+    for (const v of base) {
+      const toutes = v.citations.map((c) => `${c.source} : ${(c as { demande?: string }).demande ?? assert.fail(`${v.id} : citation sans demande`)}`);
+      assert.equal(new Set(toutes).size, toutes.length, `${v.id} : ${toutes.join(' ; ')}`);
+    }
   });
 
   test('§5 espace insécable après « p. » (texte seulement), minuscule initiale, tuile d\'une page code', async () => {

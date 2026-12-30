@@ -42,9 +42,9 @@ Voyants de la base rattachés à la page (lignes reprises telles quelles, jamais
 
 | Voyant | Couleur | Verdict | Urgence | Action (base) | Notices citées | Écart entre marques |
 |---|---|---|---|---|---|---|
-| `huile-pression-rouge` Voyant de pression d'huile rouge | rouge | Non, arrêtez-vous immédiatement | À faire tout de suite | Arrêtez-vous dès que vous pouvez le faire sans danger et coupez le moteur. Vérifiez le niveau d'huile. Même s'il est correct, ne repartez pas : faites appel à un garage ou à l'assistance. | 5 | non |
-| `huile-niveau` Alerte de niveau d'huile bas (voyant orange ou message) | orange | Oui, avec précautions | À faire tout de suite | Vérifiez sans attendre le niveau d'huile à la jauge, voiture à plat et moteur arrêté comme l'indique la notice, et faites l'appoint avec l'huile qu'elle préconise. Si le niveau est correct et que l'alerte reste affichée, faites contrôler la jauge électrique par un garage. | 3 | oui |
-| `entretien-vidange` Rappel d'entretien : voyant clé ou message de révision ou de vidange | orange | Oui, avec précautions | À faire dans les jours qui viennent | Vous pouvez rouler, avec ménagement si le message s'accompagne du témoin Service (Renault, Dacia). Faites faire la révision ou la vidange dans les jours qui viennent, puis remettre l'indicateur à zéro. | 5 | oui |
+| `huile-pression-rouge` Voyant de pression d'huile rouge | rouge | Non, arrêtez-vous immédiatement | À faire tout de suite | Arrêtez-vous dès que vous pouvez le faire sans danger et coupez le moteur. Vérifiez le niveau d'huile. Même s'il est correct, ne repartez pas : faites appel à un garage ou à l'assistance. | 6 | non |
+| `huile-niveau` Alerte de niveau d'huile bas (voyant orange ou message) | orange | Oui, avec précautions | À faire tout de suite | Vérifiez sans attendre le niveau d'huile à la jauge, voiture à plat et moteur arrêté comme l'indique la notice, et faites l'appoint avec l'huile qu'elle préconise. Si le niveau est correct et que l'alerte reste affichée, faites contrôler la jauge électrique par un garage. | 6 | oui |
+| `entretien-vidange` Rappel d'entretien : voyant clé ou message de révision ou de vidange | orange | Oui, avec précautions | À faire dans les jours qui viennent | Vous pouvez rouler, avec ménagement si le message s'accompagne du témoin Service (Renault, Dacia). Faites faire la révision ou la vidange dans les jours qui viennent, puis remettre l'indicateur à zéro. | 6 | oui |
 
 ## Ce que montre Google France (relevé du 28/10/2026 à 07:33 UTC, requête « voyant huile moteur »)
 

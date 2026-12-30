@@ -42,7 +42,7 @@ Voyants de la base rattachés à la page (lignes reprises telles quelles, jamais
 
 | Voyant | Couleur | Verdict | Urgence | Action (base) | Notices citées | Écart entre marques |
 |---|---|---|---|---|---|---|
-| `fap` Voyant du filtre à particules (FAP) orange | orange | Oui, avec précautions | À faire tout de suite | Dès que la circulation le permet, roulez une vingtaine de minutes à allure soutenue et régulière (par exemple à plus de 60 km/h sur voie rapide, régime moteur pas trop bas), sans couper le moteur, jusqu'à l'extinction du voyant. S'il ne s'éteint pas, ou s'il s'accompagne du voyant moteur ou Service, allez au garage. | 4 | oui |
+| `fap` Voyant du filtre à particules (FAP) orange | orange | Oui, avec précautions | À faire tout de suite | Dès que la circulation le permet, roulez une vingtaine de minutes à allure soutenue et régulière (par exemple à plus de 60 km/h sur voie rapide, régime moteur pas trop bas), sans couper le moteur, jusqu'à l'extinction du voyant. S'il ne s'éteint pas, ou s'il s'accompagne du voyant moteur ou Service, allez au garage. | 5 | oui |
 
 Voyants de la base repris dans l'encadré de l'exemple validé (rattachés à une autre page : pas de tableau des notices ici) :
 

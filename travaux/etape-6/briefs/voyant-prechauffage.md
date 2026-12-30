@@ -40,7 +40,7 @@ Voyants de la base rattachés à la page (lignes reprises telles quelles, jamais
 
 | Voyant | Couleur | Verdict | Urgence | Action (base) | Notices citées | Écart entre marques |
 |---|---|---|---|---|---|---|
-| `prechauffage` Voyant de préchauffage (diesel) allumé au démarrage | orange | Oui, vous pouvez rouler | Aucune action nécessaire | C'est normal : attendez que le voyant s'éteigne avant de démarrer. | 4 | non |
+| `prechauffage` Voyant de préchauffage (diesel) allumé au démarrage | orange | Oui, vous pouvez rouler | Aucune action nécessaire | C'est normal : attendez que le voyant s'éteigne avant de démarrer. | 5 | non |
 
 Voyants de la base repris dans l'encadré de l'exemple validé (rattachés à une autre page : pas de tableau des notices ici) :
 

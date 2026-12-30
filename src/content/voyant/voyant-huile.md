@@ -2,10 +2,12 @@
 # Page « voyant huile » de la vague A (modèle de page voyant ; lot 2, étape 8), rédigée le 14/11/2026 et validée par
 # Houssem le 14/11/2026. Passée de exemples/ à src/content par la pull request du lot 2 (règle de passage,
 # travaux/etape-8/regle-de-passage.md). Les lignes de l'encadré viennent de la base voyants validée.
+# Format 3 le 30/12/2026 (demande de changement n° 51, travaux/etape-12/demande-changement-51.md) : mêmes title, H1, situations et
+# verdicts ; textes, causes et consignes par voiture réécrits, jamais validés : à valider par Houssem avec le lot 1 des voyants.
 id: voyant-huile
 title: "Voyant huile moteur allumé : rouge ou orange, peut-on rouler ?"
 h1: "Voyant d'huile moteur rouge, orange ou clé : que faire ?"
-description: "Voyant d'huile rouge : arrêt immédiat dès que c'est sans danger, moteur coupé, même si le niveau est correct. Orange : vérifiez le niveau sans attendre."
+description: "Voyant d'huile rouge : arrêtez-vous et coupez le moteur, même si le niveau est bon. Orange : vérifiez le niveau sans attendre. Consigne par voiture, prix."
 libelle_court: Voyant huile moteur
 question_decision: Puis-je continuer à rouler avec le voyant d'huile allumé ?
 situations:
@@ -33,112 +35,240 @@ sources:
   - notice-seat-ibiza
   - notice-toyota-yaris
   - reglement-onu-121
+  - notice-citroen-c3
+  - hella-manocontact-huile
+  - motorservice-capteurs-huile
 element_unique: tableau
 auteur: houssem-jeddou
 date_publication: 2026-11-14
-date_modification: 2026-11-21
+date_modification: 2026-12-30
 date_revue: 2026-11-14
 prochaine_revue: 2027-11-14
 # Encadré de décision (question, lignes, coût probable et pièces des causes) validé par Houssem le 14/11/2026 (12 h 13),
 # avec les faits du texte (paquet travaux/etape-8/paquet-lot-2.md).
 validation: a0f454bfb7c306fe3f12acf77d88a86f3b9cce0a278743a8093cf7079f36684f
 causes:
-  - cause: Niveau d'huile trop bas
-    explication: "Les notices Seat Ibiza, Peugeot 208 et Toyota Yaris signalent un niveau d'huile bas par un voyant orange (jaune chez Seat) ou par un message ; celles de Renault Clio 5 phase 2 et Dacia Sandero 3, par une alerte de l'afficheur au démarrage quand le niveau minimum est atteint. Le remède est l'appoint, avec l'huile que préconise la notice."
+  - cause: "Il manque de l'huile"
+    explication: "C'est la première chose à vérifier, à la jauge. Si le niveau rebaisse vite, montrez la voiture à un garage : le moteur fuit ou brûle de l'huile."
     pieces:
       - appoint-huile
-  - cause: Pression d'huile insuffisante alors que le niveau est correct
-    explication: "Quand le voyant rouge s'allume alors que le niveau est correct, les notices Renault Clio 5 phase 2 et Dacia Sandero 3 indiquent que la cause est ailleurs. Pour le voyant de pression d'huile, la notice Peugeot 208 indique que le circuit de lubrification du moteur est défaillant. Aucune ne nomme la pièce en cause : la tranche retenue est celle du moteur, la plus lourde."
-    pieces:
-      - moteur
-  - cause: Capteur de niveau d'huile défaillant
-    explication: "Selon la notice Seat Ibiza, le témoin jaune qui clignote signale un dysfonctionnement du capteur de niveau d'huile ; selon les notices Renault Clio 5 phase 2 et Dacia Sandero 3, le message « Véhicule à contrôler » peut signaler la défaillance d'un capteur du niveau d'huile."
-    pieces:
-      - capteur-ou-sonde
-  - cause: Échéance de vidange ou de révision
-    explication: "Le voyant clé ou un message de révision ou de vidange rappelle l'entretien prévu par le constructeur (notices Peugeot 208, Seat Ibiza, Renault Clio 5 phase 2, Dacia Sandero 3 et Toyota Yaris)."
+    prix: le prix du bidon
+  - cause: "Vidange ou révision à faire"
+    explication: "C'est ce qu'annonce la clé. Comptez plus pour une révision complète, qui ajoute des contrôles et des filtres."
     pieces:
       - vidange
-      - revision
-format: 2
+  - cause: "Capteur d'huile, ou son branchement"
+    explication: "L'huile va bien, mais l'alerte reste. Seul un garage peut le confirmer : si le voyant est rouge, arrêtez-vous quand même."
+    pieces:
+      - capteur-d-huile
+  - cause: "Pompe à huile"
+    explication: "Elle envoie l'huile dans le moteur. Quand elle fatigue, la pression baisse alors que le niveau est bon."
+    pieces:
+      - pompe-a-huile
+  - cause: "Moteur abîmé par le manque d'huile"
+    explication: "C'est ce que vous risquez en continuant à rouler sans remettre d'huile."
+    pieces:
+      - moteur
+    prix: selon la panne
+format: 3
+format3:
+  cas:
+    - place: haut
+      ligne: 1
+      titre: "Voyant d'huile rouge"
+      consigne: "Arrêtez-vous dès que c'est sans danger et coupez le moteur."
+      suite: "Vérifiez le niveau d'huile. Même s'il est bon, ne repartez pas : appelez un garage ou l'assistance."
+    - place: haut
+      ligne: 2
+      titre: "Voyant orange, ou message de niveau d'huile"
+      consigne: "Vérifiez sans attendre le niveau à la jauge, et ajoutez de l'huile s'il en manque."
+      suite: "Voiture à plat, moteur arrêté, avec l'huile que demande votre notice. Le niveau est bon et l'alerte reste ? Faites contrôler la jauge électrique par un garage."
+      lien:
+        vers: "Peut-on rouler avec le voyant d'huile allumé ?"
+        libelle: "Voir pour ma voiture"
+    - place: haut
+      ligne: 3
+      titre: "Clé, ou message de révision"
+      consigne: "Vous pouvez rouler. Faites la révision ou la vidange dans les jours qui viennent."
+      suite: "Le voyant Service est allumé aussi ? Roulez prudemment et allez-y au plus tôt. Après l'entretien, faites remettre l'indicateur à zéro."
+  voitures:
+    titre: "Peut-on rouler avec le voyant d'huile allumé ?"
+    introduction: "Rouge : non, sur aucune des six voitures lues ici. Orange ou clé : oui, avec des précautions. Touchez votre voiture."
+    liste:
+      - id: peugeot
+        notice: notice-peugeot-208
+        marque: Peugeot
+        modele: "208"
+        releve: pages 13, 19 et 20
+        consignes:
+          - ligne: 1
+            libelle: "Rouge"
+            texte: "Arrêt impératif. Garez-vous en sécurité, coupez le contact et appelez le réseau Peugeot ou un atelier qualifié."
+          - ligne: 2
+            libelle: "Niveau bas"
+            texte: "« OIL » ou « Niveau d'huile incorrect » s'affiche. Contrôlez à la jauge manuelle ; s'il manque de l'huile, ajoutez-en impérativement, sinon le moteur peut s'abîmer."
+          - ligne: 3
+            libelle: "Révision"
+            texte: "Clé fixe : la révision est dans moins de 1 000 km, faites-la très prochainement. Clé qui clignote : la date est passée, faites-la dès que possible."
+      - id: citroen
+        notice: notice-citroen-c3
+        marque: Citroën
+        modele: C3
+        releve: pages 9, 10, 15 et 16
+        consignes:
+          - ligne: 1
+            libelle: "Rouge"
+            texte: "Arrêt impératif. Garez-vous en sécurité, coupez le contact et appelez le réseau Citroën ou un atelier qualifié."
+          - ligne: 2
+            libelle: "Niveau bas"
+            texte: "« OIL » ou « Niveau d'huile incorrect » s'affiche. Contrôlez à la jauge manuelle ; s'il manque de l'huile, ajoutez-en impérativement, sinon le moteur peut s'abîmer."
+          - ligne: 3
+            libelle: "Révision"
+            texte: "Clé fixe : la révision est dans moins de 1 000 km, faites-la très prochainement. Clé qui clignote : la date est passée, faites-la dès que possible."
+      - id: renault
+        notice: notice-renault-clio-5
+        marque: Renault
+        modele: Clio 5
+        releve: pages 122, 131, 136, 137 et 331
+        consignes:
+          - ligne: 1
+            libelle: "Rouge"
+            texte: "Il s'allume avec STOP et un signal sonore. Arrêtez-vous impérativement, coupez le contact et vérifiez le niveau d'huile. S'il est normal, la panne vient d'ailleurs : appelez un représentant de la marque."
+          - ligne: 2
+            libelle: "Niveau bas"
+            texte: "L'alerte s'affiche au démarrage. Lisez le niveau à la jauge : il ne doit jamais descendre sous le repère « MINI »."
+          - ligne: 3
+            libelle: "Révision"
+            texte: "« Faire révision » s'affiche avec le voyant Service. Faites-la le plus rapidement possible, et roulez avec ménagement d'ici là."
+      - id: dacia
+        notice: notice-dacia-sandero-3
+        marque: Dacia
+        modele: Sandero 3
+        releve: pages 98, 105, 110, 111 et 294
+        consignes:
+          - ligne: 1
+            libelle: "Rouge"
+            texte: "Il s'allume avec STOP et un signal sonore. Arrêtez-vous impérativement, coupez le contact et vérifiez le niveau d'huile. S'il est normal, la panne vient d'ailleurs : appelez rapidement un représentant de la marque."
+          - ligne: 2
+            libelle: "Niveau bas"
+            texte: "L'alerte s'affiche au démarrage. Lisez le niveau à la jauge : il ne doit jamais descendre sous le repère « MINI »."
+          - ligne: 3
+            libelle: "Révision"
+            texte: "« Faire révision » s'affiche avec le voyant Service. Faites-la le plus rapidement possible, et roulez avec ménagement d'ici là."
+      - id: seat
+        notice: notice-seat-ibiza
+        marque: Seat
+        modele: Ibiza
+        releve: pages 90 et 294
+        consignes:
+          - ligne: 1
+            libelle: "Rouge"
+            texte: "Arrêtez-vous immédiatement, éteignez le moteur et vérifiez le niveau d'huile. S'il est bon et que le voyant clignote, ne repartez pas et ne laissez pas tourner le moteur : appelez un professionnel."
+          - ligne: 2
+            libelle: "Niveau bas"
+            texte: "Le voyant est jaune. Contrôlez immédiatement le niveau, et ajoutez de l'huile dès que possible."
+          - ligne: 3
+            libelle: "Révision"
+            texte: "La clé s'affiche avec « Entretien maintenant ! » ou « Service de vidange d'huile nécessaire ! » : faites faire l'entretien demandé."
+      - id: toyota
+        notice: notice-toyota-yaris
+        marque: Toyota
+        modele: Yaris
+        releve: pages 292, 299 et 300
+        consignes:
+          - ligne: 1
+            libelle: "Rouge"
+            texte: "Arrêtez-vous immédiatement dans un endroit sûr et contactez un réparateur Toyota ou un autre réparateur qualifié."
+          - ligne: 2
+            libelle: "Niveau bas"
+            texte: "« Niveau d'huile moteur faible » s'affiche. Vérifiez le niveau, et ajoutez de l'huile si nécessaire."
+          - ligne: 3
+            libelle: "Révision"
+            texte: "« Entretien d'huile requis » s'affiche. Faites changer l'huile et le filtre à huile chez un réparateur Toyota ou un autre réparateur qualifié."
+    autre:
+      introduction: "Une 308, une 3008, une C4, une DS3, une Clio 4, une Mégane, une 208 plus ancienne : leur notice n'est pas encore relevée ici. Voici la consigne la plus prudente."
+      consignes:
+        - ligne: 1
+          libelle: "Rouge"
+          texte: "Arrêtez-vous dès que c'est sans danger, coupez le moteur et vérifiez le niveau d'huile. Même s'il est bon, ne repartez pas : appelez un garage ou l'assistance."
+        - ligne: 2
+          libelle: "Niveau bas"
+          texte: "Vérifiez sans attendre le niveau à la jauge, voiture à plat et moteur arrêté, et ajoutez l'huile que demande votre notice. Le niveau est bon et l'alerte reste ? Faites contrôler la jauge électrique par un garage."
+        - ligne: 3
+          libelle: "Révision"
+          texte: "Vous pouvez rouler, prudemment si le voyant Service est allumé aussi. Faites la révision ou la vidange dans les jours qui viennent, puis faites remettre l'indicateur à zéro."
+      fin: "Le voyant est rouge et vous n'avez pas la notice ? Ne repartez pas : appelez un garage ou l'assistance."
+  note_prix: "Montants relevés en décembre 2026 chez deux éditeurs au moins, pièce et main-d'œuvre comprises. « Selon la panne » : tout dépend des pièces touchées, demandez un devis. D'autres pannes sont possibles, comme une fuite d'huile."
+  sommaire:
+    - vers: "Peut-on rouler avec le voyant d'huile allumé ?"
+      libelle: "Peut-on rouler ?"
+    - vers: "Ce que le voyant veut dire"
+      libelle: "Ce que le voyant veut dire"
+    - vers: "Les pannes possibles, et ce qu'elles coûtent"
+      libelle: "Les pannes et leur prix"
+    - vers: "À dire au garage"
+      libelle: "À dire au garage"
+    - vers: "Vous vous demandez aussi"
+      libelle: "Niveau bon, kilomètres, vidange"
+  ensuite:
+    niveau-huile: "Vérifier le niveau d'huile, étape par étape"
+    huile-moteur: "Quelle huile mettre dans ma voiture"
+    moteur-puretech: "Moteur PureTech : huile et courroie à surveiller"
 illustration:
   fichier: voyant-huile-tableau-de-bord
   alt: "Trois voyants allumés au tableau de bord : pression d’huile en rouge, niveau d’huile et clé d’entretien en orange"
   legende: "Trois dessins à ne pas confondre : la burette rouge signale une pression d’huile trop basse ; la burette au-dessus de vagues, un niveau d’huile bas ; la clé, une révision ou une vidange à faire."
 ---
 
-## Peut-on rouler avec le voyant d'huile allumé ?
+## Ce que le voyant veut dire
 
-Cela dépend de la couleur et du dessin du voyant. L'encadré donne la consigne de chaque cas :
+L'huile graisse les pièces du moteur. Quand elle manque, ou qu'elle n'arrive plus avec assez de pression, le moteur s'abîme ({{cite:notice-peugeot-208|p. 13 et p. 20}}).
 
-- voyant de pression d'huile rouge : {{verdict:huile-pression-rouge}} ;
-- alerte de niveau d'huile bas, voyant orange ou message : {{verdict:huile-niveau}} ;
-- voyant clé, ou message de vidange ou de révision : {{verdict:entretien-vidange}}.
+Trois dessins se ressemblent, mais ne disent pas la même chose :
 
-Les notices lues pour cette page sont celles de ces modèles ; pour une autre génération ou un autre modèle, c'est la notice de votre voiture qui fait foi :
+- **La burette rouge** : la pression d'huile est trop basse. C'est l'alerte grave, celle qui arrête la voiture ({{cite:notice-seat-ibiza|p. 294}} ; {{cite:notice-toyota-yaris|p. 292}}).
+- **La burette orange ou jaune** : il manque de l'huile. Certaines voitures affichent un message à la place, comme « OIL » ou « Niveau d'huile incorrect ».
+- **La clé** : la révision ou la vidange approche, ou la date est passée.
 
-- {{notice:notice-dacia-sandero-3}}
-- {{notice:notice-peugeot-208}}
-- {{notice:notice-renault-clio-5}}
-- {{notice:notice-seat-ibiza}}
-- {{notice:notice-toyota-yaris}}
+La burette rouge s'allume quand vous mettez le contact, puis s'éteint au bout de quelques secondes ? C'est normal ({{cite:notice-renault-clio-5|p. 137-138}} ; {{cite:notice-dacia-sandero-3|p. 111}}). Si elle s'allume en roulant, même un instant, arrêtez-vous.
 
-Le nom du voyant change d'une notice à l'autre : « témoin de pression d'huile » (Renault Clio 5 phase 2, Dacia Sandero 3), « pression d'huile moteur » (Peugeot 208), « voyant de faible pression d'huile moteur » (Toyota Yaris), témoin « Huile moteur » qui s'allume en rouge ou en jaune (Seat Ibiza). Le tableau plus bas donne, avec chaque consigne, la section de la notice où la trouver. Du groupe Volkswagen, seule la notice Seat Ibiza a été lue : pour une Volkswagen, une Audi ou une Skoda, c'est la notice de votre voiture qui fait foi.
+## Les pannes possibles, et ce qu'elles coûtent
 
-Le dessin aide à s'y retrouver. Dans l'encadré, le voyant de pression d'huile est une burette d'huile avec une goutte ; l'alerte de niveau bas, la même burette au-dessus de vagues ; le rappel d'entretien, une clé.
+{{pannes}}
 
-Ces dessins sont refaits pour ce site : celui de votre tableau de bord peut différer un peu. Le règlement ONU n° 121, qui porte sur l'homologation des véhicules, fixe la couleur rouge pour le voyant de pression d'huile ({{cite:reglement-onu-121|§ 5.4.1 et tableau, colonne 5}}).
+## À dire au garage
 
-## Voyant d'huile rouge : la pression d'huile
+- La couleur du voyant, et s'il était fixe ou s'il clignotait.
+- Le niveau lu à la jauge, et la quantité d'huile que vous avez ajoutée.
+- La date et le kilométrage de la dernière vidange.
+- Une tache d'huile sous la voiture, ou un bruit nouveau dans le moteur.
 
-{{repere:huile-pression-rouge}}
+## Vous vous demandez aussi
 
-Toutes les notices lues demandent l'arrêt : la pression d'huile moteur est trop faible selon les notices Seat Ibiza et Toyota Yaris ({{cite:notice-seat-ibiza|p. 294}} ; {{cite:notice-toyota-yaris|p. 292}}), ou le circuit de lubrification du moteur est défaillant selon la notice Peugeot 208 ({{cite:notice-peugeot-208|p. 13}}). Dans les notices Renault Clio 5 phase 2 et Dacia Sandero 3, ce témoin s'allume en roulant avec le témoin STOP et un signal sonore : elles demandent de s'arrêter impérativement et de couper le contact ({{cite:notice-renault-clio-5|p. 137-138}} ; {{cite:notice-dacia-sandero-3|p. 111}}). Chez Toyota, le message « Press. huile faible » demande aussi d'arrêter immédiatement le véhicule ({{cite:notice-toyota-yaris|p. 301}}).
+### Le voyant d'huile s'allume, mais le niveau est bon
 
-Vérifier le niveau ne suffit pas pour repartir : même s'il est correct, la consigne de l'encadré reste de faire appel à un garage ou à l'assistance.
+**Voyant rouge** : ne repartez pas. L'huile est là, mais la pression manque, et la panne vient d'ailleurs ({{cite:notice-renault-clio-5|p. 137-138}} ; {{cite:notice-dacia-sandero-3|p. 111}}).
 
-## Le voyant rouge s'allume au démarrage, puis s'éteint
+**Voyant jaune qui clignote, ou message « Véhicule à contrôler »** : le capteur de niveau est peut-être en panne. Faites-le voir par un garage. En attendant, contrôlez le niveau à chaque plein ({{cite:notice-seat-ibiza|p. 294}} ; {{cite:notice-renault-clio-5|p. 124}} ; {{cite:notice-dacia-sandero-3|p. 101}}).
 
-Dans les notices Renault Clio 5 phase 2 et Dacia Sandero 3, le témoin de pression d'huile s'allume à la mise sous contact ou au démarrage du moteur, puis s'éteint après quelques secondes ({{cite:notice-renault-clio-5|p. 137-138}} ; {{cite:notice-dacia-sandero-3|p. 111}}). La consigne de l'encadré vaut quand il s'allume en roulant, même un instant : aucune des notices lues ne prévoit d'exception pour un allumage bref.
+### Voyant d'huile rouge qui clignote, ou allumé avec STOP
 
-## Voyant d'huile rouge qui clignote
+C'est la même consigne que pour le voyant rouge fixe : arrêtez-vous et coupez le moteur. Sur une Seat Ibiza, s'il clignote alors que le niveau est bon, ne laissez même pas le moteur tourner au ralenti ({{cite:notice-seat-ibiza|p. 294}}).
 
-{{repere:huile-pression-rouge}}
+### Quel voyant s'allume quand il manque de l'huile ?
 
-La notice Seat Ibiza décrit ce cas ({{cite:notice-seat-ibiza|p. 294}}). Si le témoin clignote avec trois signaux sonores, elle demande d'arrêter le moteur, de contrôler le niveau d'huile et de faire l'appoint s'il le faut. S'il clignote alors que le niveau est correct, elle demande de ne pas poursuivre la route, de ne pas laisser non plus le moteur tourner au ralenti, et de demander l'aide d'un professionnel.
+Un voyant jaune sur une Seat Ibiza, un message sur une Peugeot 208, une Citroën C3 ou une Toyota Yaris. Sur une Renault Clio 5 ou une Dacia Sandero 3, l'alerte s'affiche au démarrage ({{cite:notice-renault-clio-5|p. 131}} ; {{cite:notice-dacia-sandero-3|p. 105}}).
 
-## Voyant d'huile orange : le niveau d'huile est bas
+Dans tous les cas, c'est la jauge qui tranche : voici comment [vérifier le niveau d'huile](/huile-moteur/verifier-niveau/). Sur une Peugeot 208, la mesure affichée au tableau de bord ne vaut que voiture à plat, moteur arrêté depuis plus de 30 minutes ({{cite:notice-peugeot-208|p. 20}}).
 
-{{repere:huile-niveau}}
+### Combien de km peut-on faire avec le voyant d'huile allumé ?
 
-La notice Seat Ibiza demande de contrôler immédiatement le niveau et de faire l'appoint dès que possible ({{cite:notice-seat-ibiza|p. 294}}). La notice Peugeot 208 demande, si la jauge manuelle confirme le manque, de compléter impérativement le niveau pour éviter la détérioration du moteur ({{cite:notice-peugeot-208|p. 20}}). La notice Toyota Yaris demande de vérifier le niveau et de faire l'appoint si nécessaire, sans indiquer de délai ({{cite:notice-toyota-yaris|p. 299}}) : c'est l'écart entre marques signalé dans l'encadré.
+Rouge : aucun, vous vous arrêtez. Orange : aucune des six notices ne donne de distance, elles demandent de vérifier le niveau.
 
-Chez Peugeot, selon le combiné, le manque d'huile s'affiche par « OIL » ou par le message « Niveau d'huile incorrect », avec le témoin de service et un signal sonore. La notice précise que le niveau mesuré par la jauge électrique n'est valable que voiture sur un sol horizontal, moteur arrêté depuis plus de 30 minutes ({{cite:notice-peugeot-208|p. 20}}).
+Seule la clé se compte en kilomètres. Sur une Peugeot 208 ou une Citroën C3, la clé fixe annonce une révision dans moins de 1 000 km ({{cite:notice-peugeot-208|p. 19-20}} ; {{cite:notice-citroen-c3|p. 15}}).
 
-## Quel voyant s'allume quand il manque de l'huile ?
+### Voyant clé, vidange ou révision : c'est urgent ?
 
-Selon la marque : un voyant orange (jaune dans la notice Seat Ibiza), un message (« Niveau d'huile incorrect » chez Peugeot, « Niveau d'huile moteur faible » chez Toyota), ou une alerte de l'afficheur au démarrage quand le niveau minimum est atteint ({{cite:notice-renault-clio-5|p. 131}} ; {{cite:notice-dacia-sandero-3|p. 105}}).
+Pas au point de vous arrêter, mais prenez rendez-vous dans les jours qui viennent. Lisez aussi le message affiché : sur une Peugeot 208 ou une Citroën C3, le voyant Service accompagne aussi « Niveau d'huile incorrect ». Dans ce cas, vérifiez le niveau sans attendre ({{cite:notice-peugeot-208|p. 20}} ; {{cite:notice-citroen-c3|p. 16}}).
 
-Quand c'est le voyant rouge de pression d'huile qui s'allume, les notices Seat Ibiza, Renault Clio 5 phase 2 et Dacia Sandero 3 demandent aussi de vérifier le niveau, sans changer la consigne d'arrêt ({{cite:notice-seat-ibiza|p. 294}} ; {{cite:notice-renault-clio-5|p. 137-138}} ; {{cite:notice-dacia-sandero-3|p. 111}}).
-
-## Le voyant d'huile s'allume, mais le niveau est bon
-
-- **Voyant rouge** : les notices Renault Clio 5 phase 2 et Dacia Sandero 3 indiquent que la cause est alors ailleurs et demandent de faire appel à un représentant de la marque ({{cite:notice-renault-clio-5|p. 137-138}} ; {{cite:notice-dacia-sandero-3|p. 111}}). La consigne reste celle de l'encadré : {{verdict:huile-pression-rouge}}.
-- **Voyant jaune qui clignote, ou message « Véhicule à contrôler »** : la notice Seat Ibiza attribue le témoin jaune qui clignote à un dysfonctionnement du capteur de niveau d'huile, à faire réviser par un atelier spécialisé ; en attendant, elle recommande de contrôler le niveau à chaque passage à la pompe ({{cite:notice-seat-ibiza|p. 294}}). Les notices Renault Clio 5 phase 2 et Dacia Sandero 3 rangent la défaillance d'un capteur du niveau d'huile parmi les causes du message « Véhicule à contrôler » ({{cite:notice-renault-clio-5|p. 124}} ; {{cite:notice-dacia-sandero-3|p. 101}}).
-
-## Combien de kilomètres peut-on faire avec le voyant d'huile allumé ?
-
-Pour le voyant rouge et pour l'alerte de niveau bas, les notices lues ne donnent aucune distance, mais une consigne : s'arrêter et couper le moteur pour le voyant rouge ({{verdict:huile-pression-rouge}}) ; vérifier le niveau sans attendre et faire l'appoint pour l'alerte de niveau bas ({{verdict:huile-niveau}}). Seul le rappel d'entretien parle de kilomètres : chez Peugeot, la clé fixe annonce la révision à moins de 1 000 km ({{cite:notice-peugeot-208|p. 19-20}}). Pour le rappel d'entretien, la consigne de l'encadré est : {{verdict:entretien-vidange}}.
-
-## Voyant clé : vidange ou révision
-
-{{repere:entretien-vidange}}
-
-Chez Peugeot, la clé d'entretien fixe annonce une révision à moins de 1 000 km, et clignotante une échéance dépassée ({{cite:notice-peugeot-208|p. 19-20}}). Chez Renault et Dacia, le message « Faire révision » s'affiche avec le témoin Service, qui demande d'aller au plus tôt chez un représentant de la marque en conduisant avec ménagement ({{cite:notice-renault-clio-5|p. 122 et p. 136}} ; {{cite:notice-dacia-sandero-3|p. 98 et p. 110}}).
-
-Chez Toyota, le message « Entretien d'huile requis » demande de faire vidanger l'huile et changer le filtre à huile ({{cite:notice-toyota-yaris|p. 300}}). Après l'entretien, l'indicateur se remet à zéro selon la manipulation que décrit la notice de votre voiture.
-
-Lisez toujours le message affiché avec la clé : elle n'annonce pas que l'entretien. Chez Peugeot, le témoin de service accompagne aussi le message « Niveau d'huile incorrect » ({{cite:notice-peugeot-208|p. 20}}), qui relève de l'alerte de niveau bas, et, avec le voyant moteur, une défaillance mineure du moteur ({{cite:notice-peugeot-208|p. 15}}).
-
-Chez Renault et Dacia, le témoin Service accompagne aussi le message « Véhicule à contrôler » ({{cite:notice-renault-clio-5|p. 124}} ; {{cite:notice-dacia-sandero-3|p. 101}}). Seuls les messages de révision ou de vidange relèvent de cette ligne de l'encadré.
-
+Après l'entretien, l'indicateur se remet à zéro. La manipulation est dans votre notice, ou demandez au garage de le faire.

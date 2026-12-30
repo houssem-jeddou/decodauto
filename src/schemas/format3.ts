@@ -3,8 +3,8 @@ import { identifiant, texte } from './briques.ts';
 
 // ---------------------------------------------------------------------------------------------
 // Format 3 (demande de changement n° 49, acceptée par Houssem le 23/12/2026 pour trois pages : accueil, voyant moteur,
-// niveau d'huile). Champ unique `format3` d'une page éditoriale : les textes que ce format affiche et qui portent une
-// consigne. Rien n'y fixe un niveau : chaque cas désigne une ligne de l'encadré (`situations`), dont le verdict, l'urgence
+// niveau d'huile ; étendu à toutes les pages, par lots, par la demande n° 51, acceptée dans son principe le 30/12/2026).
+// Champ unique `format3` d'une page éditoriale : les textes que ce format affiche et qui portent une consigne. Rien n'y fixe un niveau : chaque cas désigne une ligne de l'encadré (`situations`), dont le verdict, l'urgence
 // et les citations viennent de la base voyants ou de la page ; les contrôles FORMAT3-* (src/lib/controle-format3.ts)
 // comparent les textes à ces niveaux. L'objet entier entre dans l'empreinte validée par Houssem (src/lib/empreinte.ts).
 // ---------------------------------------------------------------------------------------------
@@ -17,16 +17,50 @@ import { identifiant, texte } from './briques.ts';
 export const PLACES_CAS = ['haut', 'jauge-bas', 'jauge-correct', 'jauge-haut', 'voyant', 'question'] as const;
 export type PlaceCas = (typeof PLACES_CAS)[number];
 
-/** État du voyant auquel répond la consigne d'une voiture ; « STOP » : le témoin STOP (ligne « stop » de la base). */
-export const LIBELLES_CONSIGNE = ['Fixe', 'Clignote', 'Rouge', 'STOP'] as const;
+/**
+ * État du voyant auquel répond la consigne d'une voiture, dans les mots du lecteur. Les cinq premiers se lisent sur le voyant de
+ * la base (nom, couleur, témoin STOP) ; les suivants nomment un seul voyant ou une seule situation saisie, listés dans
+ * ETATS_NOMMES (src/lib/controle-format3.ts). « STOP » : le témoin STOP (ligne « stop » de la base).
+ */
+export const LIBELLES_CONSIGNE = [
+  'Fixe',
+  'Clignote',
+  'Orange',
+  'Rouge',
+  'STOP',
+  'Niveau bas',
+  'Révision',
+  'Plaquettes',
+  'Frein à main',
+  'Réserve',
+  'Défaut',
+  'À 0 km',
+  'Seul',
+  'Avec le voyant moteur',
+  "S'éteint",
+  'Allumé',
+  'OFF',
+  'ABS et frein',
+  'ABS seul',
+  'ESP fixe',
+  'ESP clignote',
+  'Clignote, puis fixe',
+] as const;
 export type LibelleConsigne = (typeof LIBELLES_CONSIGNE)[number];
 /** Mêmes états pour « Une autre voiture » : sa notice n'est pas lue, elle peut avoir l'un ou l'autre des deux signaux rouges. */
-export const LIBELLES_AUTRE = ['Fixe', 'Clignote', 'Rouge ou STOP'] as const;
-export type LibelleAutre = (typeof LIBELLES_AUTRE)[number];
+export const LIBELLES_AUTRE = [...LIBELLES_CONSIGNE.filter((l): l is Exclude<LibelleConsigne, 'STOP'> => l !== 'STOP'), 'Rouge ou STOP'] as const;
+export type LibelleAutre = Exclude<LibelleConsigne, 'STOP'> | 'Rouge ou STOP';
 
-/** Ce qui s'affiche à la place d'un prix, quand aucun relevé de deux éditeurs ne permet d'en donner un. */
-export const PRIX_SANS_MONTANT = ['selon la voiture', 'selon la panne', 'le plein'] as const;
+/**
+ * Ce qui s'affiche à la place d'un prix, quand aucun relevé de deux éditeurs ne permet d'en donner un. « gratuit », « rien à
+ * payer » et « le prix du bidon » : ce qui se fait soi-même, sans garage (PRIX_SANS_GARAGE, contrôle FORMAT3-PRIX).
+ */
+export const PRIX_SANS_MONTANT = ['selon la voiture', 'selon la panne', 'le plein', 'gratuit', 'gratuit ou presque', 'rien à payer', 'le prix du bidon'] as const;
 export type PrixSansMontant = (typeof PRIX_SANS_MONTANT)[number];
+export const PRIX_SANS_GARAGE: readonly PrixSansMontant[] = ['gratuit', 'gratuit ou presque', 'rien à payer', 'le prix du bidon'];
+
+/** Situations au plus sous le titre d'une page voyant : la charte graphique en dessine une à quatre. */
+export const CAS_HAUT_MAX = 4;
 
 /** Voitures au plus sur une page : la feuille de style n'affiche que les dix premiers choix, « Une autre voiture » compris. */
 export const VOITURES_MAX = 9;
@@ -38,10 +72,19 @@ const rangDeLigne = z.number().int().min(1);
 export const renvoiSchema = z.strictObject({ source: identifiant, page: texte });
 export type Renvoi = z.infer<typeof renvoiSchema>;
 
+/** Voyant allumé dessiné à côté d'une situation : celui de la base, ou un dessin de src/pictogrammes et sa couleur. */
+export const lampeSchema = z.union([
+  z.strictObject({ voyant: identifiant }),
+  z.strictObject({ pictogramme: identifiant, couleur: z.enum(['orange', 'rouge']), clignote: z.boolean().optional() }),
+]);
+export type Lampe = z.infer<typeof lampeSchema>;
+
 export const casSchema = z.strictObject({
   place: z.enum(PLACES_CAS),
   // Ligne de l'encadré que le cas affiche ; absente seulement du cas « correct » de la jauge, qui n'alerte de rien.
   ligne: rangDeLigne.optional(),
+  // Un ou deux voyants, quand la situation n'est pas un voyant de la base ou en montre deux ; sinon, celui de sa ligne.
+  lampes: z.array(lampeSchema).min(1).max(2).optional(),
   titre: texte,
   // La phrase affichée en grand : ce qu'il faut faire.
   consigne: texte,
@@ -84,6 +127,8 @@ export const gesteSchema = z.strictObject({
 
 export const format3Schema = z
   .strictObject({
+    // Voyant de la base qui donne à la bande du titre sa couleur et son dessin ; par défaut, celui de la première situation.
+    enseigne: identifiant.optional(),
     cas: z.array(casSchema).min(1),
     voitures: z.strictObject({ titre: texte, introduction: texte, liste: z.array(voitureSchema).min(2).max(VOITURES_MAX), autre: autreVoitureSchema }).optional(),
     gestes: z.strictObject({ titre: texte, materiel: texte, liste: z.array(gesteSchema).min(2) }).optional(),
@@ -109,6 +154,7 @@ export const format3Schema = z
     if (f.lecture !== undefined ? jauges.some((n) => n !== 1) : jauges.some((n) => n !== 0)) {
       signaler(['lecture'], 'la lecture de la jauge a son titre (« lecture ») et ses trois cas, une fois chacun : jauge-bas, jauge-correct, jauge-haut');
     }
+    if (f.cas.filter((c) => c.place === 'haut').length > CAS_HAUT_MAX) signaler(['cas'], `${CAS_HAUT_MAX} situations au plus sous le titre (place « haut ») : au-delà, le dessin est à prévoir dans la charte graphique`);
     if (f.voitures === undefined && f.cas.some((c) => c.place === 'haut')) signaler(['voitures'], 'une page qui s\'ouvre sur un voyant (cas « haut ») donne la consigne de chaque voiture (« voitures »)');
     const ids = f.voitures?.liste.map((v) => v.id) ?? [];
     if (new Set(ids).size !== ids.length) signaler(['voitures', 'liste'], 'une voiture n\'est donnée qu\'une fois');

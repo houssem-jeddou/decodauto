@@ -1,21 +1,23 @@
 // ---------------------------------------------------------------------------------------------
-// Contrôles du format 3 (demande de changement n° 49, acceptée par Houssem le 23/12/2026 pour trois pages ; src/lib/format3.ts,
-// src/lib/accueil-format3.ts). Appelés par controlerPage et controlerHtml (controle.ts) à la place des contrôles des blocs que
+// Contrôles du format 3 (demandes de changement n° 49, acceptée par Houssem le 23/12/2026 pour trois pages, et n° 51, son
+// extension ; src/lib/format3.ts, src/lib/accueil-format3.ts). Appelés par controlerPage et controlerHtml (controle.ts) à la place des contrôles des blocs que
 // ce format remplace (encadré, repères, signature, ligne de transparence, tableau des notices, fiches). Le reste ne change pas :
 // base voyants, citations, empreintes, coûts, title, H1, description, élément unique, étapes, « Sources », part citée, liens.
 //
 // Sur les données de la page (constatsTextesFormat3) :
 //  - FORMAT3-PRUDENCE : une situation dont le niveau est « non » dit de s'arrêter ou de ne pas démarrer, dans la phrase affichée
-//    en grand ; de même la réponse directe d'une page dont la première situation est à « non » ; le texte affiché d'une situation,
-//    et la phrase d'un cas que la notice ne décrit pas, disent chaque geste que demande l'action validée (GESTES) ;
+//    en grand ; de même la réponse directe d'une page dont la première situation est à « non » ; le texte affiché d'une situation
+//    dit chaque geste que demande l'action validée (GESTES), et d'agir sans attendre quand l'urgence validée est immédiate ;
+//  - FORMAT3-LAMPE : un des voyants dessinés à côté d'une situation a la couleur de sa ligne ; une situation saisie dit les siens ;
 //  - FORMAT3-VOITURE : chaque voiture a une consigne par situation, dans l'ordre, avec le libellé de l'état du voyant (fixe,
-//    clignotant, rouge, STOP) ; elle a un texte si et seulement si sa notice est citée pour cette situation ; une notice qui
+//    clignotant, rouge, STOP…) ; elle a un texte si et seulement si sa notice est citée pour cette situation ; une notice qui
 //    impose l'arrêt immédiat le dit ; les pages annoncées sont celles des citations ; marque et modèle sont ceux de la notice,
 //    dont le registre donne la génération ;
 //  - FORMAT3-AUTRE : « Une autre voiture » a sa consigne pour chaque situation, voyant rouge et STOP compris, avec chaque geste que
-//    demande l'action validée ;
+//    demande l'action validée ; elle suit aussi « Ce cas n'est pas décrit… » d'une voiture dont la notice ne dit rien ;
 //  - FORMAT3-PRIX : une panne affiche une fourchette relevée ou les mots prévus à sa place, jamais les deux, jamais un montant écrit
-//    à la main ; la phrase sous le tableau date le relevé (mois du plus ancien).
+//    à la main ; « gratuit », « rien à payer » et « le prix du bidon » seulement pour ce qui ne passe pas par le garage ; la phrase
+//    sous le tableau date le relevé (mois du plus ancien).
 // Sur la page construite (controlerFormat3) :
 //  - FORMAT3-ORDRE : H1, puis la signature (mention IA), puis la première consigne, sans rien entre eux ; aucune publicité avant
 //    la dernière situation (R9-PUB-AVANT-ENCADRE) ;
@@ -52,14 +54,16 @@ import {
   prixDeLaCause,
   releveDeLaVoiture,
   signatureFormat3,
+  texteDeLaConsigne,
   textesAutoroute,
   voitureDeLaNotice,
   voituresDesRenvois,
+  voyantsDuCas,
 } from './format3.ts';
 import { TEXTES_FORMAT3 } from './charte.ts';
 import { fourchetteAffichee, type DonneesCouts } from './cout.ts';
 import type { LigneResolue } from './calcul.ts';
-import type { Cas, Format3, Voiture } from '../schemas/format3.ts';
+import { PRIX_SANS_GARAGE, type Cas, type Format3, type LibelleAutre, type LibelleConsigne, type Voiture } from '../schemas/format3.ts';
 import type { PageEditoriale } from '../schemas/pages.ts';
 import type { VoyantBase } from '../schemas/donnees.ts';
 import { rangVerdict, type Verdict } from '../schemas/listes.ts';
@@ -92,34 +96,70 @@ const interdit = (verdict: Verdict): boolean => verdict.startsWith('non');
  */
 export const GESTES: readonly { geste: string; demande: RegExp; dit: RegExp }[] = [
   { geste: 'arrêtez-vous', demande: /\barretez vous\b/, dit: /\b(?:arretez vous|arret imperatif)\b/ },
-  { geste: 'levez le pied', demande: /\blevez le pied\b/, dit: /\b(?:levez le pied|ne (?:le )?redemarrez pas)\b/ },
-  { geste: 'coupez le moteur', demande: /\bcoupez le moteur\b/, dit: /\bcoupez le (?:moteur|contact)\b/ },
+  { geste: 'levez le pied', demande: /\b(?:levez le pied|ralentissez)\b/, dit: /\b(?:levez le pied|ralentissez|ne (?:le )?redemarrez pas)\b/ },
+  { geste: 'coupez le moteur', demande: /\bcoupez le (?:moteur|contact)\b/, dit: /\bcoupez le (?:moteur|contact)\b/ },
+  { geste: 'sans couper le moteur', demande: /\bsans couper le moteur\b/, dit: /\b(?:sans couper|ne coupez pas) le moteur\b/ },
+  { geste: 'contact coupé', demande: /\bcontact coupe\b/, dit: /\bcontact coupe\b/ },
   { geste: 'ne démarrez pas', demande: /\bne demarrez pas\b/, dit: /\bne demarrez pas\b/ },
   { geste: 'ne redémarrez pas', demande: /\bne (?:le )?redemarrez pas\b/, dit: /\bne (?:le )?redemarrez pas\b/ },
-  { geste: 'ne repartez pas', demande: /\bne repartez pas\b/, dit: /\bne repartez pas\b/ },
+  { geste: 'ne repartez pas', demande: /\bne repartez pas\b(?! (?:si|avant)\b)/, dit: /\bne repartez pas\b/ },
+  { geste: 'ne repartez pas si votre notice l\'interdit', demande: /\bne repartez pas si\b/, dit: /\b(?:ne repartez pas|ne repartez que si votre notice le permet|ne (?:le )?redemarrez pas)\b/ },
+  { geste: 'ne repartez pas avant l\'appoint', demande: /\bne repartez pas avant\b/, dit: /\b(?:ne repartez pas|avant de repartir)\b/ },
   { geste: 'ne repartez que si votre notice le permet', demande: /\bne repartez que si\b/, dit: /\b(?:ne repartez que si votre notice le permet|ne (?:le )?redemarrez pas)\b/ },
-  { geste: 'prudemment', demande: /\bprudemment\b/, dit: /\b(?:prudemment|ne (?:le )?redemarrez pas)\b/ },
-  { geste: 'à bas régime', demande: /\bregime moteur\b/, dit: /\b(?:bas regime|ne (?:le )?redemarrez pas)\b/ },
+  { geste: 'ne roulez pas sur un pneu à plat', demande: /\bne roulez pas avec\b/, dit: /\bne (?:roulez|repartez) pas\b/ },
+  { geste: 'prudemment', demande: /\b(?:prudemment|avec menagement)\b/, dit: /\b(?:prudemment|avec menagement|doucement|ne (?:le )?redemarrez pas)\b/ },
+  { geste: 'à allure modérée', demande: /\ballure moderee\b/, dit: /\b(?:allure moderee|doucement|ne (?:le )?redemarrez pas)\b/ },
+  { geste: 'adaptez votre vitesse', demande: /\badaptez (?:\S+ ){0,3}votre vitesse\b/, dit: /\b(?:adaptez (?:\S+ ){0,3}votre vitesse|roulez moins vite)\b/ },
+  { geste: 'sans manœuvre brusque', demande: /\bmanoeuvres brusques\b/, dit: /\b(?:brusques?|sans a coups?)\b/ },
+  { geste: 'en freinant progressivement', demande: /\bfreinant progressivement\b/, dit: /\bfrein(?:ant|ez) (?:progressivement|doucement)\b/ },
+  { geste: 'tenez fermement le volant', demande: /\btenez fermement le volant\b/, dit: /\btenez (?:bien|fermement) le volant\b/ },
+  { geste: 'desserrez le frein', demande: /\bdesserrez\b/, dit: /\bdesserrez\b/ },
+  { geste: 'à bas régime', demande: /\breduisant le regime moteur\b/, dit: /\b(?:bas regime|ne (?:le )?redemarrez pas)\b/ },
+  { geste: 'une vingtaine de minutes', demande: /\bvingtaine de minutes\b/, dit: /\b(?:vingtaine de|vingt|20) minutes\b/ },
+  { geste: 'jusqu\'à ce que le voyant s\'éteigne', demande: /\bjusqu a l extinction\b/, dit: /\bjusqu a (?:l extinction|ce qu il s eteigne|ce que le voyant s eteigne)\b/ },
+  { geste: 'attendez que le voyant s\'éteigne', demande: /\battendez que le voyant s eteigne\b/, dit: /\battendez (?:que le voyant|qu il) s eteigne\b/ },
   { geste: 'allez droit au garage', demande: /\bgarage le plus proche\b|\bjusqu au garage\b/, dit: /\b(?:garage le plus proche|droit au garage|ne (?:le )?redemarrez pas)\b/ },
+  { geste: 'allez au garage', demande: /\ballez (?:\S+ ){0,3}(?:au|dans un) garage\b/, dit: /\b(?:garage|atelier|reparateur|reseau)\b/ },
   { geste: 'appelez un garage ou l\'assistance', demande: /\bfaites appel\b/, dit: /\b(?:appelez|faites (?:imperativement )?appel)\b/ },
   { geste: 'vérifiez le niveau', demande: /\bverifiez (?:\S+ ){0,3}le niveau\b/, dit: /\b(?:verifiez|controlez) (?:\S+ ){0,3}le niveau\b/ },
-  { geste: 'ajoutez de l\'huile', demande: /\b(?:completez|faites l appoint)\b/, dit: /\b(?:completez|ajoutez|faites l appoint)\b/ },
+  { geste: 'faites l\'appoint', demande: /\b(?:completez|faites l appoint|fait l appoint)\b/, dit: /\b(?:completez|ajoutez|faites l appoint)\b/ },
+  { geste: 'au moins la quantité indiquée par la notice', demande: /\bquantite minimale\b/, dit: /\b(?:quantite (?:minimale|indiquee)|au moins \d+ (?:l|litres))\b/ },
+  { geste: 'avant zéro kilomètre', demande: /\bavant la fin (?:de l autonomie|des kilometres)\b/, dit: /\b(?:avant (?:la fin|zero|0 km)|a (?:zero|0 km))\b/ },
+  { geste: 'dites que de l\'AdBlue vient d\'être ajouté', demande: /\bsignalez le\b/, dit: /\b(?:signalez|dites) le\b/ },
   { geste: 'par petites quantités', demande: /\bpar petites quantites\b/, dit: /\b(?:par petites quantites|peu a la fois)\b/ },
   { geste: 'relisez la jauge', demande: /\breverifiez\b/, dit: /\b(?:reverifiez|relisez)\b/ },
-  { geste: 'faites vérifier la voiture', demande: /\bfaites (?:verifier|controler)\b/, dit: /\bfaites (?:la )?(?:verifier|controler|voir)\b/ },
+  { geste: 'vérifiez la pression', demande: /\bverifiez (?:\S+ ){0,3}la pression\b/, dit: /\b(?:verifiez|controlez) (?:\S+ ){0,3}la pression\b/ },
+  { geste: 'changez la roue ou utilisez le kit', demande: /\bchangez la roue\b/, dit: /\b(?:changez la roue|roue de secours|kit)\b/ },
+  { geste: 'regonflez', demande: /\bregonflez\b/, dit: /\bregonflez\b/ },
+  { geste: 'réinitialisez le système', demande: /\breinitialisez\b/, dit: /\breinitialisez\b/ },
+  { geste: 'faites la révision', demande: /\bfaites faire la (?:revision|vidange)\b/, dit: /\b(?:revision|vidange)\b/ },
+  { geste: 'remettez l\'indicateur à zéro', demande: /\bremettre l indicateur a zero\b/, dit: /\bremett(?:re|ez) (?:\S+ ){0,3}a zero\b/ },
+  { geste: 'éteignez les équipements électriques', demande: /\beteignez les equipements\b/, dit: /\b(?:eteignez|ne (?:le )?redemarrez pas)\b/ },
+  { geste: 'pas de siège enfant à l\'avant', demande: /\bn installez pas de siege enfant\b/, dit: /\bpas de siege enfant\b/ },
+  { geste: 'réactivez l\'airbag', demande: /\breactivez l airbag\b/, dit: /\b(?:reactivez|remettez) (?:l airbag|le)\b/ },
+  { geste: 'faites vérifier la voiture', demande: /\b(?:faites|faire) (?:verifier|controler)\b/, dit: /\b(?:faites|faire|passez) (?:la |les )?(?:verifier|controler|voir)\b/ },
+  { geste: 'faites remplacer les plaquettes usées', demande: /\bremplacer celles qui sont usees\b/, dit: /\bremplacer\b/ },
+  { geste: 'régime pas trop bas', demande: /\bregime moteur pas trop bas\b/, dit: /\b(?:regime (?:moteur )?pas trop bas|moteur tourner trop (?:bas|lentement)|sous regime)\b/ },
+  { geste: 'suivez la consigne de l\'autre voyant, plus prudente', demande: /\bc est sa consigne plus prudente\b/, dit: /\b(?:arretez vous|consigne (?:d apres )?plus prudente)\b/ },
 ];
 /** Gestes de l'action validée que le texte affiché ne dit pas. */
 export function gestesTus(action: string, affiche: string): string[] {
   const [demande, dit] = [n(action), n(affiche)];
   return GESTES.filter((g) => g.demande.test(demande) && !g.dit.test(dit)).map((g) => g.geste);
 }
+/**
+ * Mots qui disent d'agir sans attendre. Le format 3 n'écrit plus l'urgence de la grille à côté du verdict : quand elle est
+ * « immédiate » et que la voiture peut rouler, la consigne doit la dire. (À « non », la consigne dit déjà de s'arrêter.)
+ */
+const SANS_ATTENDRE = /\b(?:sans attendre|au plus tot|au plus vite|tout de suite|immediatement|des que possible|des que la circulation le permet)\b/;
+export const urgenceTue = (ligne: Pick<LigneResolue, 'verdict' | 'urgence'>, affiche: string): boolean => ligne.urgence === 'immédiate' && !interdit(ligne.verdict) && !SANS_ATTENDRE.test(n(affiche));
 /** Montant en euros écrit à la main. */
 const EUROS = /\d[\s\u00a0\u202f]*(?:€|euros?\b)/i;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'] as const;
 
-/** Numéros de page d'un renvoi : « p. 15, « … » ; renvoi (3) p. 13 » : 15, 13 ; « p. 292-293 » : 292, 293. */
+/** Numéros de page d'un renvoi : « p. 15, « … » ; renvoi (3) p. 13 » : 15, 13 ; « p. 292-293 » : 292, 293 ; « p. 295 et 298 » : 295, 298. */
 export function pagesDuRenvoi(emplacement: string): number[] {
-  return [...emplacement.matchAll(/\bp\.\s*(\d+)(?:\s*-\s*(\d+))?/g)].flatMap((m) => etendue(Number(m[1]), m[2] === undefined ? undefined : Number(m[2])));
+  return [...emplacement.matchAll(/\bp\.\s*(\d+(?:\s*-\s*\d+)?(?:\s+et\s+\d+(?:\s*-\s*\d+)?(?!\d|\.\d))*)/g)].flatMap((m) => pagesDuReleve(m[1] ?? ''));
 }
 /** Pages annoncées sous le nom d'une voiture : « pages 9 à 11 (édition 01-20) » : 9, 10, 11 ; la parenthèse n'en donne pas. */
 export function pagesDuReleve(releve: string): number[] {
@@ -136,6 +176,7 @@ export function constatsTextesFormat3(page: PageEditoriale, lignes: readonly Lig
   if (format3 === undefined) return [erreur('FORMAT3-CAS', 'page au format 3 sans champ « format3 »', fichier)];
   return [
     ...constatsPrudence(page, format3, lignes, fichier),
+    ...constatsLampes(format3, lignes, donnees.voyants, fichier),
     ...constatsVoitures(format3, lignes, donnees, fichier),
     ...constatsPrix(page, format3, donnees, fichier),
   ];
@@ -155,10 +196,8 @@ function constatsPrudence(page: PageEditoriale, format3: Format3, lignes: readon
         constats.push(erreur('FORMAT3-PRUDENCE', `cas « ${cas.titre} » : le niveau de sa ligne est « ${ligne.verdict} », sa consigne dit de s'arrêter ou de ne pas démarrer ; écrite : « ${cas.consigne} »`, fichier));
       }
       tus(`cas « ${cas.titre} »`, ligne.action, `${cas.consigne} ${cas.suite}`);
+      if (urgenceTue(ligne, `${cas.consigne} ${cas.suite}`)) constats.push(erreur('FORMAT3-PRUDENCE', `cas « ${cas.titre} » : l'urgence de sa ligne est « ${ligne.urgence} », le texte affiché dit d'agir sans attendre ; écrit : « ${cas.consigne} ${cas.suite} »`, fichier));
     }
-    // Cas que la notice d'une voiture ne décrit pas : la phrase fixe donne la consigne la plus prudente, celle de cette situation.
-    const nonDecrit = format3.voitures?.liste.filter((v) => v.consignes.some((k) => k.ligne === i + 1 && k.texte === undefined)) ?? [];
-    if (nonDecrit.length > 0) tus(`phrase affichée quand la notice ne décrit pas la situation ${i + 1} (${nonDecrit.map(nomVoiture).join(', ')})`, ligne.action, TEXTES_FORMAT3.casNonDecrit);
   });
   const enTrop = format3.cas.filter((c) => c.ligne !== undefined && c.ligne > lignes.length);
   if (enTrop.length > 0) constats.push(erreur('FORMAT3-CAS', `cas sans ligne dans l'encadré : ${enTrop.map((c) => `« ${c.titre} » (ligne ${c.ligne})`).join(', ')}`, fichier));
@@ -169,21 +208,61 @@ function constatsPrudence(page: PageEditoriale, format3: Format3, lignes: readon
   return constats;
 }
 
-/** Libellé de l'état du voyant qui convient à une ligne de la base. */
-function libelleAdmis(libelle: string, voyant: VoyantBase | undefined, notice: string, voyants: ReadonlyMap<string, VoyantBase>): boolean {
-  if (voyant === undefined) return false;
-  if (libelle === 'Fixe') return /\bfixe\b/i.test(voyant.nom);
-  if (libelle === 'Clignote') return /\bclignotant\b/i.test(voyant.nom);
-  if (libelle === 'Rouge') return voyant.couleur === 'rouge';
-  return voyant.couleur === 'rouge' && (voyants.get(VOYANT_STOP)?.citations ?? []).some((c) => c.source === notice);
+/** Voyants dessinés à côté des situations d'une page voyant, et des voyants liés d'une page fluide (FORMAT3-LAMPE). */
+function constatsLampes(format3: Format3, lignes: readonly LigneResolue[], voyants: ReadonlyMap<string, VoyantBase>, fichier: string): ConstatFormat3[] {
+  return format3.cas
+    .filter((cas) => cas.place === 'haut' || cas.place === 'voyant')
+    .flatMap((cas) => {
+      const ligne = lignes[(cas.ligne ?? 0) - 1];
+      if (ligne === undefined) return [];
+      const allumes = voyantsDuCas(cas, ligne.voyant, voyants);
+      if (allumes === undefined) return [erreur('FORMAT3-LAMPE', `situation « ${cas.titre} » : dire quel voyant s'allume (« lampes ») : sa ligne n'en a pas dans la base, ou celui qu'elle nomme n'y est pas`, fichier)];
+      const couleur = ligne.voyant !== undefined ? voyants.get(ligne.voyant)?.couleur : undefined;
+      return couleur === undefined || allumes.some((v) => v.couleur === couleur) ? [] : [erreur('FORMAT3-LAMPE', `situation « ${cas.titre} » : un des voyants dessinés est ${couleur}, comme dans la base ; trouvé : ${allumes.map((v) => v.couleur).join(', ')}`, fichier)];
+    });
 }
 
-/** Libellé de l'état du voyant, pour « Une autre voiture ». */
-function libelleAutreAdmis(libelle: string, voyant: VoyantBase | undefined): boolean {
+/**
+ * Libellés d'état qui ne disent qu'une chose : un voyant de la base, ou une situation saisie, reconnue à ses mots. Les autres
+ * (Fixe, Clignote, Orange, Rouge, STOP) se lisent sur le voyant (`libelleAdmis`).
+ */
+export const ETATS_NOMMES: Readonly<Partial<Record<LibelleConsigne | LibelleAutre, { voyant: string } | { situation: RegExp }>>> = {
+  'Niveau bas': { voyant: 'huile-niveau' },
+  Révision: { voyant: 'entretien-vidange' },
+  Plaquettes: { situation: /\bplaquettes\b/i },
+  'Frein à main': { voyant: 'frein-stationnement' },
+  Réserve: { voyant: 'adblue-reserve' },
+  Défaut: { voyant: 'adblue-defaut' },
+  'À 0 km': { voyant: 'adblue-demarrage-impossible' },
+  Seul: { voyant: 'fap' },
+  'Avec le voyant moteur': { voyant: 'moteur-orange-fixe' },
+  "S'éteint": { voyant: 'prechauffage' },
+  Allumé: { voyant: 'airbag-defaut' },
+  OFF: { voyant: 'airbag-passager-desactive' },
+  'ABS et frein': { voyant: 'abs-et-frein' },
+  'ABS seul': { voyant: 'abs' },
+  'ESP fixe': { voyant: 'esp-defaut' },
+  'ESP clignote': { voyant: 'esp-clignotant' },
+  'Clignote, puis fixe': { voyant: 'pression-pneus-systeme' },
+};
+
+/**
+ * Libellé d'état qui convient à une situation, pour la voiture de `notice` ou pour « Une autre voiture » (sans notice). Quand la
+ * base réunit un voyant rouge et le témoin STOP, une autre voiture peut avoir l'un ou l'autre : « Rouge ou STOP », pas « Rouge ».
+ */
+function libelleAdmis(libelle: LibelleConsigne | LibelleAutre, ligne: LigneResolue, voyants: ReadonlyMap<string, VoyantBase>, notice?: string): boolean {
+  const voyant = ligne.voyant !== undefined ? voyants.get(ligne.voyant) : undefined;
+  const nomme = ETATS_NOMMES[libelle];
+  if (nomme !== undefined) return 'voyant' in nomme ? voyant?.id === nomme.voyant : voyant === undefined && nomme.situation.test(ligne.situation);
+  if (libelle === 'Clignote') return /\bclignot(?:ant|e)\b/i.test(voyant?.nom ?? ligne.situation);
   if (voyant === undefined) return false;
   if (libelle === 'Fixe') return /\bfixe\b/i.test(voyant.nom);
-  if (libelle === 'Clignote') return /\bclignotant\b/i.test(voyant.nom);
-  return voyant.couleur === 'rouge';
+  if (libelle === 'Orange') return voyant.couleur === 'orange';
+  if (voyant.couleur !== 'rouge') return false;
+  const avecStop = /\bSTOP\b/.test(voyant.nom);
+  if (libelle === 'Rouge') return notice !== undefined || !avecStop;
+  if (libelle === 'Rouge ou STOP') return avecStop;
+  return (voyants.get(VOYANT_STOP)?.citations ?? []).some((c) => c.source === notice);
 }
 
 function constatsVoitures(format3: Format3, lignes: readonly LigneResolue[], donnees: DonneesFormat3, fichier: string): ConstatFormat3[] {
@@ -208,7 +287,7 @@ function constatsVoitures(format3: Format3, lignes: readonly LigneResolue[], don
       const ligne = lignes[k.ligne - 1];
       if (ligne === undefined) continue;
       const voyant = ligne.voyant !== undefined ? donnees.voyants.get(ligne.voyant) : undefined;
-      if (!libelleAdmis(k.libelle, voyant, v.notice, donnees.voyants)) e(v, `« ${k.libelle} » ne convient pas à la situation ${k.ligne} (« ${voyant?.nom ?? ligne.situation} »)`);
+      if (!libelleAdmis(k.libelle, ligne, donnees.voyants, v.notice)) e(v, `« ${k.libelle} » ne convient pas à la situation ${k.ligne} (« ${voyant?.nom ?? ligne.situation} »)`);
       const citations = [
         ...ligne.citations.filter((c) => c.source === v.notice),
         ...stop.filter((s) => s.ligne === k.ligne && s.citation.source === v.notice).map((s) => ({ ...s.citation, verdict: donnees.voyants.get(VOYANT_STOP)?.verdict })),
@@ -239,10 +318,11 @@ function constatsVoitures(format3: Format3, lignes: readonly LigneResolue[], don
     const ligne = lignes[k.ligne - 1];
     if (ligne === undefined) continue;
     const voyant = ligne.voyant !== undefined ? donnees.voyants.get(ligne.voyant) : undefined;
-    if (!libelleAutreAdmis(k.libelle, voyant)) a(`« ${k.libelle} » ne convient pas à la situation ${k.ligne} (« ${voyant?.nom ?? ligne.situation} »)`);
+    if (!libelleAdmis(k.libelle, ligne, donnees.voyants)) a(`« ${k.libelle} » ne convient pas à la situation ${k.ligne} (« ${voyant?.nom ?? ligne.situation} »)`);
     if (interdit(ligne.verdict) && !ditDeSArreter(k.texte)) a(`« ${k.libelle} » : la consigne la plus prudente dit de s'arrêter ou de ne pas démarrer ; écrite : « ${k.texte} »`);
     const gestes = gestesTus(ligne.action, k.texte);
     if (gestes.length > 0) a(`« ${k.libelle} » : l'action validée demande aussi ${gestes.map((g) => `« ${g} »`).join(', ')} ; écrite : « ${k.texte} »`);
+    if (urgenceTue(ligne, k.texte)) a(`« ${k.libelle} » : l'urgence de la situation est « ${ligne.urgence} », la consigne dit d'agir sans attendre ; écrite : « ${k.texte} »`);
   }
   return constats;
 }
@@ -255,6 +335,8 @@ function constatsPrix(page: PageEditoriale, format3: Format3, donnees: DonneesFo
     const fourchette = fourchetteAffichee(cause.pieces, donnees.couts.pieces, page.id);
     if (fourchette !== undefined) releves.push(fourchette.releve_le);
     if (fourchette !== undefined && cause.prix !== undefined) constats.push(erreur('FORMAT3-PRIX', `panne « ${cause.cause} » : « ${cause.prix} » alors qu'une fourchette est relevée : retirer « prix »`, fichier));
+    const auGarage = cause.pieces.filter((id) => !['aucun', 'geste'].includes(donnees.couts.pieces.get(id)?.tranche ?? ''));
+    if (cause.prix !== undefined && PRIX_SANS_GARAGE.includes(cause.prix) && auGarage.length > 0) constats.push(erreur('FORMAT3-PRIX', `panne « ${cause.cause} » : « ${cause.prix} » alors qu'elle peut passer par le garage (${auGarage.join(', ')})`, fichier));
     if (fourchette === undefined && cause.prix === undefined) constats.push(erreur('FORMAT3-PRIX', `panne « ${cause.cause} » : ni fourchette relevée chez deux éditeurs, ni mots prévus à la place d'un montant (« prix »)`, fichier));
   }
   const ecrits = [
@@ -366,13 +448,14 @@ export function controlerFormat3(page: PageEditoriale, html: string, fichier: st
 
   // Une consigne de notice ne vaut que pour son modèle (FORMAT3-MODELE, charte éditoriale §2.5) : hors des extraits, des sources,
   // des légendes et du choix de la voiture, une marque dont une notice est au registre est suivie du modèle de cette notice. Le
-  // réseau et les réparateurs d'une marque se nomment par elle seule. Textes comparés sans accents ni majuscules (n).
+  // réseau et les réparateurs d'une marque se nomment par elle seule, et une prise en charge (texte de data/couts.json, validé)
+  // vaut pour des marques entières, pas pour une notice. Textes comparés sans accents ni majuscules (n).
   const voituresLues = [...attendus.sources.values()].filter((s) => s.categorie === 'notice-constructeur').map((s) => n(voitureDeLaNotice(s)));
   const marquesLues = [...new Set(voituresLues.map((v) => v.split(' ')[0] ?? v))];
   const marque = new RegExp(`(?<!(?:reseau|reparateur) )(?<![\\p{L}\\d])(?:${marquesLues.join('|')})(?![\\p{L}\\d])`, 'gu');
   const seules = new Set<string>();
   for (const el of elements('main h2, main h3, main p, main li, main dt, main dd, main th, main td')) {
-    if (marquesLues.length === 0 || el.closest('[data-extraits], [data-sources], [data-sommaire], figcaption, .choix').length > 0 || el.find('h2, h3, p, li, dl').length > 0) continue;
+    if (marquesLues.length === 0 || el.closest('[data-extraits], [data-sources], [data-sommaire], [data-prise-en-charge], figcaption, .choix').length > 0 || el.find('h2, h3, p, li, dl').length > 0) continue;
     const ecrit = texte(el);
     for (const m of ecrit.matchAll(marque)) {
       const suite = ecrit.slice(m.index);
@@ -426,6 +509,10 @@ export function controlerFormat3(page: PageEditoriale, html: string, fichier: st
     const voulus = causes.map((c) => [n(c.cause), n(prixDeLaCause(c, attendus.couts.pieces, page.id) ?? ''), n(c.explication ?? '')].join('¶'));
     if ($('[data-causes]').length !== 1 || lus.join('¶¶') !== voulus.join('¶¶')) e('FORMAT3-PRIX', 'le tableau des pannes donne chaque cause de la page, dans l\'ordre, avec son prix (fourchette relevée, sinon les mots prévus) et son signe, au texte exact');
     if (texte($('[data-note-prix]')) !== n(format3.note_prix ?? '')) e('FORMAT3-PRIX', `sous le tableau : « ${format3.note_prix ?? ''} »`);
+    const prises = 'cout_probable' in page ? (page.cout_probable?.prise_en_charge ?? []) : [];
+    const affichees = elements('[data-causes] ~ [data-prise-en-charge]').map((p) => [p.attr('data-prise-en-charge') ?? '', texte(p)].join('¶'));
+    const attendues = prises.map((id) => [id, n(attendus.couts.prises_en_charge.get(id)?.texte ?? '')].join('¶'));
+    if (affichees.join('¶¶') !== attendues.join('¶¶') || $('[data-prise-en-charge]').length !== prises.length) e('FORMAT3-PRIX', `sous le tableau, chaque prise en charge déclarée (cout_probable.prise_en_charge), au texte exact de data/couts.json ; attendues : ${prises.length}, trouvées : ${$('[data-prise-en-charge]').length}`);
   }
 
   // Extraits des notices (FORMAT3-EXTRAITS) : mot pour mot, avec leur page, dans l'ordre des situations.
@@ -504,7 +591,7 @@ function constatsVoituresAffichees(page: PageEditoriale, format3: Format3, ligne
   }
   const texte = (el: Selection): string => n(el.text());
   if (texte(bloc.find('h2')) !== n(voitures.titre) || !texte(bloc).includes(n(voitures.introduction))) e(`titre et introduction : « ${voitures.titre} », « ${voitures.introduction} »`);
-  const consignesDe = (liste: readonly { libelle: string; texte?: string | undefined }[]): string[] => liste.map((k) => `${k.libelle} ${k.texte ?? TEXTES_FORMAT3.casNonDecrit}`);
+  const consignesDe = (liste: readonly { ligne: number; libelle: string; texte?: string | undefined }[]): string[] => liste.map((k) => `${k.libelle} ${texteDeLaConsigne(k, voitures.autre)}`);
   const voulues = [
     ...voitures.liste.map((v) => {
       // Notice absente du registre : déjà signalée sur les données de la page.

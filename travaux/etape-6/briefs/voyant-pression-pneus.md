@@ -42,8 +42,8 @@ Voyants de la base rattachés à la page (lignes reprises telles quelles, jamais
 
 | Voyant | Couleur | Verdict | Urgence | Action (base) | Notices citées | Écart entre marques |
 |---|---|---|---|---|---|---|
-| `pression-pneus` Voyant de pression des pneus allumé fixe | orange | Non, arrêtez-vous immédiatement | À faire tout de suite | Ralentissez, évitez les manœuvres brusques et arrêtez-vous dès que possible en lieu sûr pour regarder l'état des pneus. Pneu crevé ou à plat : ne roulez pas avec, changez la roue ou utilisez le kit de réparation. Sinon, regonflez à la pression indiquée par la voiture (de préférence pneus froids), puis réinitialisez le système. | 5 | oui |
-| `pression-pneus-systeme` Voyant de pression des pneus clignotant puis fixe (système défaillant) | orange | Oui, avec précautions | À faire tout de suite | Vérifiez vous-même la pression des quatre pneus dès que possible, car le système ne vous préviendra plus, puis faites contrôler le système (capteur défaillant, roue sans capteur…). | 3 | non |
+| `pression-pneus` Voyant de pression des pneus allumé fixe | orange | Non, arrêtez-vous immédiatement | À faire tout de suite | Ralentissez, évitez les manœuvres brusques et arrêtez-vous dès que possible en lieu sûr pour regarder l'état des pneus. Pneu crevé ou à plat : ne roulez pas avec, changez la roue ou utilisez le kit de réparation. Sinon, regonflez à la pression indiquée par la voiture (de préférence pneus froids), puis réinitialisez le système. | 6 | oui |
+| `pression-pneus-systeme` Voyant de pression des pneus clignotant puis fixe (système défaillant) | orange | Oui, avec précautions | À faire tout de suite | Vérifiez vous-même la pression des quatre pneus dès que possible, car le système ne vous préviendra plus, puis faites contrôler le système (capteur défaillant, roue sans capteur…). | 5 | non |
 
 ## Ce que montre Google France (relevé du 28/10/2026 à 07:39 UTC, requête « voyant pression pneu »)
 

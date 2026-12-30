@@ -234,12 +234,12 @@ la réponse.
 | Mention en tête | Toutes les pages, avant le H1 | Texte rédigé par une IA, sous la responsabilité de Houssem Jeddou |
 | Signature (exemple de dates) | Pages éditoriales, juste après l'encadré de décision | Responsable éditorial : Houssem Jeddou · Mis à jour le 02/11/2026 · Revu le 02/11/2026 |
 | Ligne de transparence | Pages éditoriales, sous la signature | Texte rédigé par une IA. Verdicts tirés des notices des constructeurs ou de sources officielles, citées sur cette page ; verdicts et décision en haut de page vérifiés par Houssem Jeddou. [Méthode] |
-| Format 3 : signature (exemple de date) | Pages éditoriales de l'essai, juste sous le H1, avant toute consigne | Texte rédigé par une IA, sous la responsabilité de Houssem Jeddou, qui vérifie les consignes de conduite dans les notices. Mis à jour le 02/11/2026. [Comment ?] |
+| Format 3 : signature (exemple de date) | Pages éditoriales au format 3, juste sous le H1, avant toute consigne | Texte rédigé par une IA, sous la responsabilité de Houssem Jeddou, qui vérifie les consignes de conduite dans les notices. Mis à jour le 02/11/2026. [Comment ?] |
 | Format 3 : signature de l'accueil | Accueil, juste sous le H1 | Texte rédigé par une IA, sous la responsabilité de Houssem Jeddou, qui vérifie les consignes de conduite dans les notices des constructeurs. [Comment ?] |
 | Format 3 : rappel | Dans « Sur cette page » | Texte rédigé par une IA. [Qui vérifie ?] |
-| Format 3 : pied de page | Les trois pages de l'essai | Textes rédigés par une IA, sous la responsabilité de Houssem Jeddou. decodauto ne vend ni pièces, ni diagnostic, ni rendez-vous. Aucun cookie. |
+| Format 3 : pied de page | Toutes les pages au format 3 | Textes rédigés par une IA, sous la responsabilité de Houssem Jeddou. decodauto ne vend ni pièces, ni diagnostic, ni rendez-vous. Aucun cookie. |
 | Format 3 : autre modèle | Sous les consignes de chaque voiture | Autre modèle ou autre génération ? Votre notice fait foi. |
-| Format 3 : cas absent de la notice | À la place de la consigne d'une voiture | Ce cas n’est pas décrit dans les pages relevées. Arrêtez-vous dès que c’est sans danger, coupez le moteur, ne redémarrez pas et appelez un garage ou l’assistance. |
+| Format 3 : cas absent de la notice | À la place de la consigne d'une voiture, suivi de celle d'« Une autre voiture » pour la même situation | Ce cas n’est pas décrit dans les pages relevées. |
 <!-- vue-charte:transparence:fin -->
 
 Depuis la demande de changement n° 46 (acceptée le 26/11/2026 par Claude (chat de pilotage) sur la délégation de Houssem du 25/11 à 23 h 58, lot B1 de l'audit n° 2), la ligne de transparence se termine par « Méthode · Signaler une erreur » : le même lien de signalement que le pied de page, pré-rempli avec l'adresse de la page, pour qu'un lecteur qui doute de la décision trouve où le dire sans descendre en bas de page ; le texte de la ligne ne change pas (contrôle SIGNALER-ERREUR-TRANSPARENCE).

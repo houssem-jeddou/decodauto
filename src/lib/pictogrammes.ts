@@ -14,6 +14,7 @@ export const LIBELLES_PICTOGRAMMES: Readonly<Record<string, string>> = {
   batterie: 'Batterie',
   frein: 'Frein',
   'frein-stationnement': 'Frein à main',
+  plaquettes: 'Plaquettes',
   adblue: 'AdBlue',
   fap: 'FAP',
   prechauffage: 'Préchauffage',
@@ -47,6 +48,7 @@ export const COUPURES_LIBELLES: Readonly<Record<string, string>> = {
   Température: 'Tempé|ra|ture',
   désactivé: 'désac|tivé',
   Direction: 'Direc|tion',
+  Plaquettes: 'Pla|quet|tes',
   'd’entretien': 'd’entre|tien',
 };
 /** Un mot de cette longueur (lettres) au moins a sa coupure. */

@@ -42,7 +42,7 @@ Voyants de la base repris dans l'encadré de l'exemple validé (rattachés à un
 
 | Voyant | Couleur | Verdict | Urgence | Action (base) | Notices citées | Écart entre marques |
 |---|---|---|---|---|---|---|
-| `pression-pneus` Voyant de pression des pneus allumé fixe | orange | Non, arrêtez-vous immédiatement | À faire tout de suite | Ralentissez, évitez les manœuvres brusques et arrêtez-vous dès que possible en lieu sûr pour regarder l'état des pneus. Pneu crevé ou à plat : ne roulez pas avec, changez la roue ou utilisez le kit de réparation. Sinon, regonflez à la pression indiquée par la voiture (de préférence pneus froids), puis réinitialisez le système. | 5 | oui |
+| `pression-pneus` Voyant de pression des pneus allumé fixe | orange | Non, arrêtez-vous immédiatement | À faire tout de suite | Ralentissez, évitez les manœuvres brusques et arrêtez-vous dès que possible en lieu sûr pour regarder l'état des pneus. Pneu crevé ou à plat : ne roulez pas avec, changez la roue ou utilisez le kit de réparation. Sinon, regonflez à la pression indiquée par la voiture (de préférence pneus froids), puis réinitialisez le système. | 6 | oui |
 
 Sources de première main prévues à l'étape 5 (`travaux/etape-5/pages-sources.json`) : pressions de gonflage lues sur l'étiquette de la porte conducteur, vérifiées pneus froids, au moins une fois par mois et avant chaque grand voyage (notice Renault Clio 5, p. 207 et 348).
 

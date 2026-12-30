@@ -244,6 +244,14 @@
         "demande": "S’arrêter impérativement, couper le contact, appeler le réseau"
       },
       {
+        "source": "notice-citroen-c3",
+        "emplacement": "p. 10, « Témoins de couleur rouge », Pression d'huile moteur ; renvois (1) et (2) p. 9",
+        "extrait": "Pression d'huile moteur Fixe. Le circuit de lubrification du moteur est défaillant. Effectuer (1), puis (2). […] (1) : L'arrêt du véhicule est impératif. Stationner dans les meilleures conditions de sécurité et couper le contact. (2) : Faire appel au réseau CITROËN ou à un atelier qualifié.",
+        "verdict": "non, arrêt immédiat",
+        "urgence": "immédiate",
+        "demande": "S’arrêter impérativement, couper le contact, appeler le réseau"
+      },
+      {
         "source": "notice-seat-ibiza",
         "emplacement": "p. 294, « Huile moteur », Témoin d'alerte",
         "extrait": "S'allume en rouge. Arrêtez-vous immédiatement ! La pression d'huile moteur est trop faible. Éteignez le moteur. Vérifiez le niveau d'huile moteur.",
@@ -307,6 +315,30 @@
         "demande": "Vérifier à la jauge ; si manque confirmé, compléter impérativement"
       },
       {
+        "source": "notice-citroen-c3",
+        "emplacement": "p. 16, « Indicateur de niveau d'huile moteur », Manque d'huile",
+        "extrait": "Signalé, selon combiné, par l'affichage \"OIL\" ou par le message \"Niveau d'huile incorrect\" accompagné de l'allumage du témoin de service et d'un signal sonore. Si le manque d'huile est confirmé par la vérification à la jauge manuelle, compléter impérativement le niveau pour éviter la détérioration du moteur.",
+        "verdict": "oui avec précautions",
+        "urgence": "immédiate",
+        "demande": "Vérifier à la jauge ; si manque confirmé, compléter impérativement"
+      },
+      {
+        "source": "notice-renault-clio-5",
+        "emplacement": "p. 131, « Alerte niveau d'huile moteur minimum » ; p. 331, « Lecture du niveau d'huile »",
+        "extrait": "Au démarrage moteur, l'afficheur au tableau de bord vous alerte lorsque le niveau d'huile minimum est atteint […] Pour connaître le niveau d'huile exact […], il est impératif d'utiliser la jauge. […] il ne doit jamais descendre en dessous du « MINI »",
+        "verdict": "oui avec précautions",
+        "urgence": "sous quelques jours",
+        "demande": "Lire le niveau à la jauge, jamais sous le « MINI »"
+      },
+      {
+        "source": "notice-dacia-sandero-3",
+        "emplacement": "p. 105, « Alerte niveau d'huile moteur minimum » ; p. 294, « Lecture du niveau d'huile »",
+        "extrait": "Au démarrage moteur, l'afficheur au tableau de bord vous alerte lorsque le niveau d'huile minimum est atteint […] Pour connaître le niveau d'huile exact […], il est impératif d'utiliser la jauge. […] il ne doit jamais descendre en dessous du « MINI »",
+        "verdict": "oui avec précautions",
+        "urgence": "sous quelques jours",
+        "demande": "Lire le niveau à la jauge, jamais sous le « MINI »"
+      },
+      {
         "source": "notice-toyota-yaris",
         "emplacement": "p. 299, 7.2.5 « Si un message d'avertissement est affiché »",
         "extrait": "Si “Niveau d'huile moteur faible. Ajoutez ou remplacez.” s'affiche. Le niveau d'huile moteur est faible. Vérifiez le niveau d'huile moteur et faites l'appoint, si nécessaire.",
@@ -315,8 +347,8 @@
         "demande": "Vérifier le niveau et faire l’appoint si nécessaire"
       }
     ],
-    "ecart_marques": "Toyota demande de vérifier le niveau et de faire l'appoint sans indiquer de délai ; Seat et Peugeot demandent de le faire immédiatement ou impérativement.",
-    "ecart_court": "Plus stricts : Seat (contrôle immédiat) et Peugeot (appoint impératif). Moins strict : Toyota (vérifier et faire l’appoint, sans délai indiqué).",
+    "ecart_marques": "Toyota demande de vérifier le niveau et de faire l'appoint, Renault et Dacia de lire la jauge et de ne jamais laisser le niveau sous le minimum, sans indiquer de délai ; Seat, Peugeot et Citroën demandent de le faire immédiatement ou impérativement.",
+    "ecart_court": "Plus stricts : Seat (contrôle immédiat), Peugeot et Citroën (appoint impératif). Moins stricts : Toyota, Renault et Dacia (vérifier le niveau, sans délai indiqué).",
     "validation": "8dc8df2065ccadee18f709038acb45d829da56386cec01dc176478af2b25be6a"
   },
   {
@@ -335,6 +367,14 @@
         "source": "notice-peugeot-208",
         "emplacement": "p. 19-20, « Indicateur d'entretien », Clé d'entretien",
         "extrait": "Fixe, dès la mise du contact. L'échéance de révision est inférieure à 1 000 km. Effectuer la révision très prochainement. Clé d'entretien clignotante. Clignotant puis fixe, dès la mise du contact. […] L'échéance de révision est dépassée. Effectuer la révision dès que possible.",
+        "verdict": "oui",
+        "urgence": "sous quelques jours",
+        "demande": "Faire la révision très prochainement, dès que possible si dépassée"
+      },
+      {
+        "source": "notice-citroen-c3",
+        "emplacement": "p. 15, « Indicateur d'entretien », Clé d'entretien",
+        "extrait": "Fixe, dès la mise du contact. L'échéance de révision est inférieure à 1 000 km. Effectuer la révision très prochainement. Clé d'entretien clignotante Clignotant puis fixe, dès la mise du contact. […] L'échéance de révision est dépassée. Effectuer la révision dès que possible.",
         "verdict": "oui",
         "urgence": "sous quelques jours",
         "demande": "Faire la révision très prochainement, dès que possible si dépassée"
@@ -372,8 +412,8 @@
         "demande": "Faire vidanger l’huile et changer le filtre à huile"
       }
     ],
-    "ecart_marques": "Chez Renault et Dacia, le message s'accompagne du témoin Service, dont la notice demande d'aller au plus tôt chez un représentant de la marque en conduisant avec ménagement ; Peugeot, Seat et Toyota rappellent un entretien à faire, sans précaution de conduite.",
-    "ecart_court": "Plus stricts : Renault et Dacia (révision au plus vite, conduite avec ménagement). Moins stricts : Peugeot, Seat et Toyota (rappel d’entretien, sans précaution).",
+    "ecart_marques": "Chez Renault et Dacia, le message s'accompagne du témoin Service, dont la notice demande d'aller au plus tôt chez un représentant de la marque en conduisant avec ménagement ; Peugeot, Citroën, Seat et Toyota rappellent un entretien à faire, sans précaution de conduite.",
+    "ecart_court": "Plus stricts : Renault et Dacia (révision au plus vite, conduite avec ménagement). Moins stricts : Peugeot, Citroën, Seat et Toyota (rappel d’entretien, sans précaution).",
     "validation": "75935d5d7657eebce6993063f4b3647fed69f99454bd13a339cb89b1078abf2e"
   },
   {
@@ -395,6 +435,14 @@
         "verdict": "non, arrêt immédiat",
         "urgence": "immédiate",
         "demande": "S’arrêter impérativement et couper le contact"
+      },
+      {
+        "source": "notice-citroen-c3",
+        "emplacement": "p. 10, « Témoins de couleur rouge », Charge batterie 12 V ; renvoi (2) p. 9",
+        "extrait": "Charge batterie 12 V Fixe. Le circuit de charge de la batterie est défaillant (cosses sales, courroie d'alternateur détendue ou sectionnée...). Nettoyer et resserrer les cosses. Si le témoin ne s'éteint pas au démarrage du moteur, effectuer (2). […] (2) : Faire appel au réseau CITROËN ou à un atelier qualifié.",
+        "verdict": "non, arrêt dès que possible",
+        "urgence": "immédiate",
+        "demande": "Nettoyer et resserrer les cosses ; témoin toujours allumé : appeler le réseau"
       },
       {
         "source": "notice-seat-ibiza",
@@ -429,8 +477,8 @@
         "demande": "Arrêter immédiatement le véhicule dans un endroit sûr"
       }
     ],
-    "ecart_marques": "Seat laisse rouler jusqu'à l'atelier spécialisé le plus proche, immédiatement ; Peugeot, Renault, Dacia et Toyota imposent l'arrêt.",
-    "ecart_court": "Plus stricts : Peugeot, Renault, Dacia et Toyota (arrêt imposé). Moins strict : Seat (atelier le plus proche, immédiatement).",
+    "ecart_marques": "Seat laisse rouler jusqu'à l'atelier spécialisé le plus proche, immédiatement ; Citroën demande de nettoyer et resserrer les cosses, puis d'appeler le réseau si le voyant ne s'éteint pas ; Peugeot, Renault, Dacia et Toyota imposent l'arrêt.",
+    "ecart_court": "Plus stricts : Peugeot, Renault, Dacia et Toyota (arrêt imposé). Moins stricts : Citroën (cosses, puis réseau), Seat (atelier le plus proche, immédiatement).",
     "validation": "cc30bfdc5ac10977116fecfd4e20e2efaa1e26ee152efa0b08408cc688749f12"
   },
   {
@@ -449,6 +497,14 @@
         "source": "notice-peugeot-208",
         "emplacement": "p. 14, « Freinage » ; renvois (1) et (2) p. 13",
         "extrait": "Freinage. Fixe. La baisse du niveau de liquide de frein dans le circuit de freinage est importante. Effectuer (1), puis faire l'appoint avec un liquide conforme aux recommandations du Constructeur. Si le problème persiste, effectuer (2). […] (1) : L'arrêt du véhicule est impératif.",
+        "verdict": "non, arrêt immédiat",
+        "urgence": "immédiate",
+        "demande": "S’arrêter impérativement, puis compléter le liquide de frein"
+      },
+      {
+        "source": "notice-citroen-c3",
+        "emplacement": "p. 10, « Témoins de couleur rouge », Freinage ; renvois (1) et (2) p. 9",
+        "extrait": "Freinage […] Fixe. La baisse du niveau de liquide de frein dans le circuit de freinage est importante. Effectuer (1), puis faire l'appoint avec un liquide conforme aux recommandations du Constructeur. Si le problème persiste, effectuer (2). […] (1) : L'arrêt du véhicule est impératif.",
         "verdict": "non, arrêt immédiat",
         "urgence": "immédiate",
         "demande": "S’arrêter impérativement, puis compléter le liquide de frein"
@@ -504,6 +560,14 @@
         "source": "notice-peugeot-208",
         "emplacement": "p. 14, « Frein de stationnement manuel » et « Frein de stationnement électrique »",
         "extrait": "Frein de stationnement manuel. Fixe. Le frein de stationnement est serré ou mal desserré. Frein de stationnement électrique. Fixe. Le frein de stationnement électrique est serré.",
+        "verdict": "oui",
+        "urgence": "aucune",
+        "demande": "Signale un frein de stationnement serré ou mal desserré"
+      },
+      {
+        "source": "notice-citroen-c3",
+        "emplacement": "p. 10, « Témoins de couleur rouge », Frein de stationnement",
+        "extrait": "Frein de stationnement […] Fixe. Le frein de stationnement est serré ou mal desserré.",
         "verdict": "oui",
         "urgence": "aucune",
         "demande": "Signale un frein de stationnement serré ou mal desserré"
@@ -572,6 +636,30 @@
         "demande": "Faire rapidement l’appoint, impérativement sous 100 km"
       },
       {
+        "source": "notice-citroen-c3",
+        "emplacement": "p. 12, « AdBlue (avec 1.5 BlueHDi euro 6.2 / 6.3) »",
+        "extrait": "Allumé pendant 30 secondes environ à chaque démarrage du véhicule, accompagné d'un message indiquant l'autonomie de roulage. L'autonomie de roulage est comprise entre 2 400 et 800 km. Faire un appoint en AdBlue.",
+        "verdict": "oui avec précautions",
+        "urgence": "sous quelques jours",
+        "demande": "Faire un appoint (autonomie de 2 400 à 800 km)"
+      },
+      {
+        "source": "notice-citroen-c3",
+        "emplacement": "p. 12-13, « AdBlue (avec 1.5 BlueHDi euro 6.2 / 6.3) » ; renvoi (3) p. 9",
+        "extrait": "Fixe dès la mise du contact, accompagné d'un signal sonore et d'un message indiquant l'autonomie de roulage. L'autonomie de roulage est comprise entre 800 et 100 km. Faire rapidement un appoint en AdBlue, ou effectuer (3). […] Clignotant […] L'autonomie de roulage est inférieure à 100 km. Faire impérativement un appoint en AdBlue pour éviter le blocage du démarrage, ou effectuer (3).",
+        "verdict": "oui avec précautions",
+        "urgence": "immédiate",
+        "demande": "Faire rapidement l’appoint, impérativement sous 100 km"
+      },
+      {
+        "source": "notice-citroen-c3",
+        "emplacement": "p. 12, « AdBlue (avec 1.6 BlueHDi euro 6.1) » ; renvoi (3) p. 9",
+        "extrait": "L'autonomie de roulage est comprise entre 2 400 et 600 km. Faire rapidement un appoint en AdBlue, ou effectuer (3). […] L'autonomie de roulage est inférieure à 600 km. Faire impérativement un appoint en AdBlue pour éviter la panne, ou effectuer (3).",
+        "verdict": "oui avec précautions",
+        "urgence": "immédiate",
+        "demande": "Moteur 1.6 : appoint rapide dès 2 400 km, impératif sous 600 km"
+      },
+      {
         "source": "notice-seat-ibiza",
         "emplacement": "p. 286, « AdBlue », Témoins d'alerte et de contrôle",
         "extrait": "S'allume en jaune. La réserve d'AdBlue est faible. Faites l'appoint d'additif AdBlue dans les prochains kilomètres (ou milles) indiqués. SEAT recommande pour cela de vous rendre dans un atelier spécialisé.",
@@ -612,8 +700,8 @@
         "demande": "Message de blocage : faire le plein dès que possible"
       }
     ],
-    "ecart_marques": "Seat laisse faire l'appoint dans les kilomètres indiqués (le voyant s'allume à 1 000 km d'autonomie) ; Renault et Dacia laissent prévoir l'appoint entre 1 200 et 800 km, puis le demandent dès que possible ; Peugeot demande un appoint rapide sous 800 km d'autonomie, impératif sous 100 km.",
-    "ecart_court": "Plus stricts : Peugeot, Renault et Dacia (appoint rapide sous 800 km). Moins strict : Seat (dans l’autonomie affichée).",
+    "ecart_marques": "Seat laisse faire l'appoint dans les kilomètres indiqués (le voyant s'allume à 1 000 km d'autonomie) ; Renault et Dacia laissent prévoir l'appoint entre 1 200 et 800 km, puis le demandent dès que possible ; Peugeot et Citroën demandent un appoint rapide sous 800 km d'autonomie, impératif sous 100 km (sur la Citroën C3 1.6 BlueHDi : rapide dès 2 400 km, impératif sous 600 km).",
+    "ecart_court": "Plus stricts : Peugeot, Citroën, Renault et Dacia (appoint rapide sous 800 km). Moins strict : Seat (dans l’autonomie affichée).",
     "validation": "0673fd6972eb9e9d58ba4bca90ac6a28258c612c8915cf508c22e975c3a84b59"
   },
   {
@@ -630,8 +718,8 @@
     "citations": [
       {
         "source": "notice-seat-ibiza",
-        "emplacement": "p. 286, « AdBlue », Témoins d'alerte et de contrôle",
-        "extrait": "S'allume en rouge. Il est impossible de redémarrer le moteur ! Le niveau d'AdBlue est trop faible. Arrêtez le véhicule dans un endroit adéquat, sûr et plat, puis faites l'appoint avec la quantité minimale nécessaire d'additif AdBlue",
+        "emplacement": "p. 286-287, « AdBlue », Témoins d'alerte et de contrôle ; quantité minimale p. 287",
+        "extrait": "S'allume en rouge. Il est impossible de redémarrer le moteur ! Le niveau d'AdBlue est trop faible. Arrêtez le véhicule dans un endroit adéquat, sûr et plat, puis faites l'appoint avec la quantité minimale nécessaire d'additif AdBlue […] (environ 5 litres).",
         "verdict": "non, arrêt immédiat",
         "urgence": "immédiate",
         "demande": "S’arrêter en lieu sûr et plat pour l’appoint"
@@ -646,8 +734,16 @@
       },
       {
         "source": "notice-peugeot-208",
-        "emplacement": "p. 15-16, « AdBlue (BlueHDi) » et « Système d'antipollution SCR » ; renvoi (2) p. 13",
-        "extrait": "Le réservoir d'AdBlue est vide : le dispositif d'antidémarrage réglementaire empêche le redémarrage du moteur. Pour redémarrer le moteur, faire un appoint en AdBlue, ou effectuer (2). […] Le dispositif d'antidémarrage empêche le redémarrage du moteur (…). Pour redémarrer le moteur, effectuer (2). […] (2) : Faire appel au réseau PEUGEOT ou à un atelier qualifié.",
+        "emplacement": "p. 15-16, « AdBlue (BlueHDi) » et « Système d'antipollution SCR » ; renvoi (2) p. 13 ; quantité minimale p. 22",
+        "extrait": "Le réservoir d'AdBlue est vide : le dispositif d'antidémarrage réglementaire empêche le redémarrage du moteur. Pour redémarrer le moteur, faire un appoint en AdBlue, ou effectuer (2). […] Pour redémarrer le moteur, effectuer (2). […] (2) : Faire appel au réseau PEUGEOT ou à un atelier qualifié. […] (p. 22) verser une quantité minimale de 5 litres d'AdBlue dans son réservoir.",
+        "verdict": "non, arrêt dès que possible",
+        "urgence": "immédiate",
+        "demande": "Faire un appoint, ou appeler le réseau, pour redémarrer"
+      },
+      {
+        "source": "notice-citroen-c3",
+        "emplacement": "p. 12-13, « AdBlue » et « Système d'antipollution SCR » ; renvoi (2) p. 9",
+        "extrait": "Le réservoir d'AdBlue est vide : le dispositif d'antidémarrage réglementaire empêche le redémarrage du moteur. Pour redémarrer le moteur, faire un appoint en AdBlue, ou effectuer (2). Il est impératif de verser dans son réservoir une quantité minimale de 5 litres d'AdBlue. […] Pour redémarrer le moteur, effectuer (2). […] (2) : Faire appel au réseau CITROËN ou à un atelier qualifié.",
         "verdict": "non, arrêt dès que possible",
         "urgence": "immédiate",
         "demande": "Faire un appoint, ou appeler le réseau, pour redémarrer"
@@ -669,8 +765,8 @@
         "demande": "Selon le message : faire le plein ou appeler un représentant"
       }
     ],
-    "ecart_marques": "Seat demande d'arrêter le véhicule dans un endroit sûr et plat pour faire l'appoint, et de s'adresser à un atelier en cas de défaut du système ; Peugeot, Renault et Dacia indiquent que le moteur ne redémarrera pas sans appoint d'AdBlue ou intervention du réseau, sans imposer l'arrêt.",
-    "ecart_court": "Plus strict : Seat (arrêt en lieu sûr). Moins stricts : Peugeot, Renault et Dacia (redémarrage impossible sans appoint ou réseau, arrêt non imposé).",
+    "ecart_marques": "Seat demande d'arrêter le véhicule dans un endroit sûr et plat pour faire l'appoint, et de s'adresser à un atelier en cas de défaut du système ; Peugeot, Citroën, Renault et Dacia indiquent que le moteur ne redémarrera pas sans appoint d'AdBlue ou intervention du réseau, sans imposer l'arrêt.",
+    "ecart_court": "Plus strict : Seat (arrêt en lieu sûr). Moins stricts : Peugeot, Citroën, Renault et Dacia (redémarrage impossible sans appoint ou réseau, arrêt non imposé).",
     "validation": "eb0b7ed5273e81a2c0736c01ded3afeeeccd3a95e424e4e47ac21aea205e2529"
   },
   {
@@ -735,6 +831,14 @@
         "demande": "Dès que possible, régénérer en roulant à 60 km/h minimum"
       },
       {
+        "source": "notice-citroen-c3",
+        "emplacement": "p. 12, « Filtre à particules (Diesel) »",
+        "extrait": "Fixe, accompagné d'un signal sonore et d'un message de risque de colmatage du filtre à particules. Le filtre à particules commence à saturer. Dès que les conditions de circulation le permettent, régénérer le filtre en roulant à une vitesse d'au moins 60 km/h jusqu'à l'extinction du témoin.",
+        "verdict": "oui avec précautions",
+        "urgence": "immédiate",
+        "demande": "Dès que possible, régénérer en roulant à 60 km/h minimum"
+      },
+      {
         "source": "notice-seat-ibiza",
         "emplacement": "p. 288-290, « Filtre à particules »",
         "extrait": "Conduisez à une vitesse comprise entre 50 et 120 km/h (31 et 75 mi/h). Cela augmente la température et brûle la suie dans le filtre. […] Terminer la régénération après l'extinction du témoin lumineux. Si le témoin reste allumé après 30 minutes de conduite en mode régénération, contactez un atelier spécialisé pour faire réparer le défaut",
@@ -751,16 +855,32 @@
         "demande": "Continuer à rouler jusqu’à l’extinction du témoin"
       },
       {
+        "source": "notice-renault-clio-5",
+        "emplacement": "p. 188, « Particularités des versions Essence », Filtre à particules",
+        "extrait": "Pour cela, à l'apparition du témoin, roulez dès que possible à une vitesse comprise entre 50 km/h et 110 km/h environ compatible avec les conditions de circulation et le respect des limitations de vitesse jusqu'à l'extinction du témoin. Le témoin doit s'éteindre au bout de 5 à 20 minutes environ.",
+        "verdict": "oui avec précautions",
+        "urgence": "immédiate",
+        "demande": "Essence : dès que possible, rouler entre 50 et 110 km/h"
+      },
+      {
         "source": "notice-dacia-sandero-3",
         "emplacement": "p. 160, « Particularités des versions Diesel », Filtre à particules",
         "extrait": "Pour cela, à l'apparition du témoin, continuez à rouler suivant les conditions de circulation et le respect des limitations de vitesse jusqu'à l'extinction du témoin. Si possible, ne laissez pas le régime moteur descendre en dessous de 2000 tours/mn.",
         "verdict": "oui avec précautions",
         "urgence": "immédiate",
         "demande": "Continuer à rouler jusqu’à l’extinction du témoin"
+      },
+      {
+        "source": "notice-dacia-sandero-3",
+        "emplacement": "p. 162, « Particularités des versions Essence », Filtre à particules",
+        "extrait": "Pour cela, à l'apparition du témoin, roulez dès que possible à une vitesse comprise entre 50 km/h et 110 km/h environ compatible avec les conditions de circulation et le respect des limitations de vitesse jusqu'à l'extinction du témoin. Le témoin doit s'éteindre au bout de 5 à 20 minutes environ.",
+        "verdict": "oui avec précautions",
+        "urgence": "immédiate",
+        "demande": "Essence : dès que possible, rouler entre 50 et 110 km/h"
       }
     ],
-    "ecart_marques": "Seat ne donne pas de délai pour la régénération ; Peugeot, Renault et Dacia demandent de la faire dès que la circulation le permet.",
-    "ecart_court": "Plus stricts : Peugeot, Renault et Dacia (rouler pour régénérer dès que la circulation le permet). Moins strict : Seat (régénération sans délai indiqué).",
+    "ecart_marques": "Seat ne donne pas de délai pour la régénération ; Peugeot, Citroën, Renault et Dacia demandent de la faire dès que la circulation le permet.",
+    "ecart_court": "Plus stricts : Peugeot, Citroën, Renault et Dacia (rouler pour régénérer dès que la circulation le permet). Moins strict : Seat (régénération sans délai indiqué).",
     "validation": "702fe4d6d2d58bb4939e5a671720a076c76773a288b50e5ab19c0f60a425b5c9"
   },
   {
@@ -778,6 +898,14 @@
       {
         "source": "notice-peugeot-208",
         "emplacement": "p. 14, « Préchauffage moteur (Diesel) »",
+        "extrait": "Allumé temporairement (jusqu'à environ 30 secondes en conditions hivernales sévères). À la mise du contact, si les conditions climatiques et la température du moteur le nécessitent. Attendre l'extinction du témoin avant de démarrer.",
+        "verdict": "oui",
+        "urgence": "aucune",
+        "demande": "Attendre l’extinction du témoin avant de démarrer"
+      },
+      {
+        "source": "notice-citroen-c3",
+        "emplacement": "p. 13, « Préchauffage moteur Diesel »",
         "extrait": "Allumé temporairement (jusqu'à environ 30 secondes en conditions hivernales sévères). À la mise du contact, si les conditions climatiques et la température du moteur le nécessitent. Attendre l'extinction du témoin avant de démarrer.",
         "verdict": "oui",
         "urgence": "aucune",
@@ -831,6 +959,14 @@
         "demande": "Se rendre dans le réseau ou un atelier qualifié"
       },
       {
+        "source": "notice-citroen-c3",
+        "emplacement": "p. 11, « Témoins de couleur orange », Airbags ; renvoi (3) p. 9",
+        "extrait": "Fixe. L'un des airbags ou prétensionneurs pyrotechniques des ceintures de sécurité est défaillant. Effectuer (3). […] (3) : Se rendre dans le réseau CITROËN ou dans un atelier qualifié.",
+        "verdict": "oui avec précautions",
+        "urgence": "sous quelques jours",
+        "demande": "Se rendre dans le réseau ou un atelier qualifié"
+      },
+      {
         "source": "notice-seat-ibiza",
         "emplacement": "p. 26-27, « Témoins de contrôle du système d'airbags »",
         "extrait": "Dysfonctionnement du système d'airbag et de rétracteurs de ceintures. Faites contrôler immédiatement le système par un atelier spécialisé. […] Ne montez pas un siège pour enfants sur le siège du passager avant ou retirez le siège pour enfants monté !",
@@ -871,8 +1007,8 @@
         "demande": "Témoin Service : au plus tôt chez un représentant, avec ménagement"
       }
     ],
-    "ecart_marques": "Peugeot ne donne pas de délai et Dacia demande de consulter rapidement pour le témoin seul ; Seat, Renault, Toyota et Dacia (message « Airbag à contrôler ») demandent un contrôle immédiat ou au plus tôt.",
-    "ecart_court": "Plus stricts : Dacia avec message, Seat, Toyota et Renault (contrôle sans attendre). Moins stricts : Peugeot (sans délai indiqué), Dacia témoin seul (rapidement).",
+    "ecart_marques": "Peugeot et Citroën ne donnent pas de délai et Dacia demande de consulter rapidement pour le témoin seul ; Seat, Renault, Toyota et Dacia (message « Airbag à contrôler ») demandent un contrôle immédiat ou au plus tôt.",
+    "ecart_court": "Plus stricts : Seat, Toyota, Renault, et Dacia avec message (sans attendre). Moins stricts : Peugeot et Citroën (sans délai), Dacia témoin seul (rapidement).",
     "validation": "9cfcac77b5439f8b720f5d4f3e41cd441f3913680aa9dec4c11c8dc96e4eeab2"
   },
   {
@@ -891,6 +1027,14 @@
         "source": "notice-peugeot-208",
         "emplacement": "p. 17-18, « Airbag passager avant (OFF) »",
         "extrait": "Fixe. L'airbag frontal passager est neutralisé. La commande est actionnée sur la position \" OFF \". Il est possible d'installer un siège enfant \"dos à la route\", sauf en cas d'anomalie de fonctionnement des airbags (témoin d'alerte Airbags allumé).",
+        "verdict": "oui",
+        "urgence": "aucune",
+        "demande": "Signale l’airbag passager neutralisé, commande sur OFF"
+      },
+      {
+        "source": "notice-citroen-c3",
+        "emplacement": "p. 11, « Témoins de couleur orange », Airbag passager avant (OFF)",
+        "extrait": "Fixe. L'airbag frontal passager est neutralisé. La commande est actionnée sur la position \"OFF\". Il est possible d'installer un siège enfant \"dos à la route\", sauf en cas d'anomalie de fonctionnement des airbags (témoin d'alerte Airbags allumé).",
         "verdict": "oui",
         "urgence": "aucune",
         "demande": "Signale l’airbag passager neutralisé, commande sur OFF"
@@ -951,6 +1095,22 @@
         "demande": "Rouler prudemment à allure modérée, puis aller au garage"
       },
       {
+        "source": "notice-citroen-c3",
+        "emplacement": "p. 11, « Témoins de couleur orange », Antiblocage des roues (ABS) ; renvoi (3) p. 9",
+        "extrait": "Fixe. Le système d'antiblocage des roues est défaillant. Le véhicule conserve un freinage classique. Rouler prudemment à allure modérée, puis effectuer (3). […] (3) : Se rendre dans le réseau CITROËN ou dans un atelier qualifié.",
+        "verdict": "oui avec précautions",
+        "urgence": "sous quelques jours",
+        "demande": "Rouler prudemment à allure modérée, puis aller au garage"
+      },
+      {
+        "source": "notice-seat-ibiza",
+        "emplacement": "p. 254, « Systèmes de stabilisation et assistance au freinage », Témoins ; messages jaunes p. 84",
+        "extrait": "Témoin allumé Défaut sur l'ABS, ou il ne fonctionne pas. […] (p. 84) Messages d'avertissement de priorité 2 (jaunes) […] Vérifiez la fonction défectueuse dès que possible. Le cas échéant, faites appel à un spécialiste en mesure de vous dépanner.",
+        "verdict": "oui avec précautions",
+        "urgence": "immédiate",
+        "demande": "Vérifier dès que possible la fonction défectueuse"
+      },
+      {
         "source": "notice-renault-clio-5",
         "emplacement": "p. 138, « Témoin antiblocage des roues »",
         "extrait": "S'il s'allume en roulant, il signale une défaillance du système d'antiblocage des roues. Le système de freinage est alors assuré comme sur un véhicule non équipé du système ABS. Consultez rapidement un Représentant de la marque.",
@@ -991,8 +1151,8 @@
         "demande": "Faire immédiatement vérifier le véhicule"
       }
     ],
-    "ecart_marques": "Peugeot demande d'aller au garage en roulant prudemment, sans délai précis, et Renault et Dacia de consulter rapidement pour le témoin seul ; Renault et Dacia (avec le témoin Service) et Toyota demandent un contrôle au plus tôt ou immédiat.",
-    "ecart_court": "Plus stricts : Renault et Dacia avec témoin Service, Toyota (sans attendre). Moins stricts : Peugeot (sans délai indiqué), Renault et Dacia témoin seul (rapidement).",
+    "ecart_marques": "Peugeot et Citroën demandent d'aller au garage en roulant prudemment, sans délai précis, et Renault et Dacia de consulter rapidement pour le témoin seul ; Renault et Dacia (avec le témoin Service), Seat et Toyota demandent un contrôle au plus tôt, dès que possible ou immédiat.",
+    "ecart_court": "Plus stricts : Seat, Toyota ; Renault et Dacia si Service s’allume aussi (sans attendre). Moins stricts : Peugeot et Citroën (garage, sans délai).",
     "validation": "ae46101b594afc5ff8b38f8544e7a7325541c75042594e594b9aeb5cf4eabc1e"
   },
   {
@@ -1011,6 +1171,14 @@
         "source": "notice-peugeot-208",
         "emplacement": "p. 14, « Freinage » (deux témoins) ; renvois (1) et (2) p. 13",
         "extrait": "Fixes. Le répartiteur électronique de freinage (REF) est défaillant. Effectuer (1), puis (2). […] (1) : L'arrêt du véhicule est impératif. Stationner dans les meilleures conditions de sécurité et couper le contact. (2) : Faire appel au réseau PEUGEOT ou à un atelier qualifié.",
+        "verdict": "non, arrêt immédiat",
+        "urgence": "immédiate",
+        "demande": "S’arrêter impérativement, couper le contact, appeler le réseau"
+      },
+      {
+        "source": "notice-citroen-c3",
+        "emplacement": "p. 10, « Témoins de couleur rouge », Freinage (deux témoins) ; renvois (1) et (2) p. 9",
+        "extrait": "Fixes. Le répartiteur électronique de freinage (REF) est défaillant. Effectuer (1), puis (2). […] (1) : L'arrêt du véhicule est impératif. Stationner dans les meilleures conditions de sécurité et couper le contact. (2) : Faire appel au réseau CITROËN ou à un atelier qualifié.",
         "verdict": "non, arrêt immédiat",
         "urgence": "immédiate",
         "demande": "S’arrêter impérativement, couper le contact, appeler le réseau"
@@ -1079,6 +1247,14 @@
         "demande": "Signale la régulation en cas de perte d’adhérence"
       },
       {
+        "source": "notice-citroen-c3",
+        "emplacement": "p. 11, « Témoins de couleur orange », Contrôle dynamique de stabilité (CDS) / Antipatinage des roues (ASR)",
+        "extrait": "Clignotant. La régulation du CDS/ASR s'active en cas de perte d'adhérence ou de trajectoire.",
+        "verdict": "oui",
+        "urgence": "aucune",
+        "demande": "Signale la régulation en cas de perte d’adhérence"
+      },
+      {
         "source": "notice-renault-clio-5",
         "emplacement": "p. 213, « Contrôle dynamique de conduite ESC », Principe de fonctionnement",
         "extrait": "Le système compare la volonté du conducteur à la trajectoire réelle du véhicule et corrige cette dernière, si nécessaire, en agissant sur le freinage de certaines roues et/ou sur la puissance du moteur, en cas de déclenchement du système, le témoin clignote au tableau de bord.",
@@ -1103,8 +1279,8 @@
         "demande": "Signale que les systèmes antidérapage sont en action"
       }
     ],
-    "ecart_marques": "Seat demande d'adapter immédiatement sa vitesse ; Peugeot, Renault, Dacia et Toyota décrivent le clignotement comme le fonctionnement normal du système, sans consigne.",
-    "ecart_court": "Plus strict : Seat (adapter immédiatement sa vitesse). Moins stricts : Peugeot, Renault, Dacia et Toyota (système en action, sans consigne).",
+    "ecart_marques": "Seat demande d'adapter immédiatement sa vitesse ; Peugeot, Citroën, Renault, Dacia et Toyota décrivent le clignotement comme le fonctionnement normal du système, sans consigne.",
+    "ecart_court": "Plus strict : Seat (adapter immédiatement sa vitesse). Moins stricts : Peugeot, Citroën, Renault, Dacia et Toyota (système en action, sans consigne).",
     "validation": "6c8e72f934381092a2f2b0ce5799c9ea4052f1dee5f6b1a8d92509ab24def193"
   },
   {
@@ -1126,6 +1302,22 @@
         "verdict": "oui avec précautions",
         "urgence": "sous quelques jours",
         "demande": "Se rendre dans le réseau ou un atelier qualifié"
+      },
+      {
+        "source": "notice-citroen-c3",
+        "emplacement": "p. 11, « Témoins de couleur orange », Contrôle dynamique de stabilité (CDS) / Antipatinage des roues (ASR) ; renvoi (3) p. 9",
+        "extrait": "Fixe. Le système CDS/ASR est défaillant. Effectuer (3). […] (3) : Se rendre dans le réseau CITROËN ou dans un atelier qualifié.",
+        "verdict": "oui avec précautions",
+        "urgence": "sous quelques jours",
+        "demande": "Se rendre dans le réseau ou un atelier qualifié"
+      },
+      {
+        "source": "notice-seat-ibiza",
+        "emplacement": "p. 254, « Systèmes de stabilisation et assistance au freinage », Témoins ; messages jaunes p. 84",
+        "extrait": "Témoin allumé Anomalie de l'ESC ou l'ABS, ou déconnexion provoquée par le système. […] (p. 84) Messages d'avertissement de priorité 2 (jaunes) […] Vérifiez la fonction défectueuse dès que possible. Le cas échéant, faites appel à un spécialiste en mesure de vous dépanner.",
+        "verdict": "oui avec précautions",
+        "urgence": "immédiate",
+        "demande": "Vérifier dès que possible la fonction défectueuse"
       },
       {
         "source": "notice-renault-clio-5",
@@ -1152,8 +1344,8 @@
         "demande": "Faire immédiatement vérifier le véhicule"
       }
     ],
-    "ecart_marques": "Peugeot demande d'aller au garage sans indiquer de délai ; Renault, Dacia et Toyota demandent d'y aller au plus tôt ou de faire vérifier immédiatement.",
-    "ecart_court": "Plus stricts : Renault et Dacia (représentant au plus tôt, avec ménagement), Toyota (vérification immédiate). Moins strict : Peugeot (garage, sans délai indiqué).",
+    "ecart_marques": "Peugeot et Citroën demandent d'aller au garage sans indiquer de délai ; Renault et Dacia demandent d'y aller au plus tôt, Seat de vérifier dès que possible, Toyota de faire vérifier immédiatement.",
+    "ecart_court": "Plus stricts : Renault et Dacia (au plus tôt), Seat et Toyota (sans attendre). Moins stricts : Peugeot et Citroën (garage, sans délai indiqué).",
     "validation": "cfd2fa16e0b5130b1faf2bcd4f1dee5591716260cea18a25093b21fb29e78ed2"
   },
   {
@@ -1185,12 +1377,36 @@
         "demande": "Ralentir aussitôt, sans à-coup, puis s’arrêter dès que possible"
       },
       {
+        "source": "notice-citroen-c3",
+        "emplacement": "p. 11, « Témoins de couleur orange », Sous-gonflage",
+        "extrait": "Fixe, accompagné d'un signal sonore et d'un message. La pression est insuffisante dans une ou plusieurs roues. Contrôler la pression des pneumatiques le plus rapidement possible. Réinitialiser le système de détection après ajustement de la pression.",
+        "verdict": "oui avec précautions",
+        "urgence": "immédiate",
+        "demande": "Contrôler la pression au plus vite, puis réinitialiser le système"
+      },
+      {
+        "source": "notice-citroen-c3",
+        "emplacement": "p. 87-88, « Détection de sous-gonflage », Alerte de sous-gonflage",
+        "extrait": "Elle est signalée par l'allumage fixe de ce témoin, accompagné d'un signal sonore et, selon équipement, de l'affichage d'un message. […] Réduire immédiatement la vitesse, éviter les coups de volant et tout freinage brusque. S'arrêter dès que les conditions de circulation le permettent.",
+        "verdict": "non, arrêt immédiat",
+        "urgence": "immédiate",
+        "demande": "Ralentir aussitôt, sans à-coup, puis s’arrêter dès que possible"
+      },
+      {
         "source": "notice-seat-ibiza",
         "emplacement": "p. 311-312, « Systèmes de contrôle de la pression des pneus », Témoin de contrôle et AVERTISSEMENT",
         "extrait": "Témoin allumé. Pression de gonflage d'une roue bien inférieure à la valeur définie par le conducteur […] Si le témoin s'allume, vous devez immédiatement réduire la vitesse et éviter toute manœuvre soudaine de virage ou de freinage. Arrêtez-vous le plus rapidement possible et contrôlez la pression et l'état de tous les pneus.",
         "verdict": "non, arrêt immédiat",
         "urgence": "immédiate",
         "demande": "Ralentir aussitôt, sans à-coup, s’arrêter vite et contrôler les pneus"
+      },
+      {
+        "source": "notice-renault-clio-5",
+        "emplacement": "p. 211, « Avertisseur de perte de pression des pneumatiques », Messages d'alerte",
+        "extrait": "s'allume fixe. « Gonfler pneus et init. » Cela indique qu'un sous gonflage ou une crevaison d'un pneumatique a été détecté. Vérifiez et ajustez la pression à froid des quatre pneumatiques et réinitialisez le système.",
+        "verdict": "oui avec précautions",
+        "urgence": "sous quelques jours",
+        "demande": "Vérifier et ajuster la pression à froid, puis réinitialiser"
       },
       {
         "source": "notice-dacia-sandero-3",
@@ -1225,8 +1441,8 @@
         "demande": "Avec le message de crevaison, s’arrêter impérativement et immédiatement"
       }
     ],
-    "ecart_marques": "Peugeot (p. 110), Seat et Toyota demandent de s'arrêter dès que possible pour contrôler les pneus, Renault et Dacia en cas de message « Crevaison ». Pour un simple sous-gonflage, la liste des témoins de Peugeot (p. 18) demande de contrôler la pression le plus rapidement possible, et Dacia de la vérifier et de l'ajuster à froid ; Renault ne donne pas de consigne pour le témoin seul.",
-    "ecart_court": "Plus stricts : Seat, Toyota et Peugeot ; Renault et Dacia avec « Crevaison » (arrêt). Moins stricts, simple sous-gonflage : Peugeot et Dacia (pression à revoir).",
+    "ecart_marques": "Peugeot (p. 110), Citroën (p. 88), Seat et Toyota demandent de s'arrêter dès que possible pour contrôler les pneus, Renault et Dacia en cas de message « Crevaison ». Pour un simple sous-gonflage, la liste des témoins de Peugeot (p. 18) et celle de Citroën (p. 11) demandent de contrôler la pression le plus rapidement possible, Renault (p. 211) et Dacia (p. 177) de la vérifier et de l'ajuster à froid.",
+    "ecart_court": "Plus stricts : Seat, Toyota, Peugeot, Citroën ; « Crevaison » chez Renault et Dacia (arrêt). Moins stricts : Renault et Dacia sans ce message (pression à ajuster).",
     "validation": "2389fe8e2e092f111fc5eea0db4d9fdd88de0bc0a2f41a3c84694c3dcfc6e60a"
   },
   {
@@ -1248,6 +1464,22 @@
         "verdict": "oui avec précautions",
         "urgence": "immédiate",
         "demande": "Vérifier la pression dès que possible, puis aller au garage"
+      },
+      {
+        "source": "notice-citroen-c3",
+        "emplacement": "p. 11, « Témoins de couleur orange », Sous-gonflage ; renvoi (3) p. 9",
+        "extrait": "Témoin de sous-gonflage clignotant puis fixe et témoin de Service fixe. Le système de surveillance de la pression des pneumatiques est défaillant. La détection de sous-gonflage n'est plus assurée. Dès que possible, vérifier la pression des pneumatiques et effectuer (3). […] (3) : Se rendre dans le réseau CITROËN ou dans un atelier qualifié.",
+        "verdict": "oui avec précautions",
+        "urgence": "immédiate",
+        "demande": "Vérifier la pression dès que possible, puis aller au garage"
+      },
+      {
+        "source": "notice-renault-clio-5",
+        "emplacement": "p. 211, « Avertisseur de perte de pression des pneumatiques », Messages d'alerte ; témoin Service p. 136",
+        "extrait": "clignote puis s'allume fixe accompagné du témoin [Service] « TPW à contrôler » Cela indique un défaut du système. Consultez un Représentant de la marque. […] (p. 136) Le témoin [Service] nécessite un arrêt au plus tôt chez un Représentant de la marque en conduisant avec ménagement.",
+        "verdict": "oui avec précautions",
+        "urgence": "immédiate",
+        "demande": "Aller au plus tôt chez un représentant, avec ménagement"
       },
       {
         "source": "notice-dacia-sandero-3",
@@ -1338,6 +1570,22 @@
         "demande": "S’arrêter impérativement (dysfonctionnement grave)"
       },
       {
+        "source": "notice-citroen-c3",
+        "emplacement": "p. 10, « Témoins de couleur rouge », Direction assistée ; renvoi (3) p. 9",
+        "extrait": "Direction assistée (uniquement sur le combiné LCD Picto) Fixe. La direction assistée est défaillante. Rouler prudemment à allure modérée, puis effectuer (3). […] (3) : Se rendre dans le réseau CITROËN ou dans un atelier qualifié.",
+        "verdict": "oui avec précautions",
+        "urgence": "sous quelques jours",
+        "demande": "Voyant rouge seul : rouler prudemment à allure modérée, puis garage"
+      },
+      {
+        "source": "notice-citroen-c3",
+        "emplacement": "p. 10, « Témoins de couleur rouge », STOP ; renvois (1) et (2) p. 9",
+        "extrait": "STOP Fixe, associé à un autre témoin d'alerte […]. Un dysfonctionnement grave du moteur, du système de freinage, de la direction assistée ou une anomalie électrique majeure a été détectée. Effectuer (1), puis (2). […] (1) : L'arrêt du véhicule est impératif. Stationner dans les meilleures conditions de sécurité et couper le contact. (2) : Faire appel au réseau CITROËN ou à un atelier qualifié.",
+        "verdict": "non, arrêt immédiat",
+        "urgence": "immédiate",
+        "demande": "Avec le témoin STOP : s’arrêter impérativement, appeler le réseau"
+      },
+      {
         "source": "notice-renault-clio-5",
         "emplacement": "p. 125, « Messages d'alerte »",
         "extrait": "Ils apparaissent avec le témoin et vous imposent pour votre sécurité, un arrêt impératif et immédiat compatible avec les conditions de circulation. Arrêtez votre moteur et ne le redémarrez pas. Faites appel à un Représentant de la marque. […] « Panne de la direction » Indique un problème dans la direction.",
@@ -1386,8 +1634,8 @@
         "demande": "Tenir fermement le volant, le bouger avec plus de force"
       }
     ],
-    "ecart_marques": "Toyota demande une vérification immédiate sans imposer l'arrêt ; Seat, Peugeot, Renault et Dacia imposent l'arrêt.",
-    "ecart_court": "Plus stricts : Seat, Peugeot, Renault et Dacia (arrêt imposé). Moins strict : Toyota (vérification immédiate, sans arrêt imposé).",
+    "ecart_marques": "Toyota demande une vérification immédiate sans imposer l'arrêt ; Citroën laisse rouler prudemment jusqu'au garage quand le voyant rouge est seul, et impose l'arrêt quand le témoin STOP s'allume ; Seat, Peugeot, Renault et Dacia imposent l'arrêt.",
+    "ecart_court": "Plus stricts : Seat, Peugeot, Renault, Dacia, et Citroën avec STOP (arrêt imposé). Moins stricts : Citroën sans STOP (garage), Toyota (vérification immédiate).",
     "validation": "d81d8647459c51dadf0b51fd70c79723a1e860755dd5016e77ae80228e753540"
   },
   {

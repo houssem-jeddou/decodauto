@@ -1,5 +1,5 @@
-/* Charte graphique de decodauto.com, essai « plus naturel » (demande de changement n° 49, acceptée par Houssem le 23/12/2026
-   pour trois pages : accueil, voyant moteur, niveau d'huile). Feuille des pages au format 3, tirée des maquettes acceptées
+/* Charte graphique de decodauto.com, style « naturel » (demande de changement n° 49, acceptée par Houssem le 23/12/2026 pour trois
+   pages ; étendue à toutes les pages, par lots, par la demande n° 51). Feuille des pages au format 3, tirée des maquettes acceptées
    (travaux/etape-12/demande-changement-49.md) : page blanche, filets et mots, vraies photos ; seul le voyant allumé reste sur fond sombre.
    Titres en Barlow Condensed 700, textes en Source Sans 3, 400 et 600 (licences OFL, public/polices/), servis par le site :
    trois fichiers, pas un de plus, pour que le texte s'affiche aussi vite qu'au format 2 ; polices de repli ajustées à leur
@@ -15,7 +15,7 @@
 :root{
   --charte:3;
   --encre:#16181b;--papier:#fff;--gris:#555a61;--filet:#d3d6da;--creux:#f3f4f4;
-  --orange:#ffa31a;--lien:#0b5cad;
+  --orange:#ffa31a;--rouge:#b3241b;--lien:#0b5cad;
   --ecran:#0b0d10;--lampe-orange:#ffa31a;--lampe-rouge:#ff5148;
   --titre:"Barlow Condensed","Repli titre","Arial Narrow","Roboto Condensed",system-ui,sans-serif;
   --texte:"Source Sans 3","Repli texte",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
@@ -63,10 +63,12 @@ body:has(main :focus-visible,footer :focus-visible) :is(.menu[open]>.volets,.nav
 .signature b{color:var(--encre)}
 .signature a{white-space:nowrap;display:inline-block;padding-block:.6rem;margin-block:-.6rem}
 
-/* Haut d'une page de voyant : la bande prend la couleur du voyant */
-.haut{overflow:hidden;isolation:isolate}
+/* Haut d'une page de voyant : la bande prend la couleur du voyant, orange (texte noir) ou rouge (texte blanc) */
+.haut{--bande:var(--orange);--sur-bande:var(--encre);overflow:hidden;isolation:isolate}
+.haut.rouge{--bande:var(--rouge);--sur-bande:#fff}
 .haut>*{padding-inline:1rem}
-.bande{background:var(--orange);position:relative;padding-block:.6rem .85rem}
+.bande{background:var(--bande);color:var(--sur-bande);position:relative;padding-block:.6rem .85rem}
+.bande :focus-visible{outline-color:var(--sur-bande)}
 .bande h1{font-size:2rem;padding-right:4.4rem}
 .enseigne{position:absolute;right:.8rem;top:1.95rem;width:4.3rem}
 .enseigne svg{display:block;width:100%;height:auto;stroke-width:3.6}
@@ -90,17 +92,19 @@ body:has(main :focus-visible,footer :focus-visible) :is(.menu[open]>.volets,.nav
 .lampe.rouge{color:var(--lampe-rouge)}
 @keyframes cligne{0%,49%{opacity:1}50%,100%{opacity:.14}}
 .lampe.cligne svg{animation:cligne 1s steps(1) 5}
+/* Deux voyants allumés ensemble (« ABS et freinage ») : l'un sous l'autre, dans la même colonne */
+.paire{display:grid;gap:.35rem;align-content:start}
 @media (prefers-reduced-motion:reduce){.lampe.cligne svg{animation:none}}
 
-/* Votre marque */
+/* Votre voiture : trois choix par rangée au téléphone, une seule rangée sur ordinateur ; « Une autre voiture » prend la place qui reste */
 .voiture{background:var(--creux);padding:1.4rem 0 1.5rem}
 .voiture h2+p{margin:.25rem 0 .8rem}
-.choix{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--encre);border:2px solid var(--encre)}
+.choix{display:flex;flex-wrap:wrap;gap:2px;background:var(--encre);border:2px solid var(--encre)}
 .choix input{position:absolute;opacity:0;pointer-events:none}
-.choix label{display:flex;flex-direction:column;align-items:center;min-height:3.5rem;background:#fff;line-height:1.2;cursor:pointer;text-align:center;padding:.55rem .3rem}
+.choix label{flex:1 1 30%;min-width:0;display:flex;flex-direction:column;align-items:center;min-height:3.5rem;background:#fff;line-height:1.2;cursor:pointer;text-align:center;padding:.55rem .3rem}
 .choix label b{display:block}
 .choix label small{margin-top:.15rem;font-size:.8125rem;line-height:1.2;color:var(--gris)}
-.choix label:last-of-type{grid-column:1/-1;min-height:3rem}
+.choix label:last-of-type{min-height:3rem}
 @media (hover:hover){.choix label:hover{background:#e9ecef}}
 .choix input:checked+label,.choix input:checked+label small{background:var(--encre);color:#fff}
 .choix input:focus-visible+label{outline:3px solid var(--lien);outline-offset:-5px}
@@ -141,6 +145,7 @@ body:has(main :focus-visible,footer :focus-visible) :is(.menu[open]>.volets,.nav
 .pannes td{padding:0}
 .pannes .signe{grid-column:1/-1;grid-row:2;color:#33373d;margin-top:.1rem}
 .pannes .prix{font:700 1.5rem/1 var(--titre);white-space:nowrap;text-align:right}
+.prise{margin:.9rem 0 0}
 .cote{display:none}
 .sommaire{border-top:2px solid var(--encre);margin-bottom:1.9rem}
 .sommaire p{font-weight:600;margin:.6rem 0 .1rem}
@@ -191,12 +196,13 @@ details.sources+details.sources{margin-top:0;border-top:0}
   .haut{display:grid;grid-template-columns:minmax(2rem,1fr) minmax(0,40rem) minmax(0,28rem) minmax(2rem,1fr)}
   .haut>*{grid-column:2/4;padding-inline:0}
   .bande{grid-column:2/3;grid-row:1;background:none;padding-block:1.1rem 1.6rem;min-height:15rem;display:flex;flex-direction:column}
-  .bande::before{content:"";position:absolute;inset:0 0 0 -100vw;background:var(--orange);z-index:-1}
+  .bande::before{content:"";position:absolute;inset:0 0 0 -100vw;background:var(--bande);z-index:-1}
   .bande h1{font-size:3.5rem;padding-right:2rem;margin-block:auto}
   .enseigne{display:none}
   .haut .vue{grid-column:3/5;grid-row:1;min-height:0}
   .vue img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:50% 100%}
   .vue svg{position:absolute;inset:0;height:100%}
+  .vue[data-illustration] img{object-fit:contain;object-position:50% 50%}
   .vue figcaption{position:absolute;inset:auto 0 0 0;background:rgba(11,13,16,.8);padding:.35rem .9rem}
   .haut .signature{padding-block:.8rem 1rem}
   .cas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 2.5rem;padding:0 0 1.9rem}
@@ -204,11 +210,16 @@ details.sources+details.sources{margin-top:0;border-top:0}
   .cas .fais{font-size:1.85rem;margin:.1rem 0 .45rem}
   .lampe{width:4.25rem;height:4.25rem}
   .lampe svg{width:3rem;height:3rem}
+  /* Une seule situation : la consigne sur autoroute à côté d'elle. Deux : deux colonnes. Quatre : deux rangées de deux. */
+  .cas:is(.n1,.n2,.n4){grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cas.n4 li:nth-child(n+3){margin-top:1.6rem}
   .voiture{padding:2rem 0 2.2rem}
-  .choix{grid-template-columns:repeat(6,minmax(0,1fr)) 1.5fr}
-  .choix label:last-of-type{grid-column:auto}
-  .choix label,.choix label:last-of-type{min-height:3.9rem}
+  .choix{flex-wrap:nowrap}
+  .choix label,.choix label:last-of-type{flex:1 1 0;min-height:3.9rem}
+  .choix label:last-of-type{flex-grow:1.5}
   .consigne dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 2.5rem;margin-top:.7rem;border-top:0}
+  .consigne dl:is(.n1,.n2,.n4){grid-template-columns:repeat(2,minmax(0,1fr))}
+  .consigne dl.n4{row-gap:1.4rem}
   .consigne dl>div{display:block;border-top:2px solid var(--encre);border-bottom:0;padding:.6rem 0 0}
   .consigne dd{margin-top:.1rem}
   .consigne>p:not(.page){max-width:48rem}
@@ -224,6 +235,10 @@ details.sources+details.sources{margin-top:0;border-top:0}
   .cas li.route>div{display:grid;grid-template-columns:minmax(0,1fr) calc((100% + .15rem)/3);gap:0 2.5rem;align-items:center}
   .cas li.route .fais{margin-bottom:0;grid-column:1}
   .cas li.route p:last-child{grid-column:2;grid-row:1/span 2}
+  .cas.n1 li.route{grid-column:auto;margin-top:0;align-items:start}
+  .cas.n1 li.route>div{display:block}
+  .cas.n1 li.route .fais{margin-bottom:.45rem}
+  .cas:is(.n2,.n4) li.route>div{grid-template-columns:minmax(0,1fr) calc((100% + 4.25rem + .9rem - 2.5rem)/2)}
   .cote{display:block;position:sticky;top:1.5rem;align-self:start;font-size:1rem}
   .cote p{font-weight:600;margin:0 0 .3rem}
   .cote ul{list-style:none;margin:0;padding:0;border-top:2px solid var(--encre)}
@@ -365,13 +380,14 @@ details.sources+details.sources{margin-top:0;border-top:0}
 /* Version imprimable (même règle que la charte B) : en fin de feuille. Menus, sommaires, choix de la voiture et liens masqués ;
    toutes les consignes affichées, « Sources » et extraits dépliés, adresse de la page en fin d'impression. */
 @media print{
-  :root{--orange:#fff;--creux:#fff;--ecran:#fff;--gris:#333;--lien:#111;--lampe-orange:#111;--lampe-rouge:#111}
+  :root{--orange:#fff;--rouge:#fff;--creux:#fff;--ecran:#fff;--gris:#333;--lien:#111;--lampe-orange:#111;--lampe-rouge:#111}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   body{font-size:10.5pt}
   .nav,.acces,.menu,[data-sommaire],.choix,[data-pages-liees],[data-emplacement-pub],[data-pied-nav]{display:none!important}
   .consignes>.consigne{display:block!important}
   .lampe.cligne svg{animation:none}
   .haut,.corps,.haut-huile{display:block}
+  .haut.rouge{--sur-bande:#111}
   .bande{min-height:0;padding-block:.5rem}
   .bande::before{content:none}
   .bande h1,.haut-huile h1{font-size:22pt;padding-right:0}

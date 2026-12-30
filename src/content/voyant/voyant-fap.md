@@ -2,10 +2,12 @@
 # Page « voyant FAP » de la vague A (étape 8, lot 3), rédigée le 14/11/2026 et validée par Houssem le 14/11/2026.
 # Passée de exemples/ à src/content par la pull request du lot 3 (règle de passage, travaux/etape-8/regle-de-passage.md).
 # Les lignes de l'encadré viennent de la base voyants validée.
+# Format 3 le 30/12/2026 (demande de changement n° 51, travaux/etape-12/demande-changement-51.md) : mêmes title, H1, situations et
+# verdicts ; textes, causes et consignes par voiture réécrits, jamais validés : à valider par Houssem avec le lot 1 des voyants.
 id: voyant-fap
 title: "Voyant FAP (filtre à particules) allumé : peut-on rouler ?"
 h1: "Voyant du filtre à particules (FAP) : que faire quand il s'allume ?"
-description: "Voyant FAP allumé : vous pouvez rouler, mais régénérez le filtre sans attendre, à allure soutenue. Ce que dit chaque notice, causes et contrôle technique."
+description: "Voyant FAP seul : roulez 20 minutes à plus de 60 km/h, sans couper le moteur, jusqu'à ce qu'il s'éteigne. Avec le voyant moteur : arrêtez-vous."
 libelle_court: Voyant FAP
 question_decision: Puis-je continuer à rouler avec le voyant du filtre à particules allumé ?
 situations:
@@ -17,7 +19,7 @@ voyants:
   - moteur-orange-fixe
   - moteur-rouge
 cout_probable:
-  base_de_calcul: "Chaque cause est classée d'après la pièce ou l'opération la plus lourde qu'elle peut toucher (liste des pièces du site) : de la régénération en roulant, que vous faites vous-même, au filtre à remplacer."
+  base_de_calcul: "Chaque cause est classée d'après la pièce ou l'opération la plus lourde qu'elle peut toucher (liste des pièces du site) : du nettoyage en roulant, que vous faites vous-même, au filtre à remplacer."
   sources:
     - notice-dacia-sandero-3
     - notice-peugeot-208
@@ -30,10 +32,11 @@ sources:
   - notice-seat-ibiza
   - notice-toyota-yaris
   - arrete-1991-06-18-controle-technique
+  - notice-citroen-c3
 element_unique: tableau
 auteur: houssem-jeddou
 date_publication: 2026-11-14
-date_modification: 2026-11-21
+date_modification: 2026-12-30
 date_revue: 2026-11-14
 prochaine_revue: 2027-11-14
 # Encadré de décision (question, lignes, coût probable et pièces des causes) validé par Houssem le 14/11/2026 (13 h 08),
@@ -42,90 +45,229 @@ prochaine_revue: 2027-11-14
 #   alignée sur sa notice ; paquet travaux/etape-12/format-3/paquet-format-3.md, §7).
 validation: 2983a9d4f233029976649e5b0bdf7bff886361b3b35f42bc53d906f39bd40e65
 causes:
-  - cause: Filtre en début de saturation, à régénérer en roulant
-    explication: "Selon les notices Renault Clio 5 phase 2 et Dacia Sandero 3, le témoin signale un début de saturation du filtre et demande au conducteur de le nettoyer en roulant ; selon la notice Peugeot 208, le filtre commence à saturer ; selon la notice Seat Ibiza, il est obstrué par de la suie et doit être nettoyé (régénération). Selon la notice Toyota Yaris, la suie s'accumule plus vite sur des trajets courts ou à basse vitesse. La régénération se fait en roulant, comme le dit l'encadré."
+  - cause: "Le filtre commence à se boucher"
+    explication: "C'est le cas quand le voyant est allumé seul. Vous nettoyez le filtre vous-même, en roulant."
     pieces:
       - regeneration-fap
-  - cause: Additif du filtre à particules au niveau minimum
-    explication: "La notice Peugeot 208 décrit le même témoin, accompagné d'un message sur le niveau insuffisant de l'additif du filtre à particules : le réservoir d'additif est au minimum, et l'appoint se fait réaliser rapidement dans le réseau de la marque ou dans un atelier qualifié."
+    prix: rien à payer
+  - cause: "D'abord : lire le code au garage"
+    explication: "C'est la première étape quand le voyant ne s'éteint pas. Un diagnostic plus poussé peut coûter davantage : demandez le prix avant."
+    pieces:
+      - lecture-du-code
+  - cause: "Il manque de l'additif"
+    explication: "Certains diesels en ont un réservoir, comme la Peugeot 208 et la Citroën C3. Le message affiché parle alors d'additif, et c'est un garage qui fait l'appoint."
     pieces:
       - appoint-additif-fap
-  - cause: Filtre saturé, ou régénération qui ne suffit pas
-    explication: "Selon la notice Seat Ibiza, un témoin encore allumé après 30 minutes de conduite en régénération demande de faire réparer le défaut dans un atelier spécialisé ; selon les notices Renault Clio 5 phase 2 et Dacia Sandero 3, la saturation du filtre allume d'autres témoins avec le message « Injection à contrôler », et il faut consulter le réseau de la marque. Aucune ne nomme la pièce en cause : la tranche retenue est celle du filtre à remplacer, la plus lourde."
+  - cause: "Filtre bouché, à nettoyer au garage"
+    explication: "Le voyant reste allumé après 30 minutes de route, ou il s'allume avec le voyant Service. Demandez si un nettoyage suffit avant d'accepter un filtre neuf."
+    pieces:
+      - nettoyage-fap
+  - cause: "Filtre à remplacer"
+    explication: "C'est la réparation la plus chère de cette page. Demandez deux devis."
     pieces:
       - filtre-a-particules
-format: 2
+format: 3
+format3:
+  cas:
+    - place: haut
+      ligne: 1
+      titre: "Voyant FAP orange, allumé seul"
+      consigne: "Vous pouvez rouler. Dès que la circulation le permet, faites une vingtaine de minutes à plus de 60 km/h, sans couper le moteur."
+      suite: "Gardez une allure régulière, régime moteur pas trop bas, jusqu'à ce que le voyant s'éteigne : le filtre se nettoie en roulant. Il reste allumé, ou le voyant Service s'allume aussi ? Allez au garage."
+      lien:
+        vers: "Peut-on rouler avec le voyant FAP allumé ?"
+        libelle: "Voir pour ma voiture"
+    - place: haut
+      ligne: 2
+      lampes:
+        - voyant: fap
+        - voyant: moteur-orange-fixe
+      titre: "Voyant FAP et voyant moteur ensemble"
+      consigne: "Arrêtez-vous dès que c'est sans danger. La suite dépend de votre voiture."
+      suite: "Ne repartez que si votre notice le permet, prudemment et droit au garage ; sinon, appelez un garage ou l'assistance. Les cinq notices lues ici le permettent."
+    - place: haut
+      ligne: 3
+      titre: "Voyant moteur rouge, ou STOP affiché"
+      consigne: "Arrêtez-vous dès que c'est sans danger, coupez le moteur, ne redémarrez pas."
+      suite: "Appelez un garage ou l'assistance. Même consigne si la voiture affiche « Risque casse moteur »."
+  voitures:
+    titre: "Peut-on rouler avec le voyant FAP allumé ?"
+    introduction: "Allumé seul : oui, et c'est en roulant qu'il s'éteint. Avec le voyant moteur, arrêtez-vous d'abord. Touchez votre voiture."
+    liste:
+      - id: peugeot
+        notice: notice-peugeot-208
+        marque: Peugeot
+        modele: "208"
+        releve: pages 13 à 15
+        consignes:
+          - ligne: 1
+            libelle: "Seul"
+            texte: "Dès que la circulation le permet, roulez à au moins 60 km/h jusqu'à ce qu'il s'éteigne."
+          - ligne: 2
+            libelle: "Avec le voyant moteur"
+            texte: "Allez rapidement dans le réseau Peugeot ou un atelier qualifié."
+          - ligne: 3
+            libelle: "Rouge"
+            texte: "Arrêt impératif. Garez-vous en sécurité, coupez le contact et appelez le réseau Peugeot ou un atelier qualifié."
+      - id: citroen
+        notice: notice-citroen-c3
+        marque: Citroën
+        modele: C3
+        releve: pages 9 à 12
+        consignes:
+          - ligne: 1
+            libelle: "Seul"
+            texte: "Dès que la circulation le permet, roulez à au moins 60 km/h jusqu'à ce qu'il s'éteigne."
+          - ligne: 2
+            libelle: "Avec le voyant moteur"
+            texte: "Allez rapidement dans le réseau Citroën ou un atelier qualifié."
+          - ligne: 3
+            libelle: "Rouge"
+            texte: "Arrêt impératif. Garez-vous en sécurité, coupez le contact et appelez le réseau Citroën ou un atelier qualifié."
+      - id: renault
+        notice: notice-renault-clio-5
+        marque: Renault
+        modele: Clio 5
+        releve: pages 125, 137, 139, 186, 187 et 188
+        consignes:
+          - ligne: 1
+            libelle: "Seul"
+            texte: "Diesel : continuez à rouler jusqu'à ce qu'il s'éteigne, si possible sans descendre sous 2 000 tours par minute. Essence : dès que possible, roulez entre 50 et 110 km/h jusqu'à ce qu'il s'éteigne. Comptez jusqu'à 20 minutes."
+          - ligne: 2
+            libelle: "Avec le voyant moteur"
+            texte: "Consultez au plus tôt un représentant de la marque."
+          - ligne: 3
+            libelle: "STOP"
+            texte: "Arrêtez-vous dès que c'est sans danger, coupez le moteur, ne redémarrez pas et appelez un représentant de la marque. Même chose avec le message « Risque casse moteur »."
+      - id: dacia
+        notice: notice-dacia-sandero-3
+        marque: Dacia
+        modele: Sandero 3
+        releve: pages 102, 110, 113, 160, 161 et 162
+        consignes:
+          - ligne: 1
+            libelle: "Seul"
+            texte: "Diesel : continuez à rouler jusqu'à ce qu'il s'éteigne, si possible sans descendre sous 2 000 tours par minute. Essence : dès que possible, roulez entre 50 et 110 km/h jusqu'à ce qu'il s'éteigne. Comptez jusqu'à 20 minutes."
+          - ligne: 2
+            libelle: "Avec le voyant moteur"
+            texte: "Consultez au plus tôt un représentant de la marque."
+          - ligne: 3
+            libelle: "STOP"
+            texte: "Arrêtez-vous dès que c'est sans danger, coupez le moteur, ne redémarrez pas et appelez un représentant de la marque. Même chose avec le message « Risque casse moteur »."
+      - id: seat
+        notice: notice-seat-ibiza
+        marque: Seat
+        modele: Ibiza
+        releve: pages 288 à 290
+        consignes:
+          - ligne: 1
+            libelle: "Seul"
+            texte: "Moteur chaud, roulez entre 50 et 120 km/h jusqu'à ce qu'il s'éteigne. Encore allumé après 30 minutes ? Faites réparer dans un atelier spécialisé."
+          - ligne: 2
+            libelle: "Avec le voyant moteur"
+            texte: "Levez le pied et roulez prudemment jusqu'à l'atelier spécialisé le plus proche."
+          - ligne: 3
+            libelle: "Rouge"
+    autre:
+      introduction: "Une 308, une 3008, une C4, une DS3, une Clio 4, une Mégane, une 208 plus ancienne : leur notice n'est pas encore relevée ici. Voici la consigne la plus prudente."
+      consignes:
+        - ligne: 1
+          libelle: "Seul"
+          texte: "Vous pouvez rouler. Dès que la circulation le permet, faites une vingtaine de minutes à allure soutenue et régulière, à plus de 60 km/h par exemple, régime moteur pas trop bas, sans couper le moteur, jusqu'à ce qu'il s'éteigne. Il reste allumé, ou le voyant Service s'allume aussi ? Allez au garage."
+        - ligne: 2
+          libelle: "Avec le voyant moteur"
+          texte: "Arrêtez-vous dès que c'est sans danger. Ne repartez que si votre notice le permet, prudemment et droit au garage ; sinon, appelez un garage ou l'assistance."
+        - ligne: 3
+          libelle: "Rouge ou STOP"
+          texte: "Arrêtez-vous dès que c'est sans danger, coupez le moteur, ne redémarrez pas. Appelez un garage ou l'assistance."
+      fin: "Deux voyants sont allumés en même temps ? Suivez la consigne la plus prudente des deux."
+  note_prix: "Montants relevés en décembre 2026 chez deux éditeurs au moins, pièce et main-d'œuvre comprises. D'autres pannes sont possibles : faites chercher pourquoi le filtre se bouche."
+  sommaire:
+    - vers: "Peut-on rouler avec le voyant FAP allumé ?"
+      libelle: "Peut-on rouler ?"
+    - vers: "Ce que le voyant veut dire"
+      libelle: "Ce que le voyant veut dire"
+    - vers: "Les pannes possibles, et ce qu'elles coûtent"
+      libelle: "Les pannes et leur prix"
+    - vers: "À dire au garage"
+      libelle: "À dire au garage"
+    - vers: "Vous vous demandez aussi"
+      libelle: "Additif, essence, contrôle technique"
+  ensuite:
+    voyant-moteur: "Voyant moteur allumé : que faire"
+    nettoyer-fap: "Nettoyer le filtre à particules en roulant, étape par étape"
+    perte-de-puissance: "La voiture n'avance plus : perte de puissance"
+    fumee-echappement: "Fumée à l'échappement : ce que dit sa couleur"
+    code-p0420: "Code P0420 : le catalyseur en cause ?"
 illustration:
   fichier: voyant-fap-tableau-de-bord
   alt: "Le voyant du filtre à particules allumé en orange au tableau de bord"
   legende: "Le voyant du filtre à particules dessine le filtre sur sa ligne d’échappement. Allumé, il signale un filtre qui commence à se saturer et doit se nettoyer en roulant."
 ---
 
-## Peut-on rouler avec le voyant FAP allumé ?
+## Ce que le voyant veut dire
 
-{{repere:fap}}
+Le filtre à particules, ou FAP, retient la suie de l'échappement. En temps normal, il la brûle tout seul quand vous roulez assez vite, moteur chaud ({{cite:notice-seat-ibiza|p. 289}}).
 
-Les notices Peugeot 208, Renault Clio 5 phase 2 et Dacia Sandero 3 demandent de régénérer le filtre en roulant dès que la circulation le permet ; Renault, Dacia et Seat rappellent de respecter les limitations de vitesse. Selon la notice Dacia, un arrêt de la voiture, ou un régime moteur sous 2 000 tours par minute, avant l'extinction du témoin peut obliger à recommencer ({{cite:notice-dacia-sandero-3|p. 161}}).
+Avec beaucoup de petits trajets, il n'y arrive plus. La suie s'accumule, et le voyant vous demande de l'aider ({{cite:notice-seat-ibiza|p. 289}} ; {{cite:notice-toyota-yaris|p. 204}}). Ce nettoyage en roulant s'appelle une régénération : c'est le mot que vous entendrez au garage.
 
-Si le voyant moteur s'allume avec celui du FAP, c'est sa consigne, plus prudente, qui compte : {{verdict:moteur-orange-fixe}} pour le voyant moteur orange fixe ; {{verdict:moteur-rouge}} pour le voyant moteur rouge, ou le témoin STOP avec le message « Risque casse moteur ». L'encadré donne ces deux lignes, et la page du [voyant moteur](/voyants/moteur/) les détaille.
+Trois cas à ne pas confondre :
 
-Les notices lues pour cette page sont celles de ces modèles ; pour une autre génération ou un autre modèle, c'est la notice de votre voiture qui fait foi :
+- **Le voyant est seul** : le filtre commence à se boucher, et vous pouvez le nettoyer en roulant.
+- **Un message parle d'additif** : rouler n'y changera rien, il faut un appoint au garage.
+- **Le voyant moteur ou Service s'allume aussi** : le filtre est peut-être déjà bouché, et c'est au garage de le dire ({{cite:notice-renault-clio-5|p. 187}} ; {{cite:notice-dacia-sandero-3|p. 161}}).
 
-- {{notice:notice-dacia-sandero-3}}
-- {{notice:notice-peugeot-208}}
-- {{notice:notice-renault-clio-5}}
-- {{notice:notice-seat-ibiza}}
-- {{notice:notice-toyota-yaris}}
+## Les pannes possibles, et ce qu'elles coûtent
 
-Les quatre premières décrivent un témoin du filtre à particules ; la Toyota Yaris lue ici, à moteur essence, signale son filtre par un message (voir plus bas). Pour une autre marque, Audi, BMW ou Volkswagen par exemple, cherchez « filtre à particules » dans la notice de votre voiture.
+{{pannes}}
 
-## À quoi sert le filtre à particules, et pourquoi son voyant s'allume
+## À dire au garage
 
-Le filtre à particules, ou FAP, retient la suie des gaz d'échappement. Pour ne pas se boucher, il doit régulièrement brûler cette suie : c'est la régénération.
+- Le message affiché, et les autres voyants allumés.
+- Vos trajets : courts et en ville, ou longs et sur route.
+- Si vous avez déjà roulé 20 ou 30 minutes à bonne allure, et ce qui s'est passé.
+- Si le voyant est déjà revenu, et au bout de combien de temps.
 
-La notice Seat Ibiza explique qu'il faut pour cela un moteur à sa température de fonctionnement et une vitesse soutenue, qui augmente la température et brûle la suie ({{cite:notice-seat-ibiza|p. 289, « Régénération du filtre à particules essence et diesel »}}). Selon la notice Toyota Yaris, la suie s'accumule plus vite si l'on roule souvent sur des trajets courts ou à basse vitesse, ou si le moteur démarre souvent par grand froid ({{cite:notice-toyota-yaris|p. 204}}).
+## Vous vous demandez aussi
 
-Le témoin s'allume quand le filtre commence à saturer : selon les notices Renault Clio 5 phase 2 et Dacia Sandero 3, il indique un début de saturation et la nécessité d'une intervention du conducteur pour nettoyer le filtre.
+### Comment éteindre le voyant FAP en roulant ?
 
-## Comment régénérer le filtre en roulant
+Prenez une route où vous pouvez garder une allure régulière, moteur chaud, dans le respect des limitations. Ne vous arrêtez pas avant que le voyant s'éteigne : sinon, il faut parfois recommencer ({{cite:notice-renault-clio-5|p. 187}} ; {{cite:notice-dacia-sandero-3|p. 161}}).
 
-Chaque notice donne sa façon de faire ; le tableau plus bas cite chacune à la page près :
+Pendant ce temps, un bruit, une odeur ou un ralenti plus élevé sont normaux ({{cite:notice-seat-ibiza|p. 290}}). L'échappement est très chaud : ne vous garez pas sur de l'herbe ou des feuilles sèches ({{cite:notice-renault-clio-5|p. 186}}).
 
-- **Peugeot 208** : rouler à au moins 60 km/h jusqu'à l'extinction du témoin, dès que les conditions de circulation le permettent ;
-- **Renault Clio 5 phase 2 et Dacia Sandero 3** (versions Diesel) : continuer à rouler selon la circulation et les limitations de vitesse, si possible sans laisser le régime descendre sous 2 000 tours par minute ; le témoin doit s'éteindre au bout de 10 à 20 minutes environ ;
-- **Seat Ibiza** : moteur chaud, rouler entre 50 et 120 km/h, en respectant les limitations et les rapports conseillés, et ne terminer la régénération qu'après l'extinction du témoin.
+### Le voyant FAP ne s'éteint pas
 
-Pour faciliter la régénération, la notice Dacia conseille un long trajet sur des axes routiers ({{cite:notice-dacia-sandero-3|p. 161}}), la notice Toyota de rouler sur de longues distances, comme sur voie rapide ou autoroute ({{cite:notice-toyota-yaris|p. 204}}). Si la circulation ne le permet pas tout de suite, l'encadré demande de le faire dès qu'elle le permet, sans couper le moteur.
+Au bout de 30 minutes à la bonne allure, n'insistez pas : faites réparer la voiture ({{cite:notice-seat-ibiza|p. 290}}). Sur une Renault Clio 5 ou une Dacia Sandero 3, un filtre bouché allume le voyant Service, parfois le voyant moteur, avec le message « Injection à contrôler » ({{cite:notice-renault-clio-5|p. 187}} ; {{cite:notice-dacia-sandero-3|p. 161}}).
 
-## Le voyant ne s'éteint pas, ou d'autres voyants s'allument
+Tant qu'il reste allumé, la voiture peut consommer davantage et avoir une [perte de puissance](/perte-de-puissance-voiture/) ({{cite:notice-seat-ibiza|p. 289}}).
 
-- Selon la notice Seat Ibiza, si le témoin reste allumé après 30 minutes de conduite en régénération, il faut contacter un atelier spécialisé pour faire réparer le défaut ({{cite:notice-seat-ibiza|p. 290}}).
-- Selon les notices Renault Clio 5 phase 2 et Dacia Sandero 3, quand le filtre est saturé, d'autres témoins s'allument avec le message « Injection à contrôler » : elles demandent alors de consulter le réseau de la marque. Avec le témoin STOP et le message « Risque casse moteur », elles demandent d'arrêter la voiture, de couper le moteur et de faire appel au réseau de la marque ({{cite:notice-renault-clio-5|p. 187}}, {{cite:notice-dacia-sandero-3|p. 161}}).
+### Voyant FAP et additif : comment l'éteindre ?
 
-Consignes de l'encadré : {{verdict:fap}} pour le témoin du FAP seul ; {{verdict:moteur-orange-fixe}} si le voyant moteur orange s'y ajoute ; {{verdict:moteur-rouge}} pour le voyant moteur rouge ou « Risque casse moteur ».
+Lisez le message. S'il parle du niveau d'additif, rouler vite ne sert à rien : il faut faire l'appoint, rapidement, dans le réseau de la marque ou un atelier qualifié ({{cite:notice-peugeot-208|p. 15}} ; {{cite:notice-citroen-c3|p. 12}}).
 
-## Voyant FAP et additif : comment l'éteindre ?
+Une 308 ou une autre voiture ? Sa notice dit si elle a un réservoir d'additif.
 
-Certains moteurs Diesel ont un réservoir d'additif pour le filtre à particules. La notice Peugeot 208 décrit le même témoin, accompagné d'un signal sonore et d'un message sur le niveau insuffisant de l'additif : le réservoir d'additif est au minimum, et elle demande de faire réaliser l'appoint rapidement, dans le réseau Peugeot ou dans un atelier qualifié ({{cite:notice-peugeot-208|p. 15 ; renvoi (3) de la p. 13}}).
+### FAP bouché : nettoyer ou remplacer ?
 
-Dans ce cas, le geste à faire est l'appoint d'additif, pas la régénération ; la consigne de l'encadré reste celle du voyant : {{verdict:fap}}. Ne cherchez pas à effacer le témoin sans traiter sa cause. Pour une Peugeot 308 ou une autre voiture que la 208 lue ici, c'est la notice de votre véhicule qui dit s'il a un additif et où se fait l'appoint.
+Commencez par ce qui ne coûte rien, [le nettoyage en roulant](/nettoyer-fap/). Si le voyant reste allumé, demandez au garage un prix pour les deux : le nettoyage du filtre, et le filtre neuf.
 
-## Un filtre à particules sur un moteur essence ?
+Aucune des notices lues ne décrit de nettoyage à faire soi-même en dehors de la route, ni de produit à verser.
 
-Oui, sur certaines voitures. La notice Seat Ibiza décrit la régénération du filtre à particules « essence et diesel ». Les notices Renault Clio 5 phase 2 et Dacia Sandero 3 ont aussi un témoin du filtre à particules pour leurs versions essence : elles demandent de rouler dès que possible entre 50 et 110 km/h environ, dans le respect des limitations, jusqu'à son extinction ; selon la notice Dacia, il doit s'éteindre au bout de 5 à 20 minutes environ ({{cite:notice-renault-clio-5|p. 188}}, {{cite:notice-dacia-sandero-3|p. 162}}).
+### Un filtre à particules sur un moteur essence ?
 
-La notice Toyota Yaris, à moteur essence, décrit un filtre qui se régénère de lui-même et le signale plein par un message, « Filtre d'échappement plein », sans témoin propre : la puissance du moteur est alors limitée, mais la conduite reste possible tant que le témoin de dysfonctionnement ne s'allume pas. Si ce témoin s'allume, ou si le message « Entretien du moteur requis » s'affiche, elle demande de faire vérifier la voiture immédiatement ({{cite:notice-toyota-yaris|p. 204}}). La consigne du voyant moteur est sur sa page.
+Oui, certaines voitures à essence en ont un. Sur une Renault Clio 5 ou une Dacia Sandero 3, roulez entre 50 et 110 km/h : le voyant s'éteint au bout de 5 à 20 minutes environ ({{cite:notice-renault-clio-5|p. 188}} ; {{cite:notice-dacia-sandero-3|p. 162}}).
 
-## Voyant FAP allumé au contrôle technique
+La Toyota Yaris n'a pas de voyant FAP, mais un message : « Filtre d'échappement plein ». Vous pouvez conduire, sauf si le voyant moteur s'allume ou si « Entretien du moteur requis » s'affiche : la voiture est alors à faire vérifier immédiatement ({{cite:notice-toyota-yaris|p. 204}}).
 
-Le texte du contrôle technique, l'annexe I de l'arrêté du 18 juin 1991, ne nomme ni le filtre à particules ni son témoin. Pour un moteur Diesel, il contrôle l'équipement de réduction des émissions monté par le constructeur : manifestement absent, modifié ou défectueux, c'est une défaillance majeure ({{cite:arrete-1991-06-18-controle-technique|annexe I, point 8.2.21}}).
+### Voyant FAP allumé : contrôle technique refusé ?
 
-Le contrôle porte aussi sur le relevé du système OBD : une anomalie du dispositif antipollution sans dysfonctionnement important est une défaillance mineure, un dysfonctionnement important une défaillance majeure ({{cite:arrete-1991-06-18-controle-technique|annexe I, point 8.2.22}}). Les mêmes règles valent pour un moteur essence (points 8.2.11 et 8.2.12).
+Le texte du contrôle technique ne cite pas ce voyant. Mais deux défauts donnent une contre-visite : un filtre retiré, modifié ou manifestement en panne, et un dysfonctionnement important lu sur la prise de diagnostic ({{cite:arrete-1991-06-18-controle-technique|annexe I, points 8.2.21 et 8.2.22 en diesel, 8.2.11 et 8.2.12 en essence}}).
 
-Une défaillance majeure impose une contre-visite dans les deux mois ({{cite:arrete-1991-06-18-controle-technique|article 7}}). Le texte ne dit pas si le seul témoin du FAP allumé suffit à constater une défaillance : le plus sûr est de régénérer le filtre, ou de le faire réparer, avant le rendez-vous. La consigne de l'encadré ne change pas : {{verdict:fap}}.
+Vous avez alors deux mois pour repasser ({{cite:arrete-1991-06-18-controle-technique|article 7}}). Le plus sûr est de régler le problème avant le rendez-vous.
 
-## FAP bouché : régénération, nettoyage ou remplacement
+### Comment éviter que le voyant revienne ?
 
-Un filtre qui commence à se boucher se signale d'abord par son témoin, et la régénération en roulant doit l'éteindre : c'est la première tranche du coût probable. Les notices lues ne décrivent pas d'autre nettoyage à faire soi-même ; si le témoin ne s'éteint pas, ou si d'autres témoins s'allument, c'est au garage de trouver la cause.
-
-Pour éviter qu'il se bouche, la notice Dacia Sandero 3 conseille, pour faciliter la régénération, un long trajet de plus de 20 minutes environ sur des axes routiers tous les 200 km ({{cite:notice-dacia-sandero-3|p. 161}}) ; la notice Toyota Yaris, de rouler régulièrement sur de longues distances, en relâchant par moments l'accélérateur, comme sur voie rapide ou autoroute ({{cite:notice-toyota-yaris|p. 204}}).
+- Faites de temps en temps un long trajet sur route : plus de 20 minutes tous les 200 km, pour une Renault Clio 5 ou une Dacia Sandero 3 diesel ({{cite:notice-renault-clio-5|p. 187}} ; {{cite:notice-dacia-sandero-3|p. 161}}).
+- Évitez de ne faire que des petits trajets.
+- Utilisez l'huile et le carburant que demande votre notice ({{cite:notice-seat-ibiza|p. 290}}).
