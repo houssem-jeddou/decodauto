@@ -367,7 +367,7 @@
   "montants": [
     {
       "id": "depannage-autoroute",
-      "texte": "Dépannage sur autoroute ou route express : forfait réglementé de 155,61 € à 288,62 € TTC selon l'heure et le poids, fournitures en plus",
+      "texte": "Dépannage sur autoroute ou route express : forfait réglementé de 155,61 € à 288,62 € TTC selon le jour, l'heure et le poids, fournitures en plus",
       "sources": [
         "arrete-2026-12-23-depannage-autoroute",
         "arrete-2016-07-12-depannage-autoroute",
