@@ -196,8 +196,10 @@ describe('format 3 réservé aux pages de sa liste (config/lots-format3.json, FO
   test('le fichier du dépôt porte les trois pages de l\'essai (Houssem, 23/12/2026) puis, lot par lot, celles de l\'extension qu\'il a décidée le 30/12/2026 (demande n° 51)', async () => {
     const essai = ['accueil', 'voyant-moteur', 'niveau-huile'];
     const lot1 = ['huile', 'batterie', 'frein', 'adblue', 'fap', 'prechauffage', 'airbag', 'abs-esp', 'pression-pneus', 'direction'].map((v) => `voyant-${v}`);
-    // Page nouvelle de la demande n° 50 (lot 3), écrite directement dans ce format.
-    assert.deepEqual(await chargerLotsFormat3(racineDepot), [...essai, ...lot1, 'voiture-qui-tremble']);
+    // « voiture-qui-tremble » : page nouvelle de la demande n° 50 (lot 3), écrite directement dans ce format.
+    const pannes = ['voiture-qui-tremble', 'batterie-changer', 'batterie-recharger', 'batterie-voiture', 'nettoyer-fap', 'surchauffe-moteur', 'voiture-ne-demarre-pas', 'perte-de-puissance', 'voiture-qui-broute', 'bruit-moteur', 'fumee-echappement'];
+    const lot2 = ['voyants', 'code-p0420', 'code-p0087', 'code-p0299', ...pannes, 'moteur-puretech'];
+    assert.deepEqual(await chargerLotsFormat3(racineDepot), [...essai, ...lot1, ...lot2]);
     for (const t of ['x', '[]', '{}', '{"pages":["a","a"]}', '{"pages":[],"autre":1}']) assert.throws(() => lireLotsFormat3(t), /lots-format3/, t);
     assert.deepEqual(lireLotsFormat3('{"pages":[]}'), [], 'essai annulé : liste vide');
   });

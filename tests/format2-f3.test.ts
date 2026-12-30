@@ -1,7 +1,8 @@
 // Pages du lot F3 au format 2 (demande de changement n° 30, lot F1, tâche F1.3b) : code défaut, pneus et obligations
 // (page informative avec réponse directe, loi montagne), dépannage sur autoroute, socle (« à propos », mentions légales) et
 // page 404. Données : base voyants validée et pages du lot, au format 2 dans leur frontmatter depuis la pull request du
-// lot F3 (le brouillon de la démonstration n'en simule plus aucune). Les corps sont des fragments HTML écrits pour le test.
+// lot F3 (le brouillon de la démonstration n'en simule plus aucune) ; la page de code est sa dernière version au format 2, gardée
+// telle quelle (tests/pages-format2, demande de changement n° 51). Les corps sont des fragments HTML écrits pour le test.
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
@@ -24,7 +25,7 @@ import { REPONSE_DIRECTE_MAX_MOTS, schemasPage, type PageEditoriale, type PageSa
 import type { TypePage } from '../src/schemas/listes.ts';
 
 const racine = join(dirname(fileURLToPath(import.meta.url)), '..');
-const FICHIERS = { code: 'src/content/code-defaut/code-p0420.md', pression: 'src/content/pneus/pression-des-pneus.md', montagne: 'src/content/pneus/loi-montagne.md' } as const;
+const FICHIERS = { code: 'tests/pages-format2/code-p0420.md', pression: 'src/content/pneus/pression-des-pneus.md', montagne: 'src/content/pneus/loi-montagne.md' } as const;
 const AUJOURDHUI = await dateDesDonnees(racine, ['data/sources.json', 'data/couts.json', ...Object.values(FICHIERS)]);
 const regles = (constats: readonly { regle: string; gravite: string }[]): string[] => constats.filter((c) => c.gravite === 'erreur').map((c) => c.regle).sort();
 const brouillon = await lireBrouillonFormat2(racine);

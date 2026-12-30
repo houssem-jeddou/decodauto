@@ -58,7 +58,7 @@ describe('format 3 : page panne, « voiture qui tremble » (demande de changemen
     const css = await readFile(join(racine, 'src/styles/charte-c.css'), 'utf8');
     const papier = css.slice(css.lastIndexOf('@media print'));
     assert.match(papier, /\.haut\.neutre\{--sur-bande:#111\}/);
-    assert.match(papier, /\.lampe\.organe,\.arbre \.verdict-cite \.forme\{color:#111\}/);
+    assert.match(papier, /\.lampe\.organe,\.lampe\.eteinte,\.arbre \.verdict-cite \.forme\{color:#111\}/);
   });
 
   test('un dessin d\'organe ne va qu\'à une situation de place « haut », sans lampe ; une situation retirée de la page se voit', () => {

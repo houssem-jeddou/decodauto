@@ -188,9 +188,10 @@ describe('format 3 : briques', () => {
 
   test('fourchette réservée à une page (« pages ») : donnée sur elle, absente ailleurs', () => {
     assert.ok(fourchetteAffichee(['catalyseur'], site.couts.pieces, 'voyant-moteur') !== undefined);
-    assert.equal(fourchetteAffichee(['catalyseur'], site.couts.pieces, 'code-p0420'), undefined);
+    assert.ok(fourchetteAffichee(['catalyseur'], site.couts.pieces, 'code-p0420') !== undefined, 'la page du code qui le met en cause (demande n° 51)');
+    assert.equal(fourchetteAffichee(['catalyseur'], site.couts.pieces, 'voyant-huile'), undefined);
     assert.equal(fourchetteAffichee(['catalyseur'], site.couts.pieces), undefined);
-    assert.equal(prixDeLaCause({ pieces: ['catalyseur'], prix: 'selon la voiture' }, site.couts.pieces, 'code-p0420'), 'selon la voiture');
+    assert.equal(prixDeLaCause({ pieces: ['catalyseur'], prix: 'selon la voiture' }, site.couts.pieces, 'voyant-huile'), 'selon la voiture');
   });
 
   test('modèle : un marqueur mal placé, un cas jamais posé, une page liée oubliée ou un titre absent du sommaire fait échouer la construction', () => {

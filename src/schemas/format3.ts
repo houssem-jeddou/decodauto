@@ -133,7 +133,7 @@ export const autreVoitureSchema = z.strictObject({
 /**
  * Un voyant de la liste (page outil) : son nom dans les mots du lecteur et ce qu'il veut dire. Sa consigne et la suite viennent de la page
  * qui traite ce voyant (casDesVoyants, src/lib/outil-format3.ts) : elles ne s'écrivent ici que si cette page n'existe pas (STOP), ou,
- * pour la suite, si celle de la page renvoie à la situation voisine, qui n'est pas à côté dans la liste (contrôle FORMAT3-LISTE).
+ * pour la suite, si celle de la page renvoie à la situation voisine, qui n'est pas à côté dans la liste (contrôle FORMAT3-TOUS-VOYANTS).
  */
 export const ligneDeListeSchema = z.strictObject({ voyant: identifiant, titre: texte, sens: texte, consigne: texte.optional(), suite: texte.optional() });
 export type LigneDeListe = z.infer<typeof ligneDeListeSchema>;

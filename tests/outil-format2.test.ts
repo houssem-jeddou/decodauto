@@ -27,7 +27,8 @@ import { schemasPage, type PageEditoriale } from '../src/schemas/pages.ts';
 import { COULEURS_VOYANT, rangUrgence, rangVerdict } from '../src/schemas/listes.ts';
 
 const racine = join(dirname(fileURLToPath(import.meta.url)), '..');
-const OUTIL = 'src/content/voyant/voyants.md';
+// La page du site est au format 3 depuis la demande de changement n° 51 : sa dernière version au format 2, gardée telle quelle.
+const OUTIL = 'tests/pages-format2/voyants.md';
 const AUJOURDHUI = await dateDesDonnees(racine, ['data/sources.json', 'data/couts.json', OUTIL]);
 /** Texte comparé sans la typographie (espaces insécables, blancs des dessins). */
 // Texte à plat : espaces réduites, traits d'union conditionnels (coupures des libellés, invisibles) retirés.

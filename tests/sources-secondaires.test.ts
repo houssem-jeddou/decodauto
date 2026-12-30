@@ -2,7 +2,7 @@
 //  - SOURCE-SECONDAIRE-NATURE : une source de catégorie « secondaire » porte une nature admise (document-technique,
 //    communication-constructeur, administration, et releve-de-prix depuis la demande de changement n° 49) ; un forum, un
 //    article de presse ou un blog n'entre pas au registre ; une autre catégorie ne porte pas de nature ;
-//  - les 67 sources secondaires du registre ont leur nature : 31 documents techniques, 26 relevés de prix, 7 publications de
+//  - les 78 sources secondaires du registre ont leur nature : 33 documents techniques, 35 relevés de prix, 7 publications de
 //    l'administration (deux réponses ministérielles, quatre fiches Service-public.fr, une page de la Commission européenne) et
 //    3 communications du constructeur ;
 //  - SOURCE-PRIX (demande de changement n° 49) : un relevé de prix ne sert qu'à une fourchette de data/couts.json, jamais à une
@@ -35,15 +35,15 @@ describe('sources secondaires : nature obligatoire (SOURCE-SECONDAIRE-NATURE, de
     assert.deepEqual([...NATURES_SOURCE_SECONDAIRE], ['document-technique', 'communication-constructeur', 'administration', 'releve-de-prix']);
   });
 
-  test('registre : les 67 sources secondaires ont une nature admise (31 documents techniques dont VARTA au lot B2, MAHLE au lot B4, ACEA au lot C5, deux fiches Hella au lot P4, deux avec la demande n° 49 et trois avec la n° 51, plus Motorservice ; 26 relevés de prix de quatre éditeurs, demandes n° 49 et 51 ; 7 administration dont trois fiches Service-public.fr avec la demande n° 50 ; 3 communications du constructeur, lots B1 et demande n° 51) ; aucune autre source n\'en a', () => {
+  test('registre : les 78 sources secondaires ont une nature admise (33 documents techniques dont VARTA au lot B2, MAHLE au lot B4, ACEA au lot C5, deux fiches Hella au lot P4, deux avec la demande n° 49 et trois avec la n° 51, plus Motorservice, LuK et Elring ; 35 relevés de prix de quatre éditeurs, demandes n° 49 et 51 ; 7 administration dont trois fiches Service-public.fr avec la demande n° 50 ; 3 communications du constructeur, lots B1 et demande n° 51) ; aucune autre source n\'en a', () => {
     const secondaires = registre.filter((s) => s.categorie === 'secondaire');
-    assert.equal(secondaires.length, 67);
+    assert.equal(secondaires.length, 78);
     assert.ok(secondaires.every((s) => (NATURES_SOURCE_SECONDAIRE as readonly string[]).includes(s.nature ?? '')), secondaires.filter((s) => s.nature === undefined).map((s) => s.id).join(', '));
     const parNature = (n: string): string[] => secondaires.filter((s) => s.nature === n).map((s) => s.id);
-    assert.equal(parNature('document-technique').length, 31);
+    assert.equal(parNature('document-technique').length, 33);
     // Relevés de prix : quatre éditeurs, un identifiant « <éditeur>-prix-<pièce> », et chacun sert à une fourchette de data/couts.json.
     const releves = secondaires.filter((s) => s.nature === 'releve-de-prix');
-    assert.equal(releves.length, 26);
+    assert.equal(releves.length, 35);
     assert.deepEqual([...new Set(releves.map((s) => s.editeur))].sort(), ['Mister-Auto', 'Vroomly', 'idGarages', 'mecazen']);
     assert.ok(releves.every((s) => /^(idgarages|mecazen|mister-auto|vroomly)-prix-[a-z-]+$/.test(s.id)), releves.map((s) => s.id).join(', '));
     const cites = new Set(pieces.flatMap((p) => p.fourchette?.sources ?? []));
@@ -51,11 +51,12 @@ describe('sources secondaires : nature obligatoire (SOURCE-SECONDAIRE-NATURE, de
     assert.deepEqual(parNature('communication-constructeur').sort(), ['peugeot-puretech-solutions', 'stellantis-puretech-indemnisation-2025', 'stellantis-reservoir-adblue']);
     assert.deepEqual(parNature('administration').sort(), ['commission-ue-reservoir-adblue', 'reponse-ministerielle-an-2023-03-21', 'reponse-ministerielle-senat-2026-02-12', 'service-public-controle-technique', 'service-public-controle-technique-dispenses', 'service-public-depannage-autoroute', 'service-public-vente-controle-technique']);
     // Documents techniques : Hella 12 (disque de frein, demande n° 50 ; deux fiches Opel Insignia au lot P4 ; sonde lambda et vanne EGR, demande n° 49 ; manocontact
-    // d'huile, bougies et relais de préchauffage, demande n° 51), Motorservice 1 (capteurs d'huile, demande n° 51), Bosch 1, Ross-Tech 2, bulletins publiés par la NHTSA 12, VARTA 1 (lot B2), MAHLE 1 (lot B4),
+    // d'huile, bougies et relais de préchauffage, demande n° 51), Motorservice 1 (capteurs d'huile, demande n° 51), LuK 1 (embrayage qui broute) et Elring 1 (joint de culasse, demande n° 51, lot 2), Bosch 1, Ross-Tech 2, bulletins publiés par la NHTSA 12, VARTA 1 (lot B2), MAHLE 1 (lot B4),
     // ACEA 1 (lot C5 : séquences d'huiles 2023, classes C2, C3 et C4).
     const techniques = secondaires.filter((s) => s.nature === 'document-technique');
     assert.equal(techniques.filter((s) => /^Hella/.test(s.editeur)).length, 12);
     assert.deepEqual(techniques.filter((s) => /Motorservice/.test(s.editeur)).map((s) => s.id), ['motorservice-capteurs-huile']);
+    assert.deepEqual(techniques.filter((s) => /Schaeffler|Elring/.test(s.editeur)).map((s) => s.id), ['luk-diagnostic-embrayage-2017', 'elring-joint-de-culasse-2024']);
     assert.equal(techniques.filter((s) => /Bosch/.test(s.editeur)).length, 1);
     assert.equal(techniques.filter((s) => /Ross-Tech/.test(s.editeur)).length, 2);
     assert.equal(techniques.filter((s) => /NHTSA/.test(s.editeur)).length, 12);

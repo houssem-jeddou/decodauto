@@ -23,11 +23,11 @@ import { empreintePage, type EncadreValide } from '../src/lib/empreinte.ts';
 import { TEXTES_OUTIL } from '../src/lib/outil-textes.ts';
 import { execFileSync } from 'node:child_process';
 import { execPath } from 'node:process';
-import { pageRedigee } from '../scripts/lib/pages-redigees.ts';
 import { versionFormat1 } from './format1.ts';
 
 const racine = join(dirname(fileURLToPath(import.meta.url)), '..');
-const EXEMPLE = await pageRedigee(racine, 'voyant', 'voyants');
+// Dernière version au format 2, gardée telle quelle : la page du site est au format 3 (demande de changement n° 51).
+const EXEMPLE = 'tests/pages-format2/voyants.md';
 // Modèle de l'outil au format 1 (livrable 8.1) : la page, passée au format 2 au lot F2, est lue dans sa version au format 1
 // (tests/format1.ts) ; son modèle du format 2 est testé par tests/outil-format2.test.ts.
 const contenu = versionFormat1(await readFile(join(racine, EXEMPLE), 'utf8'));
