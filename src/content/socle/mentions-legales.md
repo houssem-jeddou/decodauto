@@ -8,6 +8,7 @@
 # Le texte décrit la mesure d'audience sans traceur (décision 1 du paquet 7.2) : TIERS-RESSOURCE et PROD-TRACEUR le tiennent vrai.
 # Section « Confidentialité » : écarts E2, E3 et E7 du registre des traitements corrigés par le lot « politique de
 # confidentialité » (choix V-B du 01/12/2026 ; travaux/etape-12/registre/), validés par Houssem le 01/12/2026 vers 22 h 58 (travaux/etape-12/politique/paquet-politique.md).
+# Format 3 (demande de changement n° 51, lot 3) : mise en page seulement, texte inchangé.
 id: mentions-legales
 title: "Mentions légales et confidentialité"
 description: "Qui édite decodauto.com et ce que le site fait de vos données : aucun compte, aucune publicité, aucun cookie du site, et vos droits."
@@ -15,7 +16,7 @@ libelle_court: Mentions légales et confidentialité
 date_modification: 2026-12-01
 date_revue: 2026-11-10
 prochaine_revue: 2027-11-10
-format: 2
+format: 3
 ---
 
 ## Propriété et réutilisation

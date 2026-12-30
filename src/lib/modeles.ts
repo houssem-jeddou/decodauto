@@ -67,6 +67,7 @@ import { pageCodeFormat3 } from './format3-code.ts';
 import { pagePanneFormat3 } from './format3-panne.ts';
 import { pageReponseFormat3 } from './format3-reponse.ts';
 import { pageOutilFormat3 } from './outil-format3.ts';
+import { pageSocleFormat3 } from './format3-socle.ts';
 import { REPONSES_MIN_ARBRE, fichePanneHtml, ficheTutorielHtml, historiqueDossierHtml, modeleFichePanne, modeleFicheTutoriel } from './fiche-panne.ts';
 import { ficheFluideHtml, modeleFicheFluide } from './fiche-fluide.ts';
 
@@ -574,6 +575,7 @@ export const SOMMAIRE_MIN_TITRES_SOCLE = 2;
 
 export function pageSocle(page: Pick<PageSaisie<'socle'>, 'id' | 'title' | 'date_modification' | 'auteurs' | 'format'>, corpsHtml: string, methodeHtml?: string): string {
   const format2 = page.format === 2;
+  const format3 = page.format === 3;
   const contact = `<!--email_off--><a href="mailto:${ADRESSE_SIGNALEMENT}">${texteHtml(ADRESSE_SIGNALEMENT)}</a><!--/email_off-->`;
   let corps = corpsHtml.replaceAll(MARQUEUR_CONTACT, contact);
   const inconnue = /\{\{[^}]*\}\}/.exec(corps);
@@ -590,6 +592,14 @@ export function pageSocle(page: Pick<PageSaisie<'socle'>, 'id' | 'title' | 'date
     if (fiches.length === 0) throw new Error(`page « ${page.id} » : aucune fiche auteur (champ auteurs) : l'auteur est identifié sur cette page`);
     if (methodeHtml === undefined) throw new Error(`page « ${page.id} » : la section « Méthode » est absente`);
   } else if (fiches.length > 0) throw new Error(`page « ${page.id} » : les fiches auteur ne se saisissent que sur la page « ${PAGE_METHODE} »`);
+  // Format 3 (demande de changement n° 51, lot 3 ; src/lib/format3-socle.ts) : mêmes blocs, dans le même ordre, sans carte.
+  if (format3) {
+    return pageSocleFormat3(page, {
+      ...(page.id === PAGE_CONFIDENTIALITE ? { avant: mentionsLegalesHtml(contact, undefined, { format3 }) } : {}),
+      corps: typographierHtml(corps),
+      ...(page.id === PAGE_METHODE ? { apres: [...fiches, methodeHtml ?? ''].join('') } : {}),
+    });
+  }
   const contenu = [
     // Page des mentions légales (livrable 7.4b) : le bloc d'identification de l'éditeur et de l'hébergeur, généré depuis
     // src/lib/editeur.ts, passe avant la politique de confidentialité ; il échoue si une mention manque.

@@ -4,6 +4,7 @@
 # Texte validé par Houssem le 30/11/2026 vers 13 h 35 (paquet du lot : travaux/etape-12/lot-n3-reutiliser/paquet-n3.md).
 # Dans le texte, l'adresse de contact s'écrit {{contact}} ; les liens vers « à propos » et les mentions légales sont
 # déclarés au plan (data/plan-du-site.json).
+# Format 3 (demande de changement n° 51, lot 3) : mise en page seulement, texte inchangé.
 id: reutiliser
 title: "Réutiliser et citer decodauto.com"
 description: "Les dessins de decodauto.com sont sous licence CC BY 4.0 : reprenez-les avec le crédit. Comment citer une page, et ce qui ne se reprend pas."
@@ -11,7 +12,7 @@ libelle_court: Réutiliser
 date_modification: 2026-11-30
 date_revue: 2026-11-30
 prochaine_revue: 2027-11-30
-format: 2
+format: 3
 ---
 
 ## En bref

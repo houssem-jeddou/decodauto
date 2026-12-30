@@ -581,6 +581,16 @@ function texteFormat3(c: Contexte, corpsHtml: string, rendu: RenduDuTexte, duTyp
 
 // ---- Sommaire, suite, extraits, sources ------------------------------------------------------------------------------
 
+/** Une entrée du sommaire : l'ancre du titre et son libellé (texte, sans HTML). */
+export interface EntreeDuSommaire {
+  ancre: string;
+  libelle: string;
+}
+
+/** Bloc « Sur cette page » : `classe` « sommaire » au téléphone, vide dans la colonne de côté ; `suite` : HTML après la liste. */
+export const navDuSommaire = (classe: '' | 'sommaire', entrees: readonly EntreeDuSommaire[], suite = ''): string =>
+  `<nav${classe === '' ? '' : ` class="${classe}"`} aria-label="${attributHtml(FORMAT3.sommaire)}" data-sommaire><p>${texteHtml(FORMAT3.sommaire)}</p><ul>${entrees.map((e) => `<li><a href="#${attributHtml(e.ancre)}">${texteHtml(e.libelle)}</a></li>`).join('')}</ul>${suite}</nav>`;
+
 /**
  * Sommaire « Sur cette page », au téléphone en tête du texte, sur ordinateur dans la colonne de côté, où il suit la lecture.
  * Il rappelle que le texte est rédigé par une IA : on peut arriver sur la page par un lien qui saute la signature.
@@ -593,11 +603,8 @@ function sommaires(c: Contexte, texte: string): { enTete: string; deCote: string
   });
   const oublies = [...titres].filter(([, ancre]) => !entrees.some((e) => e.ancre === ancre)).map(([titre]) => titre);
   if (oublies.length > 0) echec(c.page, `sommaire : titre(s) du texte oublié(s) : ${oublies.join(' ; ')}`);
-  const liste = (choisies: readonly { ancre: string; libelle: string }[]): string => `<ul>${choisies.map((e) => `<li><a href="#${attributHtml(e.ancre)}">${texteHtml(e.libelle)}</a></li>`).join('')}</ul>`;
   const rappel = `<p class="rappel">${texteHtml(TEXTES_FORMAT3.rappel)} <a href="${attributHtml(adresseMethode(c.site.plan))}">${texteHtml(TEXTES_FORMAT3.lienRappel)}</a></p>`;
-  const nav = (classe: string, choisies: readonly { ancre: string; libelle: string }[]): string =>
-    `<nav${classe} aria-label="${attributHtml(FORMAT3.sommaire)}" data-sommaire><p>${texteHtml(FORMAT3.sommaire)}</p>${liste(choisies)}${rappel}</nav>`;
-  return { enTete: nav(' class="sommaire"', entrees.filter((e) => !e.horsTexte)), deCote: `<aside class="cote">${nav('', entrees)}</aside>` };
+  return { enTete: navDuSommaire('sommaire', entrees.filter((e) => !e.horsTexte), rappel), deCote: `<aside class="cote">${navDuSommaire('', entrees, rappel)}</aside>` };
 }
 
 /** Pages liées dans le plan et construites (enfants et voisines), sans la page mère, déjà dans le fil d'Ariane. */

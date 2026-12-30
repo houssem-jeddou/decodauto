@@ -137,7 +137,7 @@ body:has(main :focus-visible,footer :focus-visible) :is(.menu[open]>.volets,.nav
 
 /* Corps */
 .corps{padding-block:1.9rem 2.5rem}
-.corps section+section,.texte+section{margin-top:2.3rem}
+.corps section+section,.texte+:is(section,.texte){margin-top:2.3rem}
 .corps h2+p{margin-top:.55rem}
 .texte h3{margin-top:1.25rem}
 .texte h3+p{margin-top:.2rem}
@@ -284,7 +284,7 @@ details.sources+details.sources{margin-top:0;border-top:0}
   .consigne dd{margin-top:.1rem}
   .consigne>p:not(.page){max-width:48rem}
   .corps{display:grid;grid-template-columns:minmax(0,46rem) minmax(0,16rem);justify-content:space-between;padding-block:2.8rem 3.5rem}
-  .corps section+section,.texte+section{margin-top:3rem}
+  .corps section+section,.texte+:is(section,.texte){margin-top:3rem}
   .pannes tr{grid-template-columns:minmax(0,14.5rem) minmax(0,1fr) minmax(11rem,max-content);gap:0 1.6rem;padding:.8rem 0}
   .pannes .signe{grid-column:2;grid-row:1;margin:0}
   .pannes .prix{grid-column:3;font-size:1.7rem}
@@ -372,6 +372,17 @@ details.sources+details.sources{margin-top:0;border-top:0}
   .haut-reponse>*{grid-column:1}
   .haut-reponse .photo{grid-column:2;grid-row:1/span 4;margin:.5rem 0 1.6rem}
   .haut-reponse .cas{grid-column:1/-1;grid-row:5}
+}
+
+/* Pages du socle (« à propos », mentions légales, « réutiliser ») : le titre sans fil d'Ariane ; « Ce que veulent dire » en deux colonnes égales
+   d'un tableau à l'autre. Page introuvable : le pied reste en bas de l'écran. */
+.texte .definitions th:first-child{width:36%}
+body:has(.introuvable){min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+body:has(.introuvable) main{flex:1}
+.introuvable{padding-bottom:2.5rem}
+@media (min-width:60rem){
+  .sans-bande h1:first-child{margin-top:1rem}
+  .texte .definitions th:first-child{width:12.5rem}
 }
 
 /* Accueil */

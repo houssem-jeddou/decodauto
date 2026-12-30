@@ -76,21 +76,26 @@ export function verifierEditeur(e: Editeur = EDITEUR): void {
  * Bloc « Mentions légales » de la page qui porte la politique de confidentialité : éditeur, directeur de la publication,
  * hébergeur, contact, droit de réponse. `contactHtml` est le lien du courriel de contact (site.ts).
  */
-export function mentionsLegalesHtml(contactHtml: string, e: Editeur = EDITEUR, options: { format2?: boolean } = {}): string {
+export function mentionsLegalesHtml(contactHtml: string, e: Editeur = EDITEUR, options: { format2?: boolean; format3?: boolean } = {}): string {
   verifierEditeur(e);
-  const ligne = (id: string, terme: string, valeur: string): string => `<dt>${texteHtml(terme)}</dt><dd data-mention="${attributHtml(id)}">${texteHtml(valeur)}</dd>`;
+  // Format 3 (demande de changement n° 51, lot 3) : une rangée par mention, comme les autres fiches de ce format.
+  const rangee = (terme: string, id: string, valeurHtml: string): string => {
+    const paire = `<dt>${texteHtml(terme)}</dt><dd data-mention="${attributHtml(id)}">${valeurHtml}</dd>`;
+    return options.format3 === true ? `<div>${paire}</div>` : paire;
+  };
+  const ligne = (id: string, terme: string, valeur: string): string => rangee(terme, id, texteHtml(valeur));
   // Un numéro de téléphone s'écrit tel quel : la typographie des grands nombres y poserait des espaces insécables au hasard.
-  const numero = (id: string, terme: string, valeur: string): string => `<dt>${texteHtml(terme)}</dt><dd data-mention="${attributHtml(id)}">${echapper(valeur)}</dd>`;
+  const numero = (id: string, terme: string, valeur: string): string => rangee(terme, id, echapper(valeur));
   return [
     `<section class="mentions-legales" id="${ID_MENTIONS_LEGALES}" data-mentions-legales aria-labelledby="${ID_MENTIONS_LEGALES}-titre">`,
     `<h2 id="${ID_MENTIONS_LEGALES}-titre">Mentions légales</h2>`,
     // Format 2 (demande de changement n° 30, F1.3b) : bloc en fiche, carte du corps.
-    options.format2 === true ? '<dl class="fiche">' : '<dl>',
+    options.format2 === true || options.format3 === true ? '<dl class="fiche">' : '<dl>',
     ligne('editeur-nom', 'Éditeur', e.nom),
-    `<dt>Statut</dt><dd data-mention="editeur-statut">${texteHtml(e.statut.charAt(0).toUpperCase() + e.statut.slice(1))}</dd>`,
+    ligne('editeur-statut', 'Statut', e.statut.charAt(0).toUpperCase() + e.statut.slice(1)),
     ligne('editeur-adresse', 'Adresse', e.adresse),
     numero('editeur-telephone', 'Téléphone', e.telephone),
-    `<dt>Courriel</dt><dd data-mention="editeur-courriel">${contactHtml}</dd>`,
+    rangee('Courriel', 'editeur-courriel', contactHtml),
     ligne('directeur-publication', 'Directeur de la publication', e.directeur_publication),
     ligne('hebergeur-nom', 'Hébergeur', e.hebergeur.nom),
     ligne('hebergeur-adresse', 'Adresse de l’hébergeur', e.hebergeur.adresse),

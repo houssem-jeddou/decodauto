@@ -1,5 +1,5 @@
 import { GRILLE_URGENCES, GRILLE_VERDICTS } from '../schemas/grille.ts';
-import { FOURCHETTE_SOURCES_MIN, GRILLE_COUTS, TRANCHES_COUT } from '../schemas/cout.ts';
+import { FOURCHETTE_SOURCES_MIN } from '../schemas/cout.ts';
 import {
   GROUPES_MIN,
   MARQUES_MIN,
@@ -268,7 +268,6 @@ export function sectionMethode(
   const sourcesVerdict = categoriesQuiFixentUnVerdict().map((c) => LIBELLES_SOURCES_VERDICT[c] ?? c);
   const verdicts = [...VERDICTS].reverse().map((v) => ({ terme: GRILLE_VERDICTS[v].libelle, sens: GRILLE_VERDICTS[v].definition }));
   const urgences = [...URGENCES].reverse().map((u) => ({ terme: GRILLE_URGENCES[u].libelle, sens: GRILLE_URGENCES[u].definition }));
-  const tranches = TRANCHES_COUT.map((t) => ({ terme: GRILLE_COUTS[t].libelle, sens: GRILLE_COUTS[t].definition }));
   return {
     titre: 'Méthode',
     ancre: ANCRE_METHODE,
@@ -313,15 +312,14 @@ export function sectionMethode(
       },
       {
         titre: 'Ce que veulent dire les urgences',
-        paragraphes: ['L’urgence dit quand agir. Sur la plupart des pages, elle est écrite à côté du verdict ; ailleurs, la consigne la contient :'],
+        paragraphes: ['L’urgence dit quand agir. La consigne la contient :'],
         definitions: urgences,
       },
       {
         titre: 'Le coût probable',
         paragraphes: [
-          `Le coût est donné en ${enLettres(TRANCHES_COUT.length)} tranches qui disent la nature de la dépense, de la plus légère à la plus lourde, ou panne par panne, avec un prix quand il est connu. Le classement en tranches suit la lourdeur habituelle de l’intervention, pas un prix : un entretien peut coûter plus qu’une petite réparation.`,
+          'Le coût est donné panne par panne, avec un prix quand il est connu. Sans prix, la page le dit : « selon la voiture », « selon la panne ».',
         ],
-        definitions: tranches,
       },
       {
         titre: 'Les montants en euros',

@@ -7,6 +7,8 @@
 # 23/12/2026 (demande de changement n° 49) : place de la mention sur l'IA (« en haut de chaque page »), ce que l'éditeur vérifie
 # et phrases de la section « Méthode » (src/lib/charte.ts), vraies aussi pour les pages au format 3 : validées par
 # Houssem le 24/12/2026 à 8 h 10 (paquet travaux/etape-12/format-3/paquet-format-3.md, §5).
+# Format 3 (demande de changement n° 51, lot 3) : texte de ce fichier inchangé ; dans la section « Méthode » (src/lib/charte.ts),
+# la phrase sur les urgences et le passage « Le coût probable » sont récrits, à valider par Houssem avec le lot 3.
 id: a-propos
 title: "À propos de decodauto.com"
 description: "Qui édite decodauto.com, ce que le site est et n'est pas, et comment les verdicts « rouler ou non » sont établis et vérifiés."
@@ -20,7 +22,7 @@ auteurs:
     profils:
       - https://www.linkedin.com/in/houssem-jeddou
     presentation: "Diplômé en génie logiciel (ISSAT de Sousse), consultant technique sur Microsoft Dynamics 365 et Power Platform depuis 2020, aujourd'hui responsable technique d'une équipe de consultants. Il construit et vérifie des logiciels de gestion d'entreprise : il n'est pas mécanicien. Sur ce site, il fixe la méthode, vérifie chaque verdict sur sa source et en porte la responsabilité éditoriale. Il travaille depuis la Tunisie."
-format: 2
+format: 3
 ---
 
 ## Ce que le site fait
