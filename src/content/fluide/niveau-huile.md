@@ -24,6 +24,8 @@
 # - Format 3 le 23/12/2026 (essai de la demande de changement n° 49, travaux/etape-12/demande-changement-49.md) : mêmes title,
 #   H1, situations et verdicts ; réponse directe, gestes et texte réécrits, validés par Houssem le 24/12/2026 à 8 h 10 (paquet
 #   travaux/etape-12/format-3/paquet-format-3.md).
+# - Le 30/12/2026 (lot 2 de la demande n° 51) : consigne des deux voyants d'huile reprise mot pour mot de la page du voyant
+#   (FORMAT3-CONSIGNE) ; rien d'autre ne change. Jamais validé : à valider par Houssem avec le lot 2.
 id: niveau-huile
 title: "Niveau d'huile moteur : le vérifier à la jauge et faire l'appoint"
 h1: "Niveau d'huile moteur : comment le vérifier, et que faire s'il est trop bas ou trop haut ?"
@@ -150,12 +152,12 @@ format3:
     - place: voyant
       ligne: 5
       titre: Voyant d'huile rouge
-      consigne: "Arrêtez-vous dès que c'est sans danger, coupez le moteur."
+      consigne: "Arrêtez-vous dès que c'est sans danger et coupez le moteur."
       suite: "Vérifiez le niveau. Même s'il est bon, ne repartez pas : appelez un garage ou l'assistance."
     - place: voyant
       ligne: 4
       titre: Voyant d'huile orange
-      consigne: "Vérifiez le niveau sans attendre. S'il en manque, ajoutez de l'huile."
+      consigne: "Vérifiez sans attendre le niveau à la jauge, et ajoutez de l'huile s'il en manque."
       suite: "On peut rouler prudemment, sauf si l'huile est sous le MIN. Si l'alerte reste alors que le niveau est bon, faites contrôler la jauge électrique au garage."
     - place: question
       ligne: 3
@@ -264,7 +266,7 @@ sources:
   - notice-toyota-yaris
 auteur: houssem-jeddou
 date_publication: 2026-11-17
-date_modification: 2026-12-24
+date_modification: 2026-12-30
 date_revue: 2026-11-20
 prochaine_revue: 2027-11-20
 # Encadré revalidé par Houssem le 24/12/2026 à 8 h 10 (paquet travaux/etape-12/format-3/paquet-format-3.md, §4).

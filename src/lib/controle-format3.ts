@@ -178,6 +178,7 @@ export function constatsTextesFormat3(page: PageEditoriale, lignes: readonly Lig
   return [
     ...enClair,
     ...constatsPrudence(page, format3, lignes, donnees, fichier),
+    ...constatsMemeConsigne(page, format3, lignes, donnees, fichier),
     ...constatsLampes(format3, lignes, donnees.voyants, fichier),
     ...constatsDessins(page, format3, lignes, fichier),
     ...constatsVoitures(format3, lignes, donnees, fichier),
@@ -213,6 +214,20 @@ function constatsPrudence(page: PageEditoriale, format3: Format3, lignes: readon
     constats.push(erreur('FORMAT3-PRUDENCE', `la réponse directe dit de ne pas démarrer ou de s'arrêter : la première situation de la page est à « ${premiere.verdict} »`, fichier));
   }
   return constats;
+}
+
+/**
+ * Un voyant, une consigne : quand la ligne d'une situation est un voyant de la base, sa consigne est, mot pour mot, celle que donne la
+ * page de ce voyant. Un lecteur qui passe d'une page à l'autre lit le même ordre. La « suite » reste libre : elle dit ce qui est propre
+ * à la page, et `FORMAT3-PRUDENCE` y contrôle chaque geste de l'action validée.
+ */
+function constatsMemeConsigne(page: PageEditoriale, format3: Format3, lignes: readonly LigneResolue[], donnees: DonneesFormat3, fichier: string): ConstatFormat3[] {
+  return format3.cas.flatMap((cas) => {
+    const voyant = lignes[(cas.ligne ?? 0) - 1]?.voyant;
+    const reference = voyant === undefined ? undefined : donnees.liste?.casDesVoyants?.get(voyant);
+    if (reference === undefined || reference.page === page.id || reference.consigne === cas.consigne) return [];
+    return [erreur('FORMAT3-CONSIGNE', `situation « ${cas.titre} » : la consigne de ce voyant est celle de sa page (${reference.page}), mot pour mot : « ${reference.consigne} » ; écrite ici : « ${cas.consigne} »`, fichier)];
+  });
 }
 
 /** Dessin au trait : sur une page panne, un tutoriel ou un dossier, à côté d'une situation sans voyant de la base (FORMAT3-CHAMP). */
