@@ -7,6 +7,7 @@ import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { LIBELLES_FOURCHETTES } from '../../../../src/schemas/cout.ts';
 import { GRILLE_URGENCES, GRILLE_VERDICTS } from '../../../../src/schemas/grille.ts';
+import { MARQUES_REFERENCE } from '../../../../src/schemas/listes.ts';
 import { TEXTES_FORMAT3 } from '../../../../src/lib/charte.ts';
 import { generationDeLaNotice, prixDeLaCause, texteDeLaConsigne } from '../../../../src/lib/format3.ts';
 
@@ -33,7 +34,8 @@ const rangee = (...c: unknown[]): string => `| ${c.map(cellule).join(' | ')} |`;
 const tableau = (entetes: string[], rangees: string[]): string => [rangee(...entetes), `|${entetes.map(() => '---').join('|')}|`, ...rangees].join('\n');
 const nomDeNotice = (id: string): string => {
   const s = source(id);
-  return s.marque && s.modele ? `${s.marque} ${s.modele}` : s.titre;
+  const marque = MARQUES_REFERENCE.find((m) => m.id === s.marque)?.nom ?? s.marque;
+  return s.marque && s.modele ? `${marque} ${s.modele}` : s.titre;
 };
 
 const chemins = new Map<string, string>();
