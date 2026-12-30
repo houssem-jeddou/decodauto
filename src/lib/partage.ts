@@ -169,7 +169,7 @@ export const EMPREINTES_PARTAGE: Readonly<Record<string, { source: string; image
   'niveau-huile': { source: '49bca6f7d4272ec6de8b310e8100240a81309f0146ee98f1fc273f7f53b77957', image: 'e73dfe5520dd1d09c515d037c139cf2d60eafdaad078bbd534fcfa81b67f09c3' },
   'perte-de-puissance': { source: '8cecbc73e205b17f4263e231d902aa320aa5854b333935d70c723b41a9dcf7ee', image: '716367a0d8038200d81ac1ff0d4d9a741af36d80d5fc62ad312e26561794f329' },
   'pression-des-pneus': { source: '2e4ce91901a73a47ac802eb3b7192e52ad86ab8566fa641af3ce642627084bc6', image: 'cb8589c0160ff226debd0b776494583bd567d5c645fbbe9a3bb013478def906f' },
-  'surchauffe-moteur': { source: '34f33bb20ec8b73af5a17fa63007a6027953d6ae2cf0fd3bcb27c3592639fa13', image: '005af0eabe6bbcf3d09f749460e0bfb00f337b2ef604c06b66e4d8753935c7b0' },
+  'surchauffe-moteur': { source: 'd39cf0fbbf86a4c9d30db547a29863964d1f70925d21c331a5791bc7f07ae903', image: '9dab4febdd839a9514b631a40299f3aafc11b9f2f90a4dd8f6d31fcc90342ac0' },
   'usure-des-pneus': { source: 'fe3f6dafd01551d3624f762ee717fe1b516d28acb72fb2b790d779f6e3faf4f9', image: '8297328d031d096dd8963cf7a0892356502ae02cba8a4f5d657ec005a7ed3bb1' },
   'voiture-ne-demarre-pas': { source: 'a78b2416eaa2594191a345617bff14c62beb4ec187fab1675e5f2255db4d8361', image: '47e810dab40d7901d8ae306cb45d219c76b4838c303bbffcc52bf47b35a75327' },
   'voiture-qui-broute': { source: 'c830af3848e51272e51f846230464a22108a89323bac7a208edc86cb46f45d2d', image: '14c0f1d0a5692c29f2d11da7bbcc5c20833cbc45c4f2f6afa2db58f1c83703ec' },
