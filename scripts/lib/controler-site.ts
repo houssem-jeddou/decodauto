@@ -4,6 +4,7 @@ import { PAGE_CONFIDENTIALITE, PAGE_METHODE, PAGE_REUTILISER } from '../../src/l
 import { readFile } from 'node:fs/promises';
 import { join, relative } from 'node:path';
 import { construireContexte, controlerEnsemble, controlerGrilleCouts, controlerPage, type Constat, type PageControlee } from '../../src/lib/controle.ts';
+import { casDesVoyants } from '../../src/lib/outil-format3.ts';
 import { ID_OUTIL_VOYANTS, adressesDansLeTexte, indexerPlan, liensEnAttente, liensExternesDuTexte } from '../../src/lib/plan.ts';
 import { FICHIER_05, controlerPortePlan, lireCsv } from '../../src/lib/porte-plan.ts';
 import { AUTEUR_SUPPOSE, DOSSIER_CONTENU, DOSSIER_EXEMPLES, auteursDuSocle, chargerDonnees, chargerPages, chargerPictogrammes, listerFichiers } from './charger.ts';
@@ -67,6 +68,8 @@ export async function controlerSite(options: { racine: string; dist: string; auj
         return typeof brut?.id === 'string' && typeof brut.libelle_court === 'string' ? [[brut.id, brut.libelle_court]] : [];
       }),
     ),
+    // Page de tous les voyants au format 3 : la consigne de chacun, telle que la donne sa page.
+    casDesVoyants: casDesVoyants(pagesLues.flatMap((p) => (p.brut !== null && typeof p.brut === 'object' ? [p.brut] : [])), contexteDonnees.voyants),
   };
   constats.push(...constatsDonnees);
   // Grille des coûts : ses citations désignent des citations de la base voyants réelle (demande n° 6).

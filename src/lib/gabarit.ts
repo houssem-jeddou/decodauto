@@ -38,6 +38,7 @@ import type { DonneesCouts } from './cout.ts';
 import type { PlanDuSite, VoyantBase } from '../schemas/donnees.ts';
 import type { PageEditoriale } from '../schemas/pages.ts';
 import type { Photo } from '../schemas/photos.ts';
+import type { CasDeVoyant } from './format3.ts';
 
 /** Données du site dont le gabarit a besoin (lues une fois à la construction). */
 export interface DonneesSite {
@@ -51,6 +52,8 @@ export interface DonneesSite {
   libelles: ReadonlyMap<string, string>;
   /** Voyant de la base de chaque page construite qui en reprend une ligne (première ligne de son encadré) : tuile des pages liées au format 2. */
   voyantDesPages?: ReadonlyMap<string, string>;
+  /** Consigne de chaque voyant de la base, telle que la donne sa page au format 3 (src/lib/outil-format3.ts) : liste de tous les voyants. */
+  casDesVoyants?: ReadonlyMap<string, CasDeVoyant>;
   /** Dessin de chaque illustration du site (format 2, règle 2i : nom de fichier → SVG de src/illustrations). */
   illustrations?: ReadonlyMap<string, string>;
   /** Emplacements publicitaires factices (construction de recette seulement, livrable 7.5b) : absents en production. */

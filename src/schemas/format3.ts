@@ -126,6 +126,14 @@ export const autreVoitureSchema = z.strictObject({
   fin: texte,
 });
 
+/**
+ * Un voyant de la liste (page outil) : son nom dans les mots du lecteur et ce qu'il veut dire. Sa consigne et la suite viennent de la page
+ * qui traite ce voyant (casDesVoyants, src/lib/outil-format3.ts) : elles ne s'écrivent ici que si cette page n'existe pas (STOP), ou,
+ * pour la suite, si celle de la page renvoie à la situation voisine, qui n'est pas à côté dans la liste (contrôle FORMAT3-LISTE).
+ */
+export const ligneDeListeSchema = z.strictObject({ voyant: identifiant, titre: texte, sens: texte, consigne: texte.optional(), suite: texte.optional() });
+export type LigneDeListe = z.infer<typeof ligneDeListeSchema>;
+
 export const gesteSchema = z.strictObject({
   titre: texte,
   texte,
@@ -138,7 +146,9 @@ export const format3Schema = z
   .strictObject({
     // Voyant de la base qui donne à la bande du titre sa couleur et son dessin ; par défaut, celui de la première situation.
     enseigne: identifiant.optional(),
-    cas: z.array(casSchema).min(1),
+    cas: z.array(casSchema),
+    // Page outil : tous les voyants de la base, un groupe par couleur, dans l'ordre d'affichage ; `aide`, la phrase sous la signature.
+    liste: z.strictObject({ aide: texte, groupes: z.array(z.strictObject({ couleur: z.enum(['rouge', 'orange']), titre: texte, voyants: z.array(ligneDeListeSchema).min(1) })).min(1) }).optional(),
     voitures: z.strictObject({ titre: texte, introduction: texte, liste: z.array(voitureSchema).min(2).max(VOITURES_MAX), autre: autreVoitureSchema }).optional(),
     gestes: z.strictObject({ titre: texte, materiel: texte, liste: z.array(gesteSchema).min(2) }).optional(),
     lecture: z.strictObject({ titre: texte }).optional(),
@@ -154,6 +164,8 @@ export const format3Schema = z
     const signaler = (chemin: (string | number)[], message: string): void => {
       ctx.addIssue({ code: 'custom', path: chemin, message, params: { regle: 'FORMAT3-CHAMP' } });
     };
+    // Page outil : la liste donne la situation de l'encadré avec tous les autres voyants, il n'y a pas de cas à part.
+    if ((f.liste !== undefined) === (f.cas.length > 0)) signaler(['cas'], 'une page a ses situations (« cas »), ou la liste de tous les voyants (« liste », page outil), jamais les deux');
     f.cas.forEach((c, i) => {
       if (c.place === 'jauge-correct' ? c.ligne !== undefined : c.ligne === undefined) {
         signaler(['cas', i, 'ligne'], c.place === 'jauge-correct' ? 'le cas « correct » de la jauge n\'affiche aucune ligne de l\'encadré' : 'un cas désigne la ligne de l\'encadré qu\'il affiche (« ligne »)');

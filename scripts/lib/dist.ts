@@ -211,8 +211,8 @@ export async function controlerCanonicalEtPlanDuSite(dist: string): Promise<Cons
   return constats;
 }
 
-/** Première consigne d'une page au format 3 : situation, réponse directe, consigne sur autoroute, voyants de l'accueil. */
-const PREMIERE_CONSIGNE_FORMAT3 = /<[a-z][a-z0-9-]*\b[^>]*\sdata-(?:encadre-ligne|reponse-directe|depannage|accueil-voyants)(?=[\s=/>])/i;
+/** Première consigne d'une page au format 3 : situation, réponse directe, consigne sur autoroute, voyants de l'accueil ou de la liste. */
+const PREMIERE_CONSIGNE_FORMAT3 = /<[a-z][a-z0-9-]*\b[^>]*\sdata-(?:encadre-ligne|reponse-directe|depannage|accueil-voyants|outil-index|outil-ligne)(?=[\s=/>])/i;
 
 /**
  * Composants présents sur toutes les pages (livrable 6.3, charte §5.1 et §5.3), pour une page construite :
@@ -1236,7 +1236,9 @@ export interface MaillageAttendu {
  * vers la page mère construite, la liste des pages enfants construites (data-pages-enfants) et des autres pages liées
  * construites (data-pages-liees). Un lien manquant n'est pas vu par `npm run liens`, qui ne voit que les liens cassés.
  * Au format 3 (demande de changement n° 49), une page liée peut l'être dans le texte (data-corps), là où il en parle, au lieu
- * d'« À lire ensuite » : elle reste liée une fois au moins depuis le contenu, jamais seulement depuis le menu.
+ * d'« À lire ensuite » : elle reste liée une fois au moins depuis le contenu, jamais seulement depuis le menu. Sur la page de tous
+ * les voyants (demande de changement n° 51), la liste elle-même (data-outil-voyants) mène à la page de chaque voyant, ses pages
+ * enfants comprises : à la page, ou à la situation de ce voyant dans la page (ancre).
  */
 export function constatsMaillage(html: string, fichier: string, attendu: MaillageAttendu): Constat[] {
   const $ = cheerio.load(html);
@@ -1251,16 +1253,17 @@ export function constatsMaillage(html: string, fichier: string, attendu: Maillag
   } else if (attendu.parent !== undefined && !liensDe('[data-fil-ariane]').has(attendu.parent)) {
     constats.push(erreur('FIL-ARIANE-ABSENT', `le fil d'Ariane mène à la page mère (${attendu.parent})`, fichier));
   }
-  const enfants = liensDe('[data-pages-enfants]');
+  const format3 = $('html').attr('data-format') === '3';
+  const deLaListe = format3 ? [...liensDe('[data-outil-voyants]')].map((a) => a.replace(/#.*$/, '')) : [];
+  const enfants = new Set([...liensDe('[data-pages-enfants]'), ...deLaListe]);
   const enfantsManquants = attendu.enfants.filter((a) => !enfants.has(a));
   if (enfantsManquants.length > 0) {
     constats.push(erreur('PAGES-ENFANTS-ABSENTES', `la page mère liste ses pages enfants construites (data-pages-enfants) ; manquent : ${enfantsManquants.join(', ')}`, fichier));
   }
-  const format3 = $('html').attr('data-format') === '3';
-  const liees = new Set([...liensDe('[data-pages-liees]'), ...(format3 ? liensDe('[data-corps]') : [])]);
+  const liees = new Set([...liensDe('[data-pages-liees]'), ...(format3 ? liensDe('[data-corps]') : []), ...deLaListe]);
   const lieesManquantes = attendu.liees.filter((a) => !liees.has(a));
   if (lieesManquantes.length > 0) {
-    constats.push(erreur('PAGES-LIEES-ABSENTES', `la page affiche les pages liées dans le plan et construites (data-pages-liees${format3 ? ', ou le texte, data-corps' : ''}) ; manquent : ${lieesManquantes.join(', ')}`, fichier));
+    constats.push(erreur('PAGES-LIEES-ABSENTES', `la page affiche les pages liées dans le plan et construites (data-pages-liees${format3 ? ', le texte, data-corps, ou la liste des voyants' : ''}) ; manquent : ${lieesManquantes.join(', ')}`, fichier));
   }
   return constats;
 }

@@ -42,10 +42,122 @@ prochaine_revue: 2027-11-14
 # Texte mis à jour validé par Houssem le 14/11/2026 (15 h 27), avec la demande n° 23 (paquet travaux/etape-8/paquet-lot-3b.md).
 # Encadré au format 2 réduit à une ligne d'exemple, suivie de la grille des dessins (demande de changement n° 41, lot U2) :
 # validé par Houssem le 21/11/2026 (7 h 11) sur la maquette (paquet travaux/etape-12/lot-u2/paquet-u2.md).
+# Format 3 (demande de changement n° 51, lot 2) : page à tous les voyants, dessins à toucher puis liste ; jamais validée : à valider par
+# Houssem avec le lot 2. Remplace l'encadré d'une ligne, la grille des dessins, le filtre et les cartes des formats 1 et 2.
 # Encadré revalidé par Houssem le 24/12/2026 à 8 h 10 : seule la ligne d'écart du voyant moteur change (Citroën ajoutée, Seat
 #   alignée sur sa notice ; paquet travaux/etape-12/format-3/paquet-format-3.md, §7).
 validation: 6f8c426f3b917baa128ef2db21f2427c4df746c150dfa199c1f14af71fcdc987
-format: 2
+format: 3
+format3:
+  cas: []
+  liste:
+    aide: "Touchez le dessin qui s'est allumé : vous arrivez sur sa consigne, plus bas dans la page."
+    groupes:
+      - couleur: rouge
+        titre: "Voyants rouges : signification et quoi faire"
+        voyants:
+          - voyant: stop
+            titre: Voyant STOP
+            sens: "La voiture a détecté un défaut grave. L'autre voyant allumé, ou le message affiché, dit lequel."
+            consigne: "Arrêtez-vous dès que c'est sans danger, coupez le moteur, ne redémarrez pas."
+            suite: "Appelez un garage ou l'assistance. Le défaut peut venir du moteur, des freins, de la direction ou du circuit électrique."
+          - voyant: moteur-rouge
+            titre: Voyant moteur rouge
+            sens: Le moteur a une panne grave.
+          - voyant: huile-pression-rouge
+            titre: Voyant d'huile rouge
+            sens: "La pression d'huile est trop basse : le moteur n'est plus graissé comme il faut."
+          - voyant: temperature-rouge
+            titre: Voyant de température rouge
+            sens: "Le moteur chauffe trop, ou il manque du liquide de refroidissement."
+            consigne: "Arrêtez-vous dès que c'est sans danger, et laissez refroidir le moteur."
+            suite: "PROVISOIRE : à remplacer par la page surchauffe."
+          - voyant: batterie-rouge
+            titre: Voyant batterie
+            sens: "Le circuit qui recharge la batterie est en panne : alternateur, courroie ou cosses."
+          - voyant: frein-rouge
+            titre: Voyant de freinage rouge
+            sens: "Il manque du liquide de frein, ou le circuit de freinage a une panne."
+          - voyant: abs-et-frein
+            titre: Voyants ABS et freinage rouge ensemble
+            sens: Une partie du freinage est en panne.
+          - voyant: direction-rouge
+            titre: Voyant volant rouge
+            sens: "La direction n'est plus assistée."
+          - voyant: adblue-demarrage-impossible
+            titre: "AdBlue à zéro : « 0 km », ou « démarrage impossible »"
+            sens: "Le réservoir d'AdBlue est vide, ou le système est en panne : une fois coupé, le moteur ne redémarre plus."
+          - voyant: frein-stationnement
+            titre: Voyant du frein à main
+            sens: "Le frein à main est serré, ou mal desserré."
+      - couleur: orange
+        titre: "Voyants orange : signification et quoi faire"
+        voyants:
+          - voyant: moteur-orange-fixe
+            titre: Voyant moteur orange, fixe
+            sens: "L'antipollution ou la gestion du moteur a un défaut."
+          - voyant: moteur-orange-clignotant
+            titre: Voyant moteur orange, qui clignote
+            sens: "Le moteur a des ratés : il brûle mal son carburant."
+          - voyant: huile-niveau
+            titre: "Voyant orange, ou message de niveau d'huile"
+            sens: "La voiture a mesuré un niveau d'huile trop bas."
+          - voyant: pression-pneus
+            titre: Voyant de pression des pneus, fixe
+            sens: "Un ou plusieurs pneus sont sous-gonflés, peut-être crevés."
+          - voyant: pression-pneus-systeme
+            titre: "Voyant de pression des pneus, qui clignote puis reste allumé"
+            sens: "La panne vient du système qui surveille les pneus."
+          - voyant: airbag-defaut
+            titre: "Voyant airbag allumé, ou qui clignote"
+            sens: "Un airbag, ou une ceinture, a un défaut."
+          - voyant: abs
+            titre: Voyant ABS seul
+            sens: "L'antiblocage des roues ne marche plus. Les freins, eux, marchent toujours."
+          - voyant: esp-defaut
+            titre: Voyant ESP, fixe
+            sens: "Le contrôle de stabilité est en panne."
+          - voyant: esp-clignotant
+            titre: Voyant ESP, qui clignote
+            sens: "L'ESP est en train de corriger une perte d'adhérence."
+          - voyant: fap
+            titre: Voyant FAP
+            sens: "Le filtre à particules commence à se boucher."
+          - voyant: adblue-reserve
+            titre: "Voyant AdBlue, avec des kilomètres"
+            sens: "Le réservoir d'AdBlue sera bientôt vide."
+          - voyant: adblue-defaut
+            titre: "Voyant AdBlue, avec un message de défaut"
+            sens: "Le système antipollution a un défaut, ou l'AdBlue ajouté ne convient pas."
+            suite: "Par exemple « Antipollution à contrôler » ou « … KM blocage antipollution ». Le voyant moteur est allumé aussi ? Suivez sa consigne, plus prudente. Vous venez d'ajouter de l'AdBlue ? Dites-le au garage : un mauvais liquide peut déclencher l'alerte."
+          - voyant: prechauffage
+            titre: "Voyant de préchauffage, au démarrage"
+            sens: "Les bougies d'un moteur diesel chauffent. Le voyant clignote ? C'est une panne : voyez sa page."
+          - voyant: direction-orange
+            titre: Voyant volant orange ou jaune
+            sens: "La direction assistée a un défaut."
+          - voyant: entretien-vidange
+            titre: "Clé, ou message de révision"
+            sens: "La révision ou la vidange est à faire bientôt, ou elle est en retard."
+          - voyant: airbag-passager-desactive
+            titre: "Témoin « airbag passager OFF »"
+            sens: "L'airbag du passager avant est coupé."
+  sommaire:
+    - vers: Comment lire un voyant
+      libelle: Lire un voyant
+    - vers: "Un voyant s'allume quand on met le contact, puis s'éteint"
+      libelle: Allumé au démarrage
+    - vers: "Que veut dire la couleur d'un voyant ?"
+      libelle: Rouge ou orange
+    - vers: "Un voyant orange permet-il toujours de rouler ?"
+      libelle: "Orange : peut-on rouler ?"
+    - vers: "Est-ce dangereux de rouler avec le voyant moteur orange allumé ?"
+      libelle: Voyant moteur orange
+    - vers: "Point d'exclamation, zigzag, clé, triangle : quel voyant est-ce ?"
+      libelle: Reconnaître un dessin
+    - vers: "Dacia Sandero 3, Renault Clio 5… et sur votre voiture ?"
+      libelle: Et sur votre voiture ?
+  ensuite: {}
 illustration:
   fichier: accueil-tableau-de-bord
   alt: "Le combiné d'instruments, avec cinq voyants allumés : quatre sur l'écran entre les compteurs, le voyant ABS juste en dessous"
@@ -54,63 +166,66 @@ illustration:
 
 ## Comment lire un voyant
 
-Regardez le dessin, puis la couleur, puis la façon dont le voyant s'allume : fixe ou clignotant. Plusieurs notices l'appellent « témoin » : c'est la même chose.
+{{visuel}}
 
-Un même dessin peut avoir plusieurs lignes dans la liste. Le voyant moteur en a trois : orange fixe, orange clignotant, rouge. Le voyant de pression des pneus en a deux : allumé fixe, ou qui clignote puis reste allumé.
+Regardez le dessin, puis la couleur, puis la façon dont il s'allume : fixe, ou clignotant. Certaines notices disent « témoin » : c'est la même chose.
 
-Lisez aussi le message affiché à côté du voyant : il peut changer la consigne, comme « Risque casse moteur » dans les notices {{notice:notice-renault-clio-5}} et {{notice:notice-dacia-sandero-3}}.
+Un même dessin peut avoir plusieurs sens. Le voyant moteur en a trois : orange fixe, orange qui clignote, rouge. Lisez aussi le message affiché à côté : « Risque casse moteur », sur une Renault Clio 5 ou une Dacia Sandero 3, demande de s'arrêter tout de suite et de couper le moteur ({{cite:notice-renault-clio-5|p. 125}}, {{cite:notice-dacia-sandero-3|p. 102}}).
 
-Pour ne voir que les voyants orange ou jaunes, ou que les rouges, utilisez le filtre de la liste.
+## Un voyant s'allume quand on met le contact, puis s'éteint
 
-## Un voyant s'allume à la mise du contact, puis s'éteint
+C'est normal. Sur la Peugeot 208, par exemple, certains voyants rouges ou orange s'allument quelques secondes quand on met le contact, et doivent s'éteindre dès que le moteur démarre ({{cite:notice-peugeot-208|p. 12}}).
 
-Dans la notice {{notice:notice-peugeot-208}}, certains témoins d'alerte, rouges ou orange, s'allument quelques secondes à la mise du contact, et doivent s'éteindre dès le démarrage du moteur ({{cite:notice-peugeot-208|p. 12}}). S'il reste allumé après le démarrage, ou s'il s'allume en roulant, cherchez sa ligne dans la liste.
+S'il reste allumé moteur en marche, ou s'il s'allume en roulant, cherchez-le dans la liste.
 
 ## Que veut dire la couleur d'un voyant ?
 
-La couleur seule ne dit pas quoi faire. « L'allumage d'un témoin d'alerte (rouge ou orange) peut indiquer l'apparition d'une anomalie nécessitant un diagnostic complémentaire », dit {{notice:notice-peugeot-208}} ({{cite:notice-peugeot-208|p. 12}}) : c'est la consigne de chaque voyant qui décide, et la liste la donne.
+Rouge : arrêtez-vous. Dans cette liste, un seul voyant rouge fait exception, celui du frein à main. Orange : cela dépend du voyant, la couleur ne suffit pas.
 
-Le règlement ONU n° 121, qui porte sur l'homologation des véhicules, fixe la couleur de certains voyants ({{cite:reglement-onu-121|§ 5.4.1 et tableau, colonne 5}}) : rouge pour la pression d'huile, la température du liquide de refroidissement et l'état de charge de la batterie ; jaune pour l'antiblocage des freins (ABS), l'autodiagnostic du moteur, le préchauffage diesel et le sous-gonflage des pneus ; vert pour les feux de croisement et les clignotants ; bleu pour les feux de route. Pour un voyant que ce tableau n'énumère pas, le constructeur choisit la couleur, selon les directives d'une norme, ISO 2575 ({{cite:reglement-onu-121|§ 5.4.2}}). Pour certains symboles, le tableau admet aussi une autre couleur, qui change la signification ({{cite:reglement-onu-121|note 20}}) : dans {{notice:notice-dacia-sandero-3}}, le voyant de température s'allume en bleu au démarrage, et devient rouge en cas d'alerte ({{cite:notice-dacia-sandero-3|p. 111}}).
+Une partie de ces couleurs est fixée par un règlement international, le n° 121 de l'ONU ({{cite:reglement-onu-121|§ 5.4.1 et tableau, colonne 5}}) :
 
-Ce règlement fixe un symbole et une couleur : il ne dit pas si vous pouvez rouler.
+- **rouge** : pression d'huile, température du moteur, charge de la batterie ;
+- **jaune** : ABS, moteur, préchauffage du diesel, pneus sous-gonflés ;
+- **vert** : feux de croisement, clignotants ;
+- **bleu** : feux de route.
 
-Le règlement dit « jaune ». {{notice:notice-peugeot-208}} parle de témoins « de couleur orange » ({{cite:notice-peugeot-208|p. 14}}), {{notice:notice-seat-ibiza}} de témoins « jaunes » ({{cite:notice-seat-ibiza|p. 93-94}}) : la liste les range sous une seule couleur.
+Pour les autres, le constructeur choisit en suivant une norme ({{cite:reglement-onu-121|§ 5.4.2}}). Orange ou jaune, c'est la même alerte : la notice de la Peugeot 208 dit « orange », celle de la Seat Ibiza dit « jaune » ({{cite:notice-peugeot-208|p. 14}}, {{cite:notice-seat-ibiza|p. 93-94}}).
+
+Un voyant peut aussi changer de couleur. Sur la Dacia Sandero 3, celui de la température est bleu au démarrage, et devient rouge quand le moteur chauffe trop ({{cite:reglement-onu-121|note 20}}, {{cite:notice-dacia-sandero-3|p. 111}}).
 
 ## Un voyant orange permet-il toujours de rouler ?
 
-Non. Une idée répandue veut qu'un voyant orange laisse rouler sans s'arrêter ; ce n'est pas ce que disent toutes les notices lues.
+Non. Deux voyants orange demandent de s'arrêter : le [voyant moteur](#da-voyant-moteur-orange-fixe), fixe ou clignotant, et celui de la [pression des pneus](#da-voyant-pression-pneus) quand il reste fixe. Avec les autres, vous pouvez rouler ; la liste dit à quelle condition.
 
-Pour le voyant moteur orange allumé fixe, {{notice:notice-toyota-yaris}} demande d'arrêter immédiatement le véhicule dans un endroit sûr ({{cite:notice-toyota-yaris|p. 293}}). D'où la consigne « {{verdict:moteur-orange-fixe}} », et l'écart entre les marques affiché dans l'encadré. Pour le voyant de pression des pneus allumé fixe, orange lui aussi, la consigne est la même : « {{verdict:pression-pneus}} ».
-
-À l'inverse, un voyant rouge n'impose pas toujours l'arrêt. Le voyant de frein de stationnement, rouge, signale le frein à main serré : « {{verdict:frein-stationnement}} », une fois le frein complètement desserré ; le voyant doit alors s'éteindre.
-
-Si ce voyant reste allumé, ce n'est plus ce cas : voyez le [voyant de freinage rouge](#da-voyant-frein-rouge). S'il clignote, {{notice:notice-peugeot-208}} signale pour le frein électrique un serrage ou un desserrage défaillant, et demande l'arrêt du véhicule ({{cite:notice-peugeot-208|p. 14}}).
-
-Chaque groupe de la liste compte ses verdicts : c'est la ligne de votre voyant qui décide, pas sa couleur.
+À l'inverse, le voyant rouge du [frein à main](#da-voyant-frein-stationnement) n'annonce pas de panne : desserrez complètement le frein, et il s'éteint. S'il reste allumé, faites comme pour le [voyant de freinage rouge](#da-voyant-frein-rouge) : arrêtez-vous et appelez un garage. S'il clignote, arrêtez-vous aussi : sur la Peugeot 208, cela veut dire que le frein électrique se serre ou se desserre mal ({{cite:notice-peugeot-208|p. 14}}).
 
 ## Est-ce dangereux de rouler avec le voyant moteur orange allumé ?
 
-{{repere:moteur-orange-fixe}}
+S'il clignote, oui : le catalyseur peut être détruit. Levez le pied et arrêtez-vous dès que c'est sans danger.
 
-La [page Voyant moteur](/voyants/moteur/) donne ses causes possibles et ce que dit chaque notice, y compris quand le voyant clignote.
+S'il est fixe, garez-vous d'abord : la suite dépend de votre voiture. La [page du voyant moteur](/voyants/moteur/) donne la consigne de six notices, les causes et les prix.
 
-## « Point d'exclamation », « zig zag », « clé », « huile » : quel voyant est-ce ?
+## Point d'exclamation, zigzag, clé, triangle : quel voyant est-ce ?
 
-- **Cercle avec un point d'exclamation** : le [voyant de freinage rouge](#da-voyant-frein-rouge).
-- **Fer à cheval avec un point d'exclamation** : le [voyant de pression des pneus](#da-voyant-pression-pneus).
-- **Volant avec un point d'exclamation** : le voyant de direction, [orange](#da-voyant-direction-orange) ou [rouge](#da-voyant-direction-rouge).
-- **Voiture qui dérape, avec des traces en zig zag** : le voyant ESP (contrôle de stabilité), [qui clignote](#da-voyant-esp-clignotant) ou [allumé fixe](#da-voyant-esp-defaut).
-- **Clé** : le [rappel d'entretien](#da-voyant-entretien-vidange). Attention : dans les notices {{notice:notice-renault-clio-5}} et {{notice:notice-dacia-sandero-3}}, la clé est le témoin Service, et ces notices demandent « un arrêt au plus tôt chez un Représentant de la marque en conduisant avec ménagement » ({{cite:notice-renault-clio-5|p. 136}}, {{cite:notice-dacia-sandero-3|p. 110}}).
-- **Huile** : en rouge, la [pression d'huile](#da-voyant-huile-pression-rouge) ; en orange ou par un message, le [niveau d'huile](#da-voyant-huile-niveau).
-- **STOP** : le [voyant STOP](#da-voyant-stop), rouge, qui s'allume avec un autre témoin ou un message : « {{verdict:stop}} ». Les notices {{notice:notice-renault-clio-5}} et {{notice:notice-dacia-sandero-3}} disent que ce témoin « vous impose, pour votre sécurité, un arrêt impératif et immédiat compatible avec les conditions de circulation » ({{cite:notice-renault-clio-5|p. 136}}, {{cite:notice-dacia-sandero-3|p. 110}}).
-- **Triangle avec un point d'exclamation** : pas de ligne propre dans la liste, car seules les notices {{notice:notice-renault-clio-5}} et {{notice:notice-dacia-sandero-3}}, d'un même groupe, lui donnent une consigne propre. Elles l'appellent témoin d'alerte : s'il s'allume en rouge en roulant, accompagné du témoin STOP, il impose le même arrêt impératif que le [voyant STOP](#da-voyant-stop) ; s'il s'allume en jaune en roulant, accompagné du témoin Service (la clé), il « nécessite un arrêt au plus tôt chez un Représentant de la marque en conduisant avec ménagement » ({{cite:notice-renault-clio-5|p. 138}}, {{cite:notice-dacia-sandero-3|p. 112}}). Dans {{notice:notice-seat-ibiza}}, le voyant central d'alerte, rouge ou jaune, renvoie aux informations affichées à l'écran ({{cite:notice-seat-ibiza|p. 93}}) : lisez le message, il dit quel système est en cause ; pour une autre voiture, cherchez-le dans sa notice et, en cas de doute, demandez l'avis d'un professionnel.
-- **Préchauffage (spirale) qui clignote** : pas de ligne propre dans la liste, qui ne donne que le voyant allumé quelques secondes à la mise du contact. Dans {{notice:notice-seat-ibiza}}, il signale un dysfonctionnement de la gestion du moteur diesel : « Faites immédiatement contrôler le moteur par un atelier spécialisé. » ({{cite:notice-seat-ibiza|p. 289}}).
-- **Courroie de distribution** : aucune ligne de la liste. Le site ne donne pas de verdict pour ce voyant : cherchez-le dans la notice de votre voiture et, en cas de doute, demandez l'avis d'un professionnel.
+- **Point d'exclamation dans un cercle** : le [voyant de freinage](#da-voyant-frein-rouge), rouge.
+- **Point d'exclamation dans un fer à cheval** : la [pression des pneus](#da-voyant-pression-pneus).
+- **Point d'exclamation à côté d'un volant** : la direction assistée, [orange](#da-voyant-direction-orange) ou [rouge](#da-voyant-direction-rouge).
+- **Voiture avec des zigzags** : l'ESP, [fixe](#da-voyant-esp-defaut) ou [qui clignote](#da-voyant-esp-clignotant).
+- **Clé** : la [révision ou la vidange](#da-voyant-entretien-vidange). Sur la Renault Clio 5 et la Dacia Sandero 3, c'est le voyant Service : roulez doucement et allez au garage au plus tôt ({{cite:notice-renault-clio-5|p. 136}}, {{cite:notice-dacia-sandero-3|p. 110}}).
+- **Burette d'huile** : la [pression d'huile](#da-voyant-huile-pression-rouge) en rouge, le [niveau d'huile](#da-voyant-huile-niveau) en orange.
+- **STOP** : le [voyant STOP](#da-voyant-stop), rouge. Arrêtez-vous et coupez le moteur.
+- **Spirale** : le [préchauffage](#da-voyant-prechauffage) d'un moteur diesel. Si elle clignote, faites contrôler le moteur sans attendre : c'est ce que demande la notice de la Seat Ibiza ({{cite:notice-seat-ibiza|p. 289}}).
 
-## « Voyant orange Dacia », « tableau de bord Clio » : et votre voiture ?
+Le **triangle avec un point d'exclamation** annonce un autre problème : lisez le message affiché, il dit lequel. S'il est rouge avec STOP, arrêtez-vous et coupez le moteur.
 
-Le verdict de chaque ligne ne dépend pas de votre marque : c'est le plus prudent des notices lues, celles de {{notice:notice-dacia-sandero-3}}, {{notice:notice-peugeot-208}}, {{notice:notice-renault-clio-5}}, {{notice:notice-seat-ibiza}} et {{notice:notice-toyota-yaris}}, et celle de {{notice:notice-citroen-c3}} pour le voyant STOP.
+S'il est jaune avec la clé, sur la Renault Clio 5 et la Dacia Sandero 3, roulez doucement et allez au garage au plus tôt ({{cite:notice-renault-clio-5|p. 138}}, {{cite:notice-dacia-sandero-3|p. 112}}). Sur la Seat Ibiza, suivez le message de l'écran ({{cite:notice-seat-ibiza|p. 93}}).
 
-Une consigne citée ne vaut que pour le modèle de sa notice : une autre Dacia, ou une autre génération de Clio, peut donner une consigne différente. La notice de votre propre voiture fait foi pour votre véhicule : si elle donne une consigne différente, suivez-la.
+Le voyant de la **courroie de distribution** n'est pas dans la liste : decodauto n'a pas de consigne vérifiée à vous donner. Cherchez-le dans la notice de votre voiture ; dans le doute, demandez l'avis d'un garage avant de rouler.
 
-Le site ne propose pas de tableau de bord modèle par modèle. Cette liste ne couvre ni les voitures hybrides ou électriques, ni les deux-roues.
+## Dacia Sandero 3, Renault Clio 5… et sur votre voiture ?
+
+Les dessins se ressemblent d'une voiture à l'autre, les consignes pas toujours. Cette liste donne la plus prudente de six notices : Citroën C3, Dacia Sandero 3, Peugeot 208, Renault Clio 5, Seat Ibiza et Toyota Yaris.
+
+Sur la page d'un voyant, touchez votre voiture : vous lisez la consigne de sa notice. Si elle n'y est pas, ou si c'est une autre génération, c'est la notice rangée dans votre voiture qui fait foi.
+
+La liste ne couvre ni les voitures hybrides ou électriques, ni les deux-roues.

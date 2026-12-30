@@ -32,6 +32,7 @@
 //  - FORMAT3-SOMMAIRE : le sommaire mène à chaque titre du texte et rappelle que le texte est rédigé par une IA ;
 //  - FORMAT3-VISUEL : une photo du registre ou une illustration du site, nommée, et une seule ;
 //  - FORMAT2-METHODE et FORMAT2-PARAGRAPHES : mêmes règles qu'au format 2 sur le texte rédigé.
+// Page de tous les voyants (outil) : FORMAT3-TOUS-VOYANTS et FORMAT3-DESSINS, dans controle-outil-format3.ts.
 // « Rien n'est caché sans que ce soit dit » : les consignes par voiture s'affichent au choix du lecteur (feuille de style) ; la
 // page le lui demande, et la consigne la plus prudente est affichée avant. Module testé par tests/format3.test.ts.
 // ---------------------------------------------------------------------------------------------
@@ -60,6 +61,8 @@ import {
   voituresDesRenvois,
   voyantsDuCas,
 } from './format3.ts';
+import { constatsDeLaListe, constatsListeAffichee, rangeesDeLaListe } from './controle-outil-format3.ts';
+import type { DonneesDeLaListe } from './outil-format3.ts';
 import { TEXTES_FORMAT3 } from './charte.ts';
 import { pagesDuReleve, pagesDuRenvoi } from './pages-citees.ts';
 import { fourchetteAffichee, type DonneesCouts } from './cout.ts';
@@ -82,7 +85,10 @@ export interface DonneesFormat3 {
   sources: ReadonlyMap<string, SourceDuRegistre>;
   voyants: ReadonlyMap<string, VoyantBase>;
   couts: DonneesCouts;
+  /** Page de tous les voyants : plan du site, libellé de chaque page construite, consigne de chaque voyant sur sa page. */
+  liste?: Omit<DonneesDeLaListe, 'voyants'> | undefined;
 }
+const donneesDeLaListe = (donnees: DonneesFormat3): DonneesDeLaListe => ({ voyants: donnees.voyants, plan: donnees.liste?.plan ?? new Map(), libelles: donnees.liste?.libelles ?? new Map(), casDesVoyants: donnees.liste?.casDesVoyants });
 
 const n = normaliserTexte;
 /** Mots qui disent de s'arrêter ou de ne pas démarrer (texte normalisé : sans accents ni ponctuation). */
@@ -166,7 +172,7 @@ export function constatsTextesFormat3(page: PageEditoriale, lignes: readonly Lig
   const { format3 } = page;
   if (format3 === undefined) return [erreur('FORMAT3-CAS', 'page au format 3 sans champ « format3 »', fichier)];
   return [
-    ...constatsPrudence(page, format3, lignes, fichier),
+    ...constatsPrudence(page, format3, lignes, donnees, fichier),
     ...constatsLampes(format3, lignes, donnees.voyants, fichier),
     ...constatsDessins(page, format3, lignes, fichier),
     ...constatsVoitures(format3, lignes, donnees, fichier),
@@ -174,22 +180,26 @@ export function constatsTextesFormat3(page: PageEditoriale, lignes: readonly Lig
   ];
 }
 
-function constatsPrudence(page: PageEditoriale, format3: Format3, lignes: readonly LigneResolue[], fichier: string): ConstatFormat3[] {
+function constatsPrudence(page: PageEditoriale, format3: Format3, lignes: readonly LigneResolue[], donnees: DonneesFormat3, fichier: string): ConstatFormat3[] {
   const constats: ConstatFormat3[] = [];
-  const tus = (nom: string, action: string, affiche: string): void => {
-    const gestes = gestesTus(action, affiche);
-    if (gestes.length > 0) constats.push(erreur('FORMAT3-PRUDENCE', `${nom} : l'action validée demande aussi ${gestes.map((g) => `« ${g} »`).join(', ')} ; le texte affiché ne le dit pas : « ${affiche} »`, fichier));
+  const signaler = (regle: string, message: string): void => void constats.push(erreur(regle, message, fichier));
+  /** Une situation, ou une rangée de la liste des voyants : l'arrêt dit en grand, chaque geste de l'action validée, l'urgence. */
+  const prudence = (nom: string, ligne: LigneResolue, consigne: string, suite: string): void => {
+    if (interdit(ligne.verdict) && !ditDeSArreter(consigne)) signaler('FORMAT3-PRUDENCE', `${nom} : le niveau de sa ligne est « ${ligne.verdict} », sa consigne dit de s'arrêter ou de ne pas démarrer ; écrite : « ${consigne} »`);
+    const affiche = `${consigne} ${suite}`;
+    const gestes = gestesTus(ligne.action, affiche);
+    if (gestes.length > 0) signaler('FORMAT3-PRUDENCE', `${nom} : l'action validée demande aussi ${gestes.map((g) => `« ${g} »`).join(', ')} ; le texte affiché ne le dit pas : « ${affiche} »`);
+    if (urgenceTue(ligne, affiche)) signaler('FORMAT3-PRUDENCE', `${nom} : l'urgence de sa ligne est « ${ligne.urgence} », le texte affiché dit d'agir sans attendre ; écrit : « ${affiche} »`);
   };
+  // Page de tous les voyants : la liste donne la situation de l'encadré avec les autres.
+  constatsDeLaListe(page, format3, donneesDeLaListe(donnees), signaler);
+  const deLaListe = rangeesDeLaListe(page, format3, donneesDeLaListe(donnees), signaler);
+  for (const r of deLaListe) prudence(`voyant « ${r.titre} »`, r.ligne, r.consigne, r.suite);
   lignes.forEach((ligne, i) => {
+    if (ligne.voyant !== undefined && deLaListe.some((r) => r.voyant.id === ligne.voyant)) return;
     const siens = format3.cas.filter((c) => c.ligne === i + 1);
     if (siens.length !== 1) constats.push(erreur('FORMAT3-CAS', `ligne ${i + 1} de l'encadré (« ${ligne.situation.slice(0, 60)} ») : un cas, et un seul, la donne (format3.cas) ; trouvé : ${siens.length}`, fichier));
-    for (const cas of siens) {
-      if (interdit(ligne.verdict) && !ditDeSArreter(cas.consigne)) {
-        constats.push(erreur('FORMAT3-PRUDENCE', `cas « ${cas.titre} » : le niveau de sa ligne est « ${ligne.verdict} », sa consigne dit de s'arrêter ou de ne pas démarrer ; écrite : « ${cas.consigne} »`, fichier));
-      }
-      tus(`cas « ${cas.titre} »`, ligne.action, `${cas.consigne} ${cas.suite}`);
-      if (urgenceTue(ligne, `${cas.consigne} ${cas.suite}`)) constats.push(erreur('FORMAT3-PRUDENCE', `cas « ${cas.titre} » : l'urgence de sa ligne est « ${ligne.urgence} », le texte affiché dit d'agir sans attendre ; écrit : « ${cas.consigne} ${cas.suite} »`, fichier));
-    }
+    for (const cas of siens) prudence(`cas « ${cas.titre} »`, ligne, cas.consigne, cas.suite);
   });
   const enTrop = format3.cas.filter((c) => c.ligne !== undefined && c.ligne > lignes.length);
   if (enTrop.length > 0) constats.push(erreur('FORMAT3-CAS', `cas sans ligne dans l'encadré : ${enTrop.map((c) => `« ${c.titre} » (ligne ${c.ligne})`).join(', ')}`, fichier));
@@ -360,6 +370,7 @@ function constatsPrix(page: PageEditoriale, format3: Format3, donnees: DonneesFo
   }
   const ecrits = [
     ...format3.cas.flatMap((c) => [c.titre, c.consigne, c.suite]),
+    ...(format3.liste?.groupes ?? []).flatMap((g) => g.voyants.flatMap((l) => [l.titre, l.sens, l.consigne ?? '', l.suite ?? ''])),
     ...(format3.voitures?.liste ?? []).flatMap((v) => v.consignes.flatMap((k) => (k.texte !== undefined ? [k.texte] : []))),
     ...(format3.gestes?.liste ?? []).flatMap((g) => [g.titre, g.texte]),
     ...causes.flatMap((c) => [c.cause, c.explication ?? '']),
@@ -408,7 +419,8 @@ export function controlerFormat3(page: PageEditoriale, html: string, fichier: st
   }
   const premiere = page.reponse_directe !== undefined ? '[data-reponse-directe]' : '[data-encadre-decision]';
   const signatures = $('[data-signature]');
-  if (signatures.length === 1 && !signatures.next().is(premiere)) {
+  if (format3.liste !== undefined) constatsListeAffichee(page, format3, $, { ...donneesDeLaListe(attendus), sources: attendus.sources }, e);
+  else if (signatures.length === 1 && !signatures.next().is(premiere)) {
     e('FORMAT3-ORDRE', `${page.reponse_directe !== undefined ? 'la réponse directe' : 'la première situation'} suit immédiatement la signature`);
   }
   const ordre = $('*').toArray();
@@ -486,7 +498,7 @@ export function controlerFormat3(page: PageEditoriale, html: string, fichier: st
   // Rien de masqué (FORMAT3-MASQUE), dessins décoratifs mis à part.
   const styleMasque = (style: string | undefined): boolean => /display\s*:\s*none|visibility\s*:\s*hidden|opacity\s*:\s*0(?![.\d])|font-size\s*:\s*0(?![.\d])/i.test(style ?? '');
   const masque = (el: Selection): boolean => el.is('[hidden], [inert], details, dialog, template') || styleMasque(el.attr('style')) || (el.is('[aria-hidden="true"]') && el.closest('svg').length === 0 && el.text().trim() !== '');
-  for (const [selecteur, nom] of [['[data-encadre-ligne]', 'une situation'], ['[data-signature]', 'la signature'], ['[data-reponse-directe]', 'la réponse directe'], ['[data-depannage]', 'la consigne sur autoroute'], ['[data-tutoriel-etapes]', 'une étape']] as const) {
+  for (const [selecteur, nom] of [['[data-encadre-ligne], [data-outil-ligne]', 'une situation'], ['[data-outil-index]', 'un dessin à toucher'], ['[data-signature]', 'la signature'], ['[data-reponse-directe]', 'la réponse directe'], ['[data-depannage]', 'la consigne sur autoroute'], ['[data-tutoriel-etapes]', 'une étape']] as const) {
     const cache = elements(selecteur).some((el) => [el, ...el.parents().toArray().map((p) => $(p) as Selection), ...el.find('*').toArray().map((p) => $(p) as Selection)].some(masque));
     if (cache) e('FORMAT3-MASQUE', `${nom} ou un bloc qui la contient est masqué (hidden, details, dialog, template, display:none, aria-hidden sur du texte)`);
   }

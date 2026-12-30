@@ -9,6 +9,7 @@ import { cwd } from 'node:process';
 import Base from '../layouts/Base.astro';
 import { modeleDeLaPage, pageSocle, refusFormat1 } from '../lib/modeles.ts';
 import { voyantsDesPages } from '../lib/format2.ts';
+import { casDesVoyants } from '../lib/outil-format3.ts';
 import { cheminDAriane, sectionMethodeHtml } from '../lib/composants.ts';
 import { scriptsAPropos, scriptsPageEditoriale, type AuteurDeclare } from '../lib/donnees-structurees.ts';
 import { imagesArticle } from '../lib/images-article.ts';
@@ -49,7 +50,8 @@ export async function getStaticPaths() {
   // Tuile des pages liées au format 2 : voyant de l'encadré d'une page code défaut ou pneus et obligations ; aucune pour une
   // page panne ou dossier (voyantsDesPages, src/lib/format2.ts).
   const voyantDesPages = voyantsDesPages(entrees);
-  const site = { ...lu.site, voyantDesPages };
+  // Consigne de chaque voyant, telle que la donne sa page (page de tous les voyants au format 3, src/lib/outil-format3.ts).
+  const site = { ...lu.site, voyantDesPages, casDesVoyants: casDesVoyants(entrees.map(({ page }) => page), lu.site.voyants) };
   // Fiches auteur (page « à propos ») : l'auteur d'une page éditoriale est celui de sa fiche (données structurées, livrable 7.5a).
   const entreesSocle = await getCollection('socle');
   const adresseAPropos = site.plan.get(PAGE_METHODE)?.adresse;

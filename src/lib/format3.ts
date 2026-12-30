@@ -264,6 +264,16 @@ function attributsDeLigne(c: Contexte, cas: Cas): string {
   return `${ancre} data-encadre-ligne data-ligne="${trouvee.rang}" data-verdict="${attributHtml(trouvee.ligne.verdict)}" data-urgence="${attributHtml(trouvee.ligne.urgence)}" data-notices="${notices.length}"`;
 }
 
+/** Consigne d'un voyant de la base, telle que la donne sa page au format 3 (casDesVoyants, src/lib/outil-format3.ts). */
+export interface CasDeVoyant {
+  page: string;
+  /** La page s'ouvre sur ce voyant : le lien vers elle n'a pas besoin de l'ancre de sa situation. */
+  ouvre: boolean;
+  consigne: string;
+  suite: string;
+  lampes?: readonly Lampe[];
+}
+
 /** Ce qu'il faut pour dessiner un voyant allumé ; il clignote quand son nom le dit. */
 interface VoyantAllume {
   nom: string;
@@ -323,11 +333,15 @@ export function imgPhotoFormat3(photo: Pick<Photo, 'id' | 'alt'>, tailles: strin
   return `<img src="${attributHtml(adressePhoto(photo.id, LARGEUR_PHOTO_DEFAUT))}" srcset="${attributHtml(srcset)}" sizes="${attributHtml(tailles)}" ${nom} width="${LARGEUR_PHOTO_DONNEES}" height="${hauteurPhoto(LARGEUR_PHOTO_DONNEES)}" ${chargement} decoding="async">`;
 }
 
-/** Visuel de la page : la photo du registre, avec sa légende et son crédit ; sans photo, l'illustration de la page. */
-export function visuel(c: Contexte, classe: keyof typeof PLACES_PHOTO): string {
+/**
+ * Visuel de la page : la photo du registre, avec sa légende et son crédit ; sans photo, l'illustration de la page. `dansLeTexte` : loin du
+ * premier écran, chargée en différé.
+ */
+export function visuel(c: Contexte, classe: keyof typeof PLACES_PHOTO, dansLeTexte = false): string {
   const photo = c.site.photos?.get(c.page.id);
   if (photo !== undefined) {
-    const { tailles, principale } = PLACES_PHOTO[classe];
+    const { tailles } = PLACES_PHOTO[classe];
+    const principale = PLACES_PHOTO[classe].principale && !dansLeTexte;
     return `<figure class="${classe}" data-photo="${attributHtml(photo.id)}">${imgPhotoFormat3(photo, tailles, principale ? 'principale' : 'differee')}<figcaption><span class="photo-legende">${texteHtml(legendePhoto(photo))}</span> ${creditPhoto(photo)}</figcaption></figure>`;
   }
   const { illustration } = c.page;
@@ -452,9 +466,10 @@ function pannesHtml(c: Contexte): string {
 /**
  * Marqueurs du format 3 dans le texte, chacun seul dans son paragraphe : « {{pannes}} » (tableau des pannes et des prix),
  * « {{voyants}} » (situations des voyants liés, puis la consigne sur autoroute), « {{cas:<n>}} » (n-ième ligne de l'encadré,
- * donnée comme une question et sa réponse).
+ * donnée comme une question et sa réponse), « {{visuel}} » (photo ou illustration de la page, là où le texte dit où regarder : page de
+ * tous les voyants).
  */
-export const MARQUEUR_FORMAT3 = /<p>\s*\{\{(pannes|voyants|cas:\d+)\}\}\s*<\/p>/g;
+export const MARQUEUR_FORMAT3 = /<p>\s*\{\{(pannes|voyants|visuel|cas:\d+)\}\}\s*<\/p>/g;
 const ENVELOPPE_DU_TEXTE = '<div class="corps" data-corps>';
 
 function voyantsHtml(c: Contexte): string {
@@ -475,7 +490,8 @@ function texteFormat3(c: Contexte, corpsHtml: string, rendu: RenduDuTexte): { ht
   const repere = (rang: number): string => `<!--da:${rang}-->`;
   // Le bloc est posé après le rendu des références et la typographie du texte : il a déjà les siennes.
   const prepare = corpsHtml.replace(MARQUEUR_FORMAT3, (_tout, marqueur: string) => {
-    blocs.push(marqueur === 'pannes' ? pannesHtml(c) : marqueur === 'voyants' ? voyantsHtml(c) : questionHtml(c, Number(marqueur.slice('cas:'.length))));
+    const bloc = marqueur === 'pannes' ? pannesHtml(c) : marqueur === 'voyants' ? voyantsHtml(c) : marqueur === 'visuel' ? visuel(c, 'photo', true) : questionHtml(c, Number(marqueur.slice('cas:'.length)));
+    blocs.push(bloc);
     return repere(blocs.length - 1);
   });
   const { html, citations } = rendu(prepare);
@@ -524,7 +540,9 @@ function ensuiteHtml(c: Contexte, texte: string): string {
   const liees = pagesASuivre(c.page.id, c.site);
   const inconnues = Object.keys(c.format3.ensuite).filter((id) => !liees.includes(id));
   if (inconnues.length > 0) echec(c.page, `« ensuite » : page(s) non liée(s) dans le plan, ou non construite(s) : ${inconnues.join(', ')}`);
-  const oubliees = liees.filter((id) => c.format3.ensuite[id] === undefined && !texte.includes(`href="${c.site.plan.get(id)?.adresse ?? ''}"`));
+  // Page de tous les voyants : chaque rangée mène déjà à la page de son voyant.
+  const parLaListe = new Set((c.format3.liste?.groupes ?? []).flatMap((g) => g.voyants.map((v) => c.site.voyants.get(v.voyant)?.page)));
+  const oubliees = liees.filter((id) => c.format3.ensuite[id] === undefined && !parLaListe.has(id) && !texte.includes(`href="${c.site.plan.get(id)?.adresse ?? ''}"`));
   if (oubliees.length > 0) echec(c.page, `page(s) liée(s) dans le plan, ni dans « ensuite » ni dans le texte : ${oubliees.join(', ')}`);
   const liens = Object.entries(c.format3.ensuite).map(([id, libelle]) => `<li><a href="${attributHtml(c.site.plan.get(id)?.adresse ?? '')}">${texteHtml(libelle)}</a></li>`);
   if (liens.length === 0) return '';
@@ -547,16 +565,21 @@ export function citationsStop(format3: Pick<Format3, 'voitures'>, voyants: Donne
 /**
  * Extraits à donner mot pour mot, par situation : toutes les citations d'une ligne saisie, et celles des voyants rattachés à
  * la page. Un voyant rattaché à une autre page garde ses extraits sur la sienne, liée depuis celle-ci (règle du tableau des
- * notices, livrable 6.4) ; ses pages restent dans « Sources ».
+ * notices, livrable 6.4) ; ses pages restent dans « Sources ». Sur la page de tous les voyants, c'est le cas de tous sauf STOP, qui n'a pas
+ * d'autre page.
  */
-export function extraitsDeLaPage(page: Pick<PageEditoriale, 'id'>, format3: Pick<Format3, 'cas' | 'voitures'>, lignes: readonly LigneResolue[], voyants: DonneesSite['voyants']): { titre: string; ligne: number; citations: ExtraitCite[] }[] {
+export function extraitsDeLaPage(page: Pick<PageEditoriale, 'id'>, format3: Pick<Format3, 'cas' | 'voitures' | 'liste'>, lignes: readonly LigneResolue[], voyants: DonneesSite['voyants']): { ligne?: number; titre: string; citations: ExtraitCite[] }[] {
   const stop = citationsStop(format3, voyants);
-  return format3.cas.flatMap((cas) => {
+  const deLaListe = (format3.liste?.groupes ?? []).flatMap((g) => g.voyants).flatMap((l) => {
+    const voyant = voyants.get(l.voyant);
+    return voyant?.page === page.id ? [{ titre: l.titre, citations: [...voyant.citations] }] : [];
+  });
+  return [...deLaListe, ...format3.cas.flatMap((cas) => {
     const ligne = cas.ligne !== undefined ? lignes[cas.ligne - 1] : undefined;
     if (cas.ligne === undefined || ligne === undefined) return [];
     if (ligne.voyant !== undefined && voyants.get(ligne.voyant)?.page !== page.id) return [];
-    return [{ titre: cas.titre, ligne: cas.ligne, citations: [...ligne.citations, ...stop.filter((s) => s.ligne === cas.ligne).map((s) => s.citation)] }];
-  });
+    return [{ ligne: cas.ligne, titre: cas.titre, citations: [...ligne.citations, ...stop.filter((s) => s.ligne === cas.ligne).map((s) => s.citation)] }];
+  })];
 }
 
 function extraitsHtml(c: Contexte): string {
@@ -603,6 +626,8 @@ export function sourcesCiteesFormat3(page: PageEditoriale, site: Pick<DonneesSit
   };
   const renvois: readonly Renvoi[] = [...(format3.renvois ?? []), ...(format3.gestes?.liste ?? []).flatMap((g) => (g.attente ?? []).flatMap((a) => a.renvois))];
   for (const s of citationsStop(format3, site.voyants)) ajouter(s.citation.source, s.citation.emplacement);
+  // Page de tous les voyants : chaque voyant de la liste est affiché, ses pages lues sont dans « Sources ».
+  for (const l of (format3.liste?.groupes ?? []).flatMap((g) => g.voyants)) for (const x of site.voyants.get(l.voyant)?.citations ?? []) ajouter(x.source, x.emplacement);
   for (const r of renvois) ajouter(r.source, r.page);
   for (const t of citationsDuTexte) ajouter(t.source, t.emplacement);
   return citees;
@@ -627,7 +652,8 @@ export function corpsDePage(c: Contexte, corpsHtml: string, rendu: RenduDuTexte)
 export function verifierTousPoses(c: Contexte): void {
   const oublies = c.format3.cas.filter((cas) => !c.poses.has(cas)).map((cas) => `« ${cas.titre} » (${cas.place})`);
   if (oublies.length > 0) echec(c.page, `cas jamais affiché(s) : ${oublies.join(', ')}`);
-  const sansCas = c.lignes.map((_l, i) => i + 1).filter((rang) => c.format3.cas.filter((cas) => cas.ligne === rang).length !== 1);
+  const deLaListe = new Set((c.format3.liste?.groupes ?? []).flatMap((g) => g.voyants.map((v) => v.voyant)));
+  const sansCas = c.lignes.flatMap((l, i) => (l.voyant !== undefined && deLaListe.has(l.voyant) ? [] : [i + 1])).filter((rang) => c.format3.cas.filter((cas) => cas.ligne === rang).length !== 1);
   if (sansCas.length > 0) echec(c.page, `ligne(s) de l'encadré sans cas, ou à plusieurs cas : ${sansCas.join(', ')}`);
 }
 

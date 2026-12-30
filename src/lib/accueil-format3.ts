@@ -112,7 +112,7 @@ export const textesDeLAccueil = (): string[] => [
   TEXTES_ACCUEIL_FORMAT3.quiIndependance,
 ];
 
-type VoyantDeLaBase = { id: string; page: string; pictogramme: string; couleur: string; verdict: Verdict; urgence: Urgence };
+export type VoyantDeLaBase = { id: string; page: string; pictogramme: string; couleur: string; verdict: Verdict; urgence: Urgence };
 
 /** Ce que l'accueil lit d'une page construite : son format, et le voyant de chaque situation de son encadré, dans l'ordre. */
 export interface EncadreDePage {
@@ -142,33 +142,53 @@ export interface EntreeDeGroupe {
 }
 
 /** La ligne la plus grave d'abord, comme dans l'outil (modeleOutilFormat2) ; à gravité égale, l'ordre de la base. */
-const parGravite = (a: VoyantDeLaBase, b: VoyantDeLaBase): number => rangVerdict(b.verdict) - rangVerdict(a.verdict) || rangUrgence(b.urgence) - rangUrgence(a.urgence);
+const parGravite = (a: Pick<VoyantDeLaBase, 'verdict' | 'urgence'>, b: Pick<VoyantDeLaBase, 'verdict' | 'urgence'>): number => rangVerdict(b.verdict) - rangVerdict(a.verdict) || rangUrgence(b.urgence) - rangUrgence(a.urgence);
+
+/**
+ * Dessins d'un groupe, dans l'ordre d'affichage, et les voyants de la base que chacun désigne, le plus grave d'abord. Une paire couleur
+ * et dessin de la base absente des groupes, ou l'inverse, est une erreur. Sert à l'accueil et à la page de tous les voyants.
+ */
+export function dessinsDuGroupe<V extends Omit<VoyantDeLaBase, 'page'>>(groupe: GroupeDeVoyants, voyants: readonly V[]): { pictogramme: string; siens: V[]; premier: V }[] {
+  const lignes = voyants.filter((v) => v.couleur === groupe.couleur && !LIGNES_SANS_ENTREE.includes(v.id));
+  const oublies = [...new Set(lignes.map((v) => v.pictogramme))].filter((p) => !groupe.pictogrammes.includes(p));
+  if (oublies.length > 0) throw new Error(`accueil : voyant(s) ${groupe.couleur}(s) de la base sans place sur l'accueil (GROUPES_ACCUEIL) : ${oublies.join(', ')}`);
+  return groupe.pictogrammes.map((pictogramme) => {
+    const siens = lignes.filter((v) => v.pictogramme === pictogramme).sort(parGravite);
+    const premier = siens[0];
+    if (premier === undefined) throw new Error(`accueil : aucun voyant ${groupe.couleur} « ${pictogramme} » dans la base (GROUPES_ACCUEIL)`);
+    return { pictogramme, siens, premier };
+  });
+}
+
+/** Un dessin et son libellé, trois par rangée au téléphone. */
+export const entreeDeDessin = (adresse: string, pictogramme: string, dessins: ReadonlyMap<string, string>): EntreeDeGroupe => {
+  const libelle = LIBELLES_COURTS_VOYANTS[pictogramme] ?? LIBELLES_PICTOGRAMMES[pictogramme];
+  const dessin = dessins.get(pictogramme);
+  if (libelle === undefined || dessin === undefined) throw new Error(`accueil : dessin ou libellé absent pour « ${pictogramme} »`);
+  return { adresse, libelle, dessin };
+};
+
+/** Un groupe de dessins à toucher, sur le fond sombre du tableau de bord. `attribut` : son repère pour les contrôles. */
+export const groupeDeDessins = (g: GroupeDeVoyants, attribut: string, entrees: readonly EntreeDeGroupe[]): string =>
+  `<div class="groupe ${g.couleur === 'rouge' ? 'r' : 'o'}" ${attribut}="${g.couleur}"><h2>${texteHtml(g.titre)}</h2><p class="quoi">${texteHtml(g.consigne)}</p><ul class="lampes" role="list">${entrees.map((v) => `<li><a href="${attributHtml(v.adresse)}">${pictogrammeDecoratif(v.dessin)}<span>${texteHtml(v.libelle)}</span></a></li>`).join('')}</ul></div>`;
 
 /**
  * Voyants d'un groupe, avec leur lien : là où se lit la consigne de CE voyant. Sa page, si elle s'ouvre sur lui. Sinon, le
  * lecteur qui a touché un voyant rouge lirait d'abord la consigne d'un autre, moins prudente parfois : le lien mène à sa
  * situation dans la page (format 3), ou à sa carte dans l'outil, d'où part le lien vers la page. Le témoin STOP n'a pas de page à
- * lui : sa carte. Une paire couleur et dessin de la base absente des groupes, ou l'inverse, est une erreur.
+ * lui : sa carte.
  */
 export function voyantsDuGroupe(groupe: GroupeDeVoyants, donnees: Pick<DonneesAccueilFormat3, 'voyants' | 'plan' | 'libelles' | 'encadres' | 'pictogrammes'>): EntreeDeGroupe[] {
-  const lignes = donnees.voyants.filter((v) => v.couleur === groupe.couleur && !LIGNES_SANS_ENTREE.includes(v.id));
-  const oublies = [...new Set(lignes.map((v) => v.pictogramme))].filter((p) => !groupe.pictogrammes.includes(p));
-  if (oublies.length > 0) throw new Error(`accueil : voyant(s) ${groupe.couleur}(s) de la base sans place sur l'accueil (GROUPES_ACCUEIL) : ${oublies.join(', ')}`);
   const outil = donnees.libelles.has(ID_OUTIL_VOYANTS) ? donnees.plan.get(ID_OUTIL_VOYANTS)?.adresse : undefined;
-  return groupe.pictogrammes.flatMap((pictogramme): EntreeDeGroupe[] => {
-    const siennes = lignes.filter((v) => v.pictogramme === pictogramme).sort(parGravite);
-    const premiere = siennes[0];
-    if (premiere === undefined) throw new Error(`accueil : aucun voyant ${groupe.couleur} « ${pictogramme} » dans la base (GROUPES_ACCUEIL)`);
-    if (new Set(siennes.map((v) => v.page)).size > 1) throw new Error(`accueil : le voyant ${groupe.couleur} « ${pictogramme} » mène à plusieurs pages`);
-    const page = premiere.page !== ID_OUTIL_VOYANTS && donnees.libelles.has(premiere.page) ? donnees.plan.get(premiere.page)?.adresse : undefined;
-    const carte = outil !== undefined ? `${outil}#${ancreLigneOutil(premiere.id)}` : undefined;
-    const encadre = donnees.encadres.get(premiere.page);
-    const ouvreLaPage = siennes.some((v) => v.id === encadre?.voyants[0]);
-    const adresse = page === undefined ? carte : ouvreLaPage ? page : encadre?.format === 3 ? `${page}#${ancreCas(premiere.id)}` : (carte ?? page);
-    const libelle = LIBELLES_COURTS_VOYANTS[pictogramme] ?? LIBELLES_PICTOGRAMMES[pictogramme];
-    const dessin = donnees.pictogrammes.get(pictogramme);
-    if (libelle === undefined || dessin === undefined) throw new Error(`accueil : dessin ou libellé absent pour « ${pictogramme} »`);
-    return adresse === undefined ? [] : [{ adresse, libelle, dessin }];
+  return dessinsDuGroupe(groupe, donnees.voyants).flatMap(({ pictogramme, siens, premier }): EntreeDeGroupe[] => {
+    if (new Set(siens.map((v) => v.page)).size > 1) throw new Error(`accueil : le voyant ${groupe.couleur} « ${pictogramme} » mène à plusieurs pages`);
+    const page = premier.page !== ID_OUTIL_VOYANTS && donnees.libelles.has(premier.page) ? donnees.plan.get(premier.page)?.adresse : undefined;
+    const carte = outil !== undefined ? `${outil}#${ancreLigneOutil(premier.id)}` : undefined;
+    const encadre = donnees.encadres.get(premier.page);
+    const ouvreLaPage = siens.some((v) => v.id === encadre?.voyants[0]);
+    const adresse = page === undefined ? carte : ouvreLaPage ? page : encadre?.format === 3 ? `${page}#${ancreCas(premier.id)}` : (carte ?? page);
+    const entree = entreeDeDessin(adresse ?? '', pictogramme, donnees.pictogrammes);
+    return adresse === undefined ? [] : [entree];
   });
 }
 
@@ -196,10 +216,7 @@ export function accueilFormat3Html(donnees: DonneesAccueilFormat3): string {
     `<p class="aide">${texteHtml(TEXTES_ACCUEIL_FORMAT3.aide)}</p></div></div></div>`,
   ].join('');
 
-  const groupes = GROUPES_ACCUEIL.map((g) => {
-    const entrees = voyantsDuGroupe(g, donnees).map((v) => `<li>${lien(v.adresse, `${pictogrammeDecoratif(v.dessin)}<span>${texteHtml(v.libelle)}</span>`)}</li>`);
-    return `<div class="groupe ${g.couleur === 'rouge' ? 'r' : 'o'}" data-accueil-groupe="${g.couleur}"><h2>${texteHtml(g.titre)}</h2><p class="quoi">${texteHtml(g.consigne)}</p><ul class="lampes" role="list">${entrees.join('')}</ul></div>`;
-  });
+  const groupes = GROUPES_ACCUEIL.map((g) => groupeDeDessins(g, 'data-accueil-groupe', voyantsDuGroupe(g, donnees)));
   const outil = adresse(ID_OUTIL_VOYANTS);
   const combine = `<section class="combine" id="voyants" data-accueil-voyants><div class="l"><div class="deuxgroupes">${groupes.join('')}</div>${outil !== undefined ? `<p class="tout" data-accueil-outil>${lien(outil, texteHtml(TEXTES_ACCUEIL_FORMAT3.outil))}</p>` : ''}</div></section>`;
 

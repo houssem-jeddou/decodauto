@@ -28,8 +28,8 @@ import {
 import { ID_OUTIL_VOYANTS, controlerLiensDuTexte, controlerStructurePlan, controlerVoyantsDansLePlan, indexerPlan } from './plan.ts';
 import { normaliserRecherche } from './texte.ts';
 import { constatsArbrePlace, constatsParagraphes, controlerFormat2 } from './controle-format2.ts';
-import { constatsTextesFormat3, controlerFormat3, type AttendusFormat3 } from './controle-format3.ts';
-import { sourcesCiteesFormat3 } from './format3.ts';
+import { constatsTextesFormat3, controlerFormat3, type AttendusFormat3, type DonneesFormat3 } from './controle-format3.ts';
+import { sourcesCiteesFormat3, type CasDeVoyant } from './format3.ts';
 import { ECART_COURT_MAX_MOTS, FORMAT2, motsDe, renvoiNotices, type RenvoiNotices } from './format2.ts';
 import { ecartDeLaCarte, lienNoticesDeLaCarte, entreesIndexFormat2, modeleOutilFormat2, outilVoyantsFormat2, texteEntreeIndex } from './outil-format2.ts';
 import {
@@ -104,6 +104,8 @@ export interface Contexte {
    * (livrable 8.1). Renseigné par le contrôle du site ; absent : aucune page n'est tenue pour construite.
    */
   pagesEcrites?: ReadonlyMap<string, string> | undefined;
+  /** Consigne de chaque voyant sur sa page au format 3 (page de tous les voyants, src/lib/outil-format3.ts). Renseigné comme `pagesEcrites`. */
+  casDesVoyants?: ReadonlyMap<string, CasDeVoyant> | undefined;
 }
 
 export interface EntreePage {
@@ -112,6 +114,14 @@ export interface EntreePage {
   brut: unknown;
   fichier: string;
 }
+
+/** Ce que lisent les contrôles du format 3 ; `liste` : pour la page de tous les voyants. */
+const donneesFormat3 = (ctx: Contexte): DonneesFormat3 => ({
+  sources: ctx.sources,
+  voyants: ctx.voyants,
+  couts: ctx.couts,
+  liste: { plan: ctx.plan, libelles: ctx.pagesEcrites ?? new Map(), casDesVoyants: ctx.casDesVoyants },
+});
 
 const erreur = (regle: string, message: string, fichier?: string): Constat => ({
   regle,
@@ -901,7 +911,7 @@ export function controlerPage(entree: EntreePage, ctx: Contexte, html?: string):
   }
 
   // Format 3 (demande de changement n° 49) : ses textes face aux niveaux de la base et aux notices citées.
-  if (page.format === 3) constats.push(...constatsTextesFormat3(page, lignes, ctx, fichier));
+  if (page.format === 3) constats.push(...constatsTextesFormat3(page, lignes, donneesFormat3(ctx), fichier));
 
   // R5 : revue dépassée = alerte.
   if (page.prochaine_revue.getTime() < ctx.aujourdhui.getTime()) {
@@ -964,7 +974,7 @@ export function controlerPage(entree: EntreePage, ctx: Contexte, html?: string):
         ...('journal_modifications' in page && { historique: page.journal_modifications }),
       },
       ...(page.format === 3 && {
-        format3: { sources: ctx.sources, voyants: ctx.voyants, couts: ctx.couts, montants: cout.resolu.montants, lienMethode: methode !== undefined ? `${methode.adresse}#${ANCRE_METHODE}` : undefined },
+        format3: { ...donneesFormat3(ctx), montants: cout.resolu.montants, lienMethode: methode !== undefined ? `${methode.adresse}#${ANCRE_METHODE}` : undefined },
       }),
     };
     // Page outil voyants (livrable 8.1) : l'outil généré depuis la base, et les sources de toutes ses lignes dans « Sources ».
