@@ -250,7 +250,7 @@ format3:
 illustration:
   fichier: voyant-abs-esp-tableau-de-bord
   alt: "Les voyants ABS et ESP allumés en orange, avec le voyant de freinage rouge"
-  legende: "ABS : les lettres dans un cercle. ESP : une voiture qui dérape. Le voyant ABS allumé avec le voyant rouge de freinage signale une alerte plus grave : voyez l’encadré."
+  legende: "ABS : les lettres dans un cercle. ESP : une voiture qui dérape. En rouge, le voyant de freinage : avec l’ABS, arrêtez-vous."
 ---
 
 ## Ce que le voyant veut dire

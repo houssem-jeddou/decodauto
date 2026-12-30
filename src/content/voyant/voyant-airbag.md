@@ -173,7 +173,7 @@ format3:
 illustration:
   fichier: voyant-airbag-tableau-de-bord
   alt: "Le voyant airbag et le témoin « airbag passager OFF » allumés au tableau de bord"
-  legende: "Le voyant airbag, un passager assis devant son coussin, signale un défaut des airbags ou des prétensionneurs. Le témoin barré « OFF » confirme que l’airbag du passager avant est désactivé."
+  legende: "À gauche, le voyant des airbags. À droite, le témoin OFF : l’airbag du passager avant est désactivé."
 ---
 
 ## Ce que le voyant veut dire

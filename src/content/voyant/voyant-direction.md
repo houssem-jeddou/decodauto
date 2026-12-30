@@ -178,7 +178,7 @@ format3:
 illustration:
   fichier: voyant-direction-tableau-de-bord
   alt: "Le voyant de direction assistée allumé en orange et en rouge"
-  legende: "Le voyant de direction dessine un volant suivi d’un point d’exclamation. Selon la voiture et la gravité, il s’allume en orange (ou jaune) ou en rouge."
+  legende: "Un volant suivi d’un point d’exclamation. Orange ou jaune : l’aide est limitée ou en panne. Rouge : elle est perdue."
 ---
 
 ## Ce que le voyant veut dire
@@ -209,7 +209,7 @@ Au démarrage, le voyant s'allume quelques secondes puis s'éteint : c'est un co
 
 **La batterie vient d'être débranchée ou dépannée ?** Voici ce que demandent les notices :
 
-- **Seat Ibiza** : roulez un petit moment à 15-20 km/h. Si le voyant ne revient pas, la direction n'a pas besoin d'être vérifiée ({{cite:notice-seat-ibiza|p. 227}}).
+- **Seat Ibiza** : roulez un petit moment entre 15 et 20 km/h. Si le voyant ne revient pas, la direction n'a pas besoin d'être vérifiée ({{cite:notice-seat-ibiza|p. 227}}).
 - **Dacia Sandero 3** : arrêtez-vous sur un sol plat, seul à bord, et démarrez. Tournez le volant à fond à gauche et gardez-le une seconde en butée. Faites de même à droite, puis remettez les roues droites ({{cite:notice-dacia-sandero-3|p. 115-116}}).
 
 Dans les autres cas, le voyant s'éteint quand la panne est réparée.

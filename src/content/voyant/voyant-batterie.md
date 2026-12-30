@@ -144,7 +144,7 @@ format3:
 illustration:
   fichier: voyant-batterie-tableau-de-bord
   alt: "Le voyant de charge de la batterie allumé en rouge au tableau de bord"
-  legende: "Le voyant de charge a la forme d’une batterie, avec ses bornes + et −. Allumé en rouge moteur tournant, il signale que la batterie n’est plus rechargée normalement."
+  legende: "Il a la forme d’une batterie, avec ses bornes + et −. Moteur en marche, il doit être éteint."
 ---
 
 ## Ce que le voyant veut dire

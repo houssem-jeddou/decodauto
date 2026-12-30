@@ -179,7 +179,7 @@ format3:
 illustration:
   fichier: voyant-pression-pneus-tableau-de-bord
   alt: "Le voyant de pression des pneus allumé en orange au tableau de bord"
-  legende: "Le voyant de pression des pneus dessine un fer à cheval avec un point d’exclamation. Fixe : un pneu sous-gonflé, voire crevé. Clignotant puis fixe : le système de surveillance est en défaut."
+  legende: "Un fer à cheval avec un point d’exclamation. Fixe : un pneu manque d’air. S’il clignote d’abord, la surveillance est en panne."
 ---
 
 ## Ce que le voyant veut dire

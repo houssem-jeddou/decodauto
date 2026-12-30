@@ -202,7 +202,7 @@ format3:
 illustration:
   fichier: voyant-fap-tableau-de-bord
   alt: "Le voyant du filtre à particules allumé en orange au tableau de bord"
-  legende: "Le voyant du filtre à particules dessine le filtre sur sa ligne d’échappement. Allumé, il signale un filtre qui commence à se saturer et doit se nettoyer en roulant."
+  legende: "Le dessin montre le filtre sur le tuyau d’échappement, avec ses grains de suie."
 ---
 
 ## Ce que le voyant veut dire

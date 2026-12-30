@@ -222,7 +222,7 @@ format3:
 illustration:
   fichier: voyant-adblue-autonomie
   alt: "Le voyant AdBlue allumé avec un message d’autonomie"
-  legende: "Exemple d’écran : sous 800 km d’autonomie, le message « XXX KM blocage remplir AdBlue » se répète (notices Renault Clio 5 phase 2 et Dacia Sandero 3)."
+  legende: "Exemple d’écran d’une Renault Clio 5 ou d’une Dacia Sandero 3 : il reste 750 km avant le blocage."
 ---
 
 ## Ce que le voyant veut dire

@@ -212,7 +212,7 @@ format3:
 illustration:
   fichier: voyant-frein-tableau-de-bord
   alt: "Deux voyants rouges au tableau de bord : le point d’exclamation dans un cercle et la lettre P dans un cercle"
-  legende: "Deux voyants rouges à distinguer : le point d’exclamation dans un cercle concerne le liquide ou le circuit de freinage, frein de stationnement desserré ; la lettre P, le frein de stationnement serré."
+  legende: "Un point d’exclamation : le liquide ou le circuit de freinage. Un P : le frein à main est serré."
 ---
 
 ## Ce que le voyant veut dire

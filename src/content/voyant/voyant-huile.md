@@ -217,7 +217,7 @@ format3:
 illustration:
   fichier: voyant-huile-tableau-de-bord
   alt: "Trois voyants allumés au tableau de bord : pression d’huile en rouge, niveau d’huile et clé d’entretien en orange"
-  legende: "Trois dessins à ne pas confondre : la burette rouge signale une pression d’huile trop basse ; la burette au-dessus de vagues, un niveau d’huile bas ; la clé, une révision ou une vidange à faire."
+  legende: "La burette rouge : pression d’huile trop basse. La burette orange sur des vagues : niveau bas. La clé : vidange ou révision."
 ---
 
 ## Ce que le voyant veut dire

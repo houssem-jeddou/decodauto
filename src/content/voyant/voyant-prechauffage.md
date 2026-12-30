@@ -213,7 +213,7 @@ format3:
 illustration:
   fichier: voyant-prechauffage-tableau-de-bord
   alt: "Le voyant de préchauffage, en forme de spirale, allumé en orange au tableau de bord"
-  legende: "Le voyant de préchauffage a la forme d’une spirale. Sur un diesel, il s’allume à la mise du contact : attendez qu’il s’éteigne pour démarrer."
+  legende: "Une spirale, comme un ressort couché. Elle s’allume quand vous mettez le contact, puis s’éteint."
 ---
 
 ## Ce que le voyant veut dire
