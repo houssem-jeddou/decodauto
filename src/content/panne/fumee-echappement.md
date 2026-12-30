@@ -128,8 +128,8 @@ format3:
     voyant-fap: "Le voyant du filtre à particules est allumé"
 illustration:
   fichier: fumee-couleurs
-  alt: "Trois fumées à l'échappement : blanche, parfois normale, noire et bleue, dont aucune notice lue ne parle"
-  legende: "Blanche : pas toujours une panne. Noire ou bleue : aucune notice lue n'en parle, demandez l'avis d'un professionnel."
+  alt: "Trois fumées à l'échappement : blanche, parfois normale, puis noire et bleue, pour lesquelles il faut l'avis d'un professionnel"
+  legende: "Blanche : pas toujours une panne. Noire ou bleue : demandez l'avis d'un professionnel."
 symptome: "De la fumée blanche, noire ou bleue sort de l'échappement, au démarrage ou en roulant, ou de la fumée sort de sous le capot."
 carburant: essence et diesel
 contexte:
@@ -190,10 +190,10 @@ causes:
    - Non, elle sort de l'échappement : passez à la question 2.
 2. De quelle couleur est-elle ?
    - Blanche : passez à la question 3.
-   - Noire ou bleue : aucune notice lue n'en parle. Demandez l'avis d'un professionnel.
-3. Votre voiture est-elle un diesel, qui fume en accélérant après un long ralenti ?
-   - Oui : c'est sans doute de la vapeur d'eau, sans conséquence. {{verdict:ligne-2}}
-   - Non : baissez le régime. Si la fumée reste, faites contrôler la voiture. {{verdict:ligne-1}}
+   - Noire ou bleue : demandez l'avis d'un professionnel. Les causes possibles sont plus bas.
+3. Votre voiture est-elle un diesel avec filtre à particules, et la fumée sort-elle en accélérant, après un long ralenti ?
+   - Oui : c'est peut-être de la vapeur d'eau, sans conséquence. Elle continue ? Suivez la réponse « Non ». {{verdict:ligne-2}}
+   - Non, ou vous ne savez pas : baissez le régime et accélérez en douceur. Si la fumée reste, faites contrôler la voiture. {{verdict:ligne-1}}
 
 ## Fumée blanche : ce n'est pas toujours une panne
 
@@ -211,22 +211,22 @@ Pendant ce nettoyage, une odeur peut aussi apparaître, avec du bruit et un rale
 
 ### Au démarrage
 
-Aucune notice lue ne parle d'une fumée blanche au démarrage. Suivez la consigne du haut de la page : si elle reste en roulant, faites contrôler la voiture.
+Les notices lues n'ont pas de consigne propre au démarrage : suivez celle de la fumée blanche. Accélérez en douceur ; si la fumée reste, faites contrôler la voiture.
 
 ### Est-ce le joint de culasse ?
 
-Aucune notice lue ne fait ce lien. D'après Elring, qui en fabrique, trois signes doivent alerter : un moteur trop chaud, du liquide de refroidissement qui baisse, ou de l'huile dedans ({{cite:elring-joint-de-culasse-2024|p. 12 et p. 14}}).
+Les notices lues ne font pas ce lien. D'après Elring, qui en fabrique, trois signes doivent alerter : un moteur trop chaud, du liquide de refroidissement qui baisse, ou de l'huile dedans ({{cite:elring-joint-de-culasse-2024|p. 12 et p. 14}}).
 
 Moteur froid, regardez donc le bocal. Le niveau baisse, ou l'aiguille de température monte ? Voyez la page [moteur qui surchauffe](/moteur-qui-surchauffe/).
 
 ## Fumée noire ou bleue
 
-Aucune notice lue n'en parle, ni ne dit quoi faire. L'équipementier MAHLE, qui fabrique des turbos, donne des causes possibles :
+Aucune notice lue ne dit quoi faire. L'équipementier MAHLE, qui fabrique des turbos, donne des causes possibles :
 
 - **Noire** : le moteur reçoit trop peu d'air, par exemple avec un turbo abîmé ({{cite:mahle-turbo-dommages-2024|p. 6-7}}).
 - **Bleue** : de l'huile passe dans le moteur, par exemple quand le retour d'huile du turbo est bouché ({{cite:mahle-turbo-dommages-2024|p. 10-11}}).
 
-De l'huile accumulée avant le moteur peut même le faire s'emballer, sans que vous accélériez ({{cite:mahle-turbo-dommages-2024|p. 10-11}}). Demandez l'avis d'un professionnel, et ne versez aucun produit sans l'avis d'un garage.
+De l'huile accumulée avant le moteur peut même le faire s'emballer, sans que vous accélériez ({{cite:mahle-turbo-dommages-2024|p. 10-11}}). Par prudence, montrez donc la voiture à un professionnel sans attendre, même si les notices ne le demandent pas. Ne versez aucun produit sans l'avis d'un garage.
 
 La voiture manque aussi de puissance ? Voyez la page [perte de puissance](/perte-de-puissance-voiture/).
 
@@ -234,7 +234,7 @@ La voiture manque aussi de puissance ? Voyez la page [perte de puissance](/perte
 
 {{cas:3}}
 
-Les autres notices lues n'en parlent pas ({{cite:notice-seat-ibiza|p. 213}}).
+La notice ne le dit que pour un diesel, par temps froid ({{cite:notice-seat-ibiza|p. 213}}). Dans un autre cas, demandez l'avis d'un garage.
 
 ## Les pannes possibles, et ce qu'elles coûtent
 

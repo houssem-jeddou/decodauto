@@ -17,7 +17,7 @@
 id: bruit-moteur
 title: "Bruit moteur anormal : claquement, cliquetis, que faire ?"
 h1: "Mon moteur fait un bruit : normal, ou faut-il s'arrêter ?"
-description: "Claquement, cliquetis, sifflement, échappement qui change : les bruits normaux, ceux qui demandent un garage, et quand vous arrêter tout de suite."
+description: "Bruit moteur au démarrage, claquement, cliquetis, sifflement : les bruits normaux, ceux qui demandent un garage, et quand vous arrêter tout de suite."
 libelle_court: Bruit moteur
 question_decision: "Mon moteur fait un bruit anormal : puis-je continuer à rouler ?"
 situations:
@@ -108,9 +108,9 @@ format3:
     - place: haut
       ligne: 4
       dessin: froid
-      titre: "Seulement au démarrage à froid, un court moment"
+      titre: "Un peu plus de bruit au démarrage à froid, un court moment"
       consigne: "C'est normal."
-      suite: "Un moteur froid est un peu plus bruyant pendant quelques instants. Ça dure ? Faites-le vérifier."
+      suite: "Un claquement, un cliquetis ou un bruit qui dure n'en fait pas partie : faites vérifier la voiture dès que possible."
     - place: question
       ligne: 5
       titre: "Un léger cliquetis, très bref, en accélérant ou en côte"
@@ -189,16 +189,16 @@ causes:
 2. Le bruit vient-il de l'échappement, ou sentez-vous les gaz dans la voiture ?
    - Oui : ouvrez les vitres et arrêtez-vous dans un endroit sûr. Ne repartez que jusqu'au garage le plus proche, vitres ouvertes. {{verdict:ligne-2}}
    - Non : passez à la question 3.
-3. L'entendez-vous seulement au démarrage à froid, un court moment ?
+3. Le moteur est-il seulement un peu plus bruyant au démarrage à froid, un court moment ?
    - Oui : c'est normal. {{verdict:ligne-4}}
-   - Non : passez à la question 4.
+   - Non, ou c'est un claquement : passez à la question 4.
 4. Est-ce un léger cliquetis, très bref, en accélérant ou en côte ?
    - Oui : c'est normal. {{verdict:ligne-5}}
    - Non, ou il dure : faites vérifier la voiture dès que possible. {{verdict:ligne-3}}
 
 ## Cliquetis, claquement, sifflement : que dire au garage ?
 
-Injecteur, poussoir, support moteur, turbo : essence ou diesel, les notices lues ne disent pas quelle pièce fait quel bruit. Leur consigne est la même pour tous : appelez un réparateur dès que possible ({{cite:notice-toyota-yaris|p. 291 et p. 335}}).
+Injecteur, poussoir, support moteur, turbo : essence ou diesel, les notices lues ne disent pas quelle pièce fait quel bruit. Celle de la Toyota Yaris demande, pour tout bruit anormal du moteur, d'appeler un réparateur dès que possible ({{cite:notice-toyota-yaris|p. 291 et p. 335}}).
 
 Aidez-le à trouver plus vite :
 
