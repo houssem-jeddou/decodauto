@@ -87,12 +87,35 @@
     {
       "id": "controle-technique",
       "libelle": "Contrôle technique",
-      "tranche": "entretien"
+      "tranche": "entretien",
+      "fourchette": {
+        "valeur": "moins-de-100",
+        "sources": [
+          "idgarages-prix-controle-technique",
+          "vroomly-prix-controle-technique"
+        ],
+        "releve_le": "2026-12-30",
+        "pages": [
+          "controle-technique-voiture-neuve"
+        ]
+      }
     },
     {
       "id": "contre-visite",
       "libelle": "Contre-visite du contrôle technique",
-      "tranche": "entretien"
+      "tranche": "entretien",
+      "fourchette": {
+        "valeur": "moins-de-100",
+        "sources": [
+          "idgarages-prix-controle-technique",
+          "vroomly-prix-controle-technique"
+        ],
+        "releve_le": "2026-12-30",
+        "pages": [
+          "contre-visite-controle-technique",
+          "controle-technique-voiture-neuve"
+        ]
+      }
     },
     {
       "id": "appoint-additif-fap",
@@ -194,7 +217,8 @@
         "pages": [
           "voyant-frein",
           "voiture-qui-tremble",
-          "liquide-de-frein"
+          "liquide-de-frein",
+          "contre-visite-controle-technique"
         ]
       }
     },
@@ -252,7 +276,8 @@
         "releve_le": "2026-12-30",
         "pages": [
           "usure-des-pneus",
-          "pression-des-pneus"
+          "pression-des-pneus",
+          "contre-visite-controle-technique"
         ]
       }
     },

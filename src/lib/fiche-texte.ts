@@ -19,6 +19,9 @@ export const IDENTIFIANT_FICHE_TEXTE = 'da-texte-reference';
 /** Titre de la fiche. */
 export const TITRE_FICHE_TEXTE = 'Le texte en bref';
 
+/** Intitulé de la ligne qui dit où lire le texte (au format 3, un lien après le nom du texte la remplace : format3-reponse.ts). */
+export const INTITULE_OU_LE_LIRE = 'Où le lire';
+
 export const LIBELLE_NATURE: Readonly<Record<NatureTexte, string>> = {
   legifrance: 'Légifrance',
   'arrete-prefectoral': 'Arrêté préfectoral',
@@ -62,7 +65,7 @@ export function modeleFicheTexte(page: PageTexte, registre: Registre): FicheText
     titre: TITRE_FICHE_TEXTE,
     lignes: [
       { intitule: 'Texte de référence', valeur: reference },
-      { intitule: 'Où le lire', valeur: `${LIBELLE_NATURE[nature]} : ${titreSource}` },
+      { intitule: INTITULE_OU_LE_LIRE, valeur: `${LIBELLE_NATURE[nature]} : ${titreSource}` },
       ...(page.periode !== undefined ? [{ intitule: 'Période', valeur: `Du ${page.periode.debut} au ${page.periode.fin}` }] : []),
       ...(page.zones !== undefined ? [{ intitule: 'Zones', valeur: page.zones.join(' ; ') }] : []),
       ...defaillances.map((d) => ({ intitule: LIBELLE_DEFAILLANCE[d.niveau], valeur: d.signification })),

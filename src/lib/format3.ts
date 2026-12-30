@@ -43,7 +43,7 @@ import { coutDeLaPage, resoudreLignes, sourcesDeLaPageCitees, type LigneResolue 
 import { CLASSE_CITATION_NOTICE, citation } from './tableau-notices.ts';
 import { emplacementPub } from './emplacements-pub.ts';
 import { indexerPlan } from './plan.ts';
-import { FORMAT2, illustrationEnLigne, insecableApresPage, pageCourte, panneauxDuTexte, rolesDuTableau, titresH2, type PageDuMenu } from './format2.ts';
+import { FORMAT2, horsDessins, illustrationEnLigne, insecableApresPage, pageCourte, panneauxDuTexte, rolesDuTableau, titresH2, type PageDuMenu } from './format2.ts';
 import { dimensionsDessin, imgIllustration } from './images-fichiers.ts';
 import { emplacementsSansRedite } from './pages-citees.ts';
 import { LARGEURS_PHOTOS, LARGEUR_PHOTO_DEFAUT, LARGEUR_PHOTO_DONNEES, adressePhoto, creditPhoto, hauteurPhoto, legendePhoto } from './photos.ts';
@@ -205,8 +205,9 @@ export function lampe(voyant: { nom: string; couleur: string; pictogramme: strin
  * (« Clio 5 », « Peugeot 208 », « Citroën C3 »).
  */
 const MOTS_UNIS = /[Nn]e démarrez pas|… KM|\p{L}+(?:-\p{L}+)+|(?<!\p{L})\p{Lu}\p{Ll}+ C?\d{1,3}(?![\p{L}\d])/gu;
-/** Les pose dans un `span` insécable, dans le texte affiché seulement (ni balise, ni attribut). */
-export const motsUnis = (html: string): string => html.replace(/>[^<]+/g, (texte) => texte.replace(MOTS_UNIS, (m) => `<span class="uni">${m}</span>`));
+/** Les pose dans un `span` insécable, dans le texte affiché seulement (ni balise, ni attribut, ni dessin : un `span` couperait un `svg`). */
+export const motsUnis = (html: string): string =>
+  horsDessins(html, (morceau) => morceau.replace(/(?:^|>)[^<]+/g, (texte) => texte.replace(MOTS_UNIS, (m) => `<span class="uni">${m}</span>`)));
 
 const FEUX_DE_DETRESSE =
   '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M32 9 58 54H6z"/><path d="M32 26 43 45H21z"/></svg>';

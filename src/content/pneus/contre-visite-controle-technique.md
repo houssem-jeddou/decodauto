@@ -13,13 +13,16 @@
 # - Aucun texte relu ne dit comment rejoindre un garage après un résultat défavorable : la page ne l'affirme pas.
 # - Le bloc « Dépannage sur autoroute » s'affiche selon la demande de changement n° 10 (pages à verdict d'arrêt) : inchangé.
 # - Illustration : `contre-visite-delais`, dessinée pour cette page (travaux/etape-11/generer-illustrations.py).
+# Format 3 le 30/12/2026 (demande de changement n° 51, lot 3) : mêmes title et H1 ; réponse directe, situations, texte et prix
+#   récrits, jamais validés : à valider par Houssem avec le lot 3.
+# - Points vérifiés, contre-visite, validité après une contre-visite favorable, rappel « stop drive » : Service-Public, fiche F2878 (relue le 30/12/2026).
 id: contre-visite-controle-technique
 title: "Contre-visite contrôle technique : délai de deux mois, validité"
 h1: "Contrôle technique défavorable : peut-on rouler, et quel délai pour la contre-visite ?"
-description: "Défaillance majeure ou critique : faites réparer avant de rouler. Contre-visite dans les deux mois ; ce délai n'autorise pas à rouler avec le défaut."
+description: "Vous avez deux mois pour faire réparer et passer la contre-visite, sans rouler avec le défaut. Résultats S et R, délai dépassé, points vérifiés et prix."
 libelle_court: Contre-visite
 question_decision: "Contrôle technique défavorable : puis-je encore rouler, et dans quel délai faire la contre-visite ?"
-reponse_directe: "La loi laisse deux mois pour réparer et repasser si les défaillances sont majeures (S), et ne valide le contrôle que le jour même si l'une est critique (R). Ce délai n'est pas une autorisation de rouler avec le défaut."
+reponse_directe: "Vous avez deux mois pour faire réparer et passer la contre-visite. Ce délai n'autorise pas à rouler avec le défaut : ne démarrez pas avant la réparation."
 situations:
   - situation: "Résultat défavorable pour défaillances majeures (S), sans défaillance critique"
     verdict: non, arrêt dès que possible
@@ -67,7 +70,55 @@ situations:
         verdict: non, arrêt dès que possible
         urgence: immédiate
 element_unique: tableau
-format: 2
+format: 3
+format3:
+  cas:
+    - place: haut
+      ligne: 1
+      dessin: pv-s
+      titre: "Résultat S : défaillance majeure"
+      consigne: "Ne démarrez pas avec ce défaut : faites-le réparer."
+      suite: "Passez ensuite la contre-visite, dans les deux mois qui suivent le contrôle."
+      lien:
+        vers: "Défaillances majeures (S) : peut-on rouler pendant les deux mois ?"
+        libelle: Pourquoi ne pas rouler
+    - place: haut
+      ligne: 2
+      dessin: pv-r
+      titre: "Résultat R : défaillance critique"
+      consigne: "Ne démarrez pas : appelez un garage ou l'assistance."
+      suite: "Ne roulez pas avec ce défaut, le danger est immédiat. Faites réparer, puis passez la contre-visite dans les deux mois qui suivent le contrôle."
+    - place: haut
+      ligne: 3
+      dessin: calendrier-passe
+      titre: "Les deux mois sont passés sans contre-visite"
+      consigne: "Ne démarrez pas : le contrôle n'est plus valable."
+      suite: "Ne roulez pas avec la voiture avant d'avoir refait un contrôle complet. Une contre-visite ne suffit plus."
+  note_prix: "Montants relevés en décembre 2026 chez deux éditeurs au moins. Pour la réparation, demandez un devis à partir du procès-verbal."
+  sommaire:
+    - vers: "Résultat du contrôle : ce que vous pouvez faire"
+      libelle: "A, S ou R : que faire"
+    - vers: "Défaillances majeures (S) : peut-on rouler pendant les deux mois ?"
+      libelle: Rouler avec un S
+    - vers: "Défaillance critique (R) : peut-on encore rouler ?"
+      libelle: Rouler avec un R
+    - vers: Délai de contre-visite dépassé
+      libelle: Délai dépassé
+    - vers: "Contre-visite refusée : peut-on en faire plusieurs ?"
+      libelle: Contre-visite refusée
+    - vers: "Que contrôle la contre-visite, et où la faire ?"
+      libelle: Où aller, avec quels papiers
+    - vers: Ce que ça coûte
+      libelle: Ce que ça coûte
+    - vers: Les points de contrôle
+      libelle: Les points de contrôle
+    - vers: "Défaillance mineure, majeure ou critique : quelle différence ?"
+      libelle: Mineure, majeure, critique
+    - vers: Rouler sans contrôle technique valable
+      libelle: L'amende
+  ensuite:
+    controle-technique-voiture-neuve: "Contrôle technique : quand passer le prochain ?"
+    usure-des-pneus: "Vos pneus sont-ils trop usés ?"
 sujet: controle-technique
 texte_reference:
   nature: legifrance
@@ -75,31 +126,30 @@ texte_reference:
   source: arrete-1991-06-18-controle-technique
 defaillances:
   - niveau: mineure
-    signification: "Aucune incidence notable sur la sécurité du véhicule ou sur l'environnement : le résultat reste favorable (A) s'il n'y a ni défaillance majeure ni critique"
+    signification: "Rien de notable pour la sécurité ou l'environnement. S'il n'y a que cela, le résultat reste favorable (A)."
   - niveau: majeure
-    signification: "Susceptible de compromettre la sécurité du véhicule, d'avoir une incidence négative sur l'environnement, ou de mettre en danger les autres usagers de la route : résultat défavorable (S) ; deux mois pour réparer et passer la contre-visite"
+    signification: "Elle peut compromettre la sécurité de la voiture, nuire à l'environnement ou mettre les autres en danger. Résultat S."
   - niveau: critique
-    signification: "Un danger direct et immédiat pour la sécurité routière ou une incidence grave sur l'environnement : résultat défavorable (R) ; le contrôle ne vaut que le jour même"
+    signification: "Un danger direct et immédiat sur la route, ou une atteinte grave à l'environnement. Résultat R : le contrôle ne vaut que le jour même."
 contre_visite:
-  delai: "Deux mois après le contrôle technique périodique"
-  demarche: "Faire réparer les défaillances, puis présenter la voiture à la contre-visite, qui contrôle les points définis à l'annexe I ; si elle en trouve encore une majeure ou critique, une nouvelle contre-visite se fait dans le même délai de deux mois. Délai dépassé : nouveau contrôle technique complet (articles 7 et 8). Ce délai sert à réparer et repasser : il n'autorise pas à rouler avec le défaut."
+  delai: "Deux mois après le contrôle technique"
+  demarche: "Faites réparer, puis présentez de nouveau la voiture. Il reste une défaillance majeure ou critique ? Une autre contre-visite se fait dans les mêmes deux mois. Ce délai n'autorise pas à rouler avec le défaut."
 illustration:
   fichier: contre-visite-delais
   alt: "Frise du jour du contrôle à deux mois après : avec des défaillances majeures (S), deux mois pour réparer et passer la contre-visite ; avec une défaillance critique (R), le contrôle ne vaut que le jour même. Après deux mois, c'est un contrôle complet"
-  legende: "Le délai de contre-visite court deux mois à partir du jour du contrôle, quel que soit le résultat défavorable. Ce délai sert à réparer et repasser : il n'autorise pas à rouler avec le défaut."
+  legende: "Les deux mois se comptent depuis le jour du contrôle, avec un S comme avec un R. Ils servent à réparer et à repasser, pas à rouler avec le défaut."
 cout_probable:
-  pieces:
-    - pneus
-    - plaquettes-et-disques
-    - module-d-airbag
-    - bloc-abs
-  base_de_calcul: "La dépense est la réparation des défaillances que liste le procès-verbal, de la plus légère à la plus lourde. Exemples de défaillances majeures de l'annexe I : des pneus usés jusqu'à l'indicateur d'usure ou des plaquettes usées jusqu'à la marque minimale (entretien), un airbag signalé en défaut (réparation), un ABS signalé en défaut (le bloc ABS, la tranche la plus lourde). Aucun texte relu ne fixe le prix de la contre-visite : la page n'en donne pas."
+  base_de_calcul: "La dépense est la contre-visite, dont chaque centre fixe le prix, et la réparation des défaillances que liste le procès-verbal, de la plus légère à la plus lourde. Exemples de défaillances majeures de l'annexe I : des pneus usés jusqu'à l'indicateur d'usure, des plaquettes usées jusqu'à la marque minimale, un airbag ou un ABS signalé en défaut."
   sources:
     - arrete-1991-06-18-controle-technique
+  montants:
+    - amende-controle-technique
 sources:
   - arrete-1991-06-18-controle-technique
   - code-de-la-route-r323-1
+  - code-de-la-route-r323-22
   - code-de-procedure-penale-r49
+  - service-public-controle-technique
 auteur: houssem-jeddou
 date_publication: 2026-11-17
 date_modification: 2026-12-30
@@ -108,83 +158,107 @@ prochaine_revue: 2027-05-17
 # Encadré de décision (question, réponse directe, lignes, coût probable) validé par Houssem le 17/11/2026 à 15 h 05
 # (heure de Tunis), avec les faits du texte (lot C4, travaux/etape-11/lot-c4/paquet-contre-visite-controle-technique.md).
 validation: 70cef562289e036bcb503b4c70fb171fb175ecf315603146a3c5a92c914a94ac
+causes:
+  - cause: "La contre-visite"
+    explication: "Chaque centre fixe ses prix et doit les afficher à l'entrée."
+    pieces:
+      - contre-visite
+  - cause: "Des pneus usés"
+    explication: "Prix de deux pneus, posés : les deux d'un même essieu."
+    pieces:
+      - pneus
+  - cause: "Des plaquettes de frein usées"
+    explication: "Prix pour les deux roues avant, disques compris. Des plaquettes seules coûtent moins cher ; sur une grosse voiture, comptez plus."
+    pieces:
+      - plaquettes-et-disques
+  - cause: "Un voyant ABS ou airbag allumé"
+    explication: "Le garage cherche d'abord la panne avec son appareil de diagnostic."
+    pieces:
+      - bloc-abs
+      - module-d-airbag
+    prix: selon la panne
 ---
-
-## Défaillances majeures (S) : peut-on rouler pendant les deux mois ?
-
-{{repere:ligne-1}}
-
-{{verdict:ligne-1}}, selon l'encadré. Avec au moins une défaillance majeure et aucune critique, le résultat est défavorable pour défaillances majeures (S), et le contrôle reste valable deux mois ({{cite:arrete-1991-06-18-controle-technique|article 7}}). Ces deux mois servent à faire réparer, puis à passer la contre-visite : ils ne sont pas une autorisation de rouler avec le défaut.
-
-L'arrêté définit une défaillance majeure comme susceptible de compromettre la sécurité du véhicule, d'avoir une incidence négative sur l'environnement, ou de mettre en danger les autres usagers de la route. Si un voyant ou la notice de votre voiture donne une consigne pour ce défaut, elle s'applique aussi, si elle est plus prudente.
-
-## Défaillance critique (R) : peut-on encore rouler ?
-
-{{repere:ligne-2}}
-
-{{verdict:ligne-2}}, selon l'encadré. Une défaillance critique est un danger direct et immédiat pour la sécurité routière, selon l'arrêté. Avec au moins une défaillance critique, le résultat est défavorable pour défaillances critiques (R), et la validité du contrôle est limitée au jour du contrôle ({{cite:arrete-1991-06-18-controle-technique|article 7}}).
-
-La contre-visite se fait, elle aussi, dans les deux mois qui suivent le contrôle. Parmi les textes relus, aucun ne dit comment rejoindre un garage : demandez-le au centre de contrôle ou au garage qui fera la réparation.
-
-## Délai de contre-visite dépassé
-
-{{repere:ligne-3}}
-
-{{verdict:ligne-3}}, selon l'encadré. La contre-visite ne peut se faire que dans les deux mois qui suivent le contrôle technique ; au-delà, il faut repasser un contrôle technique complet ({{cite:arrete-1991-06-18-controle-technique|article 7}}).
-
-Selon l'article 8, un nouveau contrôle complet est aussi exigé lorsque l'original du procès-verbal du contrôle défavorable ne peut être présenté au contrôleur et que ses données informatiques ne peuvent pas être consultées. Si ce nouveau contrôle prescrit une contre-visite, elle se fait dans un nouveau délai de deux mois ({{cite:arrete-1991-06-18-controle-technique|article 8}}).
-
-## Défaillance mineure, majeure ou critique : quelle différence ?
-
-L'annexe I de l'arrêté classe chaque défaut en défaillance mineure, majeure ou critique. Une défaillance mineure n'a aucune incidence notable sur la sécurité ou sur l'environnement ; une défaillance majeure peut compromettre la sécurité du véhicule, nuire à l'environnement ou mettre en danger les autres usagers ; une défaillance critique est un danger direct et immédiat pour la sécurité routière, ou a une incidence grave sur l'environnement ({{cite:arrete-1991-06-18-controle-technique|article 7}}).
-
-Sans défaillance majeure ni critique, le résultat est favorable (A), même avec des défaillances mineures : il n'y a pas de contre-visite.
-
-## Contre-visite refusée : peut-on en faire plusieurs ?
-
-Oui, dans la limite des deux mois. Si la contre-visite trouve encore une défaillance majeure ou critique sur les points contrôlés, une nouvelle contre-visite est à réaliser dans la limite du délai de deux mois à compter du contrôle technique ({{cite:arrete-1991-06-18-controle-technique|article 8}}).
-
-La contre-visite donne elle aussi un résultat : avec encore une défaillance majeure, la validité reste celle de deux mois à compter du contrôle périodique ; avec une défaillance critique, le résultat est R, et la validité est limitée au jour de la contre-visite ({{cite:arrete-1991-06-18-controle-technique|article 7}}).
-
-## Que contrôle la contre-visite, et où la faire ?
-
-Les points à contrôler lors d'une contre-visite sont définis à l'annexe I de l'arrêté. Elle peut se faire dans un autre centre que celui du contrôle : une copie du contrôle défavorable est alors archivée avec le procès-verbal ({{cite:arrete-1991-06-18-controle-technique|article 8}}). Pour la contre-visite, les opérations de contrôle sont réalisées par un seul contrôleur ({{cite:arrete-1991-06-18-controle-technique|article 5}}).
-
-## Les points de contrôle
-
-Au contrôle technique d'une voiture, le contrôleur vérifie les points de contrôle de l'annexe I pour neuf fonctions ; des fonctions s'y ajoutent pour certains véhicules (dépannage, transport sanitaire, auto-école, taxis et VTC) ({{cite:arrete-1991-06-18-controle-technique|annexe I, C}}).
-
-| Fonction | Exemples de points, déjà relus |
-|---|---|
-| 0. Identification du véhicule | |
-| 1. Équipements de freinage | Plaquettes usées jusqu'à la marque minimale : défaillance majeure (1.1.13) ; témoin de l'ABS qui signale un mauvais fonctionnement : majeure (1.6.1) |
-| 2. Direction | Témoin de la direction assistée électronique qui signale une défaillance : majeure (2.6.1) |
-| 3. Visibilité | |
-| 4. Feux, dispositifs réfléchissants et équipements électriques | |
-| 5. Essieux, roues, pneus, suspension | Indicateur d'usure atteint : majeure ; profondeur non conforme : critique ; corde visible : critique (5.2.3) |
-| 6. Châssis et accessoires du châssis | |
-| 7. Autre matériel | Airbag signalé en défaut : majeure (7.1.5, 7.1.6) ; capteur, câblage ou autre composant du contrôle électronique de stabilité (ESP) manquant ou endommagé : majeure (7.12.1) |
-| 8. Nuisances | Défaut signalé par le diagnostic embarqué (OBD) : majeure (8.2.12, 8.2.22) |
-
-Certains de ces points sont des voyants : voyez les pages [voyant moteur](/voyants/moteur/), [voyant airbag](/voyants/airbag/) et [voyant ABS et ESP](/voyants/abs-esp/). Pour les pneus, voyez la page [usure des pneus](/usure-des-pneus/).
-
-## Rouler sans contrôle technique valable
-
-Le propriétaire n'est autorisé à mettre ou maintenir sa voiture en circulation qu'après un contrôle technique qui a vérifié son bon état de marche et d'entretien. Le faire sans avoir satisfait aux obligations de contrôle technique est puni de l'amende prévue pour les contraventions de la quatrième classe, et l'immobilisation peut être prescrite ({{cite:code-de-la-route-r323-1|article R323-1}}).
-
-Si la voiture n'est pas présentée aux contrôles obligatoires, ou si les réparations prescrites ne sont pas faites, la mise en fourrière peut aussi être prescrite. L'amende forfaitaire de cette classe est de 135 € ({{cite:code-de-procedure-penale-r49|article R49}}). Pour connaître la date de votre prochain contrôle, voyez la page [date du contrôle technique](/controle-technique-voiture-neuve/).
 
 ## Résultat du contrôle : ce que vous pouvez faire
 
+Regardez la lettre du résultat sur le procès-verbal, la feuille que le centre vous a remise.
+
 {{tableau}}
 
-| Résultat | Validité du contrôle | Contre-visite | Ce que vous pouvez faire |
-|---|---|---|---|
-| Favorable (A) : ni défaillance majeure ni critique | Sans délai de contre-visite | Aucune | Rouler |
-| Défavorable pour défaillances majeures (S) | Deux mois à compter du contrôle | Dans les deux mois | Faire réparer avant de reprendre la route, puis passer la contre-visite |
-| Défavorable pour défaillances critiques (R) | Le jour du contrôle | Dans les deux mois | Ne pas rouler ; faire réparer, puis passer la contre-visite |
-| Contre-visite avec encore une défaillance majeure | Inchangée : deux mois à compter du contrôle périodique | Nouvelle contre-visite dans ces deux mois | Faire réparer de nouveau avant de reprendre la route |
-| Contre-visite avec une défaillance critique | Résultat R : le jour de la contre-visite | Nouvelle contre-visite dans les deux mois du contrôle périodique | Ne pas rouler ; faire réparer de nouveau |
-| Deux mois passés sans contre-visite | Plus de contrôle valable | Plus possible | Ne plus rouler ; repasser un contrôle complet |
+| Résultat | Ce que vous pouvez faire | Le contrôle vaut |
+|---|---|---|
+| A, favorable | Rouler. Pas de contre-visite, même avec des défaillances mineures | Deux ans |
+| S, défaillance majeure | Faire réparer avant de reprendre la route, puis passer la contre-visite | Deux mois |
+| R, défaillance critique | Ne pas rouler. Faire réparer, puis passer la contre-visite dans les deux mois | Le jour même |
+| S à la contre-visite | Faire réparer avant de reprendre la route, puis repasser une contre-visite | Les mêmes deux mois |
+| R à la contre-visite | Ne pas rouler. Faire réparer, puis repasser une contre-visite dans les mêmes deux mois | Le jour même |
+| Les deux mois sont passés | Ne plus rouler. Refaire un contrôle complet | Plus rien |
 
-Le tableau résume les articles 7 et 8 de l'arrêté du 18 juin 1991 ({{cite:arrete-1991-06-18-controle-technique|articles 7 et 8}}).
+Les deux mois se comptent depuis le premier contrôle ({{cite:arrete-1991-06-18-controle-technique|articles 7 et 8}}). Les deux ans aussi, même si la voiture n'est acceptée qu'à la contre-visite ({{cite:code-de-la-route-r323-22|article R323-22, I}} ; {{cite:service-public-controle-technique|contre-visite}}).
+
+## Défaillances majeures (S) : peut-on rouler pendant les deux mois ?
+
+Non. Une défaillance majeure peut compromettre la sécurité de la voiture, nuire à l'environnement ou mettre les autres en danger ({{cite:arrete-1991-06-18-controle-technique|article 7}}). Le contrôle reste valable deux mois, mais ce délai sert à réparer et à repasser, pas à rouler avec le défaut.
+
+Un voyant est allumé, ou la notice de votre voiture parle de ce défaut ? Suivez la consigne la plus prudente.
+
+### Comment amener la voiture au garage ?
+
+Aucun des textes relus ne le dit. Demandez-le au centre de contrôle, ou au garage qui fera la réparation.
+
+## Défaillance critique (R) : peut-on encore rouler ?
+
+Non. C'est un danger direct et immédiat sur la route, ou une atteinte grave à l'environnement ({{cite:arrete-1991-06-18-controle-technique|article 7}}).
+
+Une seule suffit pour avoir un R, et le contrôle ne vaut alors que le jour même. La contre-visite, elle, se fait dans les deux mois.
+
+Depuis le 1er janvier 2026, un rappel grave jamais fait donne aussi un R, quand le constructeur a classé la voiture « stop drive », par exemple à cause d'un airbag Takata ({{cite:service-public-controle-technique|points vérifiés}}).
+
+## Délai de contre-visite dépassé
+
+Il faut refaire un contrôle technique complet. L'arrêté ne prévoit aucune tolérance, même pour un jour ({{cite:arrete-1991-06-18-controle-technique|article 7}}).
+
+Ce nouveau contrôle est défavorable lui aussi ? Vous avez de nouveau deux mois pour la contre-visite.
+
+## Contre-visite refusée : peut-on en faire plusieurs ?
+
+Oui, tant que les deux mois ne sont pas passés. Il reste une défaillance majeure ou critique ? Faites-la réparer avant de reprendre la route, puis présentez de nouveau la voiture ({{cite:arrete-1991-06-18-controle-technique|article 8}}).
+
+## Que contrôle la contre-visite, et où la faire ?
+
+Elle ne reprend pas tout le contrôle. Le contrôleur choisit les points d'après les défaillances déjà constatées, et vérifie qu'elles sont réparées ({{cite:service-public-controle-technique|contre-visite}}).
+
+Vous pouvez changer de centre. Apportez l'original du procès-verbal et la carte grise ({{cite:arrete-1991-06-18-controle-technique|article 8}} ; {{cite:service-public-controle-technique|contre-visite}}). Sans l'original, si le centre ne peut pas non plus consulter les données du premier contrôle, il faut refaire un contrôle complet.
+
+## Ce que ça coûte
+
+{{pannes}}
+
+## Les points de contrôle
+
+Le contrôle porte sur 133 points, rangés en neuf familles : l'identification de la voiture, les freins, la direction, la visibilité, les feux et l'équipement électrique, les roues, les pneus et la suspension, le châssis, les autres équipements comme les ceintures, et les nuisances (pollution, bruit) ({{cite:service-public-controle-technique|points vérifiés}} ; {{cite:arrete-1991-06-18-controle-technique|annexe I, C}}).
+
+Certains défauts se repèrent avant d'y aller :
+
+| Ce que le contrôleur constate | Défaillance |
+|---|---|
+| Un voyant qui signale une panne : [ABS ou ESP](/voyants/abs-esp/), [airbag](/voyants/airbag/), [direction](/voyants/direction/) | Majeure |
+| Un défaut important du moteur, lu sur la prise de diagnostic ([voyant moteur](/voyants/moteur/)) | Majeure |
+| Un pneu usé jusqu'au [témoin d'usure](/usure-des-pneus/), ou gravement abîmé | Majeure |
+| Un pneu plus usé que la limite légale, ou dont la corde se voit | Critique |
+| Des plaquettes de frein usées jusqu'à la marque minimale | Majeure |
+| Des plaquettes si usées que cette marque ne se voit plus | Critique |
+
+Ces exemples viennent de l'annexe I de l'arrêté ({{cite:arrete-1991-06-18-controle-technique|annexe I, points 1.1.13, 1.6.1, 2.6.1, 5.2.3, 7.1.6, 7.12.1, 8.2.12 et 8.2.22}}).
+
+## Défaillance mineure, majeure ou critique : quelle différence ?
+
+Le contrôleur classe chaque défaut selon ses conséquences. Seules les défaillances majeures et critiques imposent une contre-visite ({{cite:arrete-1991-06-18-controle-technique|article 7}}).
+
+{{loi}}
+
+## Rouler sans contrôle technique valable
+
+{{montant:amende-controle-technique}}. La voiture peut aussi être immobilisée. Elle peut même être mise en fourrière si vous ne la présentez pas au contrôle, ou si vous ne faites pas les réparations demandées ({{cite:code-de-la-route-r323-1|article R323-1}}).
+
+Vous cherchez la date du prochain contrôle ? Voyez la page [date du contrôle technique](/controle-technique-voiture-neuve/).

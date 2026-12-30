@@ -175,6 +175,7 @@ body:has(main :focus-visible,footer :focus-visible) :is(.menu[open]>.volets,.nav
 .texte table:not(.pannes) thead th{font-size:.9375rem;color:var(--gris);padding-block:.4rem}
 .texte table:not(.pannes) tbody :is(td:first-child,th){font-weight:600}
 .texte table:not(.pannes) tr>:last-child{padding-right:0}
+.texte :is(h2,h3,p,ul,ol)+table:not(.pannes){margin-top:.8rem}
 /* Longue liste à trois colonnes (« {{tableau:compact}} », départements de la loi montagne) : au téléphone, la troisième sous la deuxième */
 @media (max-width:39.99rem){
   .texte .tableau-compact table:not(.pannes) tr{display:grid;grid-template-columns:minmax(0,9.5rem) minmax(0,1fr);column-gap:.9rem;padding:.5rem 0 .55rem;border-bottom:1px solid var(--filet)}

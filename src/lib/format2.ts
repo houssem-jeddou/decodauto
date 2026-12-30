@@ -749,10 +749,13 @@ export function tuileDeLaPage(site: Pick<DonneesSite, 'voyants' | 'pictogrammes'
  * (jamais dans une balise ni un attribut). Le format 1 n'est pas touché (production identique).
  */
 export const insecableApresPage = (html: string): string =>
+  horsDessins(html, (morceau) => morceau.replace(/(>[^<]*)/g, (texte) => texte.replace(/(^|[^\p{L}])p\. (?=\d)/gu, `$1p.\u00a0`)));
+
+/** Applique `retouche` à une page, sauf à ses dessins, son code, ses scripts et ses styles, jamais retouchés (comme typographierHtml). */
+export const horsDessins = (html: string, retouche: (morceau: string) => string): string =>
   html
-    // Dessins, code, scripts et styles ne sont jamais retouchés (comme typographierHtml).
     .split(/(<(svg|code|pre|script|style|textarea)\b[\s\S]*?<\/\2\s*>)/i)
-    .map((morceau, i) => (i % 3 === 0 ? morceau.replace(/(>[^<]*)/g, (texte) => texte.replace(/(^|[^\p{L}])p\. (?=\d)/gu, `$1p.\u00a0`)) : i % 3 === 1 ? morceau : ''))
+    .map((morceau, i) => (i % 3 === 0 ? retouche(morceau) : i % 3 === 1 ? morceau : ''))
     .join('');
 
 /**
