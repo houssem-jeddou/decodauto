@@ -136,7 +136,7 @@ format3:
             texte: "La direction marche moins bien. Allez avec prudence dans un atelier spécialisé pour la faire vérifier."
           - ligne: 2
             libelle: "Rouge"
-            texte: "La direction est endommagée. Arrêtez-vous dès que possible, en toute sécurité. Faites-la réparer sans attendre par un atelier spécialisé."
+            texte: "La direction est endommagée. Arrêtez-vous dès que possible, en toute sécurité, et faites-la réparer sans attendre par un atelier spécialisé. Par prudence, ne repartez pas : appelez-le, même si la notice ne le demande pas."
       - id: toyota
         notice: notice-toyota-yaris
         marque: Toyota

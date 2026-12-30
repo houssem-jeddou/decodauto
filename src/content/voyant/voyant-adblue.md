@@ -72,7 +72,7 @@ format3:
   cas:
     - place: haut
       ligne: 1
-      titre: "Voyant AdBlue, avec des kilomètres affichés"
+      titre: "Voyant AdBlue, avec des kilomètres, sans message de défaut"
       consigne: "Ajoutez de l'AdBlue sans attendre, avant d'arriver à 0 km."
       suite: "À la pompe ou avec un bidon, au moins la quantité minimale indiquée par votre notice. À zéro, le moteur ne redémarre plus."
       lien:
@@ -82,7 +82,7 @@ format3:
       ligne: 2
       titre: "Voyant AdBlue, avec un message de défaut"
       consigne: "Allez au garage au plus tôt, avant d'arriver à 0 km."
-      suite: "Par exemple « Antipollution à contrôler ». Vous venez d'ajouter de l'AdBlue ? Dites-le au garage : un mauvais liquide peut déclencher l'alerte."
+      suite: "Par exemple « Antipollution à contrôler » ou « … KM blocage antipollution ». Le voyant moteur est allumé aussi ? Suivez le cas suivant. Vous venez d'ajouter de l'AdBlue ? Dites-le au garage : un mauvais liquide peut déclencher l'alerte."
     - place: haut
       ligne: 3
       lampes:
@@ -98,7 +98,7 @@ format3:
       suite: "Au moins la quantité minimale indiquée par votre notice. Ce n'est pas un réservoir vide, mais une panne ? Appelez un garage ou l'assistance."
   voitures:
     titre: "Peut-on rouler avec le voyant AdBlue allumé ?"
-    introduction: "Avec des kilomètres affichés : oui, le temps d'aller faire le plein d'AdBlue ou de rejoindre un garage. À 0 km : non. Touchez votre voiture, si c'est un diesel."
+    introduction: "Des kilomètres affichés, sans message de défaut : oui, le temps d'ajouter de l'AdBlue. Un message de défaut : oui, jusqu'au garage. Avec le voyant moteur : arrêtez-vous d'abord. À 0 km : non. Touchez votre voiture, si c'est un diesel."
     liste:
       - id: peugeot
         notice: notice-peugeot-208
@@ -236,7 +236,7 @@ Quand le réservoir est vide, ou quand le système est en panne trop longtemps, 
 Regardez donc le message, pas seulement le dessin :
 
 - **Des kilomètres, et rien d'autre** : le réservoir se vide. Il suffit de le remplir à temps.
-- **« Antipollution à contrôler » ou « Défaut antipollution »** : quelque chose ne marche pas. Remplir le réservoir ne suffira pas.
+- **« Antipollution à contrôler » ou « Défaut antipollution »**, même avec des kilomètres : quelque chose ne marche pas. Remplir le réservoir ne suffira pas.
 - **« 0 km » ou « démarrage impossible »** : si vous coupez le moteur, il ne redémarrera pas.
 
 ## Les pannes possibles, et ce qu'elles coûtent

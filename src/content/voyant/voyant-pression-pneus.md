@@ -73,7 +73,7 @@ format3:
       ligne: 2
       titre: "Voyant qui clignote, puis reste allumé"
       consigne: "Vérifiez vous-même la pression des quatre pneus dès que possible."
-      suite: "La surveillance ne marche plus : elle ne vous préviendra plus d'un pneu dégonflé. Faites-la contrôler au garage."
+      suite: "La surveillance ne marche plus : elle ne vous préviendra plus d'un pneu dégonflé. Faites-la contrôler au garage sans attendre."
   voitures:
     titre: "Peut-on rouler avec le voyant de pression des pneus allumé ?"
     introduction: "Pas avant d'avoir regardé les pneus. Touchez votre voiture pour lire ce que demande sa notice."
@@ -110,7 +110,7 @@ format3:
         consignes:
           - ligne: 1
             libelle: "Fixe"
-            texte: "« Crevaison » s'affiche avec STOP : arrêtez-vous tout de suite, dès que la circulation le permet. « Gonfler pneus et init. » : vérifiez et ajustez la pression des quatre pneus à froid, puis réinitialisez le système."
+            texte: "« Crevaison » s'affiche avec STOP : arrêtez-vous tout de suite, dès que la circulation le permet. « Gonfler pneus et init. » : un pneu manque d'air, ou il est crevé. Par prudence, arrêtez-vous pour regarder les pneus, même si la notice ne le demande pas. Puis vérifiez et ajustez la pression des quatre pneus à froid, et réinitialisez le système."
           - ligne: 2
             libelle: "Clignote, puis fixe"
             texte: "« TPW à contrôler » : allez au plus tôt chez un représentant de la marque, en conduisant avec ménagement. « Ajuster pression pneus et init. » : refaites la pression, puis la réinitialisation."
@@ -122,7 +122,7 @@ format3:
         consignes:
           - ligne: 1
             libelle: "Fixe"
-            texte: "« Crevaison » s'affiche avec STOP : arrêtez-vous tout de suite, dès que la circulation le permet. « Pression pneus à réajuster » : vérifiez et ajustez la pression des quatre pneus à froid, puis réinitialisez le système."
+            texte: "« Crevaison » s'affiche avec STOP : arrêtez-vous tout de suite, dès que la circulation le permet. « Pression pneus à réajuster » : un pneu manque d'air. Par prudence, arrêtez-vous pour regarder les pneus, même si la notice ne le demande pas. Puis vérifiez et ajustez la pression des quatre pneus à froid, et réinitialisez le système."
           - ligne: 2
             libelle: "Clignote, puis fixe"
             texte: "« Capteurs pneus à contrôler » : une roue n'a pas de capteur, ou un capteur est en panne. Allez au plus tôt chez un représentant de la marque, en conduisant avec ménagement."
@@ -134,7 +134,7 @@ format3:
         consignes:
           - ligne: 1
             libelle: "Fixe"
-            texte: "Réduisez tout de suite la vitesse, sans virage ni freinage brusque. Arrêtez-vous le plus vite possible et contrôlez la pression et l'état de tous les pneus."
+            texte: "Réduisez tout de suite la vitesse, sans virage ni freinage brusque. Arrêtez-vous le plus vite possible et contrôlez la pression et l'état de tous les pneus. Tout est bon ? Le système est peut-être en panne : faites-le vérifier."
           - ligne: 2
             libelle: "Clignote, puis fixe"
       - id: toyota
@@ -157,7 +157,7 @@ format3:
           texte: "Ralentissez sans à-coup et arrêtez-vous dès que c'est sans danger pour regarder les pneus. Crevé ou à plat : ne roulez pas avec, changez la roue ou utilisez le kit de réparation. Sinon, regonflez à la bonne pression, puis réinitialisez le système."
         - ligne: 2
           libelle: "Clignote, puis fixe"
-          texte: "Vérifiez vous-même la pression des quatre pneus dès que possible : la surveillance ne vous préviendra plus. Puis faites-la contrôler au garage."
+          texte: "Vérifiez vous-même la pression des quatre pneus dès que possible : la surveillance ne vous préviendra plus. Puis faites-la contrôler au garage sans attendre."
       fin: "Vous ne savez pas quelle pression mettre ? Cherchez l'étiquette sur le bord de la portière du conducteur, ou regardez dans la notice."
   note_prix: "Montant relevé en décembre 2026 chez deux éditeurs. « Selon la voiture » : les prix varient trop pour donner un chiffre, demandez un devis."
   sommaire:
@@ -222,7 +222,7 @@ Avez-vous réinitialisé le système après avoir regonflé ? Sans cela, le voya
 
 Le système peut aussi se tromper avec une voiture très chargée, un seul pneu neuf, une route enneigée ou des chaînes ({{cite:notice-renault-clio-5|p. 207}}). Avec des chaînes, ne réinitialisez pas ({{cite:notice-peugeot-208|p. 110}}).
 
-La batterie a été débranchée ? Sur une Seat Ibiza, le voyant s'allume, puis s'éteint après un court trajet ({{cite:notice-seat-ibiza|p. 312}}).
+Sur une Seat Ibiza, le voyant fixe peut aussi signaler une panne du système, qui ne marche plus si l'ABS ou l'ESP est en défaut ({{cite:notice-seat-ibiza|p. 311-312}}). La batterie a été débranchée ? Il s'allume, puis s'éteint après un court trajet ({{cite:notice-seat-ibiza|p. 312}}).
 
 Le voyant revient après une réinitialisation bien faite : un pneu perd peut-être de l'air. Arrêtez-vous et regardez les pneus.
 
@@ -230,7 +230,7 @@ Le voyant revient après une réinitialisation bien faite : un pneu perd peut-ê
 
 Aucune notice lue ne donne de distance. Il faut d'abord s'arrêter et regarder les pneus.
 
-Vous ne pouvez pas mesurer la pression tout de suite ? Roulez prudemment, à vitesse réduite ({{cite:notice-peugeot-208|p. 110}}). Sur une Seat Ibiza, si le pneu n'est ni crevé ni à changer, allez à faible vitesse jusqu'à l'atelier le plus proche ({{cite:notice-seat-ibiza|p. 312}}).
+Aucun pneu n'est crevé ni à plat, mais vous ne pouvez pas mesurer la pression tout de suite ? Roulez prudemment, à vitesse réduite ({{cite:notice-peugeot-208|p. 110}}). Sur une Seat Ibiza, si le pneu n'est ni crevé ni à changer, allez à faible vitesse jusqu'à l'atelier le plus proche ({{cite:notice-seat-ibiza|p. 312}}).
 
 ### Le voyant est orange : pourquoi s'arrêter ?
 

@@ -148,11 +148,11 @@ format3:
         notice: notice-renault-clio-5
         marque: Renault
         modele: Clio 5
-        releve: pages 136, 138, 212 et 213
+        releve: pages 125, 136, 138, 212 et 213
         consignes:
           - ligne: 1
             libelle: "ABS et frein"
-            texte: "« Panne du système de freinage » s'affiche. Arrêtez-vous tout de suite, dès que la circulation le permet, sans freiner brusquement. Appelez un représentant de la marque."
+            texte: "« Panne du système de freinage » s'affiche. Arrêtez-vous tout de suite, dès que la circulation le permet, sans freiner brusquement. Coupez le moteur, ne redémarrez pas et appelez un représentant de la marque."
           - ligne: 2
             libelle: "ABS seul"
             texte: "Consultez rapidement un représentant de la marque. Si le voyant Service est allumé aussi, allez-y au plus tôt, en conduisant avec ménagement."
@@ -166,11 +166,11 @@ format3:
         notice: notice-dacia-sandero-3
         marque: Dacia
         modele: Sandero 3
-        releve: pages 110, 112, 184 et 185
+        releve: pages 102, 110, 112, 184 et 185
         consignes:
           - ligne: 1
             libelle: "ABS et frein"
-            texte: "« Panne du système de freinage » s'affiche. Arrêtez-vous tout de suite, dès que la circulation le permet, sans freiner brusquement. Appelez un représentant de la marque."
+            texte: "« Panne du système de freinage » s'affiche. Arrêtez-vous tout de suite, dès que la circulation le permet, sans freiner brusquement. Coupez le moteur, serrez le frein à main et calez une roue. Ne redémarrez pas : appelez un représentant de la marque."
           - ligne: 2
             libelle: "ABS seul"
             texte: "Consultez rapidement un représentant de la marque. Si le voyant Service est allumé aussi, allez-y au plus tôt, en conduisant avec ménagement."
@@ -308,7 +308,7 @@ Vous n'avez rien désactivé ? Faites comme pour le voyant ESP fixe : roulez pru
 Ce message s'affiche avec le frein à main électrique. Regardez quel voyant l'accompagne :
 
 - **Voyants ESP et Service, fixes** : le freinage de secours est moins efficace. Roulez prudemment et faites vérifier sans attendre. Si le frein ne se desserre plus tout seul, desserrez-le avec sa commande ({{cite:notice-peugeot-208|p. 17}}).
-- **Voyant Service seul, ou voyants du frein à main** : appelez le réseau Peugeot ou un atelier qualifié ({{cite:notice-peugeot-208|p. 14 et 16 ; renvoi (2) p. 13}}).
+- **Voyant Service seul, ou voyants du frein à main** : appelez le réseau Peugeot ou un atelier qualifié. Garez-vous sur un terrain plat ; si le frein ne se serre plus, engagez une vitesse, ou le mode P avec la cale contre une roue ({{cite:notice-peugeot-208|p. 14 et 16 ; renvoi (2) p. 13}}).
 - **Voyant rouge du frein à main qui clignote** : arrêtez-vous sur un terrain plat, engagez une vitesse ou le mode P, coupez le contact et appelez le réseau Peugeot ou un atelier qualifié ({{cite:notice-peugeot-208|p. 14 ; renvois (1) et (2) p. 13}}).
 
 Pour une autre voiture, cherchez « frein de stationnement » dans la notice.

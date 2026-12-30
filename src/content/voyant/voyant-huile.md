@@ -106,7 +106,7 @@ format3:
             texte: "Arrêt impératif. Garez-vous en sécurité, coupez le contact et appelez le réseau Peugeot ou un atelier qualifié."
           - ligne: 2
             libelle: "Niveau bas"
-            texte: "« OIL » ou « Niveau d'huile incorrect » s'affiche. Contrôlez à la jauge manuelle ; s'il manque de l'huile, ajoutez-en impérativement, sinon le moteur peut s'abîmer."
+            texte: "« OIL » ou « Niveau d'huile incorrect » s'affiche. Contrôlez à la jauge manuelle ; s'il manque de l'huile, ajoutez-en impérativement avant de repartir, sinon le moteur peut s'abîmer."
           - ligne: 3
             libelle: "Révision"
             texte: "Clé fixe : la révision est dans moins de 1 000 km, faites-la très prochainement. Clé qui clignote : la date est passée, faites-la dès que possible."
@@ -121,7 +121,7 @@ format3:
             texte: "Arrêt impératif. Garez-vous en sécurité, coupez le contact et appelez le réseau Citroën ou un atelier qualifié."
           - ligne: 2
             libelle: "Niveau bas"
-            texte: "« OIL » ou « Niveau d'huile incorrect » s'affiche. Contrôlez à la jauge manuelle ; s'il manque de l'huile, ajoutez-en impérativement, sinon le moteur peut s'abîmer."
+            texte: "« OIL » ou « Niveau d'huile incorrect » s'affiche. Contrôlez à la jauge manuelle ; s'il manque de l'huile, ajoutez-en impérativement avant de repartir, sinon le moteur peut s'abîmer."
           - ligne: 3
             libelle: "Révision"
             texte: "Clé fixe : la révision est dans moins de 1 000 km, faites-la très prochainement. Clé qui clignote : la date est passée, faites-la dès que possible."
@@ -129,7 +129,7 @@ format3:
         notice: notice-renault-clio-5
         marque: Renault
         modele: Clio 5
-        releve: pages 122, 131, 136, 137 et 331
+        releve: pages 122, 131, 136, 137, 138 et 331
         consignes:
           - ligne: 1
             libelle: "STOP"
@@ -163,7 +163,7 @@ format3:
         consignes:
           - ligne: 1
             libelle: "Rouge"
-            texte: "Arrêtez-vous immédiatement, éteignez le moteur et vérifiez le niveau d'huile. S'il est bon, ne repartez pas et ne laissez pas tourner le moteur : appelez un professionnel."
+            texte: "Arrêtez-vous immédiatement, éteignez le moteur et vérifiez le niveau d'huile. Le niveau est bon, mais le voyant clignote ? Ne repartez pas, ne laissez pas tourner le moteur et appelez un professionnel. S'il est fixe, faites de même par prudence, même si la notice ne le demande pas."
           - ligne: 2
             libelle: "Niveau bas"
             texte: "Le voyant est jaune. Contrôlez immédiatement le niveau, et ajoutez de l'huile dès que possible."
@@ -247,9 +247,13 @@ La burette rouge s'allume quand vous mettez le contact, puis s'éteint au bout d
 
 ### Le voyant d'huile s'allume, mais le niveau est bon
 
-**Voyant rouge** : ne repartez pas. L'huile est là, mais la pression manque, et la panne vient d'ailleurs ({{cite:notice-renault-clio-5|p. 137-138}} ; {{cite:notice-dacia-sandero-3|p. 111}}).
+**Voyant rouge** : ne repartez pas. La panne vient d'ailleurs ({{cite:notice-renault-clio-5|p. 137-138}} ; {{cite:notice-dacia-sandero-3|p. 111}}). Ce peut être la pompe à huile ({{cite:motorservice-capteurs-huile|« Capteurs de pression d'huile »}}), ou le capteur et son branchement ({{cite:hella-manocontact-huile|p. 1}}) : seul un garage peut le dire.
 
-**Voyant jaune qui clignote, ou message « Véhicule à contrôler »** : le capteur de niveau est peut-être en panne. Faites-le voir par un garage. En attendant, contrôlez le niveau à chaque plein ({{cite:notice-seat-ibiza|p. 294}} ; {{cite:notice-renault-clio-5|p. 124}} ; {{cite:notice-dacia-sandero-3|p. 101}}).
+**Voyant orange, ou message** : c'est peut-être la mesure du niveau qui est en panne.
+
+- **Peugeot 208, Citroën C3**, message « Mesure niveau d'huile invalide » : le niveau n'est plus surveillé. Contrôlez-le à la jauge manuelle jusqu'à la réparation ({{cite:notice-peugeot-208|p. 20}} ; {{cite:notice-citroen-c3|p. 16}}).
+- **Seat Ibiza**, voyant jaune qui clignote : le capteur est en panne. Faites-le réviser, et d'ici là, contrôlez le niveau à chaque plein ({{cite:notice-seat-ibiza|p. 294}}).
+- **Renault Clio 5, Dacia Sandero 3**, message « Véhicule à contrôler » : un capteur est en défaut, celui de l'huile, d'une pédale ou de la batterie. Allez au plus tôt chez un représentant de la marque, en conduisant avec ménagement ({{cite:notice-renault-clio-5|p. 124}} ; {{cite:notice-dacia-sandero-3|p. 101}}).
 
 ### Voyant d'huile rouge qui clignote, ou allumé avec STOP
 
@@ -260,6 +264,8 @@ C'est la même consigne que pour le voyant rouge fixe : arrêtez-vous et coupez 
 Un voyant jaune sur une Seat Ibiza, un message sur une Peugeot 208, une Citroën C3 ou une Toyota Yaris. Sur une Renault Clio 5 ou une Dacia Sandero 3, l'alerte s'affiche au démarrage ({{cite:notice-renault-clio-5|p. 131}} ; {{cite:notice-dacia-sandero-3|p. 105}}).
 
 Dans tous les cas, c'est la jauge qui tranche : voici comment [vérifier le niveau d'huile](/huile-moteur/verifier-niveau/). Sur une Peugeot 208, la mesure affichée au tableau de bord ne vaut que voiture à plat, moteur arrêté depuis plus de 30 minutes ({{cite:notice-peugeot-208|p. 20}}).
+
+Le niveau est sous le repère mini ? Ajoutez de l'huile avant de démarrer : les notices de la Peugeot 208 et de la Citroën C3 interdisent de démarrer le moteur ainsi ({{cite:notice-peugeot-208|p. 166}} ; {{cite:notice-citroen-c3|p. 112-113}}).
 
 ### Combien de km peut-on faire avec le voyant d'huile allumé ?
 

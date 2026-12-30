@@ -250,6 +250,8 @@ Aucune notice lue ne donne de distance. Celle de la Seat Leon demande d'aller im
 
 Les notices des six voitures ci-dessus ne parlent pas de ce voyant. Une BMW, une Mini ou une autre voiture ? Sa notice dit si elle en a un, de quelle couleur, et ce qu'il demande.
 
+Pas de voyant ? Regardez le liquide de frein. Sur une Peugeot 208 ou une Citroën C3, un niveau qui baisse sans fuite indique des plaquettes usées ({{cite:notice-peugeot-208|p. 169}} ; {{cite:notice-citroen-c3|p. 115}}).
+
 ### Le voyant des plaquettes reste allumé après leur changement
 
 Retournez au garage qui les a changées, et faites vérifier le câble du voyant. Débranché ou abîmé, il compte d'ailleurs comme défaillance mineure au contrôle technique ({{cite:arrete-1991-06-18-controle-technique|annexe I, point 1.1.13}}).
@@ -262,15 +264,21 @@ Avec un frein à main électrique, le voyant peut aussi clignoter : le frein ne 
 
 ### Voyant frein orange ou jaune
 
-Ce n'est pas l'alerte de freinage rouge. Selon la voiture, c'est le voyant des plaquettes, celui de [l'ABS](/voyants/abs-esp/) ou un défaut du frein à main électrique ({{cite:notice-seat-leon|p. 97}} ; {{cite:notice-peugeot-208|p. 14 et p. 17}}).
+Ce n'est pas l'alerte de freinage rouge. Selon la voiture, c'est l'un de ces trois défauts :
 
-Roulez prudemment et faites vérifier la voiture sans attendre. Si le voyant rouge s'allume aussi, arrêtez-vous.
+- **Des plaquettes usées** : allez au garage sans attendre ({{cite:notice-seat-leon|p. 97 et p. 297-298}}).
+- **L'ABS en panne** : roulez prudemment et faites vérifier la voiture sans attendre ({{cite:notice-peugeot-208|p. 17}}).
+- **Le frein à main électrique en panne** : sur une Peugeot 208, garez-vous sur un terrain plat, engagez une vitesse, ou le mode P avec la cale contre une roue, et appelez le réseau Peugeot ou un atelier qualifié ({{cite:notice-peugeot-208|p. 14 et p. 16 ; renvoi (2) p. 13}}).
+
+La page [ABS et ESP](/voyants/abs-esp/) détaille les deux derniers cas. Si le voyant rouge s'allume aussi, arrêtez-vous.
 
 ### Pédale dure, ou message « système de freinage »
 
 Une pédale devenue dure, avec le voyant rouge, peut venir du servofrein : la distance pour s'arrêter augmente ({{cite:notice-seat-leon|p. 304-305}}). Arrêtez-vous dès que c'est sans danger et ne repartez pas.
 
-Sur une Renault Clio 5 ou une Dacia Sandero 3, « Panne du système de freinage » demande aussi de s'arrêter ({{cite:notice-renault-clio-5|p. 213}} ; {{cite:notice-dacia-sandero-3|p. 184-185}}). « Système freinage à contrôler » s'affiche, lui, avec le [voyant ABS](/voyants/abs-esp/).
+Sur une Renault Clio 5 ou une Dacia Sandero 3, « Panne du système de freinage » demande aussi de s'arrêter, sans freiner brusquement, et de ne pas redémarrer ({{cite:notice-renault-clio-5|p. 125 et p. 213}} ; {{cite:notice-dacia-sandero-3|p. 102 et p. 184-185}}). Sur la Sandero 3, serrez aussi le frein à main et calez une roue ({{cite:notice-dacia-sandero-3|p. 102}}).
+
+« Système freinage à contrôler » s'affiche, lui, avec le [voyant ABS](/voyants/abs-esp/).
 
 ### Comment éteindre le voyant frein ?
 

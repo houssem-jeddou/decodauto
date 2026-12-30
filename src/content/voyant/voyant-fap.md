@@ -64,9 +64,10 @@ causes:
       - nettoyage-fap
     prix: selon la panne
   - cause: "Filtre à remplacer"
-    explication: "C'est la réparation la plus chère de cette page, et certaines voitures dépassent ce prix. Demandez deux devis."
+    explication: "C'est la réparation la plus chère de cette page, et son prix change beaucoup d'une voiture à l'autre. Demandez deux devis, et le prix d'un nettoyage à côté."
     pieces:
       - filtre-a-particules
+    prix: selon la voiture
 format: 3
 format3:
   cas:
@@ -74,7 +75,7 @@ format3:
       ligne: 1
       titre: "Voyant FAP orange, allumé seul"
       consigne: "Vous pouvez rouler. Dès que la circulation le permet, faites une vingtaine de minutes à plus de 60 km/h, sans couper le moteur."
-      suite: "Gardez une allure régulière, régime moteur pas trop bas, jusqu'à ce que le voyant s'éteigne : le filtre se nettoie en roulant. Il reste allumé, ou le voyant Service s'allume aussi ? Allez au garage."
+      suite: "Gardez une allure régulière, régime moteur pas trop bas, jusqu'à ce que le voyant s'éteigne : le filtre se nettoie en roulant. Il reste allumé, le voyant Service s'allume aussi, ou un message parle d'additif ? Allez au garage."
       lien:
         vers: "Peut-on rouler avec le voyant FAP allumé ?"
         libelle: "Voir pour ma voiture"
@@ -103,7 +104,7 @@ format3:
         consignes:
           - ligne: 1
             libelle: "Seul"
-            texte: "Dès que la circulation le permet, roulez à au moins 60 km/h jusqu'à ce qu'il s'éteigne."
+            texte: "Dès que la circulation le permet, roulez à au moins 60 km/h jusqu'à ce qu'il s'éteigne. Le message parle d'additif ? Rouler n'y changera rien : faites faire l'appoint rapidement, dans le réseau Peugeot ou un atelier qualifié."
           - ligne: 2
             libelle: "Avec le voyant moteur"
             texte: "Allez rapidement dans le réseau Peugeot ou un atelier qualifié."
@@ -118,7 +119,7 @@ format3:
         consignes:
           - ligne: 1
             libelle: "Seul"
-            texte: "Dès que la circulation le permet, roulez à au moins 60 km/h jusqu'à ce qu'il s'éteigne."
+            texte: "Dès que la circulation le permet, roulez à au moins 60 km/h jusqu'à ce qu'il s'éteigne. Le message parle d'additif ? Rouler n'y changera rien : faites faire l'appoint rapidement, dans le réseau Citroën ou un atelier qualifié."
           - ligne: 2
             libelle: "Avec le voyant moteur"
             texte: "Allez rapidement dans le réseau Citroën ou un atelier qualifié."
@@ -174,7 +175,7 @@ format3:
       consignes:
         - ligne: 1
           libelle: "Seul"
-          texte: "Vous pouvez rouler. Dès que la circulation le permet, faites une vingtaine de minutes à allure soutenue et régulière, à plus de 60 km/h par exemple, régime moteur pas trop bas, sans couper le moteur, jusqu'à ce qu'il s'éteigne. Il reste allumé, ou le voyant Service s'allume aussi ? Allez au garage."
+          texte: "Vous pouvez rouler. Dès que la circulation le permet, faites une vingtaine de minutes à allure soutenue et régulière, à plus de 60 km/h par exemple, régime moteur pas trop bas, sans couper le moteur, jusqu'à ce qu'il s'éteigne. Il reste allumé, le voyant Service s'allume aussi, ou un message parle d'additif ? Allez au garage."
         - ligne: 2
           libelle: "Avec le voyant moteur"
           texte: "Arrêtez-vous dès que c'est sans danger. Ne repartez que si votre notice le permet, prudemment et droit au garage ; sinon, appelez un garage ou l'assistance."
@@ -182,7 +183,7 @@ format3:
           libelle: "Rouge ou STOP"
           texte: "Arrêtez-vous dès que c'est sans danger, coupez le moteur, ne redémarrez pas. Appelez un garage ou l'assistance."
       fin: "Deux voyants sont allumés en même temps ? Suivez la consigne la plus prudente des deux."
-  note_prix: "Montants relevés en décembre 2026 chez deux éditeurs au moins, pièce et main-d'œuvre comprises. « Selon la panne » : le prix d'un nettoyage change avec la méthode, demandez un devis. Faites aussi chercher pourquoi le filtre se bouche."
+  note_prix: "Montants relevés en décembre 2026 chez deux éditeurs au moins, pièce et main-d'œuvre comprises. « Selon la panne » et « selon la voiture » : les prix varient trop pour donner un chiffre, demandez un devis. Faites aussi chercher pourquoi le filtre se bouche."
   sommaire:
     - vers: "Peut-on rouler avec le voyant FAP allumé ?"
       libelle: "Peut-on rouler ?"
@@ -212,11 +213,12 @@ Le filtre à particules, ou FAP, retient la suie de l'échappement. En temps nor
 
 Avec beaucoup de petits trajets, il n'y arrive plus. La suie s'accumule, et le voyant vous demande de l'aider ({{cite:notice-seat-ibiza|p. 289}} ; {{cite:notice-toyota-yaris|p. 204}}). Ce nettoyage en roulant s'appelle une régénération : c'est le mot que vous entendrez au garage.
 
-Trois cas à ne pas confondre :
+Quatre cas à ne pas confondre :
 
 - **Le voyant est seul** : le filtre commence à se boucher, et vous pouvez le nettoyer en roulant.
 - **Un message parle d'additif** : rouler n'y changera rien, il faut un appoint au garage.
-- **Le voyant moteur ou Service s'allume aussi** : le filtre est peut-être déjà bouché, et c'est au garage de le dire ({{cite:notice-renault-clio-5|p. 187}} ; {{cite:notice-dacia-sandero-3|p. 161}}).
+- **Le voyant Service s'allume aussi** : le filtre est peut-être déjà bouché, et c'est au garage de le dire ({{cite:notice-renault-clio-5|p. 187}} ; {{cite:notice-dacia-sandero-3|p. 161}}).
+- **Le voyant moteur s'allume aussi** : arrêtez-vous d'abord. La suite dépend de votre voiture, et elle est plus haut.
 
 ## Les pannes possibles, et ce qu'elles coûtent
 
@@ -239,7 +241,7 @@ Pendant ce temps, un bruit, une odeur ou un ralenti plus élevé sont normaux ({
 
 ### Le voyant FAP ne s'éteint pas
 
-Au bout de 30 minutes à la bonne allure, n'insistez pas : faites réparer la voiture ({{cite:notice-seat-ibiza|p. 290}}). Sur une Renault Clio 5 ou une Dacia Sandero 3, un filtre bouché allume le voyant Service, parfois le voyant moteur, avec le message « Injection à contrôler » ({{cite:notice-renault-clio-5|p. 187}} ; {{cite:notice-dacia-sandero-3|p. 161}}).
+Au bout de 30 minutes à la bonne allure, n'insistez pas : faites réparer la voiture ({{cite:notice-seat-ibiza|p. 290}}). Sur une Renault Clio 5 ou une Dacia Sandero 3, un filtre bouché allume le voyant Service, avec le message « Injection à contrôler » : allez chez un représentant de la marque ({{cite:notice-renault-clio-5|p. 187}} ; {{cite:notice-dacia-sandero-3|p. 161}}).
 
 Tant qu'il reste allumé, la voiture peut consommer davantage et avoir une [perte de puissance](/perte-de-puissance-voiture/) ({{cite:notice-seat-ibiza|p. 289}}).
 

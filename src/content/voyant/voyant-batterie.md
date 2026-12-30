@@ -37,14 +37,15 @@ prochaine_revue: 2027-11-14
 validation: 5aaa19ffa8eb6296036db3bc2465c026971af9b1265da091c87a698411570cf9
 causes:
   - cause: "Cosses de la batterie sales ou desserrées"
-    explication: "Ce sont les deux pinces fixées sur la batterie. Contact coupé, nettoyez-les et resserrez-les : c'est la première chose à faire."
+    explication: "Ce sont les deux pinces fixées sur la batterie. Sales ou desserrées, elles coupent la charge. Peut-on y toucher soi-même ? La réponse est plus bas."
     pieces:
       - cosses-de-batterie
-    prix: gratuit
+    prix: gratuit ou presque
   - cause: "Courroie d'alternateur détendue ou cassée"
     explication: "Elle fait tourner l'alternateur. Si les galets qui la guident sont usés aussi, comptez plus."
     pieces:
       - courroie-d-alternateur
+    prix: selon la voiture
   - cause: "Alternateur en panne"
     explication: "C'est lui qui recharge la batterie quand le moteur tourne. Changer la batterie n'y fait rien : elle se videra aussi."
     pieces:
@@ -72,7 +73,7 @@ format3:
         consignes:
           - ligne: 1
             libelle: "Rouge"
-            texte: "Arrêt impératif. Garez-vous en sécurité et coupez le contact. Nettoyez et resserrez les cosses de la batterie. Si le voyant ne s'éteint pas quand vous redémarrez, appelez le réseau Peugeot ou un atelier qualifié."
+            texte: "Arrêt impératif : garez-vous en sécurité et coupez le contact. Loin de la circulation, yeux et visage protégés, nettoyez et resserrez les cosses de la batterie. Vous ne savez pas faire, ou le voyant reste allumé quand vous redémarrez ? Appelez le réseau Peugeot ou un atelier qualifié. Le frein à main électrique ne marche plus ? Engagez une vitesse ou le mode P ; avec la boîte EAT8, calez une roue."
       - id: citroen
         notice: notice-citroen-c3
         marque: Citroën
@@ -81,7 +82,7 @@ format3:
         consignes:
           - ligne: 1
             libelle: "Rouge"
-            texte: "Par prudence, arrêtez-vous dès que c'est sans danger et coupez le contact, même si la notice ne le demande pas. Nettoyez et resserrez les cosses de la batterie. Si le voyant ne s'éteint pas quand vous redémarrez, appelez le réseau Citroën ou un atelier qualifié."
+            texte: "Par prudence, arrêtez-vous dès que c'est sans danger et coupez le contact, même si la notice ne le demande pas. Loin de la circulation, yeux et visage protégés, nettoyez et resserrez les cosses de la batterie. Vous ne savez pas faire, ou le voyant reste allumé quand vous redémarrez ? Appelez le réseau Citroën ou un atelier qualifié."
       - id: renault
         notice: notice-renault-clio-5
         marque: Renault
@@ -125,7 +126,7 @@ format3:
           libelle: "Rouge"
           texte: "Arrêtez-vous dès que c'est sans danger et coupez le contact. Ne repartez que si votre notice le permet : éteignez alors tout ce qui n'est pas indispensable et allez droit à l'atelier le plus proche. Sinon, appelez un garage ou l'assistance."
       fin: "Pas de notice sous la main ? Appelez un garage ou l'assistance avant de repartir."
-  note_prix: "Montants relevés en décembre 2026 chez deux éditeurs au moins, pièce et main-d'œuvre comprises. D'autres pannes sont possibles, comme un câble abîmé : faites mesurer la charge avant de changer une pièce."
+  note_prix: "Montant relevé en décembre 2026 chez deux éditeurs, pièce et main-d'œuvre comprises. « Selon la voiture » : les prix varient trop pour donner un chiffre, demandez un devis. D'autres pannes sont possibles, comme un câble abîmé : faites mesurer la charge avant de changer une pièce."
   sommaire:
     - vers: "Peut-on rouler avec le voyant batterie allumé ?"
       libelle: "Peut-on rouler ?"
@@ -136,7 +137,7 @@ format3:
     - vers: "À dire au garage"
       libelle: "À dire au garage"
     - vers: "Vous vous demandez aussi"
-      libelle: "Batterie neuve, STOP, clignotement"
+      libelle: "Batterie neuve, cosses, clignotement"
   ensuite:
     batterie-voiture: "La batterie est faible, ou se vide vite"
     voiture-ne-demarre-pas: "La voiture ne démarre plus"
@@ -168,13 +169,21 @@ Avant le démarrage, il s'allume en rouge et c'est normal. Il doit s'éteindre u
 
 ### Voyant batterie allumé avec une batterie neuve
 
-Une batterie neuve ne répare pas la charge. Regardez d'abord les cosses, contact coupé : l'une d'elles est peut-être mal serrée depuis le changement. Si le voyant reste, faites contrôler la courroie et l'alternateur ({{cite:notice-peugeot-208|p. 13}} ; {{cite:notice-citroen-c3|p. 10}} ; {{cite:notice-seat-ibiza|p. 302}}).
+Une batterie neuve ne répare pas la charge. Une cosse est peut-être mal serrée depuis le changement : faites-la vérifier par le garage qui a posé la batterie. Si le voyant reste, faites contrôler la courroie et l'alternateur ({{cite:notice-peugeot-208|p. 13}} ; {{cite:notice-citroen-c3|p. 10}} ; {{cite:notice-seat-ibiza|p. 302}}).
 
 ### Le voyant batterie clignote, ou s'allume puis s'éteint
 
-La notice de la Toyota Yaris est la seule des six à en parler. S'il s'éteint aussitôt, ce n'est pas forcément une panne ; si ça recommence, faites vérifier la voiture ({{cite:notice-toyota-yaris|p. 292}}).
+**S'il clignote ou se rallume moteur en marche**, arrêtez-vous, comme s'il était fixe.
 
-Avec une autre voiture, arrêtez-vous s'il se rallume moteur en marche.
+**S'il s'est allumé, puis éteint aussitôt**, ce n'est pas forcément une panne. Si ça recommence, faites vérifier la voiture. La notice de la Toyota Yaris est la seule des six à en parler ({{cite:notice-toyota-yaris|p. 292}}).
+
+### Peut-on resserrer les cosses soi-même ?
+
+Sur une Peugeot 208 ou une Citroën C3, oui, leur notice le demande ({{cite:notice-peugeot-208|p. 13}} ; {{cite:notice-citroen-c3|p. 10}}). Coupez le contact, protégez-vous les yeux et le visage, et tenez-vous loin de toute flamme ou étincelle : une batterie peut exploser ({{cite:notice-peugeot-208|p. 187}} ; {{cite:notice-citroen-c3|p. 136}}). Lavez-vous les mains ensuite.
+
+Sur une Seat Ibiza, non : la notice renvoie ces travaux à un atelier, à cause du risque de brûlure et d'explosion ({{cite:notice-seat-ibiza|p. 301}}). Avec une autre voiture, laissez faire un garage.
+
+Dans tous les cas, jamais au bord d'une route : appelez plutôt l'assistance.
 
 ### Voyants STOP et batterie allumés ensemble
 

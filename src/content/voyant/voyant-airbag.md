@@ -69,7 +69,7 @@ format3:
       ligne: 2
       titre: "Témoin « airbag passager OFF » allumé"
       consigne: "C'est normal avec un siège enfant dos à la route à l'avant. Sinon, remettez l'airbag sur ON."
-      suite: "Faites-le voiture à l'arrêt et contact coupé. Sur OFF, l'airbag du passager ne se déclenche pas en cas de choc."
+      suite: "Faites-le voiture à l'arrêt et contact coupé : sur OFF, l'airbag du passager ne se déclenche pas en cas de choc. Le témoin clignote, ou personne n'a désactivé l'airbag ? C'est peut-être une panne : faites contrôler les airbags sans attendre, et pas de siège enfant à l'avant."
   voitures:
     titre: "Peut-on rouler avec le voyant airbag allumé ?"
     introduction: "Oui, sur les six voitures lues ici, mais seulement le temps de le faire contrôler. Touchez la vôtre."
@@ -102,7 +102,7 @@ format3:
         notice: notice-renault-clio-5
         marque: Renault
         modele: Clio 5
-        releve: pages 106 et 137
+        releve: pages 106, 107 et 137
         consignes:
           - ligne: 1
             libelle: "Allumé"
@@ -114,7 +114,7 @@ format3:
         notice: notice-dacia-sandero-3
         marque: Dacia
         modele: Sandero 3
-        releve: pages 84, 101 et 111
+        releve: pages 84, 85, 101 et 111
         consignes:
           - ligne: 1
             libelle: "Allumé"
@@ -133,7 +133,7 @@ format3:
             texte: "Faites contrôler immédiatement les airbags par un atelier spécialisé. Pas de siège enfant sur le siège passager avant : retirez-le s'il y en a un."
           - ligne: 2
             libelle: "OFF"
-            texte: "L'airbag du passager avant est désactivé. Vérifiez s'il doit le rester."
+            texte: "L'airbag du passager avant est désactivé : vérifiez s'il doit le rester. Le témoin clignote, ou personne n'a désactivé l'airbag ? C'est peut-être une panne : contrôle immédiat dans un atelier spécialisé, et pas de siège enfant à l'avant."
       - id: toyota
         notice: notice-toyota-yaris
         marque: Toyota
@@ -154,7 +154,7 @@ format3:
           texte: "Vous pouvez rouler, mais faites contrôler les airbags sans attendre : en cas de choc, ils risquent de ne pas se déclencher, ou de partir sans raison. D'ici là, pas de siège enfant sur le siège passager avant."
         - ligne: 2
           libelle: "OFF"
-          texte: "C'est normal avec un siège enfant dos à la route à l'avant. Sinon, remettez l'airbag sur ON, voiture à l'arrêt et contact coupé."
+          texte: "C'est normal avec un siège enfant dos à la route à l'avant. Sinon, remettez l'airbag sur ON, voiture à l'arrêt et contact coupé. Le témoin clignote, ou personne n'a désactivé l'airbag ? Faites contrôler les airbags sans attendre, et pas de siège enfant à l'avant."
       fin: "Un doute sur l'airbag du passager ? Installez l'enfant à l'arrière."
   note_prix: "Montant relevé en décembre 2026 chez deux éditeurs. « Selon la panne » : tout dépend de la pièce à changer, demandez un devis avant d'accepter."
   sommaire:
@@ -182,7 +182,9 @@ Le dessin montre une personne assise devant un ballon. Il parle des airbags, mai
 
 Au démarrage, il s'allume quelques secondes puis s'éteint : c'est un contrôle normal ({{cite:notice-seat-ibiza|p. 26}}). S'il reste allumé, s'allume en roulant ou clignote, quelque chose est en panne.
 
-**Le témoin OFF est différent.** Il ne signale pas une panne : il rappelle que l'airbag du passager avant est désactivé.
+**Le témoin OFF est différent.** Allumé fixe, il rappelle que l'airbag du passager avant est désactivé.
+
+Il peut aussi signaler une panne : c'est le cas s'il clignote, et peut-être s'il s'allume alors que personne n'a désactivé l'airbag ({{cite:notice-seat-ibiza|p. 26-27}}). Faites alors contrôler les airbags sans attendre, et pas de siège enfant à l'avant.
 
 ## Les pannes possibles, et ce qu'elles coûtent
 
@@ -203,7 +205,12 @@ Il s'éteint quand le défaut est réparé. L'effacer sans réparer, c'est roule
 
 Méfiez-vous des astuces pour l'enlever. Sur une Renault Clio 5 ou une Dacia Sandero 3, un voyant qui ne s'allume plus du tout au contact est lui aussi le signe d'une panne ({{cite:notice-renault-clio-5|p. 137}} ; {{cite:notice-dacia-sandero-3|p. 111}}).
 
-Les notices lues ne donnent qu'une exception. Sur une Renault Clio 5, tourner la commande de l'airbag passager en roulant allume le voyant. Coupez le contact, puis remettez-le ({{cite:notice-renault-clio-5|p. 106}}).
+Une exception, sur deux des voitures lues ici : la commande de l'airbag passager.
+
+- **Renault Clio 5** : la tourner en roulant allume le voyant airbag. Une fois à l'arrêt, coupez le contact, puis remettez-le ({{cite:notice-renault-clio-5|p. 106}}).
+- **Dacia Sandero 3** : une anomalie de cette commande allume aussi le voyant airbag. À l'arrêt, coupez le contact et vérifiez la position du verrou, puis remettez le contact ({{cite:notice-dacia-sandero-3|p. 85-86}}).
+
+Le voyant se rallume ? C'est une panne : consultez au plus tôt un représentant de la marque, et pas de siège enfant à l'avant. N'y installez personne d'autre non plus : la notice de la Sandero 3 l'interdit, celle de la Clio 5 le déconseille ({{cite:notice-dacia-sandero-3|p. 86}} ; {{cite:notice-renault-clio-5|p. 107-108}}).
 
 ### Connecteur sous le siège, contacteur du volant : est-ce la panne ?
 
