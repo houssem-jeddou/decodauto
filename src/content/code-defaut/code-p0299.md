@@ -108,7 +108,7 @@ causes:
       - commande-de-turbo
     prix: selon la panne
   - cause: Vanne ou tringlerie du turbo
-    explication: "Sur des modèles vendus aux États-Unis, Audi change une vanne ou remet un clip, sans toucher au turbo."
+    explication: "Sur des modèles vendus aux États-Unis, Audi change une vanne ou remet un clip, sans changer le turbo."
     pieces:
       - commande-de-turbo
     prix: selon la panne

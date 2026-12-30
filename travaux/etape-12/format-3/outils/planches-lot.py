@@ -30,6 +30,9 @@ def planche(nom, rangees, largeur, hauteur_max=None, qualite=80):
     """`rangees` : liste de (étiquette, liste de chemins)."""
     blocs = [(e, [reduite(c, largeur, hauteur_max) for c in cs if Path(c).exists()]) for e, cs in rangees]
     blocs = [(e, ims) for e, ims in blocs if ims]
+    if not blocs:
+        print(f'{nom} : aucune capture, planche non faite')
+        return
     n = max(len(ims) for _, ims in blocs)
     titre = 34
     haut = MARGE + sum((titre if e else 0) + max(i.height for i in ims) + MARGE for e, ims in blocs)

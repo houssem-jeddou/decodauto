@@ -1,7 +1,9 @@
 // Tableaux du paquet d'un lot du format 3, tirés des données du dépôt et jamais recopiés à la main : situations, consigne de chaque
 // voiture face à l'extrait de sa notice, « Une autre voiture », pannes et prix, puis ce qui change dans la base voyants.
-// Usage (depuis le dépôt) : node travaux/etape-12/format-3/outils/tableaux-lot.ts <fichier de sortie> <titre> <page> [<page>…]
-// L'état d'avant est celui de origin/main.
+// Lot 2 : aussi la page de tous les voyants (une rangée par voyant), les textes d'une page de code, la question où s'affiche une
+// situation, et les extraits de notice des situations écrites dans la page.
+// Usage (depuis le dépôt) : node travaux/etape-12/format-3/outils/tableaux-lot.ts [--avant <révision Git>] <fichier de sortie> <titre> <page> [<page>…]
+// L'état d'avant est celui de la révision donnée (lot précédent quand il n'est pas encore en ligne), sinon celui de origin/main.
 import { execFileSync } from 'node:child_process';
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -10,13 +12,19 @@ import { GRILLE_URGENCES, GRILLE_VERDICTS } from '../../../../src/schemas/grille
 import { MARQUES_REFERENCE } from '../../../../src/schemas/listes.ts';
 import { TEXTES_FORMAT3 } from '../../../../src/lib/charte.ts';
 import { generationDeLaNotice, prixDeLaCause, texteDeLaConsigne } from '../../../../src/lib/format3.ts';
+import { SANS_VOYANT } from '../../../../src/lib/format3-code.ts';
+import { casDesVoyants, rangeeDuVoyant } from '../../../../src/lib/outil-format3.ts';
 
 const yaml = createRequire(`${process.cwd()}/package.json`)('yaml') as { parse(texte: string): any };
-const [sortie, titre, ...pages] = process.argv.slice(2);
-if (!sortie || !titre || pages.length === 0) throw new Error('Usage : tableaux-lot.ts <sortie> <titre> <page> [<page>…]');
+const arguments_ = process.argv.slice(2);
+const REVISION = arguments_[0] === '--avant' ? arguments_.splice(0, 2)[1]! : 'origin/main';
+const [sortie, titre, ...pages] = arguments_;
+if (!sortie || !titre || pages.length === 0) throw new Error('Usage : tableaux-lot.ts [--avant <révision>] <sortie> <titre> <page> [<page>…]');
 
 const lire = (chemin: string): string => readFileSync(chemin, 'utf8');
-const avant = (chemin: string): string => execFileSync('git', ['show', `origin/main:${chemin}`], { encoding: 'utf8', maxBuffer: 1e8 });
+const avant = (chemin: string): string => execFileSync('git', ['show', `${REVISION}:${chemin}`], { encoding: 'utf8', maxBuffer: 1e8 });
+/** Une page nouvelle n'a pas d'état d'avant. */
+const avantOuRien = (chemin: string): string | undefined => { try { return execFileSync('git', ['show', `${REVISION}:${chemin}`], { encoding: 'utf8', maxBuffer: 1e8, stdio: ['ignore', 'pipe', 'ignore'] }); } catch { return undefined; } };
 const fiche = (texte: string): any => yaml.parse(texte.split('\n---')[0]!.replace(/^---\n/, ''));
 const plan: any[] = JSON.parse(lire('data/plan-du-site.json'));
 const base: any[] = JSON.parse(lire('data/voyants.json'));
@@ -43,6 +51,25 @@ for (const type of readdirSync('src/content', { withFileTypes: true }).filter((d
   for (const f of readdirSync(`src/content/${type}`)) if (f.endsWith('.md')) chemins.set(f.slice(0, -3), `src/content/${type}/${f}`);
 }
 
+// Page de tous les voyants : ses rangées sont calculées par le modèle du site, à partir des pages au format 3.
+const fiches = [...chemins].map(([id, chemin]) => ({ id, ...fiche(lire(chemin)) }));
+const voyantsParId = new Map<string, any>(base.map((v) => [v.id, v]));
+const donneesListe = {
+  voyants: voyantsParId,
+  plan: new Map<string, any>(plan.map((x) => [x.id, x])),
+  libelles: new Map<string, string>(fiches.map((x: any) => [x.id, x.libelle_court ?? x.h1])),
+  casDesVoyants: casDesVoyants(fiches as any, voyantsParId),
+};
+/** Titre de la partie du texte où `{{cas:n}}` affiche la situation de la ligne n de l'encadré. */
+const questionDuCas = (texte: string, n: number): string => {
+  const avantLeRepere = texte.split(`{{cas:${n}}}`);
+  return avantLeRepere.length < 2 ? '' : [...avantLeRepere[0]!.matchAll(/^#{2,3} (.+)$/gm)].at(-1)?.[1] ?? '';
+};
+const place = (c: any, texte: string): string => {
+  if (c.place === 'question') return `dans « ${questionDuCas(texte, c.ligne)} »`;
+  return c.place === 'haut' ? 'en haut de la page' : `jauge, ${String(c.place).replace('jauge-', '')}`;
+};
+
 const out: string[] = [
   `# ${titre}`,
   '',
@@ -55,18 +82,35 @@ const out: string[] = [
 
 pages.forEach((id, rang) => {
   const chemin = chemins.get(id) ?? (() => { throw new Error(`page inconnue : ${id}`); })();
-  const p = fiche(lire(chemin));
-  const a = fiche(avant(chemin));
+  const texte = lire(chemin);
+  const p = fiche(texte);
+  const texteAvant = avantOuRien(chemin);
+  const a = texteAvant === undefined ? undefined : fiche(texteAvant);
   const lignes: any[] = p.situations.map((s: any) => (s.voyant !== undefined ? { ...voyant(s.voyant), voyant: s.voyant } : s));
   const adresse = plan.find((x) => x.id === id)?.adresse ?? '';
   const f = p.format3;
   out.push('', `## ${rang + 1}. ${p.h1}`, '', `Adresse : \`${adresse}\` · fichier : \`${chemin}\``, '');
-  out.push(`**Description pour Google** : « ${p.description} »${p.description === a.description ? ' (inchangée)' : ` (avant : « ${a.description} »)`}`);
-  for (const [cle, nom] of [['title', 'Title'], ['h1', 'H1']] as const) if (p[cle] !== a[cle]) out.push('', `**${nom} changé** : « ${a[cle]} » → « ${p[cle]} »`);
-  out.push('', '**Les situations**', '');
-  out.push(tableau(
-    ['Situation affichée', 'Niveau (inchangé)', 'Action validée, dans les données (inchangée)', 'Consigne affichée en grand', 'Suite affichée'],
+  out.push(`**Description pour Google** : « ${p.description} »${a === undefined ? ' (page nouvelle)' : p.description === a.description ? ' (inchangée)' : ` (avant : « ${a.description} »)`}`);
+  if (a !== undefined) for (const [cle, nom] of [['title', 'Title'], ['h1', 'H1']] as const) if (p[cle] !== a[cle]) out.push('', `**${nom} changé** : « ${a[cle]} » → « ${p[cle]} »`);
+  if (f.en_clair !== undefined) out.push('', `**Sous le titre** : « ${f.en_clair} »`);
+  if (f.liste !== undefined) {
+    out.push('', `**Sous le titre** : « ${f.liste.aide} »`);
+    for (const g of f.liste.groupes) {
+      out.push('', `**${g.titre}**`, '');
+      out.push(tableau(
+        ['Voyant affiché', 'Ce qu\'il veut dire', 'Niveau (inchangé)', 'Action validée, dans la base (inchangée)', 'Consigne affichée en grand', 'Suite affichée'],
+        g.voyants.map((l: any) => {
+          const x = rangeeDuVoyant(l, id, donneesListe as any);
+          return rangee(x.titre, x.sens, niveau(x.voyant as any), (x.voyant as any).action, x.consigne, `${x.suite}${x.lien === undefined ? '' : ` [${x.lien.libelle}]`}`);
+        }),
+      ));
+    }
+  }
+  if (f.cas.length > 0) out.push('', '**Les situations**', '');
+  if (f.cas.length > 0) out.push(tableau(
+    ['Où', 'Situation affichée', 'Niveau (inchangé)', 'Action validée, dans les données (inchangée)', 'Consigne affichée en grand', 'Suite affichée'],
     f.cas.map((c: any) => rangee(
+      place(c, texte),
       c.titre,
       c.ligne ? niveau(lignes[c.ligne - 1]) : '–',
       c.ligne ? lignes[c.ligne - 1].action : '–',
@@ -74,6 +118,16 @@ pages.forEach((id, rang) => {
       `${c.suite ?? ''}${c.lien ? ` [${c.lien.libelle}]` : ''}`,
     )),
   ));
+  if (f.en_clair !== undefined) out.push('', `Puis, sur les trois pages de codes : « ${SANS_VOYANT.titre} » · « ${SANS_VOYANT.consigne} » · « ${SANS_VOYANT.suite} »`);
+  const ecrites = lignes.filter((l) => l.voyant === undefined);
+  if (ecrites.length > 0) {
+    out.push('', '**Ce que disent les notices pour les situations sans voyant de la base** (citations déjà validées, inchangées)', '');
+    out.push(tableau(['Situation, dans les données', 'Notice', 'Où', 'Extrait, mot pour mot', 'Niveau tiré de cet extrait'], ecrites.flatMap((l) => l.citations.map((c: any, k: number) => rangee(k === 0 ? l.situation : '', nomDeNotice(c.source), c.emplacement, `« ${c.extrait} »`, niveau(c))))));
+  }
+  if ((p.precisions_par_marque ?? []).length > 0) {
+    out.push('', '**Les cas décrits par une marque**', '');
+    out.push(tableau(['Voiture', 'Ce que la page en dit', 'Avant', 'Document'], p.precisions_par_marque.map((m: any) => rangee(m.marque, m.precision, (a?.precisions_par_marque ?? []).filter((x: any) => x.sources.some((s: string) => m.sources.includes(s))).map((x: any) => `${x.marque} : ${x.precision}`).join(' // ') || '–', m.sources.map((s: string) => source(s).titre).join(' ; ')))));
+  }
   if (f.voitures !== undefined) {
     const generations = f.voitures.liste.map((x: any) => `${x.marque} ${x.modele} (${generationDeLaNotice(source(x.notice))})`).join(', ');
     out.push('', `**La consigne de chaque voiture** (« ${f.voitures.titre} »). Introduction : « ${f.voitures.introduction} » Notices lues : ${generations}.`, '');

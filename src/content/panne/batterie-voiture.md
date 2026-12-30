@@ -262,7 +262,7 @@ Avec le Stop & Start, il faut une batterie spéciale, aux mêmes caractéristiqu
 
 La voiture surveille la charge de sa batterie. Quand elle baisse, les Renault Clio 5 et Dacia Sandero 3 affichent « Mode sauvegarde batterie », puis « Batterie faible Démarrer moteur » ({{cite:notice-renault-clio-5|p. 339}} ; {{cite:notice-dacia-sandero-3|p. 301}}).
 
-Sur la Clio 5, il suffit de se servir de la voiture 5 à 30 minutes moteur arrêté pour le voir ({{cite:notice-renault-clio-5|p. 339}}).
+Sur la Clio 5, le premier message peut venir après 5 à 30 minutes passées à vous servir de la voiture, moteur arrêté ({{cite:notice-renault-clio-5|p. 339}}).
 
 Ne laissez jamais tourner le moteur dans un endroit fermé : les gaz d'échappement intoxiquent ({{cite:notice-seat-ibiza|p. 213}}).
 
