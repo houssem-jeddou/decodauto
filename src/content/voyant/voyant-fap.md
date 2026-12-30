@@ -247,7 +247,7 @@ Tant qu'il reste allumé, la voiture peut consommer davantage et avoir une [pert
 
 Lisez le message. S'il parle du niveau d'additif, rouler vite ne sert à rien : il faut faire l'appoint, rapidement, dans le réseau de la marque ou un atelier qualifié ({{cite:notice-peugeot-208|p. 15}} ; {{cite:notice-citroen-c3|p. 12}}).
 
-Une 308 ou une autre voiture ? Sa notice dit si elle a un réservoir d'additif.
+Une 308, une BMW ou une autre voiture ? Sa notice dit si elle a un réservoir d'additif.
 
 ### FAP bouché : nettoyer ou remplacer ?
 

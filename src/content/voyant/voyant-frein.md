@@ -217,7 +217,7 @@ illustration:
 
 ## Ce que le voyant veut dire
 
-On appelle « voyant frein » trois voyants différents :
+On appelle « voyant frein » trois symboles différents :
 
 - **Un point d'exclamation dans un cercle, en rouge** : le liquide de frein est trop bas, ou le circuit de freinage a un défaut. C'est l'alerte grave ({{cite:notice-seat-ibiza|p. 251}} ; {{cite:notice-toyota-yaris|p. 292}}).
 - **Un cercle entre deux arcs en pointillés** : les plaquettes sont usées. Il est jaune sur une Seat Leon ({{cite:notice-seat-leon|p. 297-298}}).
@@ -248,7 +248,7 @@ Un niveau qui baisse vite peut venir d'une fuite ({{cite:notice-seat-leon|p. 370
 
 Aucune notice lue ne donne de distance. Celle de la Seat Leon demande d'aller immédiatement au garage ({{cite:notice-seat-leon|p. 297-298}}).
 
-Les notices des six voitures ci-dessus ne parlent pas de ce voyant. Si la vôtre en a un, sa notice dit sa couleur et ce qu'il demande.
+Les notices des six voitures ci-dessus ne parlent pas de ce voyant. Une BMW, une Mini ou une autre voiture ? Sa notice dit si elle en a un, de quelle couleur, et ce qu'il demande.
 
 ### Le voyant des plaquettes reste allumé après leur changement
 

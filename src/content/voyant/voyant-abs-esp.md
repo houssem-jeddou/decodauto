@@ -287,7 +287,7 @@ Aucune notice lue ne donne de distance. Toutes demandent un contrôle : immédia
 
 ### Système ABS défaillant : d'où vient la panne ?
 
-Les notices ne nomment pas la pièce. Le contrôle technique, lui, regarde les capteurs des roues, les câbles et les autres composants de l'ABS ({{cite:arrete-1991-06-18-controle-technique|annexe I, point 1.6.1}}). Seul le diagnostic au garage peut dire lequel est en cause.
+Les notices ne disent pas quelle pièce pose problème. Le contrôle technique, lui, regarde les capteurs des roues, les câbles et les autres composants de l'ABS ({{cite:arrete-1991-06-18-controle-technique|annexe I, point 1.6.1}}). Seul le diagnostic au garage peut dire lequel est en cause.
 
 Le voyant de freinage rouge est allumé aussi ? Sur une Peugeot 208 ou une Citroën C3, c'est le répartiteur électronique de freinage qui est en panne ({{cite:notice-peugeot-208|p. 14}} ; {{cite:notice-citroen-c3|p. 10}}). Arrêtez-vous.
 

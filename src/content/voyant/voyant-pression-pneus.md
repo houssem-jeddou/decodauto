@@ -73,7 +73,7 @@ format3:
       ligne: 2
       titre: "Voyant qui clignote, puis reste allumé"
       consigne: "Vérifiez vous-même la pression des quatre pneus dès que possible."
-      suite: "C'est la surveillance qui est en panne : elle ne vous préviendra plus d'un pneu dégonflé. Faites-la contrôler au garage."
+      suite: "La surveillance ne marche plus : elle ne vous préviendra plus d'un pneu dégonflé. Faites-la contrôler au garage."
   voitures:
     titre: "Peut-on rouler avec le voyant de pression des pneus allumé ?"
     introduction: "Pas avant d'avoir regardé les pneus. Touchez votre voiture pour lire ce que demande sa notice."
@@ -179,7 +179,7 @@ format3:
 illustration:
   fichier: voyant-pression-pneus-tableau-de-bord
   alt: "Le voyant de pression des pneus allumé en orange au tableau de bord"
-  legende: "Un fer à cheval avec un point d’exclamation. Fixe : un pneu manque d’air. S’il clignote d’abord, la surveillance est en panne."
+  legende: "Un fer à cheval avec un point d’exclamation. Fixe : un pneu manque d’air. S’il clignote d’abord, la surveillance ne marche plus."
 ---
 
 ## Ce que le voyant veut dire
@@ -187,7 +187,7 @@ illustration:
 Le dessin ressemble à un fer à cheval avec un point d'exclamation, en orange ou en jaune.
 
 - **Il est fixe** : un ou plusieurs pneus ne sont pas assez gonflés, ou sont crevés ({{cite:notice-renault-clio-5|p. 211}}).
-- **Il clignote, puis reste allumé** : la surveillance est en panne. Elle ne vous préviendra plus si un pneu se dégonfle ({{cite:notice-peugeot-208|p. 18}} ; {{cite:notice-citroen-c3|p. 11}}).
+- **Il clignote, puis reste allumé** : la surveillance ne marche plus. Elle ne vous préviendra plus si un pneu se dégonfle ({{cite:notice-peugeot-208|p. 18}} ; {{cite:notice-citroen-c3|p. 11}}).
 
 ## Comment enlever le voyant de pression des pneus ?
 
@@ -196,7 +196,7 @@ Le dessin ressemble à un fer à cheval avec un point d'exclamation, en orange o
 
 La manipulation change d'une voiture à l'autre :
 
-- **Peugeot 208, Citroën C3** : par le menu Conduite / Véhicule de l'écran tactile ({{cite:notice-peugeot-208|p. 111}} ; {{cite:notice-citroen-c3|p. 88}}).
+- **Peugeot 208, Citroën C3** : par le menu Conduite / Véhicule de l'écran tactile. Sur une C3 sans écran, c'est par le bouton de la planche de bord ou l'afficheur du compteur ({{cite:notice-peugeot-208|p. 111}} ; {{cite:notice-citroen-c3|p. 88}}).
 - **Renault Clio 5, Dacia Sandero 3** : contact mis, allez avec les commandes au volant jusqu'à « Pression pneus init. », puis appuyez longuement sur OK jusqu'à « Opération terminée ». Avec un écran multimédia, passez par l'écran ({{cite:notice-renault-clio-5|p. 207-208}} ; {{cite:notice-dacia-sandero-3|p. 180}}).
 - **Seat Ibiza** : contact mis, par le menu Réglages, puis Pneus. Sans écran, appuyez sur la touche du système jusqu'au signal sonore ({{cite:notice-seat-ibiza|p. 312}}).
 - **Toyota Yaris** : seulement dans certains cas, comme un changement de taille de pneus. Moteur coupé depuis 15 minutes, contact mis, par le menu des réglages ({{cite:notice-toyota-yaris|p. 261-262}}).

@@ -239,7 +239,9 @@ Il s'éteint ? Démarrez, tout va bien.
 
 ### Voyant de préchauffage qui clignote et perte de puissance
 
-Les deux peuvent aller ensemble. Tant que ce voyant reste allumé, le moteur peut avoir un défaut, consommer davantage et manquer de force ({{cite:notice-seat-ibiza|p. 289}}). Roulez doucement jusqu'à un atelier, et n'attendez pas plusieurs jours.
+Les deux peuvent aller ensemble. Tant que ce voyant reste allumé, le moteur peut avoir un défaut, consommer davantage et manquer de force ({{cite:notice-seat-ibiza|p. 289}}). Allez sans attendre dans un atelier, en roulant prudemment.
+
+Une Audi ou une Volkswagen ? Leur notice n'est pas encore lue ici. Par prudence, suivez la même consigne.
 
 La voiture n'avance vraiment plus ? Voici [quoi faire en cas de perte de puissance](/perte-de-puissance-voiture/).
 
