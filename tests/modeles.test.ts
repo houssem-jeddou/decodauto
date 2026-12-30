@@ -35,11 +35,12 @@ import { versionFormat1 } from './format1.ts';
 const racine = join(dirname(fileURLToPath(import.meta.url)), '..');
 const fixtures = join(racine, 'tests', 'fixtures');
 // Page « voyant moteur » : sa dernière version au format 2, gardée telle quelle (la page du site est au format 3 depuis la
-// demande de changement n° 49) ; de même pour la page de code (demande n° 51). Les autres pages rédigées : dans exemples/ tant
-// qu'elles ne sont pas en ligne, dans src/content après le passage (livrable 8.3.0).
+// demande de changement n° 49) ; de même pour la page de code et la page loi montagne (demande n° 51).
 const EXEMPLE = 'tests/pages-format2/voyant-moteur.md';
 const EXEMPLE_CODE = 'tests/pages-format2/code-p0087.md';
-const EXEMPLE_PNEUS = await pageRedigee(racine, 'pneus', 'loi-montagne');
+const EXEMPLE_PNEUS = 'tests/pages-format2/loi-montagne.md';
+/** Une page du site, où qu'elle soit rédigée : dans exemples/ avant le passage, dans src/content ensuite (livrable 8.3.0). */
+const PAGE_DU_SITE = await pageRedigee(racine, 'pneus', 'loi-montagne');
 // Données réelles et exemples : la date du contrôle est la plus récente de leurs dates (tests/date-des-donnees.ts).
 const AUJOURDHUI = await dateDesDonnees(racine, ['data/sources.json', 'data/couts.json', 'tests/demo/voyant-huile.md', EXEMPLE, EXEMPLE_CODE, EXEMPLE_PNEUS]);
 const erreurs = (constats: readonly Constat[]): string[] => constats.filter((c) => c.gravite === 'erreur').map((c) => c.regle).sort();
@@ -164,7 +165,7 @@ describe('modèles de pages (livrable 6.6)', () => {
       'Défaillance mineure=A',
       'Défaillance majeure=B',
       'Défaillance critique=C',
-      'Contre-visite=Deux mois : Retour au centre',
+      'Contre-visite=Deux mois. Retour au centre',
     ]);
   });
 
@@ -346,7 +347,7 @@ describe('page rédigée « voyant moteur », dernière version au format 2 (tes
     const publiees = await chargerPages(racine);
     assert.ok(publiees.every((p) => !p.fichier.startsWith(`${DOSSIER_EXEMPLES}/`)));
     const avecExemples = await chargerPages(racine, ['src/content', DOSSIER_EXEMPLES]);
-    assert.ok(avecExemples.some((p) => p.fichier === EXEMPLE_PNEUS));
+    assert.ok(avecExemples.some((p) => p.fichier === PAGE_DU_SITE));
   });
 
   test('[CI] frontmatter valide ; page construite : sans erreur, hormis l’empreinte de validation tant que Houssem n’a pas validé l’encadré (R4)', async () => {
@@ -396,7 +397,7 @@ describe('page rédigée « code P0087 », dernière version au format 2 (tests/
   });
 });
 
-describe("page rédigée « loi montagne » (exemples/ jusqu'au passage, livrable 8.3.0)", () => {
+describe('page rédigée « loi montagne », dernière version au format 2 (tests/pages-format2)', () => {
   test('[CI] frontmatter valide ; page construite sans erreur, hormis l’empreinte de validation tant que Houssem n’a pas validé l’encadré (R4)', async () => {
     const { brut, contexte, constats, html } = await exemplePneus();
     assert.deepEqual(erreurs(constats), []);

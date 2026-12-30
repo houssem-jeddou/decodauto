@@ -27,6 +27,8 @@ export function genererVueCharte(registre: readonly NoticeLue[], base: readonly 
     `| Ligne de transparence | Pages éditoriales, sous la signature | ${cellule(LIGNE_TRANSPARENCE.texte)} [${LIGNE_TRANSPARENCE.libelleLien}] |`,
     // Format 3 (demandes de changement n° 49 et n° 51) : une seule ligne sous le H1 tient lieu des trois textes.
     `| Format 3 : signature (exemple de date) | Pages éditoriales au format 3, juste sous le H1, avant toute consigne | ${cellule(`${MENTION_EN_TETE}${TEXTES_FORMAT3.signature}`)} Mis à jour le 02/11/2026. [${TEXTES_FORMAT3.lienSignature}] |`,
+    `| Format 3 : signature sans notice | Même place, sur une page dont aucune situation ne cite une notice (loi montagne, contrôle technique) | ${cellule(`${MENTION_EN_TETE}${TEXTES_FORMAT3.signatureTextes}`)} Mis à jour le 02/11/2026. [${TEXTES_FORMAT3.lienSignature}] |`,
+    `| Format 3 : pages du socle et page 404 | Juste sous le H1 ; la date sur les pages du socle seulement | ${cellule(`${MENTION_EN_TETE}.`)} Mis à jour le 02/11/2026. |`,
     `| Format 3 : signature de l'accueil | Accueil, juste sous le H1 | ${cellule(`${MENTION_EN_TETE}${TEXTES_FORMAT3.signatureAccueil}`)} [${TEXTES_FORMAT3.lienSignature}] |`,
     `| Format 3 : rappel | Dans « Sur cette page » | ${cellule(TEXTES_FORMAT3.rappel)} [${TEXTES_FORMAT3.lienRappel}] |`,
     `| Format 3 : pied de page | Toutes les pages au format 3 | ${cellule(TEXTES_FORMAT3.pied)} |`,

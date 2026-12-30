@@ -235,6 +235,8 @@ la réponse.
 | Signature (exemple de dates) | Pages éditoriales, juste après l'encadré de décision | Responsable éditorial : Houssem Jeddou · Mis à jour le 02/11/2026 · Revu le 02/11/2026 |
 | Ligne de transparence | Pages éditoriales, sous la signature | Texte rédigé par une IA. Verdicts tirés des notices des constructeurs ou de sources officielles, citées sur cette page ; verdicts et décision en haut de page vérifiés par Houssem Jeddou. [Méthode] |
 | Format 3 : signature (exemple de date) | Pages éditoriales au format 3, juste sous le H1, avant toute consigne | Texte rédigé par une IA, sous la responsabilité de Houssem Jeddou, qui vérifie les consignes de conduite dans les notices. Mis à jour le 02/11/2026. [Comment ?] |
+| Format 3 : signature sans notice | Même place, sur une page dont aucune situation ne cite une notice (loi montagne, contrôle technique) | Texte rédigé par une IA, sous la responsabilité de Houssem Jeddou, qui vérifie les consignes de conduite dans les textes officiels. Mis à jour le 02/11/2026. [Comment ?] |
+| Format 3 : pages du socle et page 404 | Juste sous le H1 ; la date sur les pages du socle seulement | Texte rédigé par une IA, sous la responsabilité de Houssem Jeddou. Mis à jour le 02/11/2026. |
 | Format 3 : signature de l'accueil | Accueil, juste sous le H1 | Texte rédigé par une IA, sous la responsabilité de Houssem Jeddou, qui vérifie les consignes de conduite dans les notices des constructeurs. [Comment ?] |
 | Format 3 : rappel | Dans « Sur cette page » | Texte rédigé par une IA. [Qui vérifie ?] |
 | Format 3 : pied de page | Toutes les pages au format 3 | Textes rédigés par une IA, sous la responsabilité de Houssem Jeddou. decodauto ne vend ni pièces, ni diagnostic, ni rendez-vous. Aucun cookie. |
@@ -299,7 +301,7 @@ Les verdicts sont formulés avec les mêmes mots, ou traduits en une consigne qu
 
 #### Ce que veulent dire les urgences
 
-L’urgence dit quand agir. Sur la plupart des pages, elle est écrite à côté du verdict ; ailleurs, la consigne la contient :
+L’urgence dit quand agir. La consigne la contient :
 
 | Terme | Ce que cela veut dire |
 |---|---|
@@ -310,15 +312,7 @@ L’urgence dit quand agir. Sur la plupart des pages, elle est écrite à côté
 
 #### Le coût probable
 
-Le coût est donné en cinq tranches qui disent la nature de la dépense, de la plus légère à la plus lourde, ou panne par panne, avec un prix quand il est connu. Le classement en tranches suit la lourdeur habituelle de l’intervention, pas un prix : un entretien peut coûter plus qu’une petite réparation.
-
-| Terme | Ce que cela veut dire |
-|---|---|
-| Aucun frais | Fonctionnement normal ou simple information : rien à réparer. |
-| Geste à faire vous-même | Regonfler, faire un appoint, rouler pour régénérer le filtre à particules : gratuit, ou le prix d'un produit (huile, AdBlue). |
-| Entretien ou équipement courant | Une révision, une pièce d'usure ou un équipement prévu. Peut coûter plus qu'une petite réparation. |
-| Réparation au garage | Une pièce défaillante à diagnostiquer puis à réparer ou remplacer, hors organe principal. |
-| Grosse réparation | Le remplacement ou la remise en état d'un organe ou d'un système lourd. |
+Le coût est donné panne par panne, avec un prix quand il est connu. Sans prix, la page le dit : « selon la voiture », « selon la panne ».
 
 #### Les montants en euros
 

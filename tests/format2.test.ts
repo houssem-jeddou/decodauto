@@ -527,7 +527,7 @@ describe('format 2 : construction de démonstration', () => {
     assert.equal(brouillon.accueil, undefined);
     assert.deepEqual(brouillon.pages, {});
     assert.deepEqual(brouillon.socle ?? [], []);
-    for (const f of ['tests/pages-format2/code-p0420.md', 'src/content/pneus/loi-montagne.md', 'src/content/pneus/pression-des-pneus.md']) assert.ok((await readFile(join(racine, f), 'utf8')).includes('\nformat: 2\n'), f);
+    for (const f of ['tests/pages-format2/code-p0420.md', 'tests/pages-format2/loi-montagne.md', 'tests/pages-format2/pression-des-pneus.md']) assert.ok((await readFile(join(racine, f), 'utf8')).includes('\nformat: 2\n'), f);
     assert.ok((await readFile(join(racine, MOTEUR), 'utf8')).includes('\nformat: 2\n'));
   });
 

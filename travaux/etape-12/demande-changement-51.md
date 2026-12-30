@@ -118,3 +118,32 @@ encadré : le voyant de pression des pneus (le message exact de deux voitures). 
 **Tests ajoutés** : chaque page réelle passe tous ses contrôles, puis un cas refusé par règle (`tests/outil-format3.test.ts`,
 `tests/format3-types.test.ts`, `tests/format3-panne.test.ts`) ; un geste demandé par une action validée est reconnu, et la page le dit ;
 trois pages gardées dans leur version au format 2 pour les tests de ce format (`tests/pages-format2/`).
+
+## 10. Ce que le lot 3 ajoute (préparé le 30/12/2026, jamais validé)
+
+Quatorze pages, et la page « introuvable » : le liquide de frein, l'huile moteur, les huiles 5W30, 5W40 et 10W40, le liquide de
+refroidissement ; la loi montagne, la pression des pneus, l'usure des pneus, la contre-visite, le contrôle technique ; « à propos »,
+les mentions légales et « réutiliser et citer ». Avec elles, toutes les pages du site sont dans le même style.
+
+| Élément | Aujourd'hui | Avec le lot 3 |
+|---|---|---|
+| Page informative | Encadré sombre, fiche « Le texte en bref », tableau des notices ouvert | Page blanche : la réponse en deux phrases sous le titre, puis une à quatre situations avec leur dessin, la photo, le texte |
+| Pages qui ne citent que des textes officiels | « … dans les notices » dans la signature et au-dessus des extraits | « … dans les textes officiels » (loi montagne, contre-visite, contrôle technique) |
+| Le texte officiel | Une ligne « Où le lire » avec le titre du registre | Le nom du texte, avec un lien « Lire sur Légifrance » ou « Lire l'arrêté » (contrôle FORMAT3-LOI) |
+| Montant fixé par un texte | Dans l'encadré, avec sa date | Une fois dans le texte, là où il est expliqué, toujours avec sa date (contrôle FORMAT3-PRIX) |
+| Photo et illustration | L'une à côté de l'autre | La photo sous les situations ; l'illustration, qui montre autre chose, là où le texte en parle |
+| Situations sans voyant | Pas de dessin | Vingt dessins au trait de plus : bocaux, bidons, notice, pneus, chaînes, panneau, procès-verbal, calendrier, sablier ; la jauge, dessinée au lot 2 et jamais utilisée, est retirée |
+| Dépenses (`causes`, champ ajouté aux pages fluide, pneus et obligations) | Une phrase sur la nature de la dépense | Un tableau : ce que l'on paie, son prix s'il est relevé chez deux éditeurs, sinon « selon la voiture » |
+| Section « Méthode » d'« à propos » | Dit que l'urgence est « écrite à côté du verdict » et que le coût est donné « en cinq tranches » | Ne parle plus que de ce que les pages affichent : la consigne, et le coût panne par panne |
+| Page « introuvable » | « … ou le site n'est pas encore en ligne » | « L'adresse demandée n'existe pas, ou n'existe plus. » |
+| Fourchettes de prix | Celles des lots 1 et 2 | S'ajoutent le liquide de frein, le contrôle technique, la contre-visite, les pneus, les pneus hiver et les chaussettes à neige |
+| Registre des sources | 78 sources secondaires (lot 2) | 89 : dix relevés de prix et la carte des tarifs des centres de contrôle, publiée par la DGCCRF |
+
+**À valider de nouveau** : l'encadré des onze pages de contenu et la charte (section « Méthode », signature des pages sans notice). Les
+textes d'« à propos », des mentions légales et de « réutiliser » ne changent pas.
+
+**Documents à mettre à jour après la validation** : `docs/08` (champ `causes` des pages fluide, pneus et obligations ; dessins), `docs/11`
+partie 7 (page informative, pages du socle, page 404), `CLAUDE.md`. `CONTROLES.md` suit le code.
+
+**Tests ajoutés** : `tests/format3-reponse.test.ts` et `tests/format3-socle.test.ts` ; deux pages gardées dans leur version au format 2
+(`tests/pages-format2/`).

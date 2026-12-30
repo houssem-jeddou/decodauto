@@ -33,6 +33,7 @@ import {
 import { empreinteCharte } from '../src/lib/empreinte.ts';
 import { GRILLE_URGENCES, GRILLE_VERDICTS } from '../src/schemas/grille.ts';
 import { GRILLE_COUTS, TRANCHES_COUT } from '../src/schemas/cout.ts';
+import { PRIX_SANS_MONTANT } from '../src/schemas/format3.ts';
 import { CATEGORIES_SOURCE, GROUPES_MIN, MARQUES_MIN, SOURCES_PREMIERE_MAIN, URGENCES, VERDICTS } from '../src/schemas/listes.ts';
 import { FICHIER_CHARTE, genererVueCharte, insererVueCharte } from '../scripts/lib/vue-charte.ts';
 
@@ -170,12 +171,15 @@ describe('charte éditoriale (étape 6.2)', async () => {
     assert.match(bloc.paragraphes.join(' '), /une ou deux notices, la page le dit et nomme la notice citée/);
   });
 
-  test('la méthode reprend les libellés et définitions de la grille et de l’échelle du coût, sans les recopier', () => {
+  test('la méthode reprend les libellés et définitions de la grille, sans les recopier ; le coût est dit panne par panne, sans l’échelle que les pages n’affichent plus (demande n° 51)', () => {
     const definitions = section.blocs.flatMap((b) => b.definitions ?? []);
     for (const v of VERDICTS) assert.ok(definitions.some((d) => d.terme === GRILLE_VERDICTS[v].libelle && d.sens === GRILLE_VERDICTS[v].definition), v);
     for (const u of URGENCES) assert.ok(definitions.some((d) => d.terme === GRILLE_URGENCES[u].libelle && d.sens === GRILLE_URGENCES[u].definition), u);
-    for (const t of TRANCHES_COUT) assert.ok(definitions.some((d) => d.terme === GRILLE_COUTS[t].libelle && d.sens === GRILLE_COUTS[t].definition), t);
-    assert.ok(texteMethode.includes(`en ${enLettres(TRANCHES_COUT.length)} tranches`));
+    assert.equal(definitions.length, VERDICTS.length + URGENCES.length);
+    for (const t of TRANCHES_COUT) assert.ok(!texteMethode.includes(GRILLE_COUTS[t].libelle), t);
+    const cout = section.blocs.find((b) => b.titre === 'Le coût probable')?.paragraphes.join(' ') ?? '';
+    // Les mots qu'une page affiche à la place d'un prix (schéma du format 3) sont ceux que la méthode annonce.
+    for (const mots of ['selon la voiture', 'selon la panne']) assert.ok(cout.includes(`« ${mots} »`) && (PRIX_SANS_MONTANT as readonly string[]).includes(mots), mots);
     assert.ok(texteMethode.includes(RESPONSABLE_EDITORIAL));
     assert.match(texteMethode, /Signaler une erreur/);
   });

@@ -8,6 +8,7 @@ import { dirname, join } from 'node:path';
 import { after, describe, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { VAGUES } from '../src/schemas/listes.ts';
+import { chargerPages } from '../scripts/lib/charger.ts';
 import { verifierPassage } from '../scripts/lib/passage.ts';
 import { FICHIER_LOTS_FORMAT2, FICHIER_VAGUES_OUVERTES, VAGUES_CONNUES, chargerLotsFormat2, chargerLotsFormat3, chargerVaguesOuvertes, controlerFormatDesVagues, controlerListeFormat3, controlerVaguesOuvertes, lireLotsFormat2, lireLotsFormat3, lireVaguesOuvertes } from '../scripts/lib/vagues.ts';
 
@@ -199,7 +200,14 @@ describe('format 3 réservé aux pages de sa liste (config/lots-format3.json, FO
     // « voiture-qui-tremble » : page nouvelle de la demande n° 50 (lot 3), écrite directement dans ce format.
     const pannes = ['voiture-qui-tremble', 'batterie-changer', 'batterie-recharger', 'batterie-voiture', 'nettoyer-fap', 'surchauffe-moteur', 'voiture-ne-demarre-pas', 'perte-de-puissance', 'voiture-qui-broute', 'bruit-moteur', 'fumee-echappement'];
     const lot2 = ['voyants', 'code-p0420', 'code-p0087', 'code-p0299', ...pannes, 'moteur-puretech'];
-    assert.deepEqual(await chargerLotsFormat3(racineDepot), [...essai, ...lot1, ...lot2]);
+    const huiles = ['huile-moteur', 'huile-5w30', 'huile-5w40', 'huile-10w40'];
+    const socle = ['a-propos', 'mentions-legales', 'reutiliser'];
+    const lot3 = ['liquide-de-frein', ...huiles, 'liquide-de-refroidissement', 'loi-montagne', 'pression-des-pneus', 'usure-des-pneus', 'contre-visite-controle-technique', 'controle-technique-voiture-neuve', ...socle];
+    const inscrites = await chargerLotsFormat3(racineDepot);
+    assert.deepEqual(inscrites, [...essai, ...lot1, ...lot2, ...lot3]);
+    // Avec le lot 3, toutes les pages du site sont dans le même style : aucune page publiée n'est au format 1 ou 2.
+    const publiees = (await chargerPages(racineDepot)).map((p) => (p.brut as { id: string }).id);
+    assert.deepEqual([...inscrites].sort(), [...publiees].sort());
     for (const t of ['x', '[]', '{}', '{"pages":["a","a"]}', '{"pages":[],"autre":1}']) assert.throws(() => lireLotsFormat3(t), /lots-format3/, t);
     assert.deepEqual(lireLotsFormat3('{"pages":[]}'), [], 'essai annulé : liste vide');
   });

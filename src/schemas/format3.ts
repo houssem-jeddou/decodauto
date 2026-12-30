@@ -84,7 +84,7 @@ export type Lampe = z.infer<typeof lampeSchema>;
  * fluide, pneus et obligations ; dessins : src/lib/format3-dessins.ts). Il ne dit jamais la gravité.
  */
 export const DESSINS_ORGANE = [
-  ...(['volant', 'pedale', 'moteur', 'cle', 'batterie', 'batterie-abimee', 'cables', 'echappement', 'capot', 'bocal', 'carburant', 'jauge', 'cadran', 'froid', 'rappel'] as const),
+  ...(['volant', 'pedale', 'moteur', 'cle', 'batterie', 'batterie-abimee', 'cables', 'echappement', 'capot', 'bocal', 'carburant', 'cadran', 'froid', 'rappel'] as const),
   ...(['bocal-bas', 'bocal-vide', 'bocal-baisse', 'goutte', 'bidon', 'bidon-doute', 'notice', 'notice-non'] as const),
   ...(['pneu', 'pneu-hiver', 'chaines', 'panneau-chaines', 'pneu-use', 'pneu-abime', 'trottoir', 'pv-s', 'pv-r', 'calendrier', 'calendrier-passe', 'sablier'] as const),
 ] as const;

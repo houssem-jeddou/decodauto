@@ -24,8 +24,9 @@ import { pageRedigee } from '../scripts/lib/pages-redigees.ts';
 
 const racine = join(dirname(fileURLToPath(import.meta.url)), '..');
 const EXEMPLE = await pageRedigee(racine, 'socle', 'mentions-legales');
-// Modèle du socle au format 1 (livrable 7.2) : la page, passée au format 2 au lot F3, est lue dans sa version au format 1
-// (tests/format1.ts) ; son modèle du format 2 est testé par tests/format2-f3.test.ts.
+// Modèle du socle au format 1 (livrable 7.2) : la page, passée au format 2 au lot F3 puis au format 3 (demande de changement
+// n° 51, lot 3), est lue dans sa version au format 1 (tests/format1.ts) ; son modèle du format 2 est testé par
+// tests/format2-f3.test.ts, celui du format 3 par tests/format3-socle.test.ts.
 const contenu = versionFormat1(await readFile(join(racine, EXEMPLE), 'utf8'));
 const brut = lireFrontmatter(contenu) as Record<string, unknown>;
 const page = soclePageSchema.parse(brut);
