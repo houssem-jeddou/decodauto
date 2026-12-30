@@ -223,11 +223,13 @@ Sur les Renault Clio 5 et Dacia Sandero 3, ne la débranchez pas vous-même : c'
 
 Les câbles ne rechargent pas votre batterie. Ils aident le moteur à démarrer, et c'est lui qui la recharge ensuite.
 
-Avant de brancher, vérifiez trois choses :
+Avant de brancher, vérifiez cinq choses :
 
 - aucune des deux batteries n'a gelé ({{cite:notice-seat-ibiza|p. 57}}) ;
 - l'autre batterie est aussi de 12 volts, avec une capacité (en Ah) au moins égale à la vôtre ({{cite:notice-peugeot-208|p. 187}} ; {{cite:notice-dacia-sandero-3|p. 327}}) ;
-- les deux voitures ne se touchent pas ({{cite:notice-peugeot-208|p. 187}} ; {{cite:notice-seat-ibiza|p. 55}} ; {{cite:notice-dacia-sandero-3|p. 327}}).
+- les deux voitures ne se touchent pas ({{cite:notice-peugeot-208|p. 187}} ; {{cite:notice-seat-ibiza|p. 55}} ; {{cite:notice-dacia-sandero-3|p. 327}}) ;
+- tout ce qui est électrique est éteint dans les deux voitures ({{cite:notice-peugeot-208|p. 187}} ; {{cite:notice-citroen-c3|p. 137}}) ;
+- les câbles passeront loin du ventilateur et de la courroie du moteur ({{cite:notice-peugeot-208|p. 188}} ; {{cite:notice-citroen-c3|p. 137}} ; {{cite:notice-seat-ibiza|p. 56}}).
 
 Le câble noir ne se branche pas partout au même endroit. Voici l'ordre de deux notices ; sur une autre voiture, suivez la sienne.
 
@@ -247,7 +249,8 @@ Le câble noir ne se branche pas partout au même endroit. Voici l'ordre de deux
 4. L'autre bout du câble noir : sur une pièce de métal massive vissée au moteur de votre voiture, jamais directement sur la borne (-) de la batterie à plat.
 5. Démarrez l'autre voiture et laissez-la tourner au ralenti.
 6. Démarrez la vôtre. Si rien ne se passe au bout de 10 secondes, attendez une minute et recommencez.
-7. Moteurs en marche, débranchez les câbles exactement dans l'ordre inverse ({{cite:notice-seat-ibiza|p. 56-57}}).
+7. Attendez deux à trois minutes. Éteignez les feux de croisement, puis mettez en marche la ventilation et le dégivrage de la lunette arrière de votre voiture.
+8. Moteurs en marche, débranchez les câbles exactement dans l'ordre inverse ({{cite:notice-seat-ibiza|p. 56-57}}).
 
 ### Quels câbles choisir ?
 

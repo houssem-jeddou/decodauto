@@ -217,7 +217,7 @@ Votre voiture n'est pas dans la liste ? Cherchez « batterie » dans sa notice a
 5. Remplacez l'ancienne batterie par la neuve.
 6. Rebranchez d'abord le câble positif (+), puis le câble négatif (-). Ne les inversez jamais : les câbles peuvent prendre feu.
 
-Ces étapes viennent de la notice de la Seat Ibiza, qui conseille pourtant de laisser faire un atelier ({{cite:notice-seat-ibiza|p. 301-303}}).
+La première étape vient de la notice de la Toyota Yaris ({{cite:notice-toyota-yaris|p. 321}}). Les autres viennent de celle de la Seat Ibiza, qui conseille pourtant de laisser faire un atelier ({{cite:notice-seat-ibiza|p. 301-303}}).
 
 Ne jetez pas l'ancienne batterie à la poubelle : elle contient de l'acide et du plomb ({{cite:notice-seat-ibiza|p. 303}}).
 
@@ -229,7 +229,7 @@ C'est l'ordre de la notice de la Seat Ibiza ({{cite:notice-seat-ibiza|p. 302}}).
 
 ### Débrancher la batterie sans la changer
 
-Pour une longue immobilisation, sur les Peugeot 208 et Citroën C3, coupez le contact, attendez quatre minutes, puis débranchez seulement le câble positif (+) ({{cite:notice-peugeot-208|p. 189}} ; {{cite:notice-citroen-c3|p. 138}}).
+C'est pour une longue immobilisation, sur les Peugeot 208 et Citroën C3. Fermez d'abord les portes, le coffre et les vitres, et éteignez tout ce qui est électrique. Coupez le contact, attendez quatre minutes, puis débranchez seulement le câble positif (+) ({{cite:notice-peugeot-208|p. 189}} ; {{cite:notice-citroen-c3|p. 138}}).
 
 ## Après : les réglages à refaire
 

@@ -109,6 +109,9 @@ format3:
       titre: "Ça ne démarre pas, les voyants faiblissent"
       consigne: "Resserrez les cosses, puis démarrez avec une autre batterie."
       suite: "Contact coupé et yeux protégés, nettoyez-les si elles sont oxydées. Pour les câbles ou le booster, suivez votre notice. Rien n'y fait ? Faites contrôler la batterie et le circuit électrique par un garage."
+      lien:
+        vers: "Les cosses : peut-on les resserrer soi-même ?"
+        libelle: "Les cosses : vous, ou un garage ?"
     - place: haut
       ligne: 2
       dessin: batterie
@@ -149,6 +152,8 @@ format3:
       libelle: Le rond de couleur
     - vers: Pourquoi se décharge-t-elle ?
       libelle: Pourquoi elle se vide
+    - vers: "Les cosses : peut-on les resserrer soi-même ?"
+      libelle: Resserrer les cosses
     - vers: "Les pannes possibles, et ce qu'elles coûtent"
       libelle: Les pannes et leur prix
   ensuite:
@@ -226,7 +231,7 @@ causes:
    - Oui, ou vous n'en êtes pas sûr : ne la rechargez pas, et pas de câbles. {{verdict:ligne-4}}
    - Non : passez à la question 2.
 2. Contact mis, les voyants sont-ils faibles ou éteints, et le démarreur muet ?
-   - Oui : resserrez ou nettoyez les cosses, puis démarrez avec une autre batterie. {{verdict:ligne-1}}
+   - Oui : resserrez ou nettoyez les cosses si votre notice le permet, puis démarrez avec une autre batterie. {{verdict:ligne-1}}
    - Non : passez à la question 3.
 3. Le message « Batterie faible » ou « Mode sauvegarde batterie » s'affiche-t-il ?
    - Oui : démarrez le moteur, hors d'un endroit fermé, jusqu'à ce qu'il disparaisse. {{verdict:ligne-2}}
@@ -282,11 +287,13 @@ Les petits trajets, la ville, le froid et la radio moteur arrêté la vident ({{
 
 Vous ne faites que de petits trajets, ou la voiture va rester longtemps sans rouler ? Les notices des Peugeot 208 et Citroën C3 conseillent de [recharger la batterie](/batterie-voiture/recharger/) ({{cite:notice-peugeot-208|p. 188}} ; {{cite:notice-citroen-c3|p. 137}}). Et l'hiver, protégez-la du froid ({{cite:notice-seat-ibiza|p. 302}}).
 
-### Les cosses : peut-on les resserrer soi-même ?
+## Les cosses : peut-on les resserrer soi-même ?
 
 Ce sont les deux pinces fixées sur les bornes de la batterie. Elles doivent être propres et bien serrées ({{cite:notice-seat-ibiza|p. 301}} ; {{cite:notice-citroen-c3|p. 114}}).
 
-Sur une Peugeot 208, une Citroën C3, une Renault Clio 5 ou une Dacia Sandero 3, oui : leur notice le demande ({{cite:notice-peugeot-208|p. 13}} ; {{cite:notice-citroen-c3|p. 10}} ; {{cite:notice-renault-clio-5|p. 384}} ; {{cite:notice-dacia-sandero-3|p. 347}}). Coupez le contact, protégez-vous les yeux et le visage, et restez loin de toute flamme : une batterie peut exploser ({{cite:notice-peugeot-208|p. 187}} ; {{cite:notice-renault-clio-5|p. 339}}).
+Sur une Peugeot 208 ou une Citroën C3, oui : leur notice le demande ({{cite:notice-peugeot-208|p. 13}} ; {{cite:notice-citroen-c3|p. 10}}). Coupez le contact, protégez-vous les yeux et le visage, et restez loin de toute flamme : une batterie peut exploser ({{cite:notice-peugeot-208|p. 187}} ; {{cite:notice-citroen-c3|p. 136}}). Ne le faites jamais au bord d'une route : appelez plutôt l'assistance.
+
+Sur une Renault Clio 5 ou une Dacia Sandero 3, la notice se contredit. Elle demande de resserrer ou de nettoyer les cosses ({{cite:notice-renault-clio-5|p. 384}} ; {{cite:notice-dacia-sandero-3|p. 347}}), mais aussi de laisser à un professionnel tout travail sur la batterie, même la débrancher ({{cite:notice-renault-clio-5|p. 341}} ; {{cite:notice-dacia-sandero-3|p. 302}}). Par prudence, laissez faire un garage.
 
 Sur une Seat Ibiza, laissez faire un atelier, comme le demande sa notice ({{cite:notice-seat-ibiza|p. 301}}). Avec une autre voiture, suivez la vôtre, ou appelez un garage.
 

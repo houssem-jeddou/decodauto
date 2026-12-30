@@ -179,7 +179,7 @@ Une batterie neuve ne répare pas la charge. Une cosse est peut-être mal serré
 
 ### Peut-on resserrer les cosses soi-même ?
 
-Sur une Peugeot 208, une Citroën C3, une Renault Clio 5 ou une Dacia Sandero 3, oui : leur notice le demande ({{cite:notice-peugeot-208|p. 13}} ; {{cite:notice-citroen-c3|p. 10}} ; {{cite:notice-renault-clio-5|p. 384}} ; {{cite:notice-dacia-sandero-3|p. 347}}). Coupez le contact, protégez-vous les yeux et le visage, et tenez-vous loin de toute flamme ou étincelle : une batterie peut exploser ({{cite:notice-peugeot-208|p. 187}} ; {{cite:notice-citroen-c3|p. 136}} ; {{cite:notice-renault-clio-5|p. 339}}). Lavez-vous les mains ensuite.
+Sur une Peugeot 208 ou une Citroën C3, oui, leur notice le demande ({{cite:notice-peugeot-208|p. 13}} ; {{cite:notice-citroen-c3|p. 10}}). Coupez le contact, protégez-vous les yeux et le visage, et tenez-vous loin de toute flamme ou étincelle : une batterie peut exploser ({{cite:notice-peugeot-208|p. 187}} ; {{cite:notice-citroen-c3|p. 136}}). Lavez-vous les mains ensuite.
 
 Sur une Seat Ibiza, non : la notice renvoie ces travaux à un atelier, à cause du risque de brûlure et d'explosion ({{cite:notice-seat-ibiza|p. 301}}). Avec une autre voiture, laissez faire un garage.
 

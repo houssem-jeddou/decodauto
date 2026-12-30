@@ -8,7 +8,7 @@
 id: voiture-ne-demarre-pas
 title: "Voiture ne démarre pas : que faire, cas par cas"
 h1: "Ma voiture ne démarre pas : que vérifier, et quand faire appel à un garage ?"
-description: "Voyants faibles, démarreur qui tourne pour rien, panne sèche, clé non reconnue : six questions pour trouver la panne, les bons gestes et les prix."
+description: "Voiture qui ne démarre pas : voyants faibles, démarreur qui tourne pour rien, panne sèche, clé non reconnue. Six questions pour trouver la panne."
 libelle_court: Voiture qui ne démarre pas
 question_decision: "Ma voiture ne démarre pas : que faire, et puis-je repartir ensuite ?"
 situations:
@@ -121,7 +121,7 @@ format3:
       dessin: cle
       titre: "Voyants faibles ou éteints, démarreur muet"
       consigne: "Resserrez les cosses, puis démarrez avec une autre batterie."
-      suite: "Contact coupé et yeux protégés, nettoyez-les si elles sont oxydées. Pour les câbles ou le booster, suivez votre notice. Rien n'y fait ? Faites contrôler la batterie et le circuit électrique par un garage."
+      suite: "Contact coupé et yeux protégés, nettoyez-les si elles sont oxydées. Câbles ou booster : suivez votre notice, et n'en branchez pas si la batterie a pu geler, elle peut exploser. Rien n'y fait ? Faites contrôler la batterie et le circuit électrique par un garage."
       lien:
         vers: "Voyants faibles ou éteints : pensez à la batterie"
         libelle: Comment faire
@@ -237,7 +237,7 @@ causes:
       - pile-de-cle
     prix: gratuit ou presque
   - cause: Un geste oublié
-    explication: "Pied sur le frein ou l'embrayage, levier sur P, volant débloqué : un message le dit sur certaines voitures."
+    explication: "Pied sur le frein ou l'embrayage, levier sur P ou N avec une boîte automatique, volant débloqué : un message le dit sur certaines voitures."
     pieces:
       - fonctionnement-normal
     prix: rien à payer
@@ -253,7 +253,7 @@ causes:
 {{arbre}}
 
 1. Vous mettez le contact : les voyants s'allument-ils normalement ?
-   - Non, ou ils faiblissent : resserrez les cosses, puis démarrez avec une autre batterie. Une fois le moteur lancé, passez à la question 6. {{verdict:ligne-1}}
+   - Non, ou ils faiblissent : resserrez les cosses si votre notice le permet, puis démarrez avec une autre batterie, sauf si la vôtre a pu geler. Une fois le moteur lancé, passez à la question 6. {{verdict:ligne-1}}
    - Oui : passez à la question 2.
 2. Un message s'affiche-t-il ?
    - Oui : faites ce qu'il demande, comme appuyer sur le frein ou l'embrayage, mettre le levier sur P ou tourner le volant. Pour une clé non détectée, voyez le démarrage de secours, plus bas.
@@ -280,7 +280,7 @@ Le démarreur tourne lentement et les phares sont faibles ? Regardez aussi la ba
 
 **Avant de toucher aux cosses**, coupez le contact, protégez-vous les yeux et le visage, et restez loin de toute flamme : une batterie peut exploser ({{cite:notice-peugeot-208|p. 187}} ; {{cite:notice-renault-clio-5|p. 339}}).
 
-Vous ne savez pas faire ? Laissez faire un atelier. C'est aussi ce que demande la notice de la Seat Ibiza ({{cite:notice-seat-ibiza|p. 301}}).
+Vous ne savez pas faire ? Laissez faire un garage. C'est aussi ce que demande la notice de la Seat Ibiza, et le plus prudent sur une Renault Clio 5 ou une Dacia Sandero 3 ({{cite:notice-seat-ibiza|p. 301}} ; {{cite:notice-renault-clio-5|p. 341}} ; {{cite:notice-dacia-sandero-3|p. 302}}).
 
 Pour démarrer avec des câbles, suivez votre notice : ils ne se branchent pas partout au même endroit. Sur une Peugeot 208, le câble noir va sur un point de masse, à l'écart de la batterie ({{cite:notice-peugeot-208|p. 187-188}}). Sur une Renault Clio 5, les câbles vont sur un bornier du compartiment moteur ({{cite:notice-renault-clio-5|p. 363-364}}).
 
@@ -358,6 +358,10 @@ La batterie neuve se vide peut-être à son tour, parce qu'elle ne se recharge p
 ### Le volant est bloqué, la clé ne tourne pas
 
 C'est l'antivol. Tournez le volant en même temps que la clé, ou en appuyant sur le bouton de démarrage. Il faut parfois forcer un peu ({{cite:notice-peugeot-208|p. 92 et p. 94}} ; {{cite:notice-renault-clio-5|p. 384}}).
+
+### Avec une boîte automatique, où mettre le levier ?
+
+Sur P ou N : c'est ce que demandent les notices de la Peugeot 208 et de la Seat Ibiza. Par grand froid, sous -10 °C, la Seat Ibiza ne démarre que sur P ({{cite:notice-peugeot-208|p. 92}} ; {{cite:notice-seat-ibiza|p. 222}}).
 
 ### Peut-on la pousser pour la démarrer ?
 
