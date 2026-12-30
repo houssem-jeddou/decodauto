@@ -42,7 +42,7 @@ export function casDesVoyants(pages: Iterable<PageLue>, voyants: ReadonlyMap<str
     for (const cas of lu.data.cas) {
       const voyant = lignes[(cas.ligne ?? 0) - 1]?.voyant;
       if (typeof voyant !== 'string' || voyants.get(voyant)?.page !== page.id) continue;
-      trouves.set(voyant, { page: page.id, ouvre: cas.ligne === 1, consigne: cas.consigne, suite: cas.suite, ...(cas.lampes !== undefined && { lampes: cas.lampes }) });
+      trouves.set(voyant, { page: page.id, ouvre: cas.ligne === 1, voitures: lu.data.voitures !== undefined, consigne: cas.consigne, suite: cas.suite, ...(cas.lampes !== undefined && { lampes: cas.lampes }) });
     }
   }
   return trouves;

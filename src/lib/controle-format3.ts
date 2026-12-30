@@ -32,7 +32,8 @@
 //  - FORMAT3-SOMMAIRE : le sommaire mène à chaque titre du texte et rappelle que le texte est rédigé par une IA ;
 //  - FORMAT3-VISUEL : une photo du registre ou une illustration du site, nommée, et une seule ;
 //  - FORMAT2-METHODE et FORMAT2-PARAGRAPHES : mêmes règles qu'au format 2 sur le texte rédigé.
-// Page de tous les voyants (outil) : FORMAT3-TOUS-VOYANTS et FORMAT3-DESSINS, dans controle-outil-format3.ts.
+// Page de tous les voyants (outil) : FORMAT3-TOUS-VOYANTS et FORMAT3-DESSINS, dans controle-outil-format3.ts. Page d'un code, tutoriel et
+// dossier : FORMAT3-CODE, FORMAT3-TUTORIEL et FORMAT3-HISTORIQUE, dans controle-types-format3.ts.
 // « Rien n'est caché sans que ce soit dit » : les consignes par voiture s'affichent au choix du lecteur (feuille de style) ; la
 // page le lui demande, et la consigne la plus prudente est affichée avant. Module testé par tests/format3.test.ts.
 // ---------------------------------------------------------------------------------------------
@@ -62,6 +63,7 @@ import {
   voyantsDuCas,
 } from './format3.ts';
 import { constatsDeLaListe, constatsListeAffichee, rangeesDeLaListe } from './controle-outil-format3.ts';
+import { constatsBlocsDuType, constatsEnClair } from './controle-types-format3.ts';
 import type { DonneesDeLaListe } from './outil-format3.ts';
 import { TEXTES_FORMAT3 } from './charte.ts';
 import { pagesDuReleve, pagesDuRenvoi } from './pages-citees.ts';
@@ -171,7 +173,10 @@ const nomVoiture = (v: Pick<Voiture, 'marque' | 'modele'>): string => `${v.marqu
 export function constatsTextesFormat3(page: PageEditoriale, lignes: readonly LigneResolue[], donnees: DonneesFormat3, fichier: string): ConstatFormat3[] {
   const { format3 } = page;
   if (format3 === undefined) return [erreur('FORMAT3-CAS', 'page au format 3 sans champ « format3 »', fichier)];
+  const enClair: ConstatFormat3[] = [];
+  constatsEnClair(page, (regle, message) => void enClair.push(erreur(regle, message, fichier)));
   return [
+    ...enClair,
     ...constatsPrudence(page, format3, lignes, donnees, fichier),
     ...constatsLampes(format3, lignes, donnees.voyants, fichier),
     ...constatsDessins(page, format3, lignes, fichier),
@@ -210,12 +215,12 @@ function constatsPrudence(page: PageEditoriale, format3: Format3, lignes: readon
   return constats;
 }
 
-/** Dessin d'organe : seulement sur une page panne, à côté d'une situation sans voyant de la base (FORMAT3-CHAMP). */
+/** Dessin au trait : sur une page panne, un tutoriel ou un dossier, à côté d'une situation sans voyant de la base (FORMAT3-CHAMP). */
 function constatsDessins(page: PageEditoriale, format3: Format3, lignes: readonly LigneResolue[], fichier: string): ConstatFormat3[] {
   return format3.cas
     .filter((cas) => cas.dessin !== undefined)
     .flatMap((cas) => [
-      ...('symptome' in page ? [] : [erreur('FORMAT3-CHAMP', `situation « ${cas.titre} » : un dessin d'organe ne va que sur une page panne ; ailleurs, la page montre le voyant et donne la consigne de chaque voiture`, fichier)]),
+      ...('contexte' in page || 'journal_modifications' in page ? [] : [erreur('FORMAT3-CHAMP', `situation « ${cas.titre} » : un dessin d'organe ne va que sur une page panne, un tutoriel ou un dossier ; ailleurs, la page montre le voyant et donne la consigne de chaque voiture`, fichier)]),
       ...(lignes[(cas.ligne ?? 0) - 1]?.voyant === undefined ? [] : [erreur('FORMAT3-CHAMP', `situation « ${cas.titre} » : sa ligne est un voyant de la base, elle montre ce voyant, pas un dessin d'organe`, fichier)]),
     ]);
 }
@@ -376,6 +381,7 @@ function constatsPrix(page: PageEditoriale, format3: Format3, donnees: DonneesFo
     ...causes.flatMap((c) => [c.cause, c.explication ?? '']),
     ...(format3.voitures !== undefined ? [format3.voitures.introduction, format3.voitures.autre.introduction, ...format3.voitures.autre.consignes.map((k) => k.texte), format3.voitures.autre.fin] : []),
     format3.note_prix ?? '',
+    format3.en_clair ?? '',
     page.reponse_directe ?? '',
   ].filter((t) => EUROS.test(t));
   for (const t of ecrits) constats.push(erreur('FORMAT3-PRIX', `montant en euros écrit à la main : « ${t} » (une fourchette vient de data/couts.json)`, fichier));
@@ -417,11 +423,13 @@ export function controlerFormat3(page: PageEditoriale, html: string, fichier: st
     const vide = entre !== undefined && entre.replace(/<[^>]*>/g, ' ').replace(/&nbsp;|&#160;|&#xa0;/gi, ' ').trim() === '' && !/<(img|svg|picture|video|audio|iframe|canvas|object|embed|ins)\b/i.test(entre);
     if (!vide) e('FORMAT3-ORDRE', 'la signature (mention IA) suit immédiatement le titre, avant toute consigne ; seul le dessin décoratif du voyant peut les séparer');
   }
-  const premiere = page.reponse_directe !== undefined ? '[data-reponse-directe]' : '[data-encadre-decision]';
+  // Page d'un code : ce que veut dire le code, en clair, entre la signature et la première situation ; il ne porte aucune consigne.
+  const enClair = 'code' in page;
+  const premiere = page.reponse_directe !== undefined ? '[data-reponse-directe]' : enClair ? '[data-en-clair]' : '[data-encadre-decision]';
   const signatures = $('[data-signature]');
   if (format3.liste !== undefined) constatsListeAffichee(page, format3, $, { ...donneesDeLaListe(attendus), sources: attendus.sources }, e);
-  else if (signatures.length === 1 && !signatures.next().is(premiere)) {
-    e('FORMAT3-ORDRE', `${page.reponse_directe !== undefined ? 'la réponse directe' : 'la première situation'} suit immédiatement la signature`);
+  else if (signatures.length === 1 && (!signatures.next().is(premiere) || (enClair && !signatures.next().next().is('[data-encadre-decision]')))) {
+    e('FORMAT3-ORDRE', `${page.reponse_directe !== undefined ? 'la réponse directe suit' : enClair ? 'le code en clair, puis la première situation, suivent' : 'la première situation suit'} immédiatement la signature`);
   }
   const ordre = $('*').toArray();
   const derniereSituation = $('[data-encadre-ligne]').last();
@@ -470,10 +478,14 @@ export function controlerFormat3(page: PageEditoriale, html: string, fichier: st
     if (ecrit.join('|') !== [cas.titre, cas.consigne, suite].map(n).join('|') || hors.text().trim() !== '') {
       e('FORMAT3-CAS', `${nom} : affiche exactement son titre, sa consigne et sa suite (« ${cas.titre} », « ${cas.consigne} », « ${suite} »)`);
     }
-    if (cas.lien !== undefined) {
+    if (cas.lien !== undefined && 'vers' in cas.lien) {
       const { vers, libelle } = cas.lien;
       const ancre = vers === format3.voitures?.titre ? ID_VOITURES : elements('[data-corps] h2').find((h) => texte(h) === n(vers))?.attr('id');
       if (ancre === undefined || bloc.find('a').length !== 1 || bloc.find('a').attr('href') !== `#${ancre}`) e('FORMAT3-CAS', `${nom} : lien « ${libelle} » vers la partie « ${vers} »${ancre !== undefined ? ` (#${ancre})` : ', absente de la page'}`);
+    } else if (cas.lien !== undefined) {
+      const { page: cible, libelle } = cas.lien;
+      const attendu = `${attendus.liste?.plan.get(cible)?.adresse ?? '?'}#${ID_VOITURES}`;
+      if (bloc.find('a').length !== 1 || bloc.find('a').attr('href') !== attendu) e('FORMAT3-CAS', `${nom} : lien « ${libelle} » vers le choix de la voiture de la page « ${cible} » (${attendu})`);
     }
   }
 
@@ -487,6 +499,8 @@ export function controlerFormat3(page: PageEditoriale, html: string, fichier: st
   const seules = new Set<string>();
   for (const el of elements('main h2, main h3, main p, main li, main dt, main dd, main th, main td')) {
     if (marquesLues.length === 0 || el.closest('[data-extraits], [data-sources], [data-sommaire], [data-prise-en-charge], figcaption, .choix').length > 0 || el.find('h2, h3, p, li, dl').length > 0) continue;
+    // Page d'un code : la partie des cas décrits par marque nomme les modèles de documents techniques, pas de notices.
+    if ('code' in page && el.closest('section').find('[data-cas-par-marque]').length > 0) continue;
     const ecrit = texte(el);
     for (const m of ecrit.matchAll(marque)) {
       const suite = ecrit.slice(m.index);
@@ -498,7 +512,7 @@ export function controlerFormat3(page: PageEditoriale, html: string, fichier: st
   // Rien de masqué (FORMAT3-MASQUE), dessins décoratifs mis à part.
   const styleMasque = (style: string | undefined): boolean => /display\s*:\s*none|visibility\s*:\s*hidden|opacity\s*:\s*0(?![.\d])|font-size\s*:\s*0(?![.\d])/i.test(style ?? '');
   const masque = (el: Selection): boolean => el.is('[hidden], [inert], details, dialog, template') || styleMasque(el.attr('style')) || (el.is('[aria-hidden="true"]') && el.closest('svg').length === 0 && el.text().trim() !== '');
-  for (const [selecteur, nom] of [['[data-encadre-ligne], [data-outil-ligne]', 'une situation'], ['[data-outil-index]', 'un dessin à toucher'], ['[data-signature]', 'la signature'], ['[data-reponse-directe]', 'la réponse directe'], ['[data-depannage]', 'la consigne sur autoroute'], ['[data-tutoriel-etapes]', 'une étape']] as const) {
+  for (const [selecteur, nom] of [['[data-encadre-ligne], [data-outil-ligne]', 'une situation'], ['[data-outil-index]', 'un dessin à toucher'], ['[data-signature]', 'la signature'], ['[data-reponse-directe]', 'la réponse directe'], ['[data-depannage]', 'la consigne sur autoroute'], ['[data-tutoriel-etapes]', 'une étape'], ['[data-sans-voyant], [data-en-clair]', 'ce que veut dire le code, ou la consigne sans voyant allumé'], ['[data-fiche-tutoriel]', 'ce qu\'il faut prévoir avant les étapes']] as const) {
     const cache = elements(selecteur).some((el) => [el, ...el.parents().toArray().map((p) => $(p) as Selection), ...el.find('*').toArray().map((p) => $(p) as Selection)].some(masque));
     if (cache) e('FORMAT3-MASQUE', `${nom} ou un bloc qui la contient est masqué (hidden, details, dialog, template, display:none, aria-hidden sur du texte)`);
   }
@@ -603,6 +617,7 @@ export function controlerFormat3(page: PageEditoriale, html: string, fichier: st
   const suite = elements('[data-pages-liees] a').map((a) => texte(a));
   if (suite.join('|') !== Object.values(format3.ensuite).map(n).join('|')) e('FORMAT3-ENSUITE', `« ${FORMAT3.ensuite} » : ${Object.values(format3.ensuite).join(' ; ')}`);
 
+  constatsBlocsDuType(page, $, e);
   constats.push(...constatsMethodeDuTexte(html, fichier), ...constatsParagraphes(html, fichier));
   return constats;
 }

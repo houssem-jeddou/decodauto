@@ -175,7 +175,22 @@
     {
       "id": "batterie",
       "libelle": "Batterie à remplacer",
-      "tranche": "entretien"
+      "tranche": "entretien",
+      "fourchette": {
+        "valeur": "100-300",
+        "sources": [
+          "idgarages-prix-batterie",
+          "vroomly-prix-batterie",
+          "mister-auto-prix-batterie"
+        ],
+        "releve_le": "2026-12-30",
+        "pages": [
+          "voiture-ne-demarre-pas",
+          "batterie-voiture",
+          "batterie-changer",
+          "batterie-recharger"
+        ]
+      }
     },
     {
       "id": "liquide-de-frein",
@@ -400,7 +415,8 @@
         ],
         "releve_le": "2026-12-23",
         "pages": [
-          "voyant-moteur"
+          "voyant-moteur",
+          "code-p0420"
         ]
       }
     },
@@ -503,7 +519,10 @@
           "voyant-adblue",
           "voyant-fap",
           "voyant-prechauffage",
-          "voyant-direction"
+          "voyant-direction",
+          "code-p0420",
+          "code-p0087",
+          "code-p0299"
         ]
       }
     }

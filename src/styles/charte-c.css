@@ -93,7 +93,10 @@ body:has(main :focus-visible,footer :focus-visible) :is(.menu[open]>.volets,.nav
 .lampe svg{width:2.5rem;height:2.5rem;filter:drop-shadow(0 0 3px color-mix(in srgb,currentColor 55%,transparent))}
 .lampe.rouge{color:var(--lampe-rouge)}
 .lampe.organe{color:#fff}
-.lampe.organe svg{filter:none}
+.lampe.eteinte{color:#737b85}
+.lampe:is(.organe,.eteinte) svg{filter:none}
+/* Page d'un code : ce qu'il veut dire, en clair, sous la signature */
+.haut .clair{margin:0;padding-block:.05rem .7rem;font-size:1.125rem;line-height:1.38;font-weight:600}
 @keyframes cligne{0%,49%{opacity:1}50%,100%{opacity:.14}}
 .lampe.cligne svg{animation:cligne 1s steps(1) 5}
 /* Deux voyants allumés ensemble (« ABS et freinage ») : l'un sous l'autre, dans la même colonne */
@@ -152,6 +155,26 @@ body:has(main :focus-visible,footer :focus-visible) :is(.menu[open]>.volets,.nav
 .arbre .verdict-cite{display:block;margin-top:.15rem;padding-left:1.7rem;position:relative;font-weight:700}
 .arbre .verdict-cite .forme{position:absolute;left:0;top:.1rem;width:1.25rem;height:1.25rem;margin:0}
 .arbre [data-gravite="3"] .forme{color:var(--rouge)}
+/* Cas décrits par marque (page d'un code), ce qu'il faut prévoir et les étapes d'un tutoriel, historique d'un dossier */
+.texte :is(.marques,.historique){list-style:none;margin:.7rem 0 0;padding:0;border-top:2px solid var(--encre)}
+.texte :is(.marques,.historique) li{margin:0;padding:.7rem 0 .75rem;border-bottom:1px solid var(--filet)}
+.marques h3{font:600 1.125rem/1.25 var(--texte);margin:0}
+.marques p{margin:.1rem 0 0}
+.fiche{margin:.8rem 0 0;border-top:2px solid var(--encre)}
+.fiche>div{padding:.55rem 0;border-bottom:1px solid var(--filet)}
+.fiche dt{font-weight:600}
+.fiche dd{margin:0}
+.texte .etapes{list-style:none;counter-reset:g;margin:1.1rem 0 0;padding:0}
+.etapes>li{counter-increment:g;position:relative;margin:0;padding:.75rem 0 .8rem 2.6rem;border-top:1px solid var(--filet)}
+.etapes>li:first-child{border-top:2px solid var(--encre)}
+.etapes>li::before{content:counter(g);position:absolute;left:0;top:.55rem;font:700 2.2rem/1 var(--titre)}
+/* Tableau du texte : filets, première colonne en gras ; deux ou trois colonnes au plus, pour tenir au téléphone */
+.tableau-corps{margin:.8rem 0 0;overflow-x:auto}
+.texte table:not(.pannes){width:100%;border-collapse:collapse;border-top:2px solid var(--encre);line-height:1.38}
+.texte table:not(.pannes) :is(th,td){text-align:left;vertical-align:top;padding:.55rem .8rem .6rem 0;border-bottom:1px solid var(--filet);font-weight:400}
+.texte table:not(.pannes) thead th{font-size:.9375rem;color:var(--gris);padding-block:.4rem}
+.texte table:not(.pannes) tbody td:first-child{font-weight:600}
+.texte table:not(.pannes) tr>:last-child{padding-right:0}
 .source{color:var(--gris);font-size:.9375rem;line-height:1.4}
 .pannes{width:100%;border-collapse:collapse;margin-top:.7rem;border-top:2px solid var(--encre)}
 .pannes thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -221,11 +244,17 @@ details.sources+details.sources{margin-top:0;border-top:0}
   .vue svg{position:absolute;inset:0;height:100%}
   .vue[data-illustration] img{object-fit:contain;object-position:50% 50%}
   .vue figcaption{position:absolute;inset:auto 0 0 0;background:rgba(11,13,16,.8);padding:.35rem .9rem}
+  /* Page de code : un schéma, avec des mots jusqu'en bas ; sa légende dessous, jamais par-dessus */
+  .haut.schema .vue{display:flex;flex-direction:column}
+  .haut.schema .vue svg{position:static;flex:1 1 0;min-height:0}
+  .haut.schema .vue figcaption{position:static;background:var(--ecran)}
   /* Page panne : l'illustration entière, sa légende dessous, dans la bande sombre */
   .haut.neutre .vue{background:var(--bande);display:flex;flex-direction:column;padding:1rem max(2rem,calc(50vw - 34rem)) .6rem 0}
   .haut.neutre .vue :is(svg,img){position:static;height:14rem;width:auto;align-self:center}
   .haut.neutre .vue figcaption{position:static;background:none;padding:.5rem 0 0;text-align:center;width:26rem;max-width:100%;align-self:center}
   .haut .signature{padding-block:.8rem 1rem}
+  .haut .clair{font-size:1.375rem;padding-block:0 1.2rem;max-width:60rem}
+  .fiche>div{display:grid;grid-template-columns:14.5rem minmax(0,1fr);gap:0 1.6rem}
   .cas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 2.5rem;padding:0 0 1.9rem}
   .cas li,.cas li:first-child{grid-template-columns:4.25rem minmax(0,1fr);border-top:2px solid var(--encre);padding:1rem 0 0}
   .cas .fais{font-size:1.85rem;margin:.1rem 0 .45rem}
@@ -430,7 +459,7 @@ details.sources+details.sources{margin-top:0;border-top:0}
   .lampe.cligne svg{animation:none}
   .haut,.corps,.haut-huile{display:block}
   .haut.rouge,.haut.neutre{--sur-bande:#111}
-  .lampe.organe,.arbre .verdict-cite .forme{color:#111}
+  .lampe.organe,.lampe.eteinte,.arbre .verdict-cite .forme{color:#111}
   .haut.neutre .vue svg{max-height:6cm}
   .bande{min-height:0;padding-block:.5rem}
   .bande::before{content:none}
@@ -444,7 +473,7 @@ details.sources+details.sources{margin-top:0;border-top:0}
   .combine .quoi,.combine .tout a,.lampes a{color:#111}
   details.sources::details-content{content-visibility:visible;display:block;height:auto}
   details.sources>summary{list-style:none}
-  .cas li,.resultats li,.deux li,.gestes li,.consigne,figure,tr{break-inside:avoid}
+  .cas li,.resultats li,.deux li,.gestes li,.etapes li,.marques li,.fiche>div,.consigne,figure,tr{break-inside:avoid}
   h2,h3{break-after:avoid}
   main[data-adresse-imprimee]::after{content:"Page imprimée depuis " attr(data-adresse-imprimee);display:block;margin-top:1rem;font-size:9pt;color:#333}
 }

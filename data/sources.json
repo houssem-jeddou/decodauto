@@ -1351,5 +1351,32 @@
     "nature": "releve-de-prix",
     "url": "https://www.vroomly.com/blog/equilibrage-des-pneus-fonctionnement-et-prix/",
     "date_consultation": "2026-12-30"
+  },
+  {
+    "id": "idgarages-prix-batterie",
+    "titre": "idGarages — Prix du changement d'une batterie (mis à jour le 12/03/2026)",
+    "editeur": "idGarages",
+    "categorie": "secondaire",
+    "nature": "releve-de-prix",
+    "url": "https://www.idgarages.com/fr-fr/prestations/batterie/changer-sa-batterie-de-voiture-combien-ca-coute",
+    "date_consultation": "2026-12-30"
+  },
+  {
+    "id": "vroomly-prix-batterie",
+    "titre": "Vroomly — Prix d'un changement de batterie",
+    "editeur": "Vroomly",
+    "categorie": "secondaire",
+    "nature": "releve-de-prix",
+    "url": "https://www.vroomly.com/blog/changer-sa-batterie-de-voiture-combien-ca-coute/",
+    "date_consultation": "2026-12-30"
+  },
+  {
+    "id": "mister-auto-prix-batterie",
+    "titre": "Mister-Auto — Prix d'une batterie et de sa pose (mis à jour le 19/10/2026)",
+    "editeur": "Mister-Auto",
+    "categorie": "secondaire",
+    "nature": "releve-de-prix",
+    "url": "https://www.mister-auto.com/blog/do-it-yourself/quel-prix-pour-changer-une-batterie-de-voiture/",
+    "date_consultation": "2026-12-30"
   }
 ]

@@ -1254,7 +1254,7 @@ export function constatsMaillage(html: string, fichier: string, attendu: Maillag
     constats.push(erreur('FIL-ARIANE-ABSENT', `le fil d'Ariane mène à la page mère (${attendu.parent})`, fichier));
   }
   const format3 = $('html').attr('data-format') === '3';
-  const deLaListe = format3 ? [...liensDe('[data-outil-voyants]')].map((a) => a.replace(/#.*$/, '')) : [];
+  const deLaListe = format3 ? [...liensDe('[data-outil-voyants]'), ...liensDe('[data-encadre-decision]')].map((a) => a.replace(/#.*$/, '')) : [];
   const enfants = new Set([...liensDe('[data-pages-enfants]'), ...deLaListe]);
   const enfantsManquants = attendu.enfants.filter((a) => !enfants.has(a));
   if (enfantsManquants.length > 0) {
@@ -1263,7 +1263,7 @@ export function constatsMaillage(html: string, fichier: string, attendu: Maillag
   const liees = new Set([...liensDe('[data-pages-liees]'), ...(format3 ? liensDe('[data-corps]') : []), ...deLaListe]);
   const lieesManquantes = attendu.liees.filter((a) => !liees.has(a));
   if (lieesManquantes.length > 0) {
-    constats.push(erreur('PAGES-LIEES-ABSENTES', `la page affiche les pages liées dans le plan et construites (data-pages-liees${format3 ? ', le texte, data-corps, ou la liste des voyants' : ''}) ; manquent : ${lieesManquantes.join(', ')}`, fichier));
+    constats.push(erreur('PAGES-LIEES-ABSENTES', `la page affiche les pages liées dans le plan et construites (data-pages-liees${format3 ? ', le texte, data-corps, une situation, ou la liste des voyants' : ''}) ; manquent : ${lieesManquantes.join(', ')}`, fichier));
   }
   return constats;
 }

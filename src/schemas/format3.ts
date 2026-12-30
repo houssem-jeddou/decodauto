@@ -79,8 +79,11 @@ export const lampeSchema = z.union([
 ]);
 export type Lampe = z.infer<typeof lampeSchema>;
 
-/** Organe où l'on sent une panne, dessiné à côté d'une situation sans voyant (page panne ; dessins : src/lib/format3-panne.ts). */
-export const DESSINS_ORGANE = ['volant', 'pedale', 'moteur'] as const;
+/**
+ * Dessin au trait d'une situation sans voyant : l'organe où l'on sent la panne, ou ce que l'on voit (page panne, tutoriel ou dossier ;
+ * dessins : src/lib/format3-panne.ts). Il ne dit jamais la gravité.
+ */
+export const DESSINS_ORGANE = ['volant', 'pedale', 'moteur', 'cle', 'batterie', 'cables', 'echappement', 'capot', 'bocal', 'carburant', 'jauge', 'froid', 'rappel'] as const;
 export type DessinOrgane = (typeof DESSINS_ORGANE)[number];
 
 export const casSchema = z.strictObject({
@@ -95,8 +98,9 @@ export const casSchema = z.strictObject({
   // La phrase affichée en grand : ce qu'il faut faire.
   consigne: texte,
   suite: texte,
-  // Lien à la fin de la suite, vers une partie de la page : son titre (choix de la voiture, ou titre du texte) et le libellé.
-  lien: z.strictObject({ vers: texte, libelle: texte }).optional(),
+  // Lien à la fin de la suite, et son libellé : vers une partie de la page (« vers », son titre : choix de la voiture, ou titre du texte), ou
+  // vers le choix de la voiture d'une page de voyant liée dans le plan (« page »), quand c'est elle qui donne la consigne de chaque voiture.
+  lien: z.union([z.strictObject({ vers: texte, libelle: texte }), z.strictObject({ page: identifiant, libelle: texte })]).optional(),
 });
 export type Cas = z.infer<typeof casSchema>;
 
@@ -146,6 +150,8 @@ export const format3Schema = z
   .strictObject({
     // Voyant de la base qui donne à la bande du titre sa couleur et son dessin ; par défaut, celui de la première situation.
     enseigne: identifiant.optional(),
+    // Page d'un code défaut : ce que veut dire le code, en une phrase, sous la signature. Aucune consigne.
+    en_clair: texte.optional(),
     cas: z.array(casSchema),
     // Page outil : tous les voyants de la base, un groupe par couleur, dans l'ordre d'affichage ; `aide`, la phrase sous la signature.
     liste: z.strictObject({ aide: texte, groupes: z.array(z.strictObject({ couleur: z.enum(['rouge', 'orange']), titre: texte, voyants: z.array(ligneDeListeSchema).min(1) })).min(1) }).optional(),
@@ -176,11 +182,12 @@ export const format3Schema = z
       signaler(['lecture'], 'la lecture de la jauge a son titre (« lecture ») et ses trois cas, une fois chacun : jauge-bas, jauge-correct, jauge-haut');
     }
     if (f.cas.filter((c) => c.place === 'haut').length > CAS_HAUT_MAX) signaler(['cas'], `${CAS_HAUT_MAX} situations au plus sous le titre (place « haut ») : au-delà, le dessin est à prévoir dans la charte graphique`);
-    // Page panne : une situation sans voyant porte un dessin d'organe ; la page n'a pas alors de choix de la voiture.
+    // Une situation sans voyant porte un dessin au trait ; la page n'a pas alors de choix de la voiture.
     f.cas.forEach((c, i) => {
       if (c.dessin !== undefined && (c.lampes !== undefined || c.place !== 'haut')) signaler(['cas', i, 'dessin'], 'un dessin d\'organe va avec une situation de place « haut », sans « lampes »');
     });
-    if (f.voitures === undefined && !f.cas.some((c) => c.dessin !== undefined) && f.cas.some((c) => c.place === 'haut')) signaler(['voitures'], 'une page qui s\'ouvre sur un voyant (cas « haut ») donne la consigne de chaque voiture (« voitures »)');
+    const meneAuChoix = f.cas.some((c) => c.dessin !== undefined || (c.lien !== undefined && 'page' in c.lien));
+    if (f.voitures === undefined && !meneAuChoix && f.cas.some((c) => c.place === 'haut')) signaler(['voitures'], 'une page qui s\'ouvre sur un voyant (cas « haut ») donne la consigne de chaque voiture (« voitures »), ou mène à la page du voyant qui la donne (« lien », « page »)');
     const ids = f.voitures?.liste.map((v) => v.id) ?? [];
     if (new Set(ids).size !== ids.length) signaler(['voitures', 'liste'], 'une voiture n\'est donnée qu\'une fois');
   });

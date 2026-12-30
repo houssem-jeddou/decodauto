@@ -1,17 +1,21 @@
 ---
 # Page « code P0420 » de la vague A (étape 8, lot 4a), rédigée le 14/11/2026 et validée par Houssem le 14/11/2026.
 # Passée de exemples/ à src/content par la pull request du lot 4a (règle de passage, travaux/etape-8/regle-de-passage.md).
-# La ligne de l'encadré vient de la base voyants validée (voyant moteur orange fixe, cité avec le code par les bulletins).
+# Les lignes de l'encadré viennent de la base voyants validée (voyant moteur orange fixe, cité avec le code par les bulletins ; clignotant, ajouté au format 3).
+# Format 3 le 30/12/2026 (demande de changement n° 51, lot 2) : mêmes title et H1 ; situation « clignote », textes, causes et cas par marque
+#   récrits, jamais validés : à valider par Houssem avec le lot 2.
 id: code-p0420
 title: "Code P0420 : rendement du catalyseur trop bas, peut-on rouler ?"
 h1: "Code défaut P0420 : rendement du catalyseur inférieur au seuil (ligne 1)"
-description: "Code P0420 : rendement du catalyseur sous le seuil. Avec le voyant moteur allumé, arrêtez-vous immédiatement. Causes, cas par marque, contrôle technique."
+description: "Code P0420 : le catalyseur nettoie mal les gaz. Voyant allumé, arrêtez-vous dès que c'est sans danger. Pannes possibles, prix, contrôle technique."
 libelle_court: Code P0420
 question_decision: Puis-je continuer à rouler avec le code P0420 ?
 situations:
   - voyant: moteur-orange-fixe
+  - voyant: moteur-orange-clignotant
 voyants:
   - moteur-orange-fixe
+  - moteur-orange-clignotant
 element_unique: tableau
 code: P0420
 libelle: Rendement du catalyseur inférieur au seuil (ligne 1)
@@ -21,24 +25,24 @@ libelle_sources:
 portee: generique
 carburant: essence
 precisions_par_marque:
-  - marque: Toyota
-    precision: "Tacoma 2010 à moteur 2TR-FE, vendus aux États-Unis : bruit de ferraille du catalyseur du tuyau d'échappement avant à l'accélération, et/ou voyant moteur allumé avec le code P0420. Le bulletin de Toyota du 31/10/2013 fait remplacer le tuyau d'échappement avant, qui porte ce catalyseur."
-    sources:
-      - bulletin-toyota-t-sb-0161-13-p0420
-  - marque: Kia
-    precision: "Optima (2011-2015), Sorento (2012-2015) et Sportage (2014-2016) à moteur 2.4 GDI, vendus aux États-Unis : voyant moteur allumé avec le code P0420, parfois avec le code P0171 (mélange trop pauvre), le plus souvent pendant un long frein moteur en forte descente selon le bulletin d'octobre 2016. Si le pré-catalyseur fonctionne mal, le bulletin fait remplacer le collecteur d'échappement, inspecter le catalyseur placé sous la voiture (et le remplacer si besoin) et mettre à jour le logiciel du calculateur ; sinon, seul le logiciel est mis à jour."
-    sources:
-      - bulletin-kia-eng160-p0420
-  - marque: Audi
-    precision: "Q7 de 2007 à 2011 à moteur 3.6 FSI, vendus aux États-Unis : voyant moteur allumé, code P0420 ou P0430. Le bulletin d'Audi du 26/09/2014 l'explique par le logiciel du calculateur, à mettre à jour ; un nouveau logiciel a corrigé le défaut en production."
+  - marque: Audi Q7
+    precision: "De 2007 à 2011, moteur 3.6 FSI : Audi met en cause le logiciel du calculateur, à mettre à jour."
     sources:
       - bulletin-audi-2038434-p0420
-  - marque: Volkswagen
-    precision: "Atlas 2018-2019 à moteur 3.6 (CDVC), vendus aux États-Unis : code P0420 ou P0430 en mémoire. Le bulletin du 16/03/2020 fait remplacer le catalyseur par une pièce améliorée pour sa durabilité et mettre à jour le logiciel du calculateur, qui réduit la contrainte thermique sur le catalyseur ; il demande de ne diagnostiquer ni remplacer aucune autre pièce avant ces deux opérations."
+  - marque: Volkswagen Atlas
+    precision: "2018 et 2019, moteur 3.6 : Volkswagen remplace le catalyseur par une pièce plus durable et met le logiciel à jour, avant toute autre recherche."
     sources:
       - bulletin-vw-2058261-p0420
-  - marque: Ford
-    precision: "Police Interceptor Sedan 2016-2019 (voiture de police) à moteur 3.7L Ti-VCT, vendues aux États-Unis : voyant moteur allumé, codes P0420 et/ou P0430, qui peuvent venir d'un catalyseur endommagé. Le bulletin de Ford du 09/12/2019 fait remplacer le catalyseur concerné et reprogrammer le calculateur."
+  - marque: Kia Optima, Sorento et Sportage
+    precision: "De 2011 à 2016 selon le modèle, moteur 2.4 GDI : le code apparaît surtout dans une longue descente, en frein moteur. Kia met le logiciel à jour, et remplace aussi le collecteur d'échappement si le pré-catalyseur qu'il contient fonctionne mal."
+    sources:
+      - bulletin-kia-eng160-p0420
+  - marque: Toyota Tacoma
+    precision: "2010, moteur 2TR-FE : bruit de ferraille à l'accélération, voyant moteur allumé. Toyota remplace le tuyau d'échappement avant, qui porte le catalyseur."
+    sources:
+      - bulletin-toyota-t-sb-0161-13-p0420
+  - marque: Ford Police Interceptor
+    precision: "De 2016 à 2019 (voiture de police), moteur 3.7 : Ford remplace le catalyseur abîmé et reprogramme le calculateur."
     sources:
       - bulletin-ford-19-2366-p0420
 cout_probable:
@@ -57,6 +61,7 @@ sources:
   - notice-renault-clio-5
   - notice-seat-ibiza
   - notice-toyota-yaris
+  - notice-citroen-c3
   - ross-tech-p0420
   - hella-sonde-lambda
   - bulletin-toyota-t-sb-0161-13-p0420
@@ -76,79 +81,109 @@ prochaine_revue: 2027-11-14
 #   alignée sur sa notice ; paquet travaux/etape-12/format-3/paquet-format-3.md, §7).
 validation: 5b2ac9c01813ab32f278c5733de07a836b6166fef6e138d4b2baf49ed1228809
 causes:
+  - cause: "D'abord : le diagnostic au garage"
+    explication: "Le code ne dit pas quelle pièce est en cause : le garage la cherche. Un diagnostic plus poussé peut coûter davantage, demandez le prix avant."
+    pieces:
+      - lecture-du-code
   - cause: Fuite à l'admission ou à l'échappement
-    explication: "Pour les voitures du groupe Volkswagen, Ross-Tech cite une fuite à l'admission ou à l'échappement, et demande de vérifier l'étanchéité des deux."
+    explication: "Une durite ou un joint qui fuit peut suffire à déclencher le code. À faire vérifier en premier."
     pieces:
       - durites-et-colliers
       - tuyau-ou-joint-d-echappement
-  - cause: Sonde lambda défaillante, ou défaut de sa commande
-    explication: "Ross-Tech cite une sonde à oxygène (sonde lambda) défaillante ou un défaut de sa commande, et demande un test de vieillissement des sondes. Selon Hella, la sonde placée après le catalyseur sert à mesurer sa capacité à stocker l'oxygène."
+    prix: selon la voiture
+  - cause: Sonde lambda, ou sa commande
+    explication: "C'est elle qui surveille le catalyseur. Si elle vieillit, le code peut venir d'elle : le garage peut la tester."
     pieces:
       - sonde-lambda
       - faisceau-et-connecteurs
-  - cause: Logiciel du calculateur à mettre à jour
-    explication: "Audi pour les Q7 3.6 FSI de 2007 à 2011, et Kia pour des moteurs 2.4 GDI dont les catalyseurs fonctionnent, font mettre à jour le logiciel du calculateur (voitures vendues aux États-Unis) ; Ross-Tech demande de chercher une mise à jour du calculateur dans la documentation du constructeur."
+    prix: selon la voiture
+  - cause: Logiciel à mettre à jour
+    explication: "Audi et Kia ont réglé ainsi ce défaut sur des modèles vendus aux États-Unis. Demandez au réseau de votre marque si une mise à jour existe pour votre voiture."
     pieces:
       - calculateur
-  - cause: Catalyseur usé ou endommagé
-    explication: "Selon Hella, le catalyseur perd avec l'âge sa capacité à stocker l'oxygène. Les bulletins de Toyota, Volkswagen et Ford font remplacer le catalyseur sur les modèles qu'ils nomment, celui de Kia le collecteur d'échappement quand le pré-catalyseur fonctionne mal (voitures vendues aux États-Unis)."
+    prix: selon la voiture
+  - cause: Catalyseur usé ou abîmé
+    explication: "En vieillissant, il stocke moins bien l'oxygène, et nettoie moins bien les gaz. Sur certaines voitures, c'est plus cher."
     pieces:
       - catalyseur
-format: 2
+format: 3
+format3:
+  en_clair: "En clair : le catalyseur, qui nettoie les gaz d'échappement, ne fait plus assez bien son travail."
+  cas:
+    - place: haut
+      ligne: 1
+      titre: Voyant moteur orange, fixe
+      consigne: "Arrêtez-vous dès que c'est sans danger. La suite dépend de votre voiture."
+      suite: "Ne repartez que si votre notice le permet, prudemment et droit au garage ; sinon, appelez un garage ou l'assistance."
+      lien:
+        page: voyant-moteur
+        libelle: Choisir ma voiture
+    - place: haut
+      ligne: 2
+      titre: Voyant moteur qui clignote
+      consigne: "Levez le pied et arrêtez-vous dès que c'est sans danger."
+      suite: "Le catalyseur peut être détruit. Ne repartez que si votre notice le permet, à bas régime et jusqu'au garage le plus proche ; sinon, appelez un garage ou l'assistance."
+  note_prix: "Montants relevés en décembre 2026 chez deux éditeurs au moins, pièce et main-d'œuvre comprises. « Selon la voiture » : les prix varient trop pour donner un chiffre, demandez un devis."
+  sommaire:
+    - vers: Que veut dire le code P0420 ?
+      libelle: Ce qu'il veut dire
+    - vers: Les pannes possibles, et ce qu'elles coûtent
+      libelle: Les pannes et leur prix
+    - vers: Comment résoudre le code P0420 ?
+      libelle: Comment le résoudre
+    - vers: Vous vous demandez aussi
+      libelle: Symptômes, contrôle technique
+    - vers: P0420 selon la marque
+      libelle: Selon la marque
+  ensuite:
+    moteur-puretech: "Moteur 1.2 PureTech : ce qu'il faut savoir"
+    voyant-fap: Le voyant du filtre à particules s'est allumé
+    nettoyer-fap: Nettoyer le filtre à particules
 illustration:
   fichier: code-p0420-ligne-echappement
   alt: "Schéma de la ligne d'échappement : moteur, sonde avant, catalyseur, sonde après, les deux sondes reliées au calculateur"
   legende: "La sonde placée après le catalyseur mesure sa capacité à stocker l'oxygène ; le calculateur compare les deux sondes. En orange, ce que citent les causes de cette page."
 ---
 
-## Peut-on rouler avec le code P0420 et le voyant moteur orange allumé fixe ?
+## Que veut dire le code P0420 ?
 
-{{repere:moteur-orange-fixe}}
+Deux sondes entourent le catalyseur : une avant, une après. Quand elles mesurent presque la même chose, c'est que le catalyseur ne stocke plus assez d'oxygène, par exemple parce qu'il a vieilli. L'ordinateur de la voiture enregistre alors ce code ({{cite:hella-sonde-lambda|« Lambda sensor function »}}).
 
-Le code P0420 se lit avec un appareil de diagnostic. Dans les bulletins de Toyota, Kia, Audi et Ford du tableau des cas par marque, il s'accompagne du voyant moteur allumé. Avec ce voyant, la consigne de l'encadré est celle de la notice {{notice:notice-toyota-yaris}}, la plus prudente des notices lues sur ce voyant ; l'encadré dit aussi quand repartir.
+C'est un code générique : il veut dire la même chose sur toutes les marques. Les documents lus parlent tous de moteurs essence ; ils ne disent pas s'il existe sur un diesel.
 
-Si le voyant moteur clignote, l'action à suivre n'est pas tout à fait la même : voyez la page du [voyant moteur](/voyants/moteur/).
+« Ligne 1 » désigne un côté du moteur, quand il a deux échappements. Pour l'autre côté, le même défaut s'appelle P0430 ({{cite:bulletin-ford-19-2366-p0420|titre et p. 1}}).
 
-Si le code est lu sans que le voyant moteur soit allumé, aucune des notices lues ne donne de consigne : demandez l'avis d'un professionnel.
+## Les pannes possibles, et ce qu'elles coûtent
 
-## Que signifie le code P0420 ?
-
-Ce code défaut (DTC, de l'anglais Diagnostic Trouble Code) signale que le rendement du catalyseur de la ligne 1 est passé sous le seuil que surveille le calculateur du moteur. L'intitulé anglais des bulletins est « Catalyst System Efficiency Below Threshold (Bank 1) ».
-
-Selon Hella, depuis l'EOBD (le diagnostic embarqué européen), le fonctionnement du catalyseur doit aussi être surveillé : une seconde sonde lambda, placée après lui, mesure sa capacité à stocker l'oxygène ; plus cette capacité baisse, plus le signal de cette sonde varie. Quand les signaux des deux sondes, avant et après le catalyseur, sont à peu près les mêmes, le catalyseur ne stocke plus assez, par exemple à cause de son vieillissement ({{cite:hella-sonde-lambda|« Lambda sensor function »}}).
-
-Le code P0430 désigne le même défaut sur la ligne 2 (« Bank 2 ») : les bulletins d'Audi, de Volkswagen et de Ford le citent avec le code P0420, et celui de Ford nomme un catalyseur gauche et un catalyseur droit. Les documents cités décrivent tous des moteurs essence ; ils ne disent pas si le code existe sur un diesel.
-
-## Symptômes du code P0420
-
-Les documents cités décrivent :
-
-- le voyant moteur allumé (Toyota, Kia, Audi, Ford) ;
-- un bruit de ferraille qui vient du catalyseur, à l'accélération (Toyota Tacoma 2010).
+{{pannes}}
 
 ## Comment résoudre le code P0420 ?
 
-1. Si le voyant moteur est allumé, suivez d'abord la consigne de l'encadré, en haut de page.
-2. Au garage, le diagnostic passe par les points de contrôle des causes ci-dessus : étanchéité de l'admission et de l'échappement, catalyseur, sondes lambda et leur commande, avec un test de vieillissement des sondes, selon Ross-Tech pour le groupe Volkswagen ({{cite:ross-tech-p0420|rubrique « Possible Solutions »}}).
-3. Le code seul ne désigne pas la pièce à changer. Plusieurs constructeurs ont corrigé le logiciel du calculateur, seul ou avec le catalyseur (bulletins d'Audi, de Kia et de Volkswagen, voitures vendues aux États-Unis), et Ross-Tech demande de chercher une mise à jour du calculateur dans la documentation du constructeur ({{cite:ross-tech-p0420|rubrique « Special Notes »}}). Demandez au réseau de votre marque si une mise à jour existe pour votre voiture.
-4. Après l'intervention, le bulletin de Toyota fait un essai sur route pour confirmer la réparation.
+1. Le voyant moteur est allumé ? Suivez d'abord la consigne en haut de la page.
+2. N'achetez pas un catalyseur tout de suite : le code ne dit pas quelle pièce est en cause. Demandez au garage de chercher une fuite, puis de tester les sondes ({{cite:ross-tech-p0420|rubrique « Possible Solutions »}}).
+3. Demandez aussi s'il existe un nouveau logiciel pour votre voiture. Plusieurs constructeurs ont corrigé ce défaut ainsi, seul ou avec un catalyseur neuf ({{cite:ross-tech-p0420|rubrique « Special Notes »}}).
+4. Une fois la réparation faite, un essai sur route confirme que tout est rentré dans l'ordre ({{cite:bulletin-toyota-t-sb-0161-13-p0420|« Repair Procedure »}}).
 
-## Catalyseur défectueux : conséquences, et ce qui peut l'endommager
+## Vous vous demandez aussi
 
-Les documents lus décrivent comme conséquences le voyant moteur allumé, un bruit de ferraille qui vient du catalyseur (Toyota Tacoma 2010) et, au contrôle technique, une défaillance (partie suivante) ; ils n'en décrivent pas d'autre. Les notices lues parlent du catalyseur à propos du voyant moteur qui clignote : selon la notice Peugeot 208, ce clignotement signale un risque de destruction du catalyseur ({{cite:notice-peugeot-208|p. 15}}) ; selon la notice Seat Ibiza, un défaut de combustion peut l'endommager ({{cite:notice-seat-ibiza|p. 288}}). La consigne de ce cas est sur la page du [voyant moteur](/voyants/moteur/).
+### Quels sont les symptômes du code P0420 ?
 
-## Code P0420 au contrôle technique
+Le voyant moteur allumé, dans presque tous les cas décrits. Sur un modèle, il y a aussi un bruit de ferraille à l'accélération, qui vient du catalyseur.
 
-Pour un moteur essence, le contrôleur relève le système OBD (le diagnostic embarqué). Le texte distingue trois cas ({{cite:arrete-1991-06-18-controle-technique|annexe I, point 8.2.12}}) :
+### Catalyseur défectueux : quelles conséquences ?
 
-- le relevé indique une anomalie du dispositif antipollution, sans dysfonctionnement important : défaillance mineure ;
-- le relevé indique un dysfonctionnement important : défaillance majeure ;
-- la connexion est impossible, sans dysfonctionnement du témoin OBD : défaillance mineure.
+Le voyant reste allumé, et le contrôle technique peut le relever. Si le voyant clignote, c'est plus pressant : selon les notices des Peugeot 208 et Seat Ibiza, le catalyseur risque alors d'être détruit ou abîmé ({{cite:notice-peugeot-208|p. 15}} ; {{cite:notice-seat-ibiza|p. 288}}).
 
-Le texte ne dit pas dans quel cas se range un code P0420. À part, un équipement antipollution d'origine, comme le catalyseur, manifestement absent, modifié ou défectueux est aussi une défaillance majeure ({{cite:arrete-1991-06-18-controle-technique|annexe I, point 8.2.11}}). Une défaillance majeure impose une contre-visite dans les deux mois ({{cite:arrete-1991-06-18-controle-technique|article 7}}) : le plus sûr est de faire chercher la cause avant le rendez-vous.
+### Code P0420 et contrôle technique : ça passe ?
 
-## P0420 sur une Peugeot, une Citroën, une Renault ou un 1.2 PureTech
+Sur une voiture essence, le contrôleur lit l'ordinateur de bord. Une simple anomalie compte comme défaillance mineure. Un dysfonctionnement important, ou un catalyseur visiblement défectueux, est une défaillance majeure : il faut réparer, puis passer une contre-visite dans les deux mois ({{cite:arrete-1991-06-18-controle-technique|annexe I, points 8.2.11 et 8.2.12}} ; {{cite:arrete-1991-06-18-controle-technique|article 7}}).
 
-Le code garde la même signification sur toutes les marques : c'est un code générique (voir la fiche du code).
+Le texte ne dit pas dans quel cas se range le code P0420. Mieux vaut chercher la panne avant le rendez-vous.
 
-Mais les documents lus ne décrivent aucun cas sur les Peugeot, Citroën, Renault ou Nissan, ni sur le moteur 1.2 PureTech. Pour Toyota, Volkswagen et Ford, les seuls cas lus concernent des modèles vendus aux États-Unis (tableau ci-dessus) : ils montrent que le code peut venir du catalyseur comme du logiciel du calculateur, mais ne valent que pour les modèles nommés. Sur votre voiture, seul le diagnostic dit d'où vient le défaut ; la marche à suivre reste la même.
+## P0420 selon la marque
+
+Aucun document lu ne décrit de cas sur une Peugeot, une Citroën, une Renault, une Nissan ou un moteur 1.2 PureTech. Sur votre voiture, seul le diagnostic dit d'où vient la panne.
+
+Voici ceux que des constructeurs ont décrits, sur des voitures vendues aux États-Unis. Ils ne valent que pour ces modèles, mais ils le montrent bien : le catalyseur n'est pas toujours en cause.
+
+{{marques}}

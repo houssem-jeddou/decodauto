@@ -269,6 +269,8 @@ export interface CasDeVoyant {
   page: string;
   /** La page s'ouvre sur ce voyant : le lien vers elle n'a pas besoin de l'ancre de sa situation. */
   ouvre: boolean;
+  /** La page donne la consigne de chaque voiture (#da-votre-voiture) : une page de code ou de panne peut y mener. */
+  voitures: boolean;
   consigne: string;
   suite: string;
   lampes?: readonly Lampe[];
@@ -304,10 +306,21 @@ export function lampeDuCas(c: Contexte, cas: Cas): string {
 /** Classe du nombre de situations : trois colonnes sur ordinateur sans classe ; une, deux ou quatre ont la leur (charte-c.css). */
 const classeDuNombre = (nombre: number): string => (nombre === 3 ? '' : `n${nombre}`);
 
+/**
+ * Adresse du lien qui termine une situation : une partie de la page, ou le choix de la voiture de la page d'un voyant. Cette page est liée
+ * dans le plan, construite, et donne bien la consigne de chaque voiture ; sinon la construction échoue.
+ */
+function adresseDuLien(c: Contexte, cas: Cas, lien: NonNullable<Cas['lien']>): string {
+  if ('vers' in lien) return `#${ancreDeLaPartie(c, lien.vers) ?? echec(c.page, `cas « ${cas.titre} » : lien vers « ${lien.vers} », aucun titre de ce nom dans la page`)}`;
+  if (!pagesASuivre(c.page.id, c.site).includes(lien.page)) echec(c.page, `cas « ${cas.titre} » : lien vers la page « ${lien.page} », non liée dans le plan ou non construite`);
+  if (![...(c.site.casDesVoyants?.values() ?? [])].some((v) => v.page === lien.page && v.voitures)) echec(c.page, `cas « ${cas.titre} » : la page « ${lien.page} » ne donne pas la consigne de chaque voiture (« voitures »)`);
+  return `${c.site.plan.get(lien.page)?.adresse ?? ''}#${ID_VOITURES}`;
+}
+
 /** Une situation en liste : l'image (voyant allumé, jauge), le titre, la consigne en grand, la suite. */
 export function casHtml(c: Contexte, cas: Cas, balise: 'h2' | 'h3', image: string): string {
   c.poses.add(cas);
-  const lien = cas.lien !== undefined ? ` <a class="uni" href="#${attributHtml(ancreDeLaPartie(c, cas.lien.vers) ?? echec(c.page, `cas « ${cas.titre} » : lien vers « ${cas.lien.vers} », aucun titre de ce nom dans la page`))}">${texteHtml(cas.lien.libelle)}</a>` : '';
+  const lien = cas.lien !== undefined ? ` <a class="uni" href="${attributHtml(adresseDuLien(c, cas, cas.lien))}">${texteHtml(cas.lien.libelle)}</a>` : '';
   return `<li${attributsDeLigne(c, cas)}>${image}<div><${balise}>${texteHtml(cas.titre)}</${balise}><p class="fais">${texteHtml(cas.consigne)}</p><p>${texteHtml(cas.suite)}${lien}</p></div></li>`;
 }
 
@@ -467,9 +480,14 @@ function pannesHtml(c: Contexte): string {
  * Marqueurs du format 3 dans le texte, chacun seul dans son paragraphe : « {{pannes}} » (tableau des pannes et des prix),
  * « {{voyants}} » (situations des voyants liés, puis la consigne sur autoroute), « {{cas:<n>}} » (n-ième ligne de l'encadré,
  * donnée comme une question et sa réponse), « {{visuel}} » (photo ou illustration de la page, là où le texte dit où regarder : page de
- * tous les voyants).
+ * tous les voyants). Propres à un type de page, donnés par son modèle (`BlocsDuType`) : « {{marques}} » (code défaut : cas décrits par
+ * marque), « {{tutoriel}} » (ce qu'il faut prévoir, et quand laisser faire un garage), « {{historique}} » (dossier).
  */
-export const MARQUEUR_FORMAT3 = /<p>\s*\{\{(pannes|voyants|visuel|cas:\d+)\}\}\s*<\/p>/g;
+export const MARQUEUR_FORMAT3 = /<p>\s*\{\{(pannes|voyants|visuel|marques|tutoriel|historique|cas:\d+)\}\}\s*<\/p>/g;
+export type MarqueurDuType = 'marques' | 'tutoriel' | 'historique';
+/** Blocs que le modèle d'un type de page pose dans le texte, à leur marqueur ; chacun une fois. */
+export type BlocsDuType = Partial<Record<MarqueurDuType, string>>;
+const estDuType = (marqueur: string): marqueur is MarqueurDuType => ['marques', 'tutoriel', 'historique'].includes(marqueur);
 const ENVELOPPE_DU_TEXTE = '<div class="corps" data-corps>';
 
 function voyantsHtml(c: Contexte): string {
@@ -484,16 +502,28 @@ function questionHtml(c: Contexte, rang: number): string {
   return `<div${attributsDeLigne(c, cas)}><h3>${texteHtml(cas.titre)}</h3><p>${texteHtml(cas.consigne)}</p><p>${texteHtml(cas.suite)}</p></div>`;
 }
 
+/** Bloc d'un marqueur : du format 3 pour toutes les pages, ou celui que donne le modèle du type de page. */
+function blocDuMarqueur(c: Contexte, marqueur: string, duType: BlocsDuType): string {
+  if (estDuType(marqueur)) return duType[marqueur] ?? echec(c.page, `« {{${marqueur}}} » : ce type de page n'a pas ce bloc, ou la page n'a pas de quoi l'écrire`);
+  if (marqueur === 'pannes') return pannesHtml(c);
+  if (marqueur === 'voyants') return voyantsHtml(c);
+  if (marqueur === 'visuel') return visuel(c, 'photo', true);
+  return questionHtml(c, Number(marqueur.slice('cas:'.length)));
+}
+
 /** Texte rédigé : marqueurs remplacés par leurs blocs, chaque titre de niveau 2 et sa suite dans une section. */
-function texteFormat3(c: Contexte, corpsHtml: string, rendu: RenduDuTexte): { html: string; citations: readonly { source: string; emplacement: string }[] } {
+function texteFormat3(c: Contexte, corpsHtml: string, rendu: RenduDuTexte, duType: BlocsDuType): { html: string; citations: readonly { source: string; emplacement: string }[] } {
   const blocs: string[] = [];
+  const poses: string[] = [];
   const repere = (rang: number): string => `<!--da:${rang}-->`;
   // Le bloc est posé après le rendu des références et la typographie du texte : il a déjà les siennes.
   const prepare = corpsHtml.replace(MARQUEUR_FORMAT3, (_tout, marqueur: string) => {
-    const bloc = marqueur === 'pannes' ? pannesHtml(c) : marqueur === 'voyants' ? voyantsHtml(c) : marqueur === 'visuel' ? visuel(c, 'photo', true) : questionHtml(c, Number(marqueur.slice('cas:'.length)));
-    blocs.push(bloc);
+    blocs.push(blocDuMarqueur(c, marqueur, duType));
+    poses.push(marqueur);
     return repere(blocs.length - 1);
   });
+  const manquants = Object.keys(duType).filter((m) => poses.filter((p) => p === m).length !== 1);
+  if (manquants.length > 0) echec(c.page, `texte rédigé : « {{${manquants.join('}} », « {{')}}} » attendu une fois, seul dans son paragraphe`);
   const { html, citations } = rendu(prepare);
   if (!html.startsWith(ENVELOPPE_DU_TEXTE)) echec(c.page, 'texte rédigé absent ou sans son enveloppe');
   let interieur = html.slice(ENVELOPPE_DU_TEXTE.length, html.lastIndexOf('</div>'));
@@ -542,7 +572,9 @@ function ensuiteHtml(c: Contexte, texte: string): string {
   if (inconnues.length > 0) echec(c.page, `« ensuite » : page(s) non liée(s) dans le plan, ou non construite(s) : ${inconnues.join(', ')}`);
   // Page de tous les voyants : chaque rangée mène déjà à la page de son voyant.
   const parLaListe = new Set((c.format3.liste?.groupes ?? []).flatMap((g) => g.voyants.map((v) => c.site.voyants.get(v.voyant)?.page)));
-  const oubliees = liees.filter((id) => c.format3.ensuite[id] === undefined && !parLaListe.has(id) && !texte.includes(`href="${c.site.plan.get(id)?.adresse ?? ''}"`));
+  // Une situation peut mener au choix de la voiture d'une page de voyant : le lecteur y va déjà par là.
+  const parUneSituation = new Set(c.format3.cas.flatMap((cas) => (cas.lien !== undefined && 'page' in cas.lien ? [cas.lien.page] : [])));
+  const oubliees = liees.filter((id) => c.format3.ensuite[id] === undefined && !parLaListe.has(id) && !parUneSituation.has(id) && !texte.includes(`href="${c.site.plan.get(id)?.adresse ?? ''}"`));
   if (oubliees.length > 0) echec(c.page, `page(s) liée(s) dans le plan, ni dans « ensuite » ni dans le texte : ${oubliees.join(', ')}`);
   const liens = Object.entries(c.format3.ensuite).map(([id, libelle]) => `<li><a href="${attributHtml(c.site.plan.get(id)?.adresse ?? '')}">${texteHtml(libelle)}</a></li>`);
   if (liens.length === 0) return '';
@@ -641,9 +673,9 @@ function sourcesHtml(c: Contexte, citationsDuTexte: readonly { source: string; e
   return `<details class="sources" id="${IDENTIFIANTS.sources}" data-sources><summary>${texteHtml(`${FORMAT3.sources} : ${decompteDesSources(citees.keys(), c.site.sources)}`)}</summary><ul>${elementsDesSources(citees, c.site.sources).join('')}</ul><p class="source">${texteHtml(`${FORMAT3.relu} ${dateAffichee(c.page.date_revue)}.`)} ${signaler}</p></details>`;
 }
 
-/** Corps commun aux deux modèles : sommaire, texte, emplacement publicitaire, suite, extraits, sources, colonne de côté. */
-export function corpsDePage(c: Contexte, corpsHtml: string, rendu: RenduDuTexte): string {
-  const texte = texteFormat3(c, corpsHtml, rendu);
+/** Corps commun à tous les modèles : sommaire, texte, emplacement publicitaire, suite, extraits, sources, colonne de côté. */
+export function corpsDePage(c: Contexte, corpsHtml: string, rendu: RenduDuTexte, duType: BlocsDuType = {}): string {
+  const texte = texteFormat3(c, corpsHtml, rendu, duType);
   const { enTete, deCote } = sommaires(c, texte.html);
   return `<div class="l corps"><div>${enTete}${texte.html}${emplacementPub('fin-de-contenu', c.site.pubFactice === true)}${ensuiteHtml(c, texte.html)}${extraitsHtml(c)}${sourcesHtml(c, texte.citations)}</div>${deCote}</div>`;
 }
@@ -661,6 +693,50 @@ export const filEtTitre = (c: Contexte): { fil: string; h1: string } => ({
   fil: filDAriane(cheminDAriane(c.page.id, c.site.plan, c.site.libelles), 'fil'),
   h1: `<h1>${texteHtml(c.page.h1)}</h1>`,
 });
+
+// ---- Ouverture sur des situations ----------------------------------------------------------------------------------------
+
+/** Ce qui distingue l'ouverture d'un type de page : la bande du titre, l'image d'une situation, et ce qui s'y ajoute. */
+export interface Ouverture {
+  /** Couleur de la bande : celle du voyant, ou sombre (« neutre ») sur une page qui n'est pas celle d'un voyant. */
+  bande: 'orange' | 'rouge' | 'neutre';
+  /** Dessin de la bande au téléphone, décoratif (SVG). */
+  enseigne?: string | undefined;
+  /** Phrase entre la signature et la première situation : ce que veut dire un code, en clair. Elle ne porte aucune consigne. */
+  enClair?: string | undefined;
+  image: (cas: Cas) => string;
+  /** Rangée de plus après les situations de l'encadré : code lu sans voyant allumé. */
+  enPlus?: string | undefined;
+  /** L'illustration est un schéma, avec des mots partout : sur ordinateur, sa légende se lit dessous, jamais par-dessus. */
+  schema?: boolean;
+}
+
+/**
+ * Haut des pages qui s'ouvrent sur des situations (voyant, code, panne, tutoriel, dossier) : fil d'Ariane et H1 dans la bande, signature
+ * (mention IA), une à quatre situations, la consigne sur autoroute, puis la photo ou l'illustration.
+ */
+export function ouvertureHtml(c: Contexte, o: Ouverture): string {
+  const { fil, h1 } = filEtTitre(c);
+  const cas = casDePlace(c, 'haut');
+  const nombre = cas.length + (o.enPlus !== undefined ? 1 : 0);
+  if (cas.length === 0 || nombre > CAS_HAUT_MAX) echec(c.page, `une à ${CAS_HAUT_MAX} situations de place « haut » ; trouvé : ${nombre}`);
+  const classe = classeDuNombre(nombre);
+  return [
+    `<div class="haut${o.bande === 'orange' ? '' : ` ${o.bande}`}${o.schema === true ? ' schema' : ''}">`,
+    `<div class="bande">${fil}${h1}${o.enseigne !== undefined ? `<div class="enseigne">${pictogrammeDecoratif(o.enseigne)}</div>` : ''}</div>`,
+    signatureFormat3(c.page, adresseMethode(c.site.plan)),
+    o.enClair !== undefined ? `<p class="clair" data-en-clair>${texteHtml(o.enClair)}</p>` : '',
+    `<ul class="cas${classe === '' ? '' : ` ${classe}`}" role="list" data-encadre-decision aria-label="${attributHtml(typographier(c.page.question_decision))}">${cas.map((k) => casHtml(c, k, 'h2', o.image(k))).join('')}${o.enPlus ?? ''}${autorouteHtml(c, 'h2')}</ul>`,
+    visuel(c, 'vue'),
+    '</div>',
+  ].join('');
+}
+
+/** Fin de tout modèle : chaque situation est posée, les liens courts ne se coupent pas, les pages d'une notice gardent leur espace. */
+export function pageFinie(c: Contexte, html: string): string {
+  verifierTousPoses(c);
+  return motsUnis(insecableApresPage(html));
+}
 
 // ---- Page voyant -------------------------------------------------------------------------------------------------------
 
@@ -681,24 +757,13 @@ export function enseigneDeLaPage(page: Pick<PageEditoriale, 'id' | 'format3'>, l
 
 export function pageVoyantFormat3(page: PageEditoriale, site: DonneesSite, corpsHtml: string, rendu: RenduDuTexte): string {
   const c = contexte(page, site, corpsHtml);
-  const { fil, h1 } = filEtTitre(c);
-  const enseigne = enseigneDeLaPage(page, c.lignes, site.voyants);
-  const dessin = site.pictogrammes.get(enseigne.pictogramme) ?? echec(page, `dessin « ${enseigne.pictogramme} » introuvable`);
-  const cas = casDePlace(c, 'haut');
-  if (cas.length === 0 || cas.length > CAS_HAUT_MAX) echec(page, `une à ${CAS_HAUT_MAX} situations de place « haut » ; trouvé : ${cas.length}`);
-  const classe = classeDuNombre(cas.length);
-  const html = [
-    `<div class="haut${enseigne.couleur === 'rouge' ? ' rouge' : ''}">`,
-    `<div class="bande">${fil}${h1}<div class="enseigne">${pictogrammeDecoratif(dessin)}</div></div>`,
-    signatureFormat3(page, adresseMethode(site.plan)),
-    `<ul class="cas${classe === '' ? '' : ` ${classe}`}" role="list" data-encadre-decision aria-label="${attributHtml(typographier(page.question_decision))}">${cas.map((k) => casHtml(c, k, 'h2', lampeDuCas(c, k))).join('')}${autorouteHtml(c, 'h2')}</ul>`,
-    visuel(c, 'vue'),
-    '</div>',
-    voituresHtml(c),
-    corpsDePage(c, corpsHtml, rendu),
-  ].join('');
-  verifierTousPoses(c);
-  return motsUnis(insecableApresPage(html));
+  return pageFinie(c, [ouvertureHtml(c, { ...bandeDuVoyant(c), image: (k) => lampeDuCas(c, k) }), voituresHtml(c), corpsDePage(c, corpsHtml, rendu)].join(''));
+}
+
+/** Bande d'une page qui s'ouvre sur un voyant : sa couleur et son dessin (page voyant, page d'un code). */
+export function bandeDuVoyant(c: Contexte): Pick<Ouverture, 'bande' | 'enseigne'> {
+  const { couleur, pictogramme } = enseigneDeLaPage(c.page, c.lignes, c.site.voyants);
+  return { bande: couleur === 'rouge' ? 'rouge' : 'orange', enseigne: c.site.pictogrammes.get(pictogramme) ?? echec(c.page, `dessin « ${pictogramme} » introuvable`) };
 }
 
 // ---- Page fluide : niveau à lire sur une jauge ------------------------------------------------------------------------------

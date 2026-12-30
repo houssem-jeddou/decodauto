@@ -1,20 +1,25 @@
 ---
 # Page « code P0299 » de la vague A (étape 8, lot 4a), rédigée le 14/11/2026 et validée par Houssem le 14/11/2026.
 # Passée de exemples/ à src/content par la pull request du lot 4a (règle de passage, travaux/etape-8/regle-de-passage.md).
-# La ligne de l'encadré vient de la base voyants validée (voyant moteur orange fixe, cité avec le code par les bulletins).
+# Les lignes de l'encadré viennent de la base voyants validée (voyant moteur orange fixe, cité avec le code par les bulletins ; clignotant,
+# ajouté au format 3).
 # Lot P4 de l'audit n° 2 (30/11/2026) : cas Opel Insignia (deux fiches Hella), lus le 30/11/2026 (cas Ford retiré à la
 # validation de Houssem du 30/11, 16 h 10 : modèles non vendus en France) ;
 # encadré inchangé ; faits nouveaux à valider par Houssem (paquet travaux/etape-12/lot-p4-p5/paquet-p4-p5.md).
+# Format 3 le 30/12/2026 (demande de changement n° 51, lot 2) : mêmes title et H1 ; situation « clignote », textes, causes et cas par marque
+#   récrits, jamais validés : à valider par Houssem avec le lot 2.
 id: code-p0299
 title: "Code P0299 : pression de turbo trop faible, peut-on rouler ?"
 h1: "Code défaut P0299 : pression de suralimentation du turbo trop faible"
-description: "Code P0299 : le turbo ne donne pas la pression que demande le calculateur. Voyant moteur allumé : arrêtez-vous immédiatement. Causes, cas par marque."
+description: "Code P0299 : le turbo n'envoie pas assez d'air. Voyant moteur allumé, arrêtez-vous dès que c'est sans danger. Pannes possibles, prix, cas par marque."
 libelle_court: Code P0299
 question_decision: Puis-je continuer à rouler avec le code P0299 ?
 situations:
   - voyant: moteur-orange-fixe
+  - voyant: moteur-orange-clignotant
 voyants:
   - moteur-orange-fixe
+  - moteur-orange-clignotant
 element_unique: tableau
 code: P0299
 libelle: Pression de suralimentation trop faible (turbocompresseur ou compresseur)
@@ -24,34 +29,34 @@ libelle_sources:
 portee: generique
 carburant: essence et diesel
 precisions_par_marque:
-  - marque: Audi
-    precision: "A3, A4 et A4 Cabriolet 2.0 TFSI de 2005 à 2007, vendues aux États-Unis : voyant moteur allumé, code P0299. Selon le bulletin d'Audi du 12/03/2015, il peut venir d'une vanne de recirculation du turbo (N249) défaillante : si sa membrane en caoutchouc est déchirée, la vanne est remplacée."
-    sources:
-      - bulletin-audi-2013060-p0299
-  - marque: Audi
-    precision: "A4, A5, A6, Q5 et TT 2.0 TFSI de 2013-2014, vendues aux États-Unis : voyant moteur allumé, parfois une baisse de puissance, code P029900. Selon le bulletin du 26/11/2014, le clip qui relie la tige de l'actionneur au levier de la soupape de décharge (wastegate) peut tomber, et la tringlerie se détache ; elle est raccordée avec un clip neuf, sans remplacer le turbo."
-    sources:
-      - bulletin-audi-2039006-p0299
-  - marque: Volkswagen
-    precision: "Jetta, Golf et Jetta SportWagen 2.0 TDI (moteurs CBEA et CJAA) de 2009 à 2014, vendues aux États-Unis : manque de puissance, voyant moteur parfois allumé, code P0299 parmi d'autres. Le bulletin du 15/01/2015 cite une durite de dépression pliée, vrillée ou qui fuit, un goujon de réglage du turbo cassé ou absent ou un carter de turbo qui a tourné, une membrane à dépression du turbo qui fuit, un tuyau de suralimentation fissuré, un raccord qui fuit à l'échangeur d'air, et le logiciel du calculateur ; le turbo n'est remplacé que pour le goujon ou le carter."
-    sources:
-      - bulletin-vw-2026771-p0299
-  - marque: Volkswagen
-    precision: "Passat 2.0 TDI (moteur CKRA) de 2012 à 2014, vendues aux États-Unis : voyant moteur allumé, performances réduites ou bruit du turbo, code P0299 possible, avec un arbre de turbine du turbo cassé ou grippé. Pour éviter que la panne ne revienne, le bulletin (version du 24/09/2020) fait rincer tout le circuit d'huile du moteur, puis remplacer la pompe à huile, le turbo avec son collecteur et ses tuyaux d'huile."
-    sources:
-      - bulletin-vw-2036110-p0299
-  - marque: Buick et Chevrolet
-    precision: "Buick Encore GX (2020-2023) et Chevrolet Trailblazer (à partir de 2021) à moteur 1.2 (LIH), vendus en Amérique du Nord : voyant moteur allumé, bruit de ferraille au démarrage à froid, code P0299 possible. Le bulletin de General Motors d'août 2023 l'explique par une usure possible de la tringlerie de la soupape de décharge : il fait vérifier la dépression qui commande la soupape et son électrovanne, et remplacer le turbo si la tringlerie est usée."
-    sources:
-      - bulletin-gm-23-na-058-p0299
-  - marque: Opel
-    precision: "Insignia 2.0 CDTI, à partir de 2008 : message « Service Vehicle Soon » (en anglais dans la fiche ; dans la langue de la voiture à l'écran), généralement avec une perte de puissance soudaine, parfois le voyant moteur, code P0299 (pression d'admission trop basse) ou P2282, ou les deux. La fiche Hella, en anglais (traduction decodauto), cite une fissure de la durite d'admission du turbo ; l'atelier contrôle le circuit d'air et remplace la pièce défectueuse."
+  - marque: Opel Insignia 2.0 CDTI
+    precision: "À partir de 2008 : perte de puissance soudaine, parfois avec le voyant moteur. Hella met en cause une fissure de la durite d'admission du turbo, à remplacer."
     sources:
       - hella-opel-insignia-2-0-cdti-p0299
-  - marque: Opel
-    precision: "Insignia 1.6 (LLU, A16LET) de 2012-2013 : perte de puissance, voyant moteur allumé, codes P0234 et P0299 possibles. Selon la fiche Hella, en anglais (traduction decodauto), une électrovanne de la soupape de décharge du turbo peut être en cause : un résidu collant dans sa buse peut gêner son fonctionnement, et la fiche fait remplacer l'électrovanne."
+  - marque: Opel Insignia 1.6
+    precision: "2012 et 2013, moteur A16LET : perte de puissance, voyant allumé. Une électrovanne du turbo peut être gênée par un résidu collant ; Hella la fait remplacer."
     sources:
       - hella-opel-insignia-1-6-p0299
+  - marque: Audi A3 et A4
+    precision: "De 2005 à 2007, moteur 2.0 TFSI : une vanne du turbo (N249) peut être en cause. Audi la fait remplacer si sa membrane en caoutchouc est déchirée."
+    sources:
+      - bulletin-audi-2013060-p0299
+  - marque: Audi A4, A5, A6, Q5 et TT
+    precision: "2013 et 2014, moteur 2.0 TFSI : un clip qui relie la commande au turbo peut tomber. Audi en remet un neuf, sans changer le turbo."
+    sources:
+      - bulletin-audi-2039006-p0299
+  - marque: Volkswagen Jetta et Golf
+    precision: "De 2009 à 2014, moteur 2.0 TDI : manque de puissance. Volkswagen cite une durite pliée ou qui fuit, une membrane qui fuit, un tuyau d'air fissuré, un raccord qui fuit, et le logiciel. Le turbo n'est changé que si son goujon de réglage est cassé ou absent, ou si son carter a tourné."
+    sources:
+      - bulletin-vw-2026771-p0299
+  - marque: Volkswagen Passat
+    precision: "De 2012 à 2014, moteur 2.0 TDI : manque de puissance ou bruit du turbo, dont l'axe est cassé ou grippé. Volkswagen change le turbo et la pompe à huile, et fait rincer tout le circuit d'huile, pour que la panne ne revienne pas."
+    sources:
+      - bulletin-vw-2036110-p0299
+  - marque: Buick Encore GX et Chevrolet Trailblazer
+    precision: "À partir de 2020 et de 2021, moteur 1.2 : bruit de ferraille au démarrage à froid. General Motors fait vérifier la commande du turbo, et remplacer le turbo si sa tringlerie est usée."
+    sources:
+      - bulletin-gm-23-na-058-p0299
 cout_probable:
   base_de_calcul: "Chaque cause est classée d'après la pièce la plus lourde qu'elle peut toucher (liste des pièces du site). Les causes viennent des documents techniques cités : aucun des passages lus des notices d'utilisation ne parle de ce code."
   sources:
@@ -67,6 +72,7 @@ sources:
   - notice-renault-clio-5
   - notice-seat-ibiza
   - notice-toyota-yaris
+  - notice-citroen-c3
   - hella-commande-turbo
   - bulletin-audi-2013060-p0299
   - bulletin-audi-2039006-p0299
@@ -86,77 +92,105 @@ prochaine_revue: 2027-11-14
 #   alignée sur sa notice ; paquet travaux/etape-12/format-3/paquet-format-3.md, §7).
 validation: 369723ae87b3da0a8b268df2282e6ea461aa16be50bedc391684ad999020ce99
 causes:
-  - cause: Fuite sur le circuit d'air de suralimentation
-    explication: "Pour les Volkswagen 2.0 TDI qu'il nomme, vendues aux États-Unis, le bulletin de Volkswagen cite un tuyau de suralimentation en plastique fissuré, entre le turbo et l'échangeur d'air, et un raccord de durite qui fuit à l'échangeur."
+  - cause: "D'abord : le diagnostic au garage"
+    explication: "Le code ne dit pas quelle pièce est en cause : le garage la cherche. Un diagnostic plus poussé peut coûter davantage, demandez le prix avant."
+    pieces:
+      - lecture-du-code
+  - cause: Fuite sur le circuit d'air
+    explication: "Un tuyau fissuré ou un raccord qui fuit, entre le turbo et le moteur : l'air s'échappe."
     pieces:
       - durites-et-colliers
-  - cause: Commande du turbo défaillante (dépression, membrane, électrovanne, actionneur)
-    explication: "Le même bulletin cite une durite de dépression pliée, vrillée ou qui fuit, et une membrane à dépression du turbo qui fuit ; celui de General Motors (moteurs 1.2 LIH vendus en Amérique du Nord) fait vérifier la dépression et l'électrovanne de la soupape de décharge. Selon Hella, la tige de l'actionneur ou les aubes d'un turbo à géométrie variable peuvent se gripper."
+    prix: selon la voiture
+  - cause: Commande du turbo
+    explication: "Une durite, une membrane ou une électrovanne qui fuit ou se bloque : le turbo reçoit mal l'ordre de souffler plus fort."
     pieces:
       - durites-et-colliers
       - commande-de-turbo
-  - cause: Vanne de recirculation ou tringlerie de la soupape de décharge défaillante
-    explication: "Pour les 2.0 TFSI qu'il nomme, vendus aux États-Unis, Audi cite une vanne de recirculation dont la membrane est déchirée, et une tringlerie de soupape de décharge détachée : il fait remplacer la vanne, ou raccorder la tringlerie avec un clip neuf, sans changer le turbo."
+    prix: selon la panne
+  - cause: Vanne ou tringlerie du turbo
+    explication: "Sur des modèles vendus aux États-Unis, Audi change une vanne ou remet un clip, sans toucher au turbo."
     pieces:
       - commande-de-turbo
-  - cause: Turbo endommagé (arbre de turbine cassé ou grippé, tringlerie de la soupape de décharge usée)
-    explication: "Pour les Passat 2.0 TDI de 2012 à 2014 vendues aux États-Unis, Volkswagen fait remplacer le turbo et rincer tout le circuit d'huile du moteur, pour éviter que la panne ne revienne ; pour les moteurs 1.2 LIH vendus en Amérique du Nord, General Motors fait remplacer le turbo quand la tringlerie de sa soupape de décharge est usée."
-    pieces:
-      - turbo
-  - cause: Logiciel du calculateur
-    explication: "Pour les Volkswagen 2.0 TDI qu'il nomme, vendues aux États-Unis, le bulletin de Volkswagen demande de vérifier le niveau du logiciel du calculateur."
+    prix: selon la panne
+  - cause: Logiciel à mettre à jour
+    explication: "Sur des diesels 2.0 TDI, Volkswagen demande aussi de vérifier la version du logiciel."
     pieces:
       - calculateur
-format: 2
+    prix: selon la voiture
+  - cause: Turbo usé ou cassé
+    explication: "Son axe casse ou se grippe, ou sa tringlerie s'use. C'est la réparation la plus lourde de cette liste."
+    pieces:
+      - turbo
+    prix: selon la voiture
+format: 3
+format3:
+  en_clair: "En clair : le turbo n'envoie pas assez d'air au moteur."
+  cas:
+    - place: haut
+      ligne: 1
+      titre: Voyant moteur orange, fixe
+      consigne: "Arrêtez-vous dès que c'est sans danger. La suite dépend de votre voiture."
+      suite: "Ne repartez que si votre notice le permet, prudemment et droit au garage ; sinon, appelez un garage ou l'assistance."
+      lien:
+        page: voyant-moteur
+        libelle: Choisir ma voiture
+    - place: haut
+      ligne: 2
+      titre: Voyant moteur qui clignote
+      consigne: "Levez le pied et arrêtez-vous dès que c'est sans danger."
+      suite: "Le catalyseur peut être détruit. Ne repartez que si votre notice le permet, à bas régime et jusqu'au garage le plus proche ; sinon, appelez un garage ou l'assistance."
+  note_prix: "Montant relevé en décembre 2026 chez deux éditeurs. « Selon la voiture » et « selon la panne » : les prix varient trop pour donner un chiffre, demandez un devis."
+  sommaire:
+    - vers: Que veut dire le code P0299 ?
+      libelle: Ce qu'il veut dire
+    - vers: Les pannes possibles, et ce qu'elles coûtent
+      libelle: Les pannes et leur prix
+    - vers: Que faire avec le code P0299 ?
+      libelle: Que faire, dans l'ordre
+    - vers: Vous vous demandez aussi
+      libelle: Symptômes, P029900
+    - vers: P0299 selon la marque
+      libelle: Selon la marque
+  ensuite:
+    perte-de-puissance: Ma voiture manque de puissance
+    code-p0087: "Code P0087 : le carburant manque de pression"
 illustration:
   fichier: code-p0299-circuit-turbo
   alt: "Schéma de la suralimentation : filtre à air, turbo et sa commande, échangeur, moteur et calculateur"
   legende: "Le turbo envoie l'air comprimé au moteur par l'échangeur ; sa commande règle la pression. En orange, ce que citent les causes de cette page."
 ---
 
-## Peut-on rouler avec le code P0299 et le voyant moteur orange allumé fixe ?
+## Que veut dire le code P0299 ?
 
-{{repere:moteur-orange-fixe}}
+Son nom complet : « pression de suralimentation trop faible (turbocompresseur ou compresseur) ». Le turbo pousse de l'air dans le moteur. L'ordinateur de la voiture lui demande une pression, et enregistre un défaut quand quelque chose ne suit pas ({{cite:hella-commande-turbo|« Electronic boost pressure control »}}).
 
-Le code P0299 se lit avec un appareil de diagnostic. Dans les bulletins d'Audi, de Volkswagen et de General Motors du tableau des cas par marque, il s'accompagne du voyant moteur allumé. Avec ce voyant, la consigne de l'encadré est celle de la notice {{notice:notice-toyota-yaris}}, la plus prudente des notices lues sur ce voyant ; l'encadré dit aussi quand repartir.
+C'est un code générique : il veut dire la même chose sur toutes les marques. Il existe sur des moteurs essence comme sur des diesels.
 
-Si le voyant moteur clignote, l'action à suivre n'est pas tout à fait la même : voyez la page du [voyant moteur](/voyants/moteur/).
+## Les pannes possibles, et ce qu'elles coûtent
 
-Si le code est lu sans que le voyant moteur soit allumé, aucune des notices lues ne donne de consigne : demandez l'avis d'un professionnel.
-
-## Que signifie le code P0299 ?
-
-Ce code défaut (DTC, de l'anglais Diagnostic Trouble Code) signale que la pression de suralimentation, celle que le turbo (ou le compresseur) envoie au moteur, reste trop faible. L'intitulé anglais des bulletins est « Turbo/Super Charger Underboost » ; le bulletin de Volkswagen sur les 2.0 TDI le décrit comme des valeurs de régulation de la pression de suralimentation sous la limite de régulation.
-
-Selon Hella, la pression de suralimentation est réglée d'après une cartographie du calculateur du moteur, qui envoie la pression voulue à l'actionneur du turbo ; sur un turbo à géométrie variable, l'actionneur oriente les aubes pour l'obtenir. Les défauts sont enregistrés dans la mémoire du calculateur ({{cite:hella-commande-turbo|« Electronic boost pressure control »}}).
-
-Les documents cités décrivent ce code sur des moteurs essence (2.0 TFSI, 1.2 LIH) comme sur des moteurs diesel (2.0 TDI).
-
-## P0299 ou P029900 ?
-
-Les bulletins du groupe Volkswagen écrivent ce code P0299 (Volkswagen, Passat 2.0 TDI) ou P029900 (Audi, 2.0 TFSI de 2013-2014), avec le même intitulé, « Turbo/Super Charger Underboost » ({{cite:bulletin-audi-2039006-p0299|p. 1}}) : c'est le même défaut, et la même marche à suivre.
-
-## Symptômes du code P0299
-
-Les documents cités décrivent :
-
-- le voyant moteur allumé (Audi, Volkswagen, General Motors) ;
-- un manque de puissance (Volkswagen 2.0 TDI, Audi 2.0 TFSI de 2013-2014) ;
-- un bruit qui vient du turbo (Volkswagen Passat 2.0 TDI), ou un bruit de ferraille au démarrage à froid (Buick et Chevrolet 1.2 LIH).
-
-Selon Hella, une panne de l'actionneur électrique du turbo peut se traduire par une perte de puissance, une accélération faible, le voyant moteur allumé, une vitesse réduite et un mode dégradé ({{cite:hella-commande-turbo|section 3}}).
+{{pannes}}
 
 ## Que faire avec le code P0299 ?
 
-1. Si le voyant moteur est allumé, suivez d'abord la consigne de l'encadré, en haut de page.
-2. Au garage, le diagnostic commence par la mémoire du calculateur, puis par un contrôle visuel du turbo et de sa commande, comme le recommande Hella ({{cite:hella-commande-turbo|section 5}}). Les bulletins cités font vérifier les durites de dépression, la commande du turbo et les tuyaux d'air de suralimentation, et ne font remplacer le turbo que dans les cas qu'ils décrivent.
-3. Le code seul ne désigne pas la pièce à changer. Pour les voitures vendues aux États-Unis qu'ils nomment, plusieurs bulletins règlent le défaut sans remplacer le turbo : une vanne de recirculation (Audi), un clip de tringlerie (Audi), une membrane ou une durite de dépression (Volkswagen).
-4. Si le turbo est cassé, la réparation ne s'arrête pas forcément au turbo : pour les Passat 2.0 TDI qu'il nomme, Volkswagen fait rincer tout le circuit d'huile du moteur, et remplacer la pompe à huile et les tuyaux d'huile du turbo avec lui, pour éviter que la panne ne revienne ({{cite:bulletin-vw-2036110-p0299|p. 3 à 5}}).
+1. Le voyant moteur est allumé ? Suivez d'abord la consigne en haut de la page.
+2. Au garage, demandez de regarder le turbo et sa commande après la lecture des codes ({{cite:hella-commande-turbo|section 5}}), puis de chercher une fuite sur les tuyaux d'air et les durites.
+3. N'acceptez pas un turbo neuf sur la seule foi du code. Sur plusieurs modèles, une vanne, un clip ou une durite a suffi ({{cite:bulletin-audi-2039006-p0299|p. 2}} ; {{cite:bulletin-vw-2026771-p0299|p. 5, 6 et 11}}).
+4. Si le turbo est vraiment cassé, demandez ce qui est prévu pour le circuit d'huile. Sur un modèle, Volkswagen le fait rincer en entier, pour que la panne ne revienne pas ({{cite:bulletin-vw-2036110-p0299|p. 3 à 5}}).
 
-## P0299 sur une Peugeot (1.6 HDi), une Citroën, une Renault (1.5 dCi), une Ford, une Opel ou une Mercedes
+## Vous vous demandez aussi
 
-Le code garde la même signification sur toutes les marques : c'est un code générique (voir la fiche du code).
+### Quels sont les symptômes du code P0299 ?
 
-Pour Opel, deux fiches Hella décrivent l'Insignia : en 2.0 CDTI, une durite d'admission du turbo fissurée ; en 1.6 A16LET, l'électrovanne de la soupape de décharge du turbo ({{cite:hella-opel-insignia-2-0-cdti-p0299|fiche entière}} ; {{cite:hella-opel-insignia-1-6-p0299|fiche entière}}). Ces cas ne valent que pour les modèles et moteurs nommés.
+Le voyant moteur s'allume, et la voiture manque de puissance : elle accélère mal, ou limite sa vitesse d'elle-même. Sur certains modèles, le turbo fait du bruit, ou l'on entend un bruit de ferraille au démarrage à froid ({{cite:hella-commande-turbo|section 3}}).
 
-Pour les Peugeot (dont le 1.6 HDi), les Citroën, les Renault (dont le 1.5 dCi), les Ford, les Mercedes, les Hyundai et les Mazda, aucun document lu ne décrit de cas. Sur votre voiture, seul le diagnostic dit d'où vient le défaut ; la marche à suivre reste la même.
+### P0299 ou P029900 : est-ce le même code ?
+
+Oui. Volkswagen écrit P0299, Audi P029900, pour le même défaut et la même marche à suivre ({{cite:bulletin-audi-2039006-p0299|p. 1}}).
+
+## P0299 selon la marque
+
+Aucun document lu ne décrit de cas sur une Peugeot (1.6 HDi compris), une Citroën, une Renault (1.5 dCi compris), une Ford, une Mercedes, une Hyundai ou une Mazda. Sur votre voiture, seul le diagnostic dit d'où vient la panne.
+
+Voici les cas que des documents techniques décrivent. Ils ne valent que pour ces modèles ; les Audi, Volkswagen, Buick et Chevrolet citées ont été vendues en Amérique du Nord.
+
+{{marques}}
