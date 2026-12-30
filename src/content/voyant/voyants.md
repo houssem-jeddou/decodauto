@@ -178,7 +178,9 @@ S'il reste allumé moteur en marche, ou s'il s'allume en roulant, cherchez-le da
 
 ## Que veut dire la couleur d'un voyant ?
 
-Rouge : arrêtez-vous. Dans cette liste, un seul voyant rouge fait exception, celui du frein à main. Orange : cela dépend du voyant, la couleur ne suffit pas.
+Rouge : arrêtez-vous. Orange : cela dépend du voyant, la couleur ne suffit pas.
+
+Deux voyants rouges font exception : celui du [frein à main](#da-voyant-frein-stationnement), qu'il suffit de desserrer, et celui de l'[airbag](#da-voyant-airbag-defaut), orange ou rouge selon la voiture ({{cite:reglement-onu-121|tableau, n° 22}}). Avec ce dernier, vous pouvez rouler, mais faites contrôler les airbags sans attendre.
 
 Une partie de ces couleurs est fixée par un règlement international, le n° 121 de l'ONU ({{cite:reglement-onu-121|§ 5.4.1 et tableau, colonne 5}}) :
 
@@ -193,7 +195,11 @@ Un voyant peut aussi changer de couleur. Sur la Dacia Sandero 3, celui de la tem
 
 ## Un voyant orange permet-il toujours de rouler ?
 
-Non. Deux voyants orange demandent de s'arrêter : le [voyant moteur](#da-voyant-moteur-orange-fixe), fixe ou clignotant, et celui de la [pression des pneus](#da-voyant-pression-pneus) quand il reste fixe. Avec les autres, vous pouvez rouler ; la liste dit à quelle condition.
+Non. Dans cette liste, deux voyants orange demandent de s'arrêter : le [voyant moteur](#da-voyant-moteur-orange-fixe), fixe ou clignotant, et celui de la [pression des pneus](#da-voyant-pression-pneus) quand il reste fixe. Avec les autres voyants orange de la liste, vous pouvez rouler, à la condition écrite à côté.
+
+L'AdBlue à zéro est un cas à part. Sur une Peugeot 208 ou une Citroën C3, son voyant est orange et clignote ({{cite:notice-peugeot-208|p. 15}} ; {{cite:notice-citroen-c3|p. 12}}) : arrêtez-vous dans un endroit sûr et plat, et [ajoutez-en avant de repartir](#da-voyant-adblue-demarrage-impossible).
+
+Votre voyant orange n'est pas dans la liste ? Ne comptez pas sur sa couleur : cherchez-le dans votre notice, et dans le doute demandez l'avis d'un garage avant de rouler. Sur la Citroën C3, par exemple, l'eau dans le filtre à gazole allume un voyant orange, et il faut appeler un garage sans délai ({{cite:notice-citroen-c3|p. 12}}).
 
 À l'inverse, le voyant rouge du [frein à main](#da-voyant-frein-stationnement) n'annonce pas de panne : desserrez complètement le frein, et il s'éteint. S'il reste allumé, faites comme pour le [voyant de freinage rouge](#da-voyant-frein-rouge) : arrêtez-vous et appelez un garage. S'il clignote, arrêtez-vous aussi : sur la Peugeot 208, cela veut dire que le frein électrique se serre ou se desserre mal ({{cite:notice-peugeot-208|p. 14}}).
 
@@ -205,10 +211,11 @@ S'il est fixe, garez-vous d'abord : la suite dépend de votre voiture. La [page 
 
 ## Point d'exclamation, zigzag, clé, triangle : quel voyant est-ce ?
 
-- **Point d'exclamation dans un cercle** : le [voyant de freinage](#da-voyant-frein-rouge), rouge.
-- **Point d'exclamation dans un fer à cheval** : la [pression des pneus](#da-voyant-pression-pneus).
+- **Point d'exclamation dans un cercle, rouge** : le [voyant de freinage](#da-voyant-frein-rouge). En orange, il n'est pas dans la liste : suivez votre notice, ou demandez l'avis d'un garage avant de rouler.
+- **Point d'exclamation dans un fer à cheval, orange** : la [pression des pneus](#da-voyant-pression-pneus).
 - **Point d'exclamation à côté d'un volant** : la direction assistée, [orange](#da-voyant-direction-orange) ou [rouge](#da-voyant-direction-rouge).
-- **Voiture avec des zigzags** : l'ESP, [fixe](#da-voyant-esp-defaut) ou [qui clignote](#da-voyant-esp-clignotant).
+- **Voiture avec des zigzags, orange** : l'ESP, [fixe](#da-voyant-esp-defaut) ou [qui clignote](#da-voyant-esp-clignotant).
+- **ABS** : [seul](#da-voyant-abs), c'est l'antiblocage des roues. Avec le voyant de freinage rouge, [arrêtez-vous](#da-voyant-abs-et-frein).
 - **Clé** : la [révision ou la vidange](#da-voyant-entretien-vidange). Sur la Renault Clio 5 et la Dacia Sandero 3, c'est le voyant Service : roulez doucement et allez au garage au plus tôt ({{cite:notice-renault-clio-5|p. 136}}, {{cite:notice-dacia-sandero-3|p. 110}}).
 - **Moteur vu de côté**, qui ressemble à un robinet : le voyant moteur, orange [fixe](#da-voyant-moteur-orange-fixe) ou [qui clignote](#da-voyant-moteur-orange-clignotant), ou [rouge](#da-voyant-moteur-rouge).
 - **Burette d'huile** : la [pression d'huile](#da-voyant-huile-pression-rouge) en rouge, le [niveau d'huile](#da-voyant-huile-niveau) en orange.
