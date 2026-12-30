@@ -214,11 +214,11 @@ causes:
 
 {{arbre}}
 
-1. Le voyant de température est-il rouge, ou l'aiguille dans le rouge ?
-   - Oui : arrêtez-vous et laissez refroidir le moteur, puis passez à la question 4. Le voyant reste allumé ou se rallume : ne repartez pas. {{verdict:temperature-rouge}}
+1. De la vapeur ou de la fumée sort-elle du capot ?
+   - Oui : arrêtez-vous, coupez le contact et éloignez-vous, sans ouvrir le capot. {{verdict:ligne-2}}
    - Non : passez à la question 2.
-2. De la vapeur ou de la fumée sort-elle du capot ?
-   - Oui : coupez le contact et éloignez-vous, sans ouvrir le capot. {{verdict:ligne-2}}
+2. Le voyant de température est-il rouge, ou l'aiguille dans le rouge ?
+   - Oui : arrêtez-vous et laissez refroidir le moteur, puis passez à la question 4. Le voyant reste allumé ou se rallume : ne repartez pas. {{verdict:temperature-rouge}}
    - Non : passez à la question 3.
 3. Sans rien ouvrir, voyez-vous le liquide bouillonner dans le bocal ?
    - Oui : coupez le moteur. {{verdict:ligne-3}}
@@ -239,10 +239,16 @@ Cela dépend de la voiture. Une fois garé :
 | Citroën C3 (3e génération) | Coupez le contact |
 | Seat Ibiza (5e génération) | Coupez le moteur |
 | Toyota Yaris (depuis 2020) | Coupez la climatisation, puis le moteur |
-| Renault Clio 5 (phase 2) | Laissez-le tourner au ralenti une ou deux minutes. Le voyant ne redevient pas bleu ? Coupez-le |
-| Dacia Sandero 3 (depuis octobre 2025) | Laissez-le tourner au ralenti une ou deux minutes. Le voyant ne s'éteint pas et ne redevient pas bleu ? Coupez-le |
+| Renault Clio 5 (phase 2) | L'aiguille est elle aussi dans le rouge ? Coupez-le. Sinon, laissez-le tourner au ralenti une ou deux minutes, puis coupez-le si le voyant ne redevient pas bleu |
+| Dacia Sandero 3 (depuis octobre 2025) | L'aiguille est elle aussi dans le rouge ? Coupez-le. Sinon, laissez-le tourner au ralenti une ou deux minutes, puis coupez-le si le voyant ne s'éteint pas et ne redevient pas bleu |
 
-Laissez-le ensuite refroidir ({{cite:notice-peugeot-208|p. 13}} ; {{cite:notice-citroen-c3|p. 9-10}} ; {{cite:notice-seat-ibiza|p. 89}} ; {{cite:notice-toyota-yaris|p. 323}} ; {{cite:notice-renault-clio-5|p. 139}} ; {{cite:notice-dacia-sandero-3|p. 111}}).
+Laissez-le ensuite refroidir ({{cite:notice-peugeot-208|p. 13}} ; {{cite:notice-citroen-c3|p. 9-10}} ; {{cite:notice-seat-ibiza|p. 89}} ; {{cite:notice-toyota-yaris|p. 323}} ; {{cite:notice-renault-clio-5|p. 139 et 387}} ; {{cite:notice-dacia-sandero-3|p. 111 et 349}}).
+
+Dans trois cas, coupez toujours le moteur, quelle que soit la voiture :
+
+- **de la vapeur ou de la fumée sort du capot** : coupez le contact et éloignez-vous ({{cite:notice-renault-clio-5|p. 386}} ; {{cite:notice-dacia-sandero-3|p. 349}}) ;
+- **le liquide bouillonne dans le bocal** : appelez un garage ou l'assistance ({{cite:notice-renault-clio-5|p. 387}} ; {{cite:notice-dacia-sandero-3|p. 349}}) ;
+- **« Risque casse moteur » s'affiche** : ne redémarrez pas ({{cite:notice-renault-clio-5|p. 125}} ; {{cite:notice-dacia-sandero-3|p. 102}}).
 
 Votre voiture n'est pas dans la liste ? Suivez sa notice. Si vous ne l'avez pas avec vous, coupez le moteur : quatre des six notices lues le demandent tout de suite.
 
