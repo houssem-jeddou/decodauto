@@ -10,10 +10,12 @@
 # - Illustration dessinée pour le site : batterie-etiquette (générée par travaux/etape-10/generer-illustrations-b2.py).
 # - Corrigé après la revue indépendante du 16/11/2026 (rapport « à corriger ») : question du gel en tête de l'arbre,
 #   faits absents des relevés retirés, tension en tête de page ; corrections non relues par la revue.
+# Format 3 le 30/12/2026 (demande de changement n° 51, lot 2) : mêmes title et H1 ; situations, arbre, pannes et textes
+#   récrits, jamais validés : à valider par Houssem avec le lot 2.
 id: batterie-voiture
 title: "Voltage batterie voiture : batterie faible, que faire ?"
 h1: "Batterie de voiture faible : comment le savoir, et que faire ?"
-description: "Batterie faible ? Tension de 12 volts, message « Batterie faible », œil magique, batterie gelée, voyant rouge : ce que disent les notices, et que faire."
+description: "Combien de volts, que veut dire « Batterie faible », pourquoi elle se vide, quand la changer : les bons gestes, avec les consignes des notices et les prix."
 libelle_court: Batterie de voiture
 question_decision: "Ma batterie de voiture est-elle faible, et faut-il la changer ?"
 situations:
@@ -98,7 +100,61 @@ situations:
 voyants:
   - batterie-rouge
 element_unique: arbre-de-decision
-format: 2
+format: 3
+format3:
+  cas:
+    - place: haut
+      ligne: 1
+      dessin: cle
+      titre: "Ça ne démarre pas, les voyants faiblissent"
+      consigne: "Resserrez les cosses, puis démarrez avec une autre batterie."
+      suite: "Nettoyez-les si elles sont oxydées, et suivez votre notice pour brancher les câbles ou le booster. Rien n'y fait ? Faites contrôler la batterie et le circuit électrique par un garage."
+    - place: haut
+      ligne: 2
+      dessin: batterie
+      titre: "« Batterie faible » s'affiche"
+      consigne: "Démarrez le moteur et laissez-le tourner, ou roulez."
+      suite: "Faites-le sans attendre, hors d'un endroit fermé, jusqu'à ce que le message disparaisse."
+      lien:
+        vers: "Le message « Batterie faible » s'affiche"
+        libelle: Pourquoi ce message
+    - place: haut
+      ligne: 4
+      dessin: froid
+      titre: Elle a gelé
+      consigne: "Ne la rechargez pas et ne démarrez pas avec des câbles."
+      suite: "Elle peut exploser. Appelez un garage ou l'assistance pour la faire contrôler ou remplacer. À plat, une batterie peut geler vers 0 °C."
+    - place: haut
+      ligne: 5
+      titre: "Le voyant batterie est allumé, moteur en marche"
+      consigne: "Arrêtez-vous dès que c'est sans danger et coupez le contact."
+      suite: "La batterie ne se recharge plus. Ne repartez que si votre notice le permet : éteignez alors tout ce qui n'est pas indispensable et allez droit à l'atelier le plus proche. Sinon, appelez un garage ou l'assistance."
+      lien:
+        page: voyant-batterie
+        libelle: Choisir ma voiture
+    - place: question
+      ligne: 3
+      titre: Il est jaune clair ou incolore
+      consigne: "Le liquide est trop bas. Faites réviser la batterie par un garage, qui la remplacera si nécessaire."
+      suite: "N'ouvrez pas la batterie et n'ajoutez rien dedans."
+  note_prix: "Montants relevés en décembre 2026 chez deux éditeurs au moins. Pour la recharge, c'est le prix d'un chargeur ; pour le remplacement, celui de la batterie et de la pose. « Selon la panne » : demandez un devis."
+  sommaire:
+    - vers: Cinq questions pour savoir quoi faire
+      libelle: Cinq questions pour décider
+    - vers: "Combien de volts, et combien d'Ah ?"
+      libelle: Volts et ampères-heures
+    - vers: "Le message « Batterie faible » s'affiche"
+      libelle: Le message « Batterie faible »
+    - vers: Le rond de couleur sur la batterie
+      libelle: Le rond de couleur
+    - vers: Pourquoi se décharge-t-elle ?
+      libelle: Pourquoi elle se vide
+    - vers: "Les pannes possibles, et ce qu'elles coûtent"
+      libelle: Les pannes et leur prix
+  ensuite:
+    batterie-recharger: "La recharger : chargeur ou câbles"
+    batterie-changer: "La changer : vous, ou un garage ?"
+    voiture-ne-demarre-pas: "La voiture ne démarre pas : toutes les causes"
 illustration:
   fichier: batterie-etiquette
   alt: "Le dessus d'une batterie de 12 volts : son étiquette indique la tension et la capacité, et un regard rond, l'indicateur coloré, montre le niveau d'électrolyte"
@@ -133,105 +189,97 @@ date_revue: 2026-11-16
 prochaine_revue: 2027-11-16
 validation: 7f5936e91a5b9ceabe928bc73dd845dcdc0863927e225b257598432b77daa5ea
 causes:
-  - cause: Batterie déchargée
-    explication: "Selon les notices Renault Clio 5 et Dacia Sandero 3, l'état de charge baisse surtout sur de petits parcours, en ville, quand la température baisse, et après une longue utilisation de la radio ou d'autres équipements moteur arrêté. Les notices Peugeot 208 et Citroën C3 conseillent de la recharger quand la voiture sert surtout pour des trajets courts, ou avant une immobilisation prolongée."
+  - cause: Elle est à plat
+    explication: "Les petits trajets, la ville, le froid et la radio moteur arrêté la vident. Rechargez-la."
     pieces:
       - recharge-batterie
-  - cause: Batterie en fin de vie
-    explication: "Les notices Renault Clio 5 et Dacia Sandero 3 demandent de respecter les périodicités de remplacement du document d'entretien. Selon la notice Seat Ibiza, des problèmes de démarrage qui subsistent malgré la recharge peuvent indiquer une batterie défectueuse."
-    pieces:
-      - batterie
-  - cause: Cosses mal serrées, sales ou oxydées
-    explication: "Les notices Renault Clio 5 et Dacia Sandero 3 citent des cosses mal serrées, débranchées ou oxydées parmi les causes d'un démarreur qui ne tourne pas. Les notices Seat Ibiza et Citroën C3 demandent d'en vérifier la propreté et le serrage."
+  - cause: Des cosses sales ou mal serrées
+    explication: "Le courant passe mal et le démarreur ne tourne pas. Nettoyez-les et resserrez-les."
+    prix: gratuit ou presque
     pieces:
       - cosses-de-batterie
-  - cause: Niveau d'électrolyte trop bas
-    explication: "Sur une batterie munie d'un indicateur coloré, la notice Seat Ibiza demande de faire réviser la batterie quand il signale un niveau trop bas, et de la remplacer si nécessaire."
+  - cause: Elle est en fin de vie
+    explication: "La voiture démarre mal même après une recharge. Faites contrôler la batterie avant d'en acheter une."
     pieces:
       - batterie
-  - cause: Batterie qui a gelé
-    explication: "Une batterie déchargée peut geler à des températures proches de 0 °C, selon la notice Seat Ibiza, qui demande alors de la remplacer ; les notices Peugeot 208 et Citroën C3 demandent de la faire contrôler."
+  - cause: Le liquide est trop bas
+    explication: "Le rond de couleur le signale, sur les batteries qui en ont un. Faites-la réviser."
     pieces:
       - batterie
-  - cause: Batterie qui n'est plus rechargée
-    explication: "Si le circuit de charge est défaillant (exemples de la notice Peugeot 208 : cosses sales, courroie d'alternateur détendue ou sectionnée), la batterie se vide en roulant, et le voyant batterie s'allume moteur tournant."
+  - cause: Elle a gelé
+    explication: "Ne la rechargez pas : elle peut exploser. Faites-la contrôler ou remplacer."
+    pieces:
+      - batterie
+  - cause: Elle ne se recharge plus en roulant
+    explication: "Le voyant batterie s'allume moteur en marche. La courroie de l'alternateur peut être détendue ou cassée."
+    prix: selon la panne
     pieces:
       - courroie-d-alternateur
       - alternateur
 ---
 
-## Batterie faible : par où commencer ?
-
-Une batterie de voiture a une tension nominale de 12 volts, et le fabricant de batteries VARTA indique qu'une batterie de démarrage entièrement chargée a une tension de 12,8 volts ({{cite:notice-dacia-sandero-3|p. 326-327}} ; {{cite:varta-interpretation-tests|« Interprétation des tests de batteries »}}). Une batterie faible se voit surtout au démarrage : voyants qui faiblissent, démarreur qui ne tourne pas. Suivez les questions ci-dessous, dans l'ordre.
-
-## Le bon geste selon ce que vous voyez
+## Cinq questions pour savoir quoi faire
 
 {{arbre}}
 
-1. Fait-il un temps proche de 0 °C ou en dessous, et la batterie a-t-elle pu geler ?
-   - Oui, ou vous n'en êtes pas sûr : ne la rechargez pas et ne démarrez pas avec des câbles. {{verdict:ligne-4}}
+1. Fait-il autour de 0 °C ou moins, et la batterie a-t-elle pu geler ?
+   - Oui, ou vous n'en êtes pas sûr : ne la rechargez pas, et pas de câbles. {{verdict:ligne-4}}
    - Non : passez à la question 2.
-2. Quand vous mettez le contact, les voyants faiblissent-ils ou restent-ils éteints, avec un démarreur qui ne tourne pas ?
-   - Oui : resserrez ou nettoyez les cosses, puis démarrez avec une autre batterie en suivant votre notice ; sinon, faites contrôler la batterie. {{verdict:ligne-1}}
+2. Contact mis, les voyants sont-ils faibles ou éteints, et le démarreur muet ?
+   - Oui : resserrez ou nettoyez les cosses, puis démarrez avec une autre batterie. {{verdict:ligne-1}}
    - Non : passez à la question 3.
-3. Un message « Mode sauvegarde batterie » ou « Batterie faible Démarrer moteur » s'affiche-t-il ?
-   - Oui : démarrez le moteur, hors d'un endroit fermé, et laissez-le tourner, ou roulez, jusqu'à ce qu'il disparaisse. {{verdict:ligne-2}}
+3. Le message « Batterie faible » ou « Mode sauvegarde batterie » s'affiche-t-il ?
+   - Oui : démarrez le moteur, hors d'un endroit fermé, jusqu'à ce qu'il disparaisse. {{verdict:ligne-2}}
    - Non : passez à la question 4.
-4. Moteur tournant, le voyant batterie rouge reste-t-il allumé, ou s'allume-t-il en roulant ?
-   - Oui : la batterie n'est plus rechargée. {{verdict:batterie-rouge}}
+4. Moteur en marche, le voyant batterie rouge est-il allumé ?
+   - Oui : la batterie ne se recharge plus. {{verdict:batterie-rouge}}
    - Non : passez à la question 5.
-5. Votre batterie a-t-elle un indicateur coloré qui signale un niveau trop bas ?
+5. Le rond de couleur, sur la batterie, est-il jaune clair ou incolore ?
    - Oui : faites réviser la batterie. {{verdict:ligne-3}}
-   - Non, ou pas d'indicateur : si les démarrages difficiles reviennent, faites contrôler, recharger ou remplacer la batterie, comme le conseille la notice Seat Ibiza. {{verdict:ligne-1}}
+   - Non, ou il n'y en a pas : si la voiture démarre encore mal, faites contrôler la batterie. {{verdict:ligne-1}}
 
-## Voltage d'une batterie de voiture : 12 volts
+## Combien de volts, et combien d'Ah ?
 
-La batterie de démarrage d'une voiture à essence ou diesel a une tension nominale de 12 volts. Les notices le rappellent pour la recharge, qui se fait avec un chargeur prévu pour une batterie de 12 volts ({{cite:notice-renault-clio-5|p. 363}} ; {{cite:notice-peugeot-208|p. 188}}). Pour démarrer avec une autre batterie, celle de secours doit aussi avoir une tension de 12 volts ({{cite:notice-peugeot-208|p. 187}} ; {{cite:notice-dacia-sandero-3|p. 326-327}}).
+### 12 volts, et 12,8 quand elle est bien chargée
 
-Les notices lues ne parlent que de batteries de 12 volts. Les notices {{notice:notice-peugeot-208}} et {{notice:notice-citroen-c3}} interdisent même d'utiliser un booster de batterie de 24 volts ou plus ({{cite:notice-peugeot-208|p. 187}} ; {{cite:notice-citroen-c3|p. 137}}).
+Une batterie de voiture est une batterie de 12 volts. Mesurée au repos, sans rien d'allumé, elle affiche 12,8 volts quand elle est pleine, selon le fabricant VARTA. En dessous de 12,4 volts, il faut la recharger ({{cite:varta-interpretation-tests|« Interprétation des tests de batteries »}}).
 
-## Quelle tension mesurer ?
+Les notices lues ne donnent aucune tension à mesurer. Pour les batteries AGM et EFB, deux technologies récentes, VARTA demande un test plus poussé, en atelier.
 
-Les notices lues ne donnent aucune valeur de tension mesurée. Le fabricant de batteries VARTA donne deux valeurs de référence : 12,8 volts pour une batterie de démarrage entièrement chargée et, en circuit ouvert, 12,4 volts comme seuil de recharge ({{cite:varta-interpretation-tests|« Interprétation des tests de batteries »}}). Pour une batterie AGM ou EFB, deux technologies de batterie, il prévoit un test plus approfondi.
+N'utilisez jamais un booster de 24 volts ou plus : les notices des Peugeot 208 et Citroën C3 l'interdisent ({{cite:notice-peugeot-208|p. 187}} ; {{cite:notice-citroen-c3|p. 137}}).
 
-## Capacité en Ah : celle de la batterie d'origine
+### Les ampères-heures (Ah) : autant que l'ancienne
 
-La capacité d'une batterie, en ampères-heures (Ah), dépend de la version de la voiture : la notice {{notice:notice-toyota-yaris}} la donne version par version, et demande une batterie de capacité et de courant de démarrage à froid équivalents ou supérieurs ({{cite:notice-toyota-yaris|p. 321}}). Les notices {{notice:notice-renault-clio-5}} et {{notice:notice-dacia-sandero-3}} demandent une batterie équivalente, et la notice {{notice:notice-seat-ibiza}} de se renseigner auprès d'un service technique avant d'acheter la batterie de rechange ({{cite:notice-renault-clio-5|p. 341}} ; {{cite:notice-dacia-sandero-3|p. 302}} ; {{cite:notice-seat-ibiza|p. 303}}). Pour la choisir, fiez-vous à la notice de votre voiture ou à l'étiquette de la batterie d'origine.
+La bonne capacité dépend de la version de la voiture. Lisez l'étiquette de la batterie d'origine, ou la notice, et prenez au moins autant d'Ah et de courant de démarrage à froid ({{cite:notice-toyota-yaris|p. 321}}).
 
-Sur une voiture équipée du Stop & Start, la batterie est spécifique : la notice Seat Ibiza demande une batterie aux mêmes spécifications, écrites sur le boîtier de la batterie, et les notices Peugeot 208 et Citroën C3 un remplacement dans le réseau ou dans un atelier qualifié ({{cite:notice-seat-ibiza|p. 303}} ; {{cite:notice-peugeot-208|p. 168}} ; {{cite:notice-citroen-c3|p. 114}}). Pour le remplacement, voyez [changer la batterie de sa voiture](/batterie-voiture/changer/).
+Avec le Stop & Start, il faut une batterie spéciale, aux mêmes caractéristiques que l'ancienne ({{cite:notice-seat-ibiza|p. 303}}). Avant d'en acheter une, regardez [qui peut la changer](/batterie-voiture/changer/) sur votre voiture.
 
-## Messages « Mode sauvegarde batterie » et « Batterie faible Démarrer moteur »
+## Le message « Batterie faible » s'affiche
 
-{{repere:ligne-2}}
+La voiture surveille la charge de sa batterie. Quand elle baisse, les Renault Clio 5 et Dacia Sandero 3 affichent « Mode sauvegarde batterie », puis « Batterie faible Démarrer moteur » ({{cite:notice-renault-clio-5|p. 339}} ; {{cite:notice-dacia-sandero-3|p. 301}}).
 
-Sur les voitures qui en sont équipées, un système surveille l'état de charge de la batterie. Quand il baisse, les notices Renault Clio 5 et Dacia Sandero 3 décrivent le message « Mode sauvegarde batterie », puis « Batterie faible Démarrer moteur » : démarrez le moteur, et le message disparaît ({{cite:notice-renault-clio-5|p. 339}} ; {{cite:notice-dacia-sandero-3|p. 301}}). La notice Dacia ajoute que vous pouvez aussi rouler, ou attendre qu'il disparaisse.
+Sur la Clio 5, il suffit de se servir de la voiture 5 à 30 minutes moteur arrêté pour le voir ({{cite:notice-renault-clio-5|p. 339}}).
 
-Selon la notice Renault Clio 5, ce message peut apparaître après 5 à 30 minutes d'utilisation de la voiture moteur arrêté ({{cite:notice-renault-clio-5|p. 339}}). Ne laissez pas tourner le moteur dans un endroit fermé : la notice Seat Ibiza l'interdit, à cause du risque d'intoxication ({{cite:notice-seat-ibiza|p. 213}}).
+Ne laissez jamais tourner le moteur dans un endroit fermé : les gaz d'échappement intoxiquent ({{cite:notice-seat-ibiza|p. 213}}).
 
-## L'indicateur coloré de la batterie (« œil magique »)
+## Le rond de couleur sur la batterie
 
-{{repere:ligne-3}}
+Certaines batteries ont un petit rond de couleur sur le dessus, l'« œil magique ». Sur la Seat Ibiza, noir veut dire que le niveau du liquide est bon ({{cite:notice-seat-ibiza|p. 302-303}}).
 
-Certaines batteries ont un regard rond, l'« œil magique », dont la couleur change selon l'état de charge et le niveau d'électrolyte. Sur la Seat Ibiza, jaune clair ou incolore signale un niveau trop bas : la notice demande de faire réviser la batterie par un atelier spécialisé, et de la remplacer si nécessaire ; noir signale un niveau correct ({{cite:notice-seat-ibiza|p. 302-303}}). Elle ne décrit que ces deux couleurs : pour un indicateur vert, ou une autre batterie, fiez-vous à la notice de votre voiture ou à l'étiquette de la batterie.
+{{cas:3}}
 
-La notice Seat Ibiza interdit d'ouvrir la batterie, et prévient qu'un mélange de gaz détonant très explosif se forme pendant sa recharge ({{cite:notice-seat-ibiza|p. 301}}). La notice Dacia Sandero 3 interdit aussi de l'ouvrir ou d'y ajouter du liquide ({{cite:notice-dacia-sandero-3|p. 301}}).
+### Et s'il est vert ?
 
-## Batterie gelée : ne pas la recharger
+Aucune notice lue ne parle de vert. Lisez l'étiquette de la batterie : elle donne le sens de ses couleurs.
 
-{{repere:ligne-4}}
+## Pourquoi se décharge-t-elle ?
 
-Une batterie déchargée peut geler à des températures proches de 0 °C. La notice Seat Ibiza demande de remplacer toute batterie qui a gelé, et interdit de la recharger ou de démarrer avec des câbles, à cause du risque d'explosion ({{cite:notice-seat-ibiza|p. 302}} ; {{cite:notice-seat-ibiza|p. 57}}).
+Les petits trajets, la ville, le froid et la radio moteur arrêté la vident ({{cite:notice-renault-clio-5|p. 339}} ; {{cite:notice-dacia-sandero-3|p. 301}}). Une voiture qui ne roule pas se décharge aussi toute seule ({{cite:notice-toyota-yaris|p. 321}}).
 
-Les notices Peugeot 208 et Citroën C3 interdisent aussi la recharge d'une batterie gelée, et demandent de la faire contrôler. Le contrôle vérifie que ses composants internes ne sont pas endommagés et que son bac n'est pas fissuré, sinon un acide toxique et corrosif pourrait fuir ({{cite:notice-peugeot-208|p. 189}} ; {{cite:notice-citroen-c3|p. 138}}). Pour une longue immobilisation en hiver, la notice Seat Ibiza demande de protéger la batterie du froid ({{cite:notice-seat-ibiza|p. 302}}).
+Vous ne faites que de petits trajets, ou la voiture va rester longtemps sans rouler ? Les notices des Peugeot 208 et Citroën C3 conseillent de [recharger la batterie](/batterie-voiture/recharger/) ({{cite:notice-peugeot-208|p. 188}} ; {{cite:notice-citroen-c3|p. 137}}). Et l'hiver, protégez-la du froid ({{cite:notice-seat-ibiza|p. 302}}).
 
-## Voyant batterie rouge : la batterie n'est plus rechargée
+Regardez aussi les cosses, les deux pinces fixées sur ses bornes : elles doivent être propres et bien serrées ({{cite:notice-seat-ibiza|p. 301}} ; {{cite:notice-citroen-c3|p. 114}}).
 
-{{repere:batterie-rouge}}
+## Les pannes possibles, et ce qu'elles coûtent
 
-Moteur tournant, le [voyant batterie](/voyants/batterie/) rouge signale que la batterie n'est plus rechargée : elle se vide en roulant. La notice Peugeot 208 cite des cosses sales et une courroie d'alternateur détendue ou sectionnée ({{cite:notice-peugeot-208|p. 13}}). La notice Seat Ibiza, qui demande de se rendre immédiatement à l'atelier spécialisé le plus proche, conseille alors d'éteindre les équipements électriques qui ne sont pas indispensables ({{cite:notice-seat-ibiza|p. 302}}).
-
-## Batterie qui se décharge vite
-
-Selon les notices Renault Clio 5 et Dacia Sandero 3, l'état de charge baisse surtout sur de petits parcours, en ville, quand la température baisse, et après une longue utilisation de la radio ou d'autres équipements moteur arrêté ({{cite:notice-renault-clio-5|p. 339}} ; {{cite:notice-dacia-sandero-3|p. 301}}). Une voiture longtemps immobilisée se décharge aussi d'elle-même, selon la notice Toyota Yaris ({{cite:notice-toyota-yaris|p. 321}}).
-
-Les notices Peugeot 208 et Citroën C3 conseillent de recharger la batterie quand la voiture sert surtout pour des trajets courts, ou avant une immobilisation prolongée ({{cite:notice-peugeot-208|p. 188}} ; {{cite:notice-citroen-c3|p. 137}}). Pour le faire vous-même, voyez [recharger la batterie de sa voiture](/batterie-voiture/recharger/). Vérifiez aussi les cosses : les notices Seat Ibiza et Citroën C3 demandent d'en contrôler la propreté et le serrage ({{cite:notice-seat-ibiza|p. 301}} ; {{cite:notice-citroen-c3|p. 114}}).
+{{pannes}}

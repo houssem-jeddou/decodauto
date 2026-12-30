@@ -53,7 +53,20 @@
     {
       "id": "recharge-batterie",
       "libelle": "Recharge de la batterie",
-      "tranche": "geste"
+      "tranche": "geste",
+      "fourchette": {
+        "valeur": "moins-de-100",
+        "sources": [
+          "vroomly-prix-chargeur-batterie",
+          "mister-auto-prix-chargeur-batterie"
+        ],
+        "releve_le": "2026-12-30",
+        "pages": [
+          "batterie-voiture",
+          "batterie-changer",
+          "batterie-recharger"
+        ]
+      }
     },
     {
       "id": "cosses-de-batterie",

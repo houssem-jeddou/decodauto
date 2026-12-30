@@ -1378,5 +1378,23 @@
     "nature": "releve-de-prix",
     "url": "https://www.mister-auto.com/blog/do-it-yourself/quel-prix-pour-changer-une-batterie-de-voiture/",
     "date_consultation": "2026-12-30"
+  },
+  {
+    "id": "vroomly-prix-chargeur-batterie",
+    "titre": "Vroomly — Prix d'un chargeur de batterie de voiture (18/03/2022)",
+    "editeur": "Vroomly",
+    "categorie": "secondaire",
+    "nature": "releve-de-prix",
+    "url": "https://www.vroomly.com/blog/chargeur-batterie-voiture-fonctionnement-et-prix/",
+    "date_consultation": "2026-12-30"
+  },
+  {
+    "id": "mister-auto-prix-chargeur-batterie",
+    "titre": "Mister-Auto — Prix d'un chargeur de batterie de voiture (mis à jour le 17/12/2026)",
+    "editeur": "Mister-Auto",
+    "categorie": "secondaire",
+    "nature": "releve-de-prix",
+    "url": "https://www.mister-auto.com/blog/malin/comment-choisir-mon-chargeur-de-batterie-auto-notre-top-6/",
+    "date_consultation": "2026-12-30"
   }
 ]

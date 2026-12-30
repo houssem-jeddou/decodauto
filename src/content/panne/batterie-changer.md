@@ -12,10 +12,12 @@
 # - Corrigé après la revue indépendante du 16/11/2026 (rapport « à corriger ») : extrait Seat de la ligne 2 ramené à ce
 #   texte relu mot pour mot à l'écran le 16/11/2026 vers 23 h 15 (PDF 304 → p. 302), niveau tiré de la grille ; Seat p. 301 citée à la ligne 1 ; étapes rattachées aux notices Seat Ibiza et Toyota Yaris ; borne (+) seule
 #   ramenée à la longue immobilisation ; faits absents des relevés retirés ; corrections non relues par la revue.
+# Format 3 le 30/12/2026 (demande de changement n° 51, lot 2) : mêmes title et H1 ; situations, étapes, tableau, pannes et textes
+#   récrits, jamais validés : à valider par Houssem avec le lot 2.
 id: batterie-changer
 title: "Comment changer une batterie de voiture : ce que disent les notices"
 h1: "Changer la batterie de sa voiture : soi-même ou au garage ?"
-description: "Changer sa batterie soi-même ? Plusieurs notices le réservent à un professionnel. Batterie équivalente, ordre des bornes, réglages à refaire, par marque."
+description: "Changer sa batterie soi-même ou au garage ? Ce que permet votre voiture, la bonne batterie, l'ordre des câbles, les réglages à refaire et le prix."
 libelle_court: Changer la batterie
 question_decision: "Puis-je changer moi-même la batterie de ma voiture ?"
 situations:
@@ -90,7 +92,48 @@ situations:
         verdict: oui
         urgence: aucune
 element_unique: tableau
-format: 2
+format: 3
+format3:
+  cas:
+    - place: haut
+      ligne: 1
+      dessin: batterie
+      titre: Elle est hors d'usage
+      consigne: "Faites-la remplacer par un garage."
+      suite: "Demandez une batterie équivalente à celle d'origine. Ne la changez vous-même que si votre notice le permet."
+      lien:
+        vers: Qui peut changer la batterie ?
+        libelle: Voir par voiture
+    - place: haut
+      ligne: 2
+      dessin: batterie-abimee
+      titre: Elle est abîmée
+      consigne: "Ne démarrez pas et ne roulez pas avec."
+      suite: "Elle peut exploser. Appelez un garage ou l'assistance pour la faire remplacer."
+    - place: haut
+      ligne: 3
+      dessin: cle
+      titre: Vous venez de la rebrancher
+      consigne: "Mettez le contact, puis attendez 1 minute avant de démarrer."
+      suite: "C'est le temps qu'il faut aux systèmes électroniques. Faites pareil après la pose d'une batterie neuve."
+    - place: question
+      ligne: 4
+      titre: Le Stop & Start ne marche plus après le changement
+      consigne: "C'est normal sur le trajet qui suit le premier démarrage."
+      suite: "Il revient après une immobilisation de la voiture, jusqu'à environ 8 heures selon la température et la charge de la batterie."
+  note_prix: "Montants relevés en décembre 2026 chez deux éditeurs au moins. Pour la recharge, c'est le prix d'un chargeur ; pour le remplacement, celui de la batterie et de la pose."
+  sommaire:
+    - vers: Qui peut changer la batterie ?
+      libelle: Vous, ou un garage ?
+    - vers: "Les étapes, si votre notice vous laisse faire"
+      libelle: Les étapes
+    - vers: "Après : les réglages à refaire"
+      libelle: Les réglages à refaire
+    - vers: "Faut-il vraiment la changer, et à quel prix ?"
+      libelle: La changer ou la recharger, et le prix
+  ensuite:
+    batterie-recharger: La recharger au lieu de la changer
+    voiture-ne-demarre-pas: La voiture ne démarre toujours pas
 illustration:
   fichier: batterie-ordre-bornes
   alt: "Une batterie et ses deux câbles : on débranche d'abord le câble négatif, puis le positif ; on rebranche d'abord le positif, puis le négatif"
@@ -98,11 +141,12 @@ illustration:
 symptome: "La batterie est en fin de vie, endommagée, ou ne tient plus la charge malgré les recharges."
 tutoriel:
   outils:
-    - outillage pour les bornes et la fixation de la batterie, selon la voiture
-    - lunettes et gants de protection
-  duree: "Selon la voiture et l'accès à la batterie"
+    - une batterie qui convient à votre voiture
+    - des outils pour les bornes et la fixation
+    - des gants et des lunettes de protection
+  duree: "Selon la voiture et la place de la batterie"
   difficulte: difficile
-  quand_ne_pas_le_faire_soi_meme: "Si la notice réserve l'intervention à un professionnel (Renault Clio 5, Dacia Sandero 3), si la voiture a le Stop & Start (Peugeot 208, Citroën C3 : réseau ou atelier qualifié), si la notice demande d'aller chez un atelier spécialisé pour les problèmes de batterie (Seat Ibiza) ou de contacter un réparateur avant de débrancher les bornes (Toyota Yaris)."
+  quand_ne_pas_le_faire_soi_meme: "Votre notice réserve la batterie à un professionnel, votre voiture a le Stop & Start, ou la batterie est abîmée ou a gelé."
 carburant: essence et diesel
 contexte:
   - après plusieurs démarrages difficiles
@@ -129,70 +173,76 @@ date_revue: 2026-11-16
 prochaine_revue: 2027-11-16
 validation: 28814eb8aea24870ff104a5d7001407d5b835b252c32f35e9a6463a877cfdaac
 causes:
-  - cause: Batterie déchargée, mais encore bonne
-    explication: "Avant de la changer, une recharge peut suffire : les notices Peugeot 208 et Citroën C3 la conseillent quand la voiture sert surtout pour des trajets courts, ou avant une immobilisation prolongée."
+  - cause: "Elle est à plat, mais encore bonne"
+    explication: "Les petits trajets et les longues immobilisations la vident. Rechargez-la d'abord."
     pieces:
       - recharge-batterie
-  - cause: Batterie en fin de vie
-    explication: "Les notices Renault Clio 5 et Dacia Sandero 3 demandent de respecter les périodicités de remplacement du document d'entretien. Selon la notice Seat Ibiza, des problèmes de démarrage qui subsistent malgré la recharge peuvent indiquer une batterie défectueuse."
+  - cause: Elle est en fin de vie
+    explication: "La voiture démarre mal même après une recharge. Faites contrôler la batterie avant d'en acheter une."
     pieces:
       - batterie
-  - cause: Batterie endommagée ou gelée
-    explication: "La notice Seat Ibiza demande de remplacer immédiatement une batterie endommagée, et toute batterie qui a gelé."
+  - cause: "Elle est abîmée, ou elle a gelé"
+    explication: "Elle peut exploser. Ne la rechargez pas, faites-la remplacer."
     pieces:
       - batterie
 ---
 
-## Changer la batterie soi-même : ce que disent les notices
+## Qui peut changer la batterie ?
 
-{{repere:ligne-1}}
-
-Plusieurs notices réservent le remplacement de la batterie à un professionnel, ou demandent de le consulter d'abord. Les notices {{notice:notice-renault-clio-5}} et {{notice:notice-dacia-sandero-3}} demandent que toute intervention sur la batterie, démontage ou débranchement, soit faite par un professionnel spécialisé, et les notices {{notice:notice-peugeot-208}} et {{notice:notice-citroen-c3}} réservent au réseau ou à un atelier qualifié le remplacement de la batterie d'une voiture équipée du Stop & Start ({{cite:notice-renault-clio-5|p. 341}} ; {{cite:notice-dacia-sandero-3|p. 302}} ; {{cite:notice-peugeot-208|p. 168}} ; {{cite:notice-citroen-c3|p. 114}}). La notice {{notice:notice-seat-ibiza}} demande d'aller chez un partenaire SEAT ou un atelier spécialisé pour les problèmes liés à la batterie, à cause du risque de brûlures et d'explosion, et la notice {{notice:notice-toyota-yaris}} de contacter un réparateur avant de débrancher ses bornes ({{cite:notice-seat-ibiza|p. 301}} ; {{cite:notice-toyota-yaris|p. 321}}).
-
-## Ce que décrivent les notices Seat Ibiza et Toyota Yaris
-
-Les étapes ci-dessous sont ce que décrivent les notices Seat Ibiza et Toyota Yaris, qui demandent d'abord, l'une de s'adresser à un atelier spécialisé pour les problèmes de batterie, l'autre de contacter un réparateur avant de débrancher les bornes ({{cite:notice-seat-ibiza|p. 301-303}} ; {{cite:notice-toyota-yaris|p. 321}}). La notice Seat Ibiza ne fait débrancher la batterie que dans des cas exceptionnels ({{cite:notice-seat-ibiza|p. 301}}). Sur une autre voiture, suivez sa notice.
-
-{{etapes}}
-
-1. Avant d'acheter la batterie de rechange, renseignez-vous auprès d'un service technique (Seat Ibiza) ; la notice Toyota Yaris demande une batterie de même boîtier, de capacité et de courant de démarrage à froid équivalents ou supérieurs.
-2. Coupez le moteur et le contact, et désactivez l'alarme antivol avant de débrancher la batterie (Seat Ibiza).
-3. Portez des gants et des lunettes de protection : l'électrolyte de la batterie est très corrosif (Seat Ibiza).
-4. Débranchez d'abord le câble négatif (-), puis le câble positif (+) : les deux notices font commencer par le négatif.
-5. Remplacez la batterie.
-6. Rebranchez d'abord le câble positif (+), puis le câble négatif (-), sans les intervertir (Seat Ibiza).
-
-Pour une longue immobilisation, les notices Peugeot 208 et Citroën C3 font débrancher seulement la borne (+), contact coupé depuis 4 minutes ({{cite:notice-peugeot-208|p. 189}} ; {{cite:notice-citroen-c3|p. 138}}).
-
-## Ce que dit chaque notice
+Tout dépend de la voiture. Voici ce que demandent six notices ({{cite:notice-renault-clio-5|p. 341}} ; {{cite:notice-dacia-sandero-3|p. 302}} ; {{cite:notice-peugeot-208|p. 168}} ; {{cite:notice-citroen-c3|p. 114}} ; {{cite:notice-seat-ibiza|p. 301-303}} ; {{cite:notice-toyota-yaris|p. 321}}).
 
 {{tableau}}
 
-| Notice | Qui change la batterie | Batterie de rechange | Ordre des bornes | Après le rebranchement |
-|---|---|---|---|---|
-| Renault Clio 5, Dacia Sandero 3 | Un professionnel spécialisé, pour toute intervention | Une batterie équivalente | Non décrit | Non décrit |
-| Peugeot 208, Citroën C3 | Avec Stop & Start : le réseau ou un atelier qualifié | Avec Stop & Start : une batterie spécifique | Pour une longue immobilisation, seulement la borne (+), contact coupé depuis 4 minutes | Contact mis, attendre 1 minute avant de démarrer ; réinitialiser clé, lève-vitres, date et heure, radio |
-| Seat Ibiza | Un atelier spécialisé pour les problèmes de batterie ; se renseigner avant l'achat | Avec Start-Stop : mêmes spécifications, écrites sur le boîtier | D'abord le négatif ; au rebranchement, d'abord le positif | Témoin jaune de la direction : bref parcours à 15-20 km/h |
-| Toyota Yaris | Contacter un réparateur avant de débrancher les bornes | Même boîtier, capacité et courant de démarrage à froid équivalents ou supérieurs | Toujours commencer le débranchement par la borne négative | Non décrit |
+| Votre voiture | Qui peut la changer |
+|---|---|
+| Renault Clio 5 (phase 2) | Un professionnel, même pour la débrancher |
+| Dacia Sandero 3 (depuis octobre 2025) | Un professionnel, même pour la débrancher |
+| Peugeot 208 (2e génération) avec Stop & Start | Le réseau de la marque ou un atelier qualifié |
+| Citroën C3 (3e génération) avec Stop & Start | Le réseau de la marque ou un atelier qualifié |
+| Seat Ibiza (5e génération) | Un atelier spécialisé |
+| Toyota Yaris (depuis 2020, non hybride) | Contactez un réparateur avant de la débrancher |
 
-Le tableau résume les notices lues ({{cite:notice-renault-clio-5|p. 341}} ; {{cite:notice-dacia-sandero-3|p. 302}} ; {{cite:notice-peugeot-208|p. 168, 189 et 190}} ; {{cite:notice-citroen-c3|p. 114, 138 et 139}} ; {{cite:notice-seat-ibiza|p. 227 et 301-303}} ; {{cite:notice-toyota-yaris|p. 321}}).
+Votre voiture n'est pas dans la liste ? Cherchez « batterie » dans sa notice avant de toucher aux câbles.
 
-## Changer la batterie sans perdre les réglages
+## Les étapes, si votre notice vous laisse faire
 
-{{repere:ligne-3}}
+{{tutoriel}}
 
-Après le rebranchement, les notices Peugeot 208 et Citroën C3 demandent de mettre le contact et d'attendre 1 minute avant de démarrer, puis de réinitialiser la clé, les lève-vitres électriques, la date et l'heure et les stations de radio ({{cite:notice-peugeot-208|p. 190}} ; {{cite:notice-citroen-c3|p. 139}}). Si de légères perturbations subsistent, elles demandent de consulter le réseau ou un atelier qualifié.
+{{etapes}}
 
-Sur la Seat Ibiza, le témoin jaune de la direction signale un fonctionnement limité de la direction, ou une batterie de 12 volts débranchée puis rebranchée : dans ce second cas, la notice demande un bref parcours à 15-20 km/h ({{cite:notice-seat-ibiza|p. 227}}). Avant de débrancher les bornes, la notice Toyota Yaris demande de contacter un réparateur, car des données des calculateurs peuvent être effacées ({{cite:notice-toyota-yaris|p. 321}}).
+1. Avant d'acheter, demandez à un garage quelle batterie convient. Il faut le même boîtier, et une capacité et un courant de démarrage à froid au moins égaux.
+2. Coupez le moteur, le contact et tout ce qui est électrique. Déverrouillez la voiture, pour que l'alarme ne se déclenche pas.
+3. Mettez les gants et les lunettes : le liquide de la batterie est très corrosif. Pas de cigarette ni de flamme à côté.
+4. Débranchez d'abord le câble négatif (-), puis le câble positif (+).
+5. Remplacez l'ancienne batterie par la neuve.
+6. Rebranchez d'abord le câble positif (+), puis le câble négatif (-). Ne les inversez jamais : les câbles peuvent prendre feu.
 
-## Stop & Start indisponible après le changement
+Ces étapes viennent de la notice de la Seat Ibiza, qui conseille pourtant de laisser faire un atelier ({{cite:notice-seat-ibiza|p. 301-303}}). Celle de la Toyota Yaris fait aussi commencer par le câble négatif ({{cite:notice-toyota-yaris|p. 321}}).
 
-{{repere:ligne-4}}
+Ne jetez pas l'ancienne batterie à la poubelle : elle contient de l'acide et du plomb ({{cite:notice-seat-ibiza|p. 303}}).
 
-Selon les notices Peugeot 208 et Citroën C3, le Stop & Start peut ne pas fonctionner au trajet qui suit le premier démarrage. Il redevient disponible après une immobilisation continue de la voiture, jusqu'à environ 8 heures selon la température et la charge de la batterie ({{cite:notice-peugeot-208|p. 190}} ; {{cite:notice-citroen-c3|p. 139}}).
+### Débrancher la batterie sans la changer
 
-## Batterie endommagée
+Pour une longue immobilisation, sur les Peugeot 208 et Citroën C3, coupez le contact, attendez quatre minutes, puis débranchez seulement le câble positif (+) ({{cite:notice-peugeot-208|p. 189}} ; {{cite:notice-citroen-c3|p. 138}}).
 
-{{repere:ligne-2}}
+## Après : les réglages à refaire
 
-La notice Seat Ibiza interdit d'utiliser une batterie endommagée, à cause du risque d'explosion, et demande de la remplacer immédiatement ({{cite:notice-seat-ibiza|p. 302}}). Pour les problèmes liés à la batterie, elle demande de se rendre chez un partenaire SEAT ou un atelier spécialisé, à cause du risque de brûlures et d'explosion ({{cite:notice-seat-ibiza|p. 301}}).
+### Peut-on la changer sans perdre les réglages ?
+
+Aucune notice lue ne dit comment faire. Sur les Peugeot 208 et Citroën C3, il faut régler de nouveau la clé, les vitres électriques, la date, l'heure et la radio ({{cite:notice-peugeot-208|p. 190}} ; {{cite:notice-citroen-c3|p. 139}}).
+
+Quelque chose ne marche toujours pas ? Faites voir la voiture dans le réseau de la marque ou un atelier qualifié.
+
+Sur la Toyota Yaris, débrancher la batterie peut effacer des données des calculateurs : c'est pour cela qu'il faut d'abord contacter un réparateur ({{cite:notice-toyota-yaris|p. 321}}).
+
+### Un voyant de direction jaune s'est allumé
+
+Sur la Seat Ibiza, cela arrive après un rebranchement. Faites un petit trajet à 15 ou 20 km/h ({{cite:notice-seat-ibiza|p. 227}}).
+
+S'il reste allumé, allez prudemment au garage : c'est la consigne du [voyant de direction](/voyants/direction/).
+
+{{cas:4}}
+
+## Faut-il vraiment la changer, et à quel prix ?
+
+{{pannes}}

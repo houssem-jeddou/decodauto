@@ -28,6 +28,7 @@ export const DESSINS_ORGANES: Readonly<Record<DessinOrgane, string>> = {
   moteur: trait('<path d="M15 26h6v-6h15v6h7l6 6h3v13h-4l-6 6H27l-6-6h-6z"/><path d="M15 32h-5v9h5"/><path d="M22 14h12M28 20v-6"/>'),
   cle: trait('<circle cx="19" cy="32" r="11"/><path d="M30 32h26M46 32v9M55 32v7"/><path d="M16 32h.1"/>'),
   batterie: trait('<rect x="8" y="22" width="48" height="30" rx="3"/><path d="M15 22v-7h10v7M39 22v-7h10v7M16 37h9M39 37h10M44 32v10"/>'),
+  'batterie-abimee': trait('<path d="M29 22H11q-3 0-3 3v24q0 3 3 3h15M41 22h12q3 0 3 3v24q0 3-3 3H38"/><path d="M15 22v-7h10v7M39 22v-7h10v7"/><path d="M35 18l-7 13 9 5-9 20"/>'),
   cables: trait('<path d="M10 10l7 14 7-14M17 24v11q0 16 15 16t15-16V24M40 10l7 14 7-14"/><path d="M44 41h.1M20 41h.1"/>'),
   echappement: trait('<path d="M6 38h25v14H6"/><path d="M40 47q8-6 2-14t2-15M51 51q9-8 2-18t2-17"/>'),
   capot: trait('<path d="M8 52V41q0-4 5-5l8-2 6-8h10l6 8 8 2q5 1 5 5v11z"/><path d="M15 44h7M42 44h7"/><path d="M25 17q4-4 0-8M38 17q4-4 0-8"/>'),
