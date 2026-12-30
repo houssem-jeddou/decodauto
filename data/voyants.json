@@ -975,6 +975,14 @@
         "demande": "Faire contrôler immédiatement ; pas de siège enfant à l’avant"
       },
       {
+        "source": "notice-seat-ibiza",
+        "emplacement": "p. 26-27, « Témoins de contrôle du système d'airbags », témoin OFF",
+        "extrait": "[OFF] Dysfonctionnement du système d'airbag. Faites contrôler immédiatement le système par un atelier spécialisé. […] (p. 27) Le clignotement du témoin indique une panne du système de déconnexion de l'airbag. Faites contrôler immédiatement le système par un atelier spécialisé.",
+        "verdict": "oui avec précautions",
+        "urgence": "immédiate",
+        "demande": "Témoin OFF en défaut ou qui clignote : faire contrôler immédiatement"
+      },
+      {
         "source": "notice-renault-clio-5",
         "emplacement": "p. 137, « Témoin d'airbag »",
         "extrait": "S'il ne s'allume pas à la mise sous contact ou s'il s'allume moteur allumé, il signale une défaillance du système. Consultez au plus tôt un Représentant de la marque.",
@@ -1200,12 +1208,28 @@
         "demande": "S’arrêter impérativement et immédiatement, sans freiner brusquement"
       },
       {
+        "source": "notice-renault-clio-5",
+        "emplacement": "p. 125, « Messages d'alerte »",
+        "extrait": "Ils […] vous imposent […] un arrêt impératif et immédiat […]. Arrêtez votre moteur et ne le redémarrez pas. […] « Panne du système de freinage »",
+        "verdict": "non, arrêt immédiat",
+        "urgence": "immédiate",
+        "demande": "S’arrêter immédiatement, couper le moteur, ne pas redémarrer"
+      },
+      {
         "source": "notice-dacia-sandero-3",
         "emplacement": "p. 184-185, « Dispositifs de correction et d'assistance à la conduite », Anomalies de fonctionnement",
         "extrait": "[quatre témoins] allumés au tableau de bord accompagnés du message « Panne du système de freinage » : cela indique une défaillance des dispositifs de freinage. […] Votre freinage est partiellement assuré. Toutefois, il est dangereux de freiner brusquement et ceci vous impose un arrêt impératif et immédiat compatible avec les conditions de circulation. Faites appel à un Représentant de la marque.",
         "verdict": "non, arrêt immédiat",
         "urgence": "immédiate",
         "demande": "S’arrêter impérativement et immédiatement, sans freiner brusquement"
+      },
+      {
+        "source": "notice-dacia-sandero-3",
+        "emplacement": "p. 102, « Messages d'alerte »",
+        "extrait": "Ils […] vous imposent […] un arrêt impératif et immédiat […]. Arrêtez votre moteur et ne le redémarrez pas. […] « Panne du système de freinage » […] Serrez manuellement le frein de parking assisté et assurez-vous de l'immobilisation du véhicule à l'aide d'une cale.",
+        "verdict": "non, arrêt immédiat",
+        "urgence": "immédiate",
+        "demande": "S’arrêter, serrer le frein de parking, caler la voiture"
       },
       {
         "source": "notice-toyota-yaris",
