@@ -1482,5 +1482,104 @@
     "nature": "releve-de-prix",
     "url": "https://www.vroomly.com/blog/combien-coute-un-changement-de-courroie-de-distribution/",
     "date_consultation": "2026-12-30"
+  },
+  {
+    "id": "idgarages-prix-liquide-de-frein",
+    "titre": "idGarages — Prix de la purge et du remplacement du liquide de frein",
+    "editeur": "idGarages",
+    "categorie": "secondaire",
+    "nature": "releve-de-prix",
+    "url": "https://www.idgarages.com/fr-fr/prestations/remplacement-purge-liquide-frein",
+    "date_consultation": "2026-12-30"
+  },
+  {
+    "id": "mecazen-prix-liquide-de-frein",
+    "titre": "mecazen — Prix du remplacement du liquide de frein",
+    "editeur": "mecazen",
+    "categorie": "secondaire",
+    "nature": "releve-de-prix",
+    "url": "https://mecazen.fr/reparation-mecanique/remplacement-liquide-de-freins",
+    "date_consultation": "2026-12-30"
+  },
+  {
+    "id": "idgarages-prix-controle-technique",
+    "titre": "idGarages — Quel prix pour un contrôle technique et une contre-visite ?",
+    "editeur": "idGarages",
+    "categorie": "secondaire",
+    "nature": "releve-de-prix",
+    "url": "https://www.idgarages.com/fr-fr/prestations/pre-controle-technique/prix-controle-technique-contre-visite",
+    "date_consultation": "2026-12-30"
+  },
+  {
+    "id": "vroomly-prix-controle-technique",
+    "titre": "Vroomly — Combien coûte un contrôle technique ?",
+    "editeur": "Vroomly",
+    "categorie": "secondaire",
+    "nature": "releve-de-prix",
+    "url": "https://www.vroomly.com/blog/combien-coute-un-controle-technique/",
+    "date_consultation": "2026-12-30"
+  },
+  {
+    "id": "idgarages-prix-chaussettes-a-neige",
+    "titre": "idGarages — Prix des chaînes et des chaussettes à neige",
+    "editeur": "idGarages",
+    "categorie": "secondaire",
+    "nature": "releve-de-prix",
+    "url": "https://www.idgarages.com/fr-fr/prestations/diagnostic-securite/chaines-chaussettes",
+    "date_consultation": "2026-12-30"
+  },
+  {
+    "id": "vroomly-prix-chaussettes-a-neige",
+    "titre": "Vroomly — Chaussette pour pneu : utilisation et prix",
+    "editeur": "Vroomly",
+    "categorie": "secondaire",
+    "nature": "releve-de-prix",
+    "url": "https://www.vroomly.com/blog/chaussette-pour-pneu-utilisation-et-prix/",
+    "date_consultation": "2026-12-30"
+  },
+  {
+    "id": "vroomly-prix-pneus-hiver",
+    "titre": "Vroomly — Pneu neige ou chaîne : prix de quatre pneus posés",
+    "editeur": "Vroomly",
+    "categorie": "secondaire",
+    "nature": "releve-de-prix",
+    "url": "https://www.vroomly.com/blog/pneu-neige-ou-chaine-quelles-differences-et-comment-faire-le-meilleur-choix/",
+    "date_consultation": "2026-12-30"
+  },
+  {
+    "id": "mister-auto-prix-pneus",
+    "titre": "Mister-Auto — À quel prix changer ses pneus de voiture ?",
+    "editeur": "Mister-Auto",
+    "categorie": "secondaire",
+    "nature": "releve-de-prix",
+    "url": "https://www.mister-auto.com/blog/malin/a-quel-prix-changer-ses-pneus-de-voiture/",
+    "date_consultation": "2026-12-30"
+  },
+  {
+    "id": "idgarages-prix-pneus",
+    "titre": "idGarages — Prix d'un changement de pneus",
+    "editeur": "idGarages",
+    "categorie": "secondaire",
+    "nature": "releve-de-prix",
+    "url": "https://www.idgarages.com/fr-fr/prestations/pneus",
+    "date_consultation": "2026-12-30"
+  },
+  {
+    "id": "vroomly-prix-pneus",
+    "titre": "Vroomly — Quel est le prix de l'entretien des pneus de voiture ?",
+    "editeur": "Vroomly",
+    "categorie": "secondaire",
+    "nature": "releve-de-prix",
+    "url": "https://www.vroomly.com/blog/quel-est-le-prix-de-lentretien-des-pneus-de-voiture/",
+    "date_consultation": "2026-12-30"
+  },
+  {
+    "id": "dgccrf-prix-controle-technique",
+    "titre": "DGCCRF — Prix des contrôles techniques, carte des centres et de leurs tarifs",
+    "editeur": "Direction générale de la concurrence, de la consommation et de la répression des fraudes",
+    "categorie": "secondaire",
+    "nature": "administration",
+    "url": "https://prix.conso.gouv.fr/controle-technique",
+    "date_consultation": "2026-12-30"
   }
 ]

@@ -90,6 +90,11 @@
       "tranche": "entretien"
     },
     {
+      "id": "contre-visite",
+      "libelle": "Contre-visite du contrôle technique",
+      "tranche": "entretien"
+    },
+    {
       "id": "appoint-additif-fap",
       "libelle": "Appoint d'additif du filtre à particules (au garage)",
       "tranche": "entretien",
@@ -184,7 +189,8 @@
         "releve_le": "2026-12-30",
         "pages": [
           "voyant-frein",
-          "voiture-qui-tremble"
+          "voiture-qui-tremble",
+          "liquide-de-frein"
         ]
       }
     },
@@ -211,7 +217,18 @@
     {
       "id": "liquide-de-frein",
       "libelle": "Remplacement du liquide de frein",
-      "tranche": "entretien"
+      "tranche": "entretien",
+      "fourchette": {
+        "valeur": "moins-de-100",
+        "sources": [
+          "idgarages-prix-liquide-de-frein",
+          "mecazen-prix-liquide-de-frein"
+        ],
+        "releve_le": "2026-12-30",
+        "pages": [
+          "liquide-de-frein"
+        ]
+      }
     },
     {
       "id": "remplacement-liquide-de-refroidissement",
@@ -289,6 +306,11 @@
     {
       "id": "chaines-a-neige",
       "libelle": "Chaînes ou chaussettes à neige",
+      "tranche": "entretien"
+    },
+    {
+      "id": "chaussettes-a-neige",
+      "libelle": "Chaussettes à neige (la paire)",
       "tranche": "entretien"
     },
     {
