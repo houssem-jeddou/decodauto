@@ -85,14 +85,14 @@ export const LIGNE_TRANSPARENCE = {
 } as const;
 
 /**
- * Textes du format 3 (demande de changement n° 49, acceptée par Houssem le 23/12/2026 pour trois pages) qui portent un
- * engagement de transparence ou une consigne ; les autres libellés du format sont dans src/lib/format3.ts.
+ * Textes du format 3 (demandes de changement n° 49 et n° 51) qui portent un engagement de transparence ou une consigne ; les autres libellés du format sont dans src/lib/format3.ts.
  *  - `signature` et `signatureAccueil` : suite de la mention en tête, sous le H1 et avant toute consigne. Elles réunissent la
  *    mention, la signature et la ligne de transparence : qui écrit, qui répond du texte, ce qu'il vérifie, et sur quoi ;
  *  - `rappel` : dans « Sur cette page », pour le lecteur arrivé par un lien qui saute la signature ;
  *  - `modele` : une consigne ne vaut que pour la voiture de la notice lue, dans sa génération (charte §2.5) ;
- *  - `casNonDecrit` : la notice lue ne décrit pas ce cas. La phrase le dit et donne la consigne la plus prudente, avec chaque
- *    geste que demande l'action validée (FORMAT3-PRUDENCE), sans rien attribuer à la notice.
+ *  - `casNonDecrit` : la notice lue ne décrit pas ce cas. La phrase le dit, sans rien attribuer à la notice ; la consigne la plus
+ *    prudente de cette situation, celle d'« Une autre voiture », la suit (demande de changement n° 51 : avant, une seule consigne
+ *    d'arrêt servait pour tous les voyants).
  */
 export const TEXTES_FORMAT3 = {
   signature: ', qui vérifie les consignes de conduite dans les notices.',
@@ -102,7 +102,7 @@ export const TEXTES_FORMAT3 = {
   lienRappel: 'Qui vérifie ?',
   pied: `Textes rédigés par une IA, sous la responsabilité de ${RESPONSABLE_EDITORIAL}. decodauto ne vend ni pièces, ni diagnostic, ni rendez-vous. Aucun cookie.`,
   modele: 'Autre modèle ou autre génération ? Votre notice fait foi.',
-  casNonDecrit: 'Ce cas n’est pas décrit dans les pages relevées. Arrêtez-vous dès que c’est sans danger, coupez le moteur, ne redémarrez pas et appelez un garage ou l’assistance.',
+  casNonDecrit: 'Ce cas n’est pas décrit dans les pages relevées.',
 } as const;
 
 /** Date affichée (JJ/MM/AAAA), comme les dates des montants (src/lib/cout.ts). */

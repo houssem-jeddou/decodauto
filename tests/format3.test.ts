@@ -189,7 +189,10 @@ describe('format 3 : les pages de l\'essai, avec les vraies données (demande de
     assert.deepEqual($('[data-voiture="autre"] dt').toArray().map((el) => $(el).text()), ['Fixe', 'Clignote', 'Rouge ou STOP']);
     const sansTexte = moteur.page.format3?.voitures?.liste.flatMap((v) => v.consignes.filter((k) => k.texte === undefined).map(() => v.id));
     assert.deepEqual(sansTexte, ['seat', 'toyota']);
-    assert.equal($('[data-voitures] dd').filter((_i, el) => $(el).text().replace(/\s+/g, ' ') === TEXTES_FORMAT3.casNonDecrit).length, 2);
+    // Cas que la notice ne décrit pas : la phrase le dit, puis la consigne la plus prudente, celle d'« Une autre voiture » (demande n° 51).
+    const dd = (voiture: string, ligne: number): string => $(`[data-voiture="${voiture}"] [data-consigne-ligne="${ligne}"] dd`).text().replace(/\s+/g, ' ');
+    for (const id of ['seat', 'toyota']) assert.equal(dd(id, 3), `${TEXTES_FORMAT3.casNonDecrit} ${dd('autre', 3)}`, id);
+    assert.equal($('[data-voitures] dd').filter((_i, el) => $(el).text().replace(/\s+/g, ' ').startsWith(TEXTES_FORMAT3.casNonDecrit)).length, 2);
     // Anciennes ancres du tableau des notices : les autres pages y mènent (« Votre marque »).
     for (const id of ['moteur-orange-fixe', 'moteur-orange-clignotant', 'moteur-rouge']) assert.equal($(`#da-notices-${id}`).closest(`#${ID_VOITURES}`).length, 1, id);
   });

@@ -1,8 +1,9 @@
 // Contrôles IMAGES-FICHIERS-* du site construit (demande de changement n° 43, pilote des images en fichiers ; règles dans
 // src/lib/images-fichiers.ts) :
-//  - PAGE : chaque page du pilote (config/images-en-fichiers.json) est une page du plan, construite au format 2 ;
-//  - RENDU : sur une page du pilote, l'illustration est une image de /illustrations/ (nommée, largeur et hauteur posées) et
-//    chaque tuile de l'encadré et de l'outil est l'image du fichier de sa paire, décorative (alt vide, role="presentation") ;
+//  - PAGE : chaque page du pilote (config/images-en-fichiers.json) est une page du plan, construite au format 2 ou 3 ;
+//  - RENDU : sur une page du pilote, l'illustration est une image de /illustrations/ (nommée, largeur et hauteur posées) et, au
+//    format 2, chaque tuile de l'encadré et de l'outil est l'image du fichier de sa paire, décorative (alt vide,
+//    role="presentation") ; au format 3, le voyant allumé reste dessiné dans la page (il clignote et prend la couleur du texte) ;
 //    sur les autres pages, aucune image de ces deux dossiers ;
 //  - SERVI : chaque image référencée est servie, au contenu attendu (dessin de sa source, couleur de la charte), et ces deux
 //    dossiers du site construit ne contiennent rien d'autre (un fichier posé dans public/ passerait sinon sans contrôle).
@@ -61,7 +62,7 @@ export async function controlerImagesEnFichiers(racine: string, dist: string, pi
     const html = await readFile(chemin, 'utf8');
     if (id !== undefined && pilote.has(id)) {
       construites.add(id);
-      if (!/<html\b[^>]*\sdata-format="2"/.test(html)) constats.push(erreur('IMAGES-FICHIERS-PAGE', `${fichier} : page du pilote construite hors du format 2`, fichier));
+      if (!/<html\b[^>]*\sdata-format="[23]"/.test(html)) constats.push(erreur('IMAGES-FICHIERS-PAGE', `${fichier} : page du pilote construite hors des formats 2 et 3`, fichier));
     }
     constats.push(...constatsRenduImages(html, fichier, id !== undefined && pilote.has(id)));
     for (const m of html.matchAll(/\ssrc="(\/(?:illustrations|pictogrammes)\/[^"]+)"/g)) referencees.add(m[1] ?? '');

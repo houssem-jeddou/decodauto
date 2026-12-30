@@ -1,7 +1,7 @@
 // ---------------------------------------------------------------------------------------------
 // Format 3 (demande de changement n° 49, acceptée par Houssem le 23/12/2026 pour trois pages : accueil, voyant moteur,
-// niveau d'huile ; travaux/etape-12/demande-changement-49.md) : en-tête, menu et pied, page voyant et page fluide. Feuille de
-// style : src/styles/charte-c.css. L'accueil est dans src/lib/accueil-format3.ts.
+// niveau d'huile ; étendu à toutes les pages, par lots, par la demande n° 51, travaux/etape-12/) : en-tête, menu et pied, page
+// voyant et page fluide. Feuille de style : src/styles/charte-c.css. L'accueil est dans src/lib/accueil-format3.ts.
 //
 // Ce qui change par rapport au format 2 : la page n'est plus une suite d'encadrés. Le voyant allumé et la phrase qui dit
 // quoi faire viennent en premier, puis la consigne de la notice de la voiture choisie, puis les réponses. Ce qui ne change
@@ -42,11 +42,12 @@ import { CLASSE_CITATION_NOTICE, citation } from './tableau-notices.ts';
 import { emplacementPub } from './emplacements-pub.ts';
 import { indexerPlan } from './plan.ts';
 import { FORMAT2, illustrationEnLigne, insecableApresPage, pageCourte, titresH2, type PageDuMenu } from './format2.ts';
+import { dimensionsDessin, imgIllustration } from './images-fichiers.ts';
 import { LARGEURS_PHOTOS, LARGEUR_PHOTO_DEFAUT, LARGEUR_PHOTO_DONNEES, adressePhoto, creditPhoto, hauteurPhoto, legendePhoto } from './photos.ts';
 import { LIBELLES_FOURCHETTES } from '../schemas/cout.ts';
 import { THEMES, type Theme } from '../schemas/listes.ts';
 import type { DonneesSite } from './gabarit.ts';
-import type { Cas, Format3, PlaceCas, Renvoi, Voiture } from '../schemas/format3.ts';
+import { CAS_HAUT_MAX, type Cas, type Format3, type Lampe, type PlaceCas, type Renvoi, type Voiture } from '../schemas/format3.ts';
 import type { PageEditoriale } from '../schemas/pages.ts';
 import type { Photo } from '../schemas/photos.ts';
 
@@ -257,12 +258,35 @@ function attributsDeLigne(c: Contexte, cas: Cas): string {
   return `${ancre} data-encadre-ligne data-ligne="${trouvee.rang}" data-verdict="${attributHtml(trouvee.ligne.verdict)}" data-urgence="${attributHtml(trouvee.ligne.urgence)}" data-notices="${notices.length}"`;
 }
 
-function lampeDuCas(c: Contexte, cas: Cas): string {
-  const ligne = ligneDuCas(c, cas)?.ligne;
-  const voyant = c.site.voyants.get(ligne?.voyant ?? '') ?? echec(c.page, `cas « ${cas.titre} » (${cas.place}) : sa ligne n'est pas un voyant de la base`);
-  const dessin = c.site.pictogrammes.get(voyant.pictogramme) ?? echec(c.page, `voyant « ${voyant.id} » : dessin « ${voyant.pictogramme} » introuvable`);
-  return lampe(voyant, dessin);
+/** Ce qu'il faut pour dessiner un voyant allumé ; il clignote quand son nom le dit. */
+interface VoyantAllume {
+  nom: string;
+  couleur: string;
+  pictogramme: string;
 }
+
+/** Voyants d'une situation : ceux qu'elle déclare (« lampes »), sinon celui de sa ligne ; ou undefined s'il n'y en a aucun. */
+export function voyantsDuCas(cas: Pick<Cas, 'lampes'>, voyantDeLaLigne: string | undefined, voyants: DonneesSite['voyants']): VoyantAllume[] | undefined {
+  const lampes: readonly Lampe[] = cas.lampes ?? (voyantDeLaLigne !== undefined ? [{ voyant: voyantDeLaLigne }] : []);
+  const allumes = lampes.flatMap((l): VoyantAllume[] => {
+    if (!('voyant' in l)) return [{ nom: l.clignote === true ? 'clignotant' : '', couleur: l.couleur, pictogramme: l.pictogramme }];
+    const voyant = voyants.get(l.voyant);
+    return voyant === undefined ? [] : [voyant];
+  });
+  return allumes.length === 0 || allumes.length !== lampes.length ? undefined : allumes;
+}
+
+/** Le voyant allumé d'une situation, ou les deux l'un sous l'autre (« ABS et freinage »). */
+function lampeDuCas(c: Contexte, cas: Cas): string {
+  const allumes =
+    voyantsDuCas(cas, ligneDuCas(c, cas)?.ligne.voyant, c.site.voyants) ??
+    echec(c.page, `cas « ${cas.titre} » (${cas.place}) : sa ligne n'est pas un voyant de la base, ou « lampes » en nomme un qui n'y est pas ; dire lequel s'allume (« lampes »)`);
+  const dessins = allumes.map((v) => lampe(v, c.site.pictogrammes.get(v.pictogramme) ?? echec(c.page, `cas « ${cas.titre} » : dessin « ${v.pictogramme} » introuvable (src/pictogrammes)`)));
+  return dessins.length === 1 ? (dessins[0] ?? '') : `<span class="paire">${dessins.join('')}</span>`;
+}
+
+/** Classe du nombre de situations : trois colonnes sur ordinateur sans classe ; une, deux ou quatre ont la leur (charte-c.css). */
+const classeDuNombre = (nombre: number): string => (nombre === 3 ? '' : `n${nombre}`);
 
 /** Une situation en liste : l'image (voyant allumé, jauge), le titre, la consigne en grand, la suite. */
 function casHtml(c: Contexte, cas: Cas, balise: 'h2' | 'h3', image: string): string {
@@ -303,7 +327,12 @@ function visuel(c: Contexte, classe: keyof typeof PLACES_PHOTO): string {
   const { illustration } = c.page;
   if (illustration === undefined) return echec(c.page, 'ni photo au registre, ni illustration (règle 2i)');
   const svg = c.site.illustrations?.get(illustration.fichier) ?? echec(c.page, `illustration « ${illustration.fichier} » introuvable`);
-  return `<figure class="${classe}" data-illustration>${illustrationEnLigne(svg, illustration.alt, illustration.fichier)}<figcaption>${texteHtml(illustration.legende)} <span class="credit">${texteHtml(FORMAT2.credit)}</span></figcaption></figure>`;
+  // Dessin vérifié dans tous les cas (aucun script, aucune ressource) ; page du pilote des images en fichiers (demande de
+  // changement n° 43) : l'image du fichier servi, comme au format 2.
+  const enLigne = illustrationEnLigne(svg, illustration.alt, illustration.fichier);
+  const dimensions = c.site.imagesEnFichiers?.has(c.page.id) === true ? dimensionsDessin(svg) : undefined;
+  const dessin = dimensions !== undefined ? imgIllustration(illustration.fichier, illustration.alt, dimensions) : enLigne;
+  return `<figure class="${classe}" data-illustration>${dessin}<figcaption>${texteHtml(illustration.legende)} <span class="credit">${texteHtml(FORMAT2.credit)}</span></figcaption></figure>`;
 }
 
 // ---- Votre voiture --------------------------------------------------------------------------------------------
@@ -311,6 +340,7 @@ function visuel(c: Contexte, classe: keyof typeof PLACES_PHOTO): string {
 const nomVoiture = (v: Pick<Voiture, 'marque' | 'modele'>): string => `${v.marque} ${v.modele}`;
 
 type Notice = Pick<SourceDuRegistre, 'titre' | 'categorie' | 'modele'>;
+type AutreVoiture = NonNullable<Format3['voitures']>['autre'];
 
 /** Voiture d'une notice, marque et modèle (« Renault Clio 5 ») : son nom au registre des sources, sans la phase. */
 export const voitureDeLaNotice = (notice: Pick<Notice, 'titre' | 'categorie'>): string => nomCourtSource(notice).replace(/ phase \d+$/, '');
@@ -338,6 +368,14 @@ export function generationDeLaNotice(notice: Notice): string {
 export const releveDeLaVoiture = (v: Pick<Voiture, 'releve'>, notice: Notice): string => `${FORMAT3.releve} ${nomCompletNotice(notice)}, ${v.releve}. ${TEXTES_FORMAT3.modele}`;
 
 /**
+ * Texte affiché pour l'état d'un voyant : la consigne de la notice, ou, si elle ne décrit pas ce cas, la phrase qui le dit, puis
+ * la consigne la plus prudente de cette situation, celle d'« Une autre voiture » (contrôlée par FORMAT3-AUTRE).
+ */
+export function texteDeLaConsigne(consigne: { ligne: number; texte?: string | undefined }, autre: AutreVoiture): string {
+  return consigne.texte ?? [TEXTES_FORMAT3.casNonDecrit, ...autre.consignes.filter((a) => a.ligne === consigne.ligne).map((a) => a.texte)].join(' ');
+}
+
+/**
  * Choix de la voiture, sans script : un bouton radio par notice lue, avec la génération pour laquelle elle vaut, puis « Une autre
  * voiture », et la consigne de chacune.
  * La feuille de style affiche la consigne de même rang que le bouton coché ; un navigateur qui ne connaît pas `:has()` les
@@ -353,8 +391,9 @@ function voituresHtml(c: Contexte): string {
     ...voitures.liste.map((v) => bouton(v.id, `<b>${texteHtml(v.marque)}</b> ${texteHtml(v.modele)}`, generationDeLaNotice(notice(v)))),
     bouton('autre', `<b>${texteHtml(FORMAT3.autreVoiture)}</b>`, FORMAT3.autreGeneration),
   ];
+  const classe = classeDuNombre(c.lignes.length);
   const lignes = (consignes: readonly { ligne: number; libelle: string; texte?: string | undefined }[]): string =>
-    `<dl>${consignes.map((k) => `<div data-consigne-ligne="${k.ligne}"><dt>${texteHtml(k.libelle)}</dt><dd>${texteHtml(k.texte ?? TEXTES_FORMAT3.casNonDecrit)}</dd></div>`).join('')}</dl>`;
+    `<dl${classe === '' ? '' : ` class="${classe}"`}>${consignes.map((k) => `<div data-consigne-ligne="${k.ligne}"><dt>${texteHtml(k.libelle)}</dt><dd>${texteHtml(texteDeLaConsigne(k, voitures.autre))}</dd></div>`).join('')}</dl>`;
   const consignes = voitures.liste.map(
     (v) =>
       `<div class="consigne" data-voiture="${attributHtml(v.id)}" data-notice="${attributHtml(v.notice)}"><h3>${texteHtml(nomVoiture(v))}</h3><p class="page">${texteHtml(releveDeLaVoiture(v, notice(v)))}</p>${lignes(v.consignes)}</div>`,
@@ -579,20 +618,34 @@ const filEtTitre = (c: Contexte): { fil: string; h1: string } => ({
 
 // ---- Page voyant -------------------------------------------------------------------------------------------------------
 
+/** Couleurs de bande dessinées dans la charte graphique, contraste du titre vérifié sur ce fond (tests/format3-voyants.test.ts). */
+export const COULEURS_DE_BANDE: readonly string[] = ['orange', 'rouge'];
+
+/**
+ * Voyant qui donne à la bande du titre sa couleur et son dessin : celui que nomme la page (« enseigne »), sinon celui de la
+ * première situation. C'est toujours un voyant de l'encadré : la bande n'annonce pas un voyant dont la page ne parle pas.
+ */
+export function enseigneDeLaPage(page: Pick<PageEditoriale, 'id' | 'format3'>, lignes: readonly Pick<LigneResolue, 'voyant'>[], voyants: DonneesSite['voyants']): { couleur: string; pictogramme: string } {
+  const id = page.format3?.enseigne ?? lignes[0]?.voyant;
+  const voyant = lignes.some((l) => l.voyant !== undefined && l.voyant === id) ? voyants.get(id ?? '') : undefined;
+  if (voyant === undefined) return echec(page, `voyant de la bande « ${id ?? 'aucun'} » : la première situation, ou celle que nomme « enseigne », est un voyant de la base`);
+  if (!COULEURS_DE_BANDE.includes(voyant.couleur)) return echec(page, `bande de couleur « ${voyant.couleur} » : la charte graphique dessine ${COULEURS_DE_BANDE.join(' et ')}`);
+  return voyant;
+}
+
 export function pageVoyantFormat3(page: PageEditoriale, site: DonneesSite, corpsHtml: string, rendu: RenduDuTexte): string {
   const c = contexte(page, site, corpsHtml);
   const { fil, h1 } = filEtTitre(c);
-  const premier = site.voyants.get(c.lignes[0]?.voyant ?? '') ?? echec(page, 'la première situation d\'une page voyant est un voyant de la base');
-  // La bande a la couleur du voyant ; seul l'orange est dessiné (contraste du titre vérifié sur ce fond).
-  if (premier.couleur !== 'orange') echec(page, `bande de couleur « ${premier.couleur} » : seul l'orange est dessiné dans la charte`);
-  const dessin = site.pictogrammes.get(premier.pictogramme) ?? echec(page, `dessin « ${premier.pictogramme} » introuvable`);
+  const enseigne = enseigneDeLaPage(page, c.lignes, site.voyants);
+  const dessin = site.pictogrammes.get(enseigne.pictogramme) ?? echec(page, `dessin « ${enseigne.pictogramme} » introuvable`);
   const cas = casDePlace(c, 'haut');
-  if (cas.length === 0) echec(page, 'aucun cas de place « haut »');
+  if (cas.length === 0 || cas.length > CAS_HAUT_MAX) echec(page, `une à ${CAS_HAUT_MAX} situations de place « haut » ; trouvé : ${cas.length}`);
+  const classe = classeDuNombre(cas.length);
   const html = [
-    '<div class="haut">',
+    `<div class="haut${enseigne.couleur === 'rouge' ? ' rouge' : ''}">`,
     `<div class="bande">${fil}${h1}<div class="enseigne">${pictogrammeDecoratif(dessin)}</div></div>`,
     signatureFormat3(page, adresseMethode(site.plan)),
-    `<ul class="cas" role="list" data-encadre-decision aria-label="${attributHtml(typographier(page.question_decision))}">${cas.map((k) => casHtml(c, k, 'h2', lampeDuCas(c, k))).join('')}${autorouteHtml(c, 'h2')}</ul>`,
+    `<ul class="cas${classe === '' ? '' : ` ${classe}`}" role="list" data-encadre-decision aria-label="${attributHtml(typographier(page.question_decision))}">${cas.map((k) => casHtml(c, k, 'h2', lampeDuCas(c, k))).join('')}${autorouteHtml(c, 'h2')}</ul>`,
     visuel(c, 'vue'),
     '</div>',
     voituresHtml(c),
