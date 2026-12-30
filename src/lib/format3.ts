@@ -213,7 +213,11 @@ export function textesAutoroute(montant: Pick<TexteDeCout, 'texte' | 'consigne' 
   return { titre, consigne: majusculeInitiale(geste), tarif: `Le dépannage y est au ${tarif}. Tarif ${montant.en_vigueur_le.getUTCFullYear()}.` };
 }
 
-interface Contexte {
+/**
+ * Page en cours de rendu. Exporté, avec les blocs communs ci-dessous (situations, autoroute, visuel, texte, titre), pour les modèles
+ * des autres types de page, chacun dans son fichier.
+ */
+export interface Contexte {
   page: PageEditoriale;
   site: DonneesSite;
   format3: Format3;
@@ -228,7 +232,7 @@ interface Contexte {
 /** Titres de niveau 2 d'un texte, avec leur typographie finale, et leur ancre. */
 const ancresDesTitres = (html: string): Map<string, string> => new Map(titresH2(html).map((t) => [typographier(decoderEntites(t.titreHtml)), t.ancre]));
 
-function contexte(page: PageEditoriale, site: DonneesSite, corpsHtml: string): Contexte {
+export function contexte(page: PageEditoriale, site: DonneesSite, corpsHtml: string): Contexte {
   const format3 = page.format3 ?? echec(page, 'champ « format3 » absent');
   const { lignes, voyantsInconnus } = resoudreLignes(page.situations, site.voyants);
   if (voyantsInconnus.length > 0) echec(page, `voyant(s) absent(s) de la base : ${voyantsInconnus.join(', ')}`);
@@ -289,20 +293,20 @@ function lampeDuCas(c: Contexte, cas: Cas): string {
 const classeDuNombre = (nombre: number): string => (nombre === 3 ? '' : `n${nombre}`);
 
 /** Une situation en liste : l'image (voyant allumé, jauge), le titre, la consigne en grand, la suite. */
-function casHtml(c: Contexte, cas: Cas, balise: 'h2' | 'h3', image: string): string {
+export function casHtml(c: Contexte, cas: Cas, balise: 'h2' | 'h3', image: string): string {
   c.poses.add(cas);
   const lien = cas.lien !== undefined ? ` <a class="uni" href="#${attributHtml(ancreDeLaPartie(c, cas.lien.vers) ?? echec(c.page, `cas « ${cas.titre} » : lien vers « ${cas.lien.vers} », aucun titre de ce nom dans la page`))}">${texteHtml(cas.lien.libelle)}</a>` : '';
   return `<li${attributsDeLigne(c, cas)}>${image}<div><${balise}>${texteHtml(cas.titre)}</${balise}><p class="fais">${texteHtml(cas.consigne)}</p><p>${texteHtml(cas.suite)}${lien}</p></div></li>`;
 }
 
-function autorouteHtml(c: Contexte, balise: 'h2' | 'h3'): string {
+export function autorouteHtml(c: Contexte, balise: 'h2' | 'h3'): string {
   if (!c.cout.montants.includes(MONTANT_AUTOROUTE)) return '';
   const montant = c.site.couts.montants.get(MONTANT_AUTOROUTE) ?? echec(c.page, `montant « ${MONTANT_AUTOROUTE} » absent de data/couts.json`);
   const { titre, consigne, tarif } = textesAutoroute(montant);
   return `<li class="route" data-depannage><span class="lampe detresse">${FEUX_DE_DETRESSE}</span><div><${balise}>${texteHtml(titre)}</${balise}><p class="fais" data-depannage-consigne>${texteHtml(consigne)}</p><p data-depannage-tarif>${texteHtml(tarif)}</p></div></li>`;
 }
 
-const casDePlace = (c: Contexte, place: PlaceCas): Cas[] => c.format3.cas.filter((cas) => cas.place === place);
+export const casDePlace = (c: Contexte, place: PlaceCas): Cas[] => c.format3.cas.filter((cas) => cas.place === place);
 
 // ---- Photo ---------------------------------------------------------------------------------------------------
 
@@ -318,7 +322,7 @@ export function imgPhotoFormat3(photo: Pick<Photo, 'id' | 'alt'>, tailles: strin
 }
 
 /** Visuel de la page : la photo du registre, avec sa légende et son crédit ; sans photo, l'illustration de la page. */
-function visuel(c: Contexte, classe: keyof typeof PLACES_PHOTO): string {
+export function visuel(c: Contexte, classe: keyof typeof PLACES_PHOTO): string {
   const photo = c.site.photos?.get(c.page.id);
   if (photo !== undefined) {
     const { tailles, principale } = PLACES_PHOTO[classe];
@@ -603,21 +607,21 @@ function sourcesHtml(c: Contexte, citationsDuTexte: readonly { source: string; e
 }
 
 /** Corps commun aux deux modèles : sommaire, texte, emplacement publicitaire, suite, extraits, sources, colonne de côté. */
-function corpsDePage(c: Contexte, corpsHtml: string, rendu: RenduDuTexte): string {
+export function corpsDePage(c: Contexte, corpsHtml: string, rendu: RenduDuTexte): string {
   const texte = texteFormat3(c, corpsHtml, rendu);
   const { enTete, deCote } = sommaires(c, texte.html);
   return `<div class="l corps"><div>${enTete}${texte.html}${emplacementPub('fin-de-contenu', c.site.pubFactice === true)}${ensuiteHtml(c, texte.html)}${extraitsHtml(c)}${sourcesHtml(c, texte.citations)}</div>${deCote}</div>`;
 }
 
 /** Aucune situation validée n'est oubliée : chaque cas est posé, et chaque ligne de l'encadré a le sien. */
-function verifierTousPoses(c: Contexte): void {
+export function verifierTousPoses(c: Contexte): void {
   const oublies = c.format3.cas.filter((cas) => !c.poses.has(cas)).map((cas) => `« ${cas.titre} » (${cas.place})`);
   if (oublies.length > 0) echec(c.page, `cas jamais affiché(s) : ${oublies.join(', ')}`);
   const sansCas = c.lignes.map((_l, i) => i + 1).filter((rang) => c.format3.cas.filter((cas) => cas.ligne === rang).length !== 1);
   if (sansCas.length > 0) echec(c.page, `ligne(s) de l'encadré sans cas, ou à plusieurs cas : ${sansCas.join(', ')}`);
 }
 
-const filEtTitre = (c: Contexte): { fil: string; h1: string } => ({
+export const filEtTitre = (c: Contexte): { fil: string; h1: string } => ({
   fil: filDAriane(cheminDAriane(c.page.id, c.site.plan, c.site.libelles), 'fil'),
   h1: `<h1>${texteHtml(c.page.h1)}</h1>`,
 });
