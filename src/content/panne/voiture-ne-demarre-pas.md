@@ -121,7 +121,7 @@ format3:
       dessin: cle
       titre: "Voyants faibles ou éteints, démarreur muet"
       consigne: "Resserrez les cosses, puis démarrez avec une autre batterie."
-      suite: "Contact coupé et yeux protégés, nettoyez-les si elles sont oxydées. Câbles ou booster : suivez votre notice, et n'en branchez pas si la batterie a pu geler, elle peut exploser. Rien n'y fait ? Faites contrôler la batterie et le circuit électrique par un garage."
+      suite: "Contact coupé et yeux protégés, nettoyez-les si elles sont oxydées. Câbles ou booster : suivez votre notice, jamais sur une batterie qui a pu geler. Rien n'y fait ? Faites contrôler la batterie et le circuit électrique par un garage."
       lien:
         vers: "Voyants faibles ou éteints : pensez à la batterie"
         libelle: Comment faire
