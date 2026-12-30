@@ -37,7 +37,7 @@ ajoute 50 % pour un appel passé entre 18 h et 8 h, le samedi, le dimanche ou un
 **288,62 € n'est donc pas écrit dans l'arrêté** : c'est un calcul, arrondi au centime du dessus. Deux articles de presse donnent le même
 ([L'Automobiliste](https://lautomobiliste.fr/27/12/2026/depannage-autoroute-tarifs-2027-remorquage/),
 [Var Actu](https://www.varactu.fr/panne-sur-lautoroute-voici-combien-vous-devrez-payer-a-partir-du-1er-janvier-2027/)). Service-Public pourrait écrire 288,61 € en arrondissant dans l'autre
-sens. Dans ce cas, je reprends son chiffre : la validation couvre les deux (§7).
+sens. Dans ce cas, je reprends son chiffre (option `--arrondi-bas` du script) : la validation couvre les deux (§7).
 
 **Ce que j'ai lu, et ce que je n'ai pas pu lire.** Légifrance ne s'ouvre pas depuis mon poste. J'ai lu une
 [copie du texte du Journal officiel](https://kohenavocats.com/journal-officiel/textes/arrete-du-23-decembre-2026-modifiant-l-arrete-du-12-juillet-2016-relatif-au-tarif-de-depannage-des-vehicules/)
@@ -67,7 +67,17 @@ Les trois lots du nouveau style reprendront ce tarif avant leur propre mise en l
 
 ## 5. Contrôles
 
-@@CONTROLES@@
+Passés dans la nuit du 30 au 31/12/2026, dans une copie jetable où la validation est simulée et l'horloge avancée au moment prévu pour la mise en ligne
+(31 décembre, 23 h 30 UTC, soit 0 h 30 le 1er janvier en France) :
+
+- construction du site et contrôle des pages : 0 erreur, 5 alertes déjà connues, sans rapport avec ce tarif ;
+- liens : 5 166 liens internes, 0 problème ;
+- tests : 1 043 sur 1 043 ;
+- indexation durable : 0 erreur, les 41 pages publiées gardent leur adresse et leur titre ;
+- le tarif 2027 est sur 32 pages, celui de 2026 n'est plus nulle part.
+
+Sans la validation, le contrôle refuse la mise en ligne : 33 erreurs attendues, le montant et les 32 pages qui l'affichent. La demande de fusion reste donc rouge jusqu'à la
+réponse de Houssem.
 
 ## 6. Revue indépendante
 
