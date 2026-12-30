@@ -198,7 +198,7 @@ causes:
 
 ## Cliquetis, claquement, sifflement : que dire au garage ?
 
-Injecteur, poussoir, support moteur, turbo : les notices lues ne disent pas quelle pièce fait quel bruit. Leur consigne est la même pour tous : appelez un réparateur dès que possible ({{cite:notice-toyota-yaris|p. 291 et p. 335}}).
+Injecteur, poussoir, support moteur, turbo : essence ou diesel, les notices lues ne disent pas quelle pièce fait quel bruit. Leur consigne est la même pour tous : appelez un réparateur dès que possible ({{cite:notice-toyota-yaris|p. 291 et p. 335}}).
 
 Aidez-le à trouver plus vite :
 

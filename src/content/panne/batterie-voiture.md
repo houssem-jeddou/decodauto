@@ -238,6 +238,10 @@ causes:
    - Oui : faites réviser la batterie. {{verdict:ligne-3}}
    - Non, ou il n'y en a pas : si la voiture démarre encore mal, faites contrôler la batterie. {{verdict:ligne-1}}
 
+### Les symptômes d'une batterie faible
+
+Le démarreur tourne lentement ou ne tourne pas, les phares éclairent peu, le klaxon est faible ou muet ({{cite:notice-toyota-yaris|p. 319}}). Des cosses desserrées ou oxydées donnent les mêmes signes : regardez-les d'abord.
+
 ## Combien de volts, et combien d'Ah ?
 
 ### 12 volts, et 12,8 quand elle est bien chargée

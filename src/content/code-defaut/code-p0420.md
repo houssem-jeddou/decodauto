@@ -149,7 +149,7 @@ illustration:
 
 Deux sondes entourent le catalyseur : une avant, une après. Quand elles mesurent presque la même chose, c'est que le catalyseur ne stocke plus assez d'oxygène, par exemple parce qu'il a vieilli. L'ordinateur de la voiture enregistre alors ce code ({{cite:hella-sonde-lambda|« Lambda sensor function »}}).
 
-C'est un code générique : il veut dire la même chose sur toutes les marques. Les documents lus parlent tous de moteurs essence ; ils ne disent pas s'il existe sur un diesel.
+C'est un code défaut générique, « DTC » en anglais : il veut dire la même chose sur toutes les marques. Les documents lus parlent tous de moteurs essence ; ils ne disent pas s'il existe sur un diesel.
 
 « Ligne 1 » désigne un côté du moteur, quand il a deux échappements. Pour l'autre côté, le même défaut s'appelle P0430 ({{cite:bulletin-ford-19-2366-p0420|titre et p. 1}}).
 

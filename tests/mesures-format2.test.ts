@@ -125,6 +125,17 @@ describe('FORMAT3-MESURES : premier écran des pages au format 3 (demande de cha
     assert.deepEqual(messages({ ...moteur, largeur: 320, largeurPage: 320, basPremiereSituation: 900 }), [], 'seulement à 375 px');
   });
 
+  test('page de tous les voyants : la première rangée de dessins au premier écran, à la place de la première situation (demande n° 51)', () => {
+    // Mesures du 30/12/2026, police chargée puis de secours.
+    const tous: Partial<MesurePage> = { ...moteur, basSignature: 268, basPremierRang: 529, basPremiereSituation: 5017, basEncadre: 10188, hautIllustration: 10558, hauteurPage: 14659 };
+    assert.deepEqual(messages(tous), []);
+    assert.deepEqual(messages({ ...tous, police: 'secours', policeChargee: false, basSignature: 289, basPremierRang: 549 }), []);
+    assert.match(messages({ ...tous, basPremierRang: 668 })[0] ?? '', /première rangée de dessins complète à 668 px : 667 au plus \(règle 2a, page de tous les voyants/);
+    // Sans dessins à toucher, la règle commune s'applique : la première situation.
+    assert.match(messages({ ...tous, basPremierRang: null })[0] ?? '', /première situation complète à 5017 px : 667 au plus \(règle 2a\)/);
+    assert.match(messages({ ...tous, basSignature: 668 })[0] ?? '', /signature complète/);
+  });
+
   test('la mention « rédigé par une IA » (signature) est complète au premier écran, accueil compris', () => {
     for (const m of [moteur, niveau, accueil]) {
       for (const basSignature of [668, null, undefined]) assert.match(messages({ ...m, basSignature })[0] ?? '', /signature complète, avec la mention « rédigé par une IA », à (?:668|\?) px : 667 au plus/);

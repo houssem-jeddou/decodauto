@@ -282,10 +282,12 @@ Par prudence, faites aussi chercher la cause, même si votre notice ne le demand
 
 ### L'aiguille monte, puis redescend
 
-Sur une Seat Ibiza, elle peut monter quand il fait très chaud et que le moteur force. C'est normal tant que le voyant ne s'allume pas ({{cite:notice-seat-ibiza|p. 89}}).
+Sur une Seat Ibiza, elle peut monter en roulant, quand il fait très chaud et que le moteur force. C'est normal tant que le voyant ne s'allume pas ({{cite:notice-seat-ibiza|p. 89}}).
 
 Une perte de puissance peut aussi être un signe de surchauffe ({{cite:notice-toyota-yaris|p. 322}}).
 
 ## Les pannes possibles, et ce qu'elles coûtent
+
+Essence ou diesel : les notices lues citent les mêmes causes.
 
 {{pannes}}

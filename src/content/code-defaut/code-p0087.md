@@ -153,7 +153,7 @@ illustration:
 
 Son nom complet : « pression de la rampe ou du circuit de carburant trop basse ». La rampe est le tuyau qui nourrit les injecteurs. Un capteur y mesure la pression, et l'ordinateur de la voiture s'en sert pour la régler ({{cite:bosch-rampe-common-rail|page entière}}).
 
-C'est un code générique : il veut dire la même chose sur toutes les marques. Il existe sur des moteurs essence comme sur des diesels.
+C'est un code défaut générique, « DTC » en anglais : il veut dire la même chose sur toutes les marques. Il existe sur des moteurs essence comme sur des diesels.
 
 ## Les pannes possibles, et ce qu'elles coûtent
 

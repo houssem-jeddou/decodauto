@@ -164,7 +164,7 @@ illustration:
 
 Son nom complet : « pression de suralimentation trop faible (turbocompresseur ou compresseur) ». Le turbo pousse de l'air dans le moteur. L'ordinateur de la voiture lui demande une pression, et enregistre un défaut quand quelque chose ne suit pas ({{cite:hella-commande-turbo|« Electronic boost pressure control »}}).
 
-C'est un code générique : il veut dire la même chose sur toutes les marques. Il existe sur des moteurs essence comme sur des diesels.
+C'est un code défaut générique, « DTC » en anglais : il veut dire la même chose sur toutes les marques. Il existe sur des moteurs essence comme sur des diesels.
 
 ## Les pannes possibles, et ce qu'elles coûtent
 

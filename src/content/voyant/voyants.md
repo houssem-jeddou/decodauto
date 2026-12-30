@@ -166,9 +166,9 @@ illustration:
 
 {{visuel}}
 
-Regardez le dessin, puis la couleur, puis la façon dont il s'allume : fixe, ou clignotant. Certaines notices disent « témoin » : c'est la même chose.
+Regardez le symbole, puis sa couleur, puis la façon dont il s'allume : fixe, ou clignotant. Certaines notices disent « témoin » : c'est la même chose.
 
-Un même dessin peut avoir plusieurs sens. Le voyant moteur en a trois : orange fixe, orange qui clignote, rouge. Lisez aussi le message affiché à côté : « Risque casse moteur », sur une Renault Clio 5 ou une Dacia Sandero 3, demande de s'arrêter tout de suite et de couper le moteur ({{cite:notice-renault-clio-5|p. 125}}, {{cite:notice-dacia-sandero-3|p. 102}}).
+Un même symbole peut annoncer des problèmes différents. Le voyant moteur a trois sens : orange fixe, orange qui clignote, rouge. Lisez aussi le message affiché à côté : « Risque casse moteur », sur une Renault Clio 5 ou une Dacia Sandero 3, demande de s'arrêter tout de suite et de couper le moteur ({{cite:notice-renault-clio-5|p. 125}}, {{cite:notice-dacia-sandero-3|p. 102}}).
 
 ## Un voyant s'allume quand on met le contact, puis s'éteint
 
@@ -226,4 +226,4 @@ Les dessins se ressemblent d'une voiture à l'autre, les consignes pas toujours.
 
 Sur la page d'un voyant, touchez votre voiture : vous lisez la consigne de sa notice. Si elle n'y est pas, ou si c'est une autre génération, c'est la notice rangée dans votre voiture qui fait foi.
 
-La liste ne couvre ni les voitures hybrides ou électriques, ni les deux-roues.
+Ce ne sont pas tous les voyants d'une voiture : la liste ne donne que ceux dont decodauto a une consigne vérifiée. Elle ne couvre ni les voitures hybrides ou électriques, ni les deux-roues.

@@ -274,7 +274,7 @@ causes:
 
 ## Voyants faibles ou éteints : pensez à la batterie
 
-La batterie est à plat ou en fin de vie, ou ses cosses sont desserrées, débranchées ou oxydées. Un circuit électrique en panne donne les mêmes signes ({{cite:notice-renault-clio-5|p. 384}} ; {{cite:notice-dacia-sandero-3|p. 347}}).
+Un tableau de bord éteint ou très faible, c'est une batterie à plat ou en fin de vie, ou des cosses desserrées, débranchées ou oxydées. Un circuit électrique en panne donne les mêmes signes ({{cite:notice-renault-clio-5|p. 384}} ; {{cite:notice-dacia-sandero-3|p. 347}}).
 
 Le démarreur tourne lentement et les phares sont faibles ? Regardez aussi la batterie et ses cosses ({{cite:notice-toyota-yaris|p. 319}}).
 

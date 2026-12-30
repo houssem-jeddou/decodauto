@@ -128,6 +128,9 @@ function mesurerDansLaPage(): Omit<MesurePage, 'adresse' | 'largeur' | 'police' 
   // Format 3 : le visuel est une illustration ou une photo, à la même place.
   const figure = el(format3 ? 'figure[data-illustration], figure[data-photo]' : 'figure[data-illustration]');
   const arbre = el('[data-element-unique="arbre-de-decision"], ol[data-tutoriel-etapes]');
+  // Page de tous les voyants au format 3 : les dessins à toucher ouvrent la page (première rangée : ceux qui ont le haut du premier).
+  const dessins = format3 ? [...document.querySelectorAll('[data-outil-index] .lampes a')] : [];
+  const rang = dessins.filter((a) => Math.abs(a.getBoundingClientRect().top - (dessins[0]?.getBoundingClientRect().top ?? 0)) < 2).map((a) => bas(a) ?? 0);
   return {
     policeChargee: [...document.fonts].some((f) => f.status === 'loaded'),
     largeurPage: document.documentElement.scrollWidth,
@@ -136,6 +139,7 @@ function mesurerDansLaPage(): Omit<MesurePage, 'adresse' | 'largeur' | 'police' 
     encadre: el('[data-encadre-decision]') !== null,
     basSignature: format3 ? bas(el('.signature')) : null,
     basReponse: bas(el('[data-reponse-directe]')),
+    basPremierRang: rang.length === 0 ? null : Math.max(...rang),
     basVerdictUrgence: basDe(['.situation', '.verdict', '.urgence']),
     basPremiereSituation: format3 ? bas(premiere) : basDe(['.situation', '.verdict', '.urgence', '.action']),
     basEncadre: bas(el('[data-encadre-decision]')),

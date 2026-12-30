@@ -87,3 +87,31 @@ arrière** : retirer les pages du lot de `config/lots-format3.json` et leur rend
 
 - L'effet sur Google : l'essai des trois pages est trop récent pour conclure.
 - Les pages sur un vrai téléphone : elles sont vérifiées dans Chrome, aux tailles 320, 375 et 1366 px.
+
+## 9. Ce que le lot 2 ajoute (préparé le 30/12/2026, jamais validé)
+
+Quinze pages : la liste de tous les voyants, les codes P0420, P0087 et P0299, dix pannes et le dossier PureTech. S'y ajoute la page
+« niveau d'huile », en ligne depuis le 24/12, dont deux consignes changent de mots. La page « voiture qui tremble » (demande n° 50,
+lot 3) est écrite dans le même style ; elle garde sa propre validation.
+
+| Élément | Aujourd'hui | Avec le lot 2 |
+|---|---|---|
+| Page de tous les voyants | Un filtre par couleur, des fiches sombres | Des dessins à toucher, puis une ligne par voyant : son nom, ce qu'il veut dire, sa consigne. Plus de filtre : tout est affiché. Au premier écran du téléphone (règle 2a), la première rangée de dessins remplace la situation donnée en exemple |
+| Page d'un code | Une fiche technique avant le texte | Ce que veut dire le code, en une phrase, sous le titre ; les situations ; puis « Aucun voyant allumé » |
+| Page panne, tutoriel, dossier | Bloc sombre, fiches « en bref » | Bande sombre sans couleur d'alerte, une à quatre situations avec leur dessin ; l'arbre de décision, les étapes ou l'historique dans le texte |
+| Consigne d'un voyant | Écrite page par page, à partir de la même action validée | La même phrase partout, celle de la page du voyant (contrôle FORMAT3-CONSIGNE) |
+| Situations sans voyant | Pas de dessin | Quinze dessins au trait, blancs, sans couleur de gravité, dessinés pour le site |
+| Structure d'un dossier (`docs/08`) | Pas de champ `causes` | `causes` facultatif : le tableau des prix du dossier PureTech |
+| Base voyants, température rouge | Cinq voitures citées | La Citroën C3 s'ajoute (p. 10) ; même niveau, même consigne |
+| Fourchettes de prix | Celles du lot 1 | S'ajoutent la batterie, le chargeur, l'embrayage et la courroie de distribution à l'échéance ; le catalyseur, la vidange et l'additif du filtre à particules valent sur une page de plus |
+| Registre des sources | 67 sources secondaires | 78 : deux documents techniques (LuK pour l'embrayage, Elring pour le joint de culasse) et neuf relevés de prix |
+
+**À valider de nouveau** : l'encadré des quinze pages et du niveau d'huile, la ligne « température rouge » de la base, et la page
+« liquide de refroidissement », qui la reprend.
+
+**Documents à mettre à jour après la validation** : `docs/08` (champ `causes` du dossier, `format3.liste`, `en_clair`, `dessin`),
+`docs/11` partie 7 (page de tous les voyants, bande sombre, dessins au trait), `CLAUDE.md`. `CONTROLES.md` suit le code.
+
+**Tests ajoutés** : chaque page réelle passe tous ses contrôles, puis un cas refusé par règle (`tests/outil-format3.test.ts`,
+`tests/format3-types.test.ts`, `tests/format3-panne.test.ts`) ; un geste demandé par une action validée est reconnu, et la page le dit ;
+trois pages gardées dans leur version au format 2 pour les tests de ce format (`tests/pages-format2/`).

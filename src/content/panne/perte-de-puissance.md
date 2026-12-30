@@ -262,7 +262,7 @@ La notice de la Toyota Yaris est moins sévère : elle demande d'appeler un rép
 
 ### Sur un diesel
 
-Des notices lues, seule celle de la Seat Ibiza donne une consigne : montrer la voiture à un atelier, car le catalyseur peut surchauffer et s'abîmer ({{cite:notice-seat-ibiza|p. 289}}). Aucune ne parle d'un moteur en particulier, comme le 1.6 HDi 110 : suivez la consigne du diesel, en haut de la page.
+Un diesel qui perd de la puissance en roulant, sans aucun voyant ? Parmi les notices lues, seule celle de la Seat Ibiza donne une consigne : montrer la voiture à un atelier, car le catalyseur peut surchauffer et s'abîmer ({{cite:notice-seat-ibiza|p. 289}}). Aucune ne parle d'un moteur en particulier, comme le 1.6 HDi 110 : suivez la consigne du diesel, en haut de la page.
 
 ### Votre moteur a un turbo
 
