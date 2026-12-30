@@ -35,6 +35,8 @@
     "huile-5w40",
     "huile-10w40",
     "liquide-de-refroidissement",
-    "loi-montagne"
+    "loi-montagne",
+    "pression-des-pneus",
+    "usure-des-pneus"
   ]
 }

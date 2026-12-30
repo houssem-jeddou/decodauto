@@ -242,7 +242,19 @@
     {
       "id": "pneus",
       "libelle": "Pneus à remplacer",
-      "tranche": "entretien"
+      "tranche": "entretien",
+      "fourchette": {
+        "valeur": "100-300",
+        "sources": [
+          "idgarages-prix-pneus",
+          "vroomly-prix-pneus"
+        ],
+        "releve_le": "2026-12-30",
+        "pages": [
+          "usure-des-pneus",
+          "pression-des-pneus"
+        ]
+      }
     },
     {
       "id": "equilibrage-des-roues",
@@ -272,7 +284,8 @@
         ],
         "releve_le": "2026-12-30",
         "pages": [
-          "voyant-pression-pneus"
+          "voyant-pression-pneus",
+          "pression-des-pneus"
         ]
       }
     },

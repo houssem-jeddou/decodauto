@@ -180,7 +180,7 @@ body:has(main :focus-visible,footer :focus-visible) :is(.menu[open]>.volets,.nav
   .texte .tableau-compact table:not(.pannes) tr{display:grid;grid-template-columns:minmax(0,9.5rem) minmax(0,1fr);column-gap:.9rem;padding:.5rem 0 .55rem;border-bottom:1px solid var(--filet)}
   .texte .tableau-compact table:not(.pannes) :is(th,td){padding:0;border:0}
   .texte .tableau-compact table:not(.pannes) tr>:first-child{grid-row:1/span 2}
-  .texte .tableau-compact table:not(.pannes) tr>:nth-child(3){grid-column:2;font-size:1rem}
+  .texte .tableau-compact table:not(.pannes) tr>:nth-child(3){grid-column:2;font-size:1rem;margin-top:.15rem;color:#33373d}
   /* Un nom à traits d'union (« Alpes-de-Haute-Provence ») se coupe : insécable, il passerait sous la colonne voisine */
   .tableau-compact .uni{white-space:normal}
 }

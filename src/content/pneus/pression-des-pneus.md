@@ -2,10 +2,12 @@
 # Page « pression des pneus » de la vague A (étape 8, lot 3), rédigée le 14/11/2026 et validée par Houssem le 14/11/2026.
 # Passée de exemples/ à src/content par la pull request du lot 3 (règle de passage, travaux/etape-8/regle-de-passage.md).
 # La ligne de l'encadré vient de la base voyants validée (demande de changement n° 22) ; texte de référence : annexe I de l'arrêté du 18 juin 1991 (Légifrance), relevé dans travaux/etape-8/textes/controle-technique-releve.md.
+# Format 3 le 30/12/2026 (demande de changement n° 51, lot 3) : mêmes title et H1 ; réponse directe, situation, texte et prix
+#   récrits, jamais validés : à valider par Houssem avec le lot 3.
 id: pression-des-pneus
 title: "Pression des pneus : où la lire, comment gonfler ses pneus"
 h1: "Pression des pneus : la valeur du constructeur, pneus froids, au moins une fois par mois"
-description: "La bonne pression est celle du constructeur : étiquette de la porte conducteur, pneus froids, au moins une fois par mois. Où la lire, comment gonfler."
+description: "La bonne pression est celle de l'étiquette, sur la porte du conducteur : où la lire, comment gonfler, et quoi faire si les pneus sont chauds."
 libelle_court: Pression des pneus
 question_decision: À quelle pression gonfler mes pneus, et puis-je rouler s'ils sont sous-gonflés ?
 situations:
@@ -26,9 +28,6 @@ contre_visite:
   delai: "Deux mois après le contrôle technique"
   demarche: "Une défaillance majeure donne un résultat défavorable : la contre-visite se fait dans les deux mois, faute de quoi un nouveau contrôle complet est à refaire (article 7)."
 cout_probable:
-  pieces:
-    - regonflage
-    - pneus
   base_de_calcul: "La dépense va du regonflage, que vous faites vous-même, au pneu à remplacer s'il est crevé ou endommagé (liste des pièces du site)."
   sources:
     - notice-dacia-sandero-3
@@ -49,72 +48,116 @@ prochaine_revue: 2027-05-14
 # Encadré de décision (question, lignes, coût probable et pièces des causes) validé par Houssem le 14/11/2026 (13 h 08),
 # avec les faits du texte (paquet travaux/etape-8/paquet-lot-3.md).
 validation: 9b87c34327545248a9ff6000b9481fc67df3099282e4fd40c2b88f98da927fc0
-format: 2
-reponse_directe: "Celle du constructeur, à froid : sur l'étiquette de la porte du conducteur ou de son encadrement, propre à chaque voiture."
+format: 3
+format3:
+  cas:
+    - place: haut
+      ligne: 1
+      titre: "Le voyant de pression s'allume"
+      consigne: "Ralentissez sans à-coup et arrêtez-vous dès que c'est sans danger."
+      suite: "Regardez les pneus. Crevé ou à plat : ne roulez pas avec, changez la roue ou utilisez le kit de réparation. Sinon, regonflez à la bonne pression, puis réinitialisez le système."
+      lien:
+        page: voyant-pression-pneus
+        libelle: Voir pour ma voiture
+  note_prix: "Montants relevés en décembre 2026 chez deux éditeurs au moins, main-d'œuvre comprise."
+  sommaire:
+    - vers: Quelle pression mettre dans ses pneus ?
+      libelle: Quelle pression mettre
+    - vers: Comment gonfler ses pneus
+      libelle: Comment gonfler
+    - vers: "Pneus sous-gonflés : ce que vous risquez"
+      libelle: Ce que vous risquez
+    - vers: Ce que ça coûte
+      libelle: Ce que ça coûte
+    - vers: Vous vous demandez aussi
+      libelle: "Remorque, contrôle technique"
+  ensuite:
+    usure-des-pneus: "Vos pneus sont-ils trop usés ?"
+    loi-montagne: "Loi montagne : pneus hiver ou chaînes"
+reponse_directe: "Celle de l'étiquette collée sur la porte du conducteur ou sur son cadre, propre à chaque voiture. Contrôlez pneus froids, au moins une fois par mois. Le voyant s'allume en roulant ? Arrêtez-vous dès que c'est sans danger."
 illustration:
   fichier: pression-etiquette-porte
   alt: "Où lire la pression : l'étiquette sur le chant de la porte du conducteur (1) ou sur le cadre de la porte (2), valeurs à vide et en charge propres à chaque voiture"
-  legende: "Selon la notice, l'étiquette est sur le chant de la porte du conducteur (1 : Renault, Dacia) ou sur le cadre de la porte (2 : Seat, Toyota) ; Peugeot la place « au niveau de la porte côté conducteur ». Les valeurs sont propres à chaque voiture."
+  legende: "L'étiquette est sur la tranche de la porte du conducteur (1) ou sur le cadre de la porte (2). Ses valeurs sont propres à chaque voiture."
+causes:
+  - cause: "Remettre de l'air"
+    explication: "Vous le faites vous-même."
+    pieces:
+      - regonflage
+    prix: gratuit ou presque
+  - cause: "Réparer une crevaison"
+    explication: "Le garage regarde si le pneu peut être réparé. Prix pour un pneu."
+    pieces:
+      - reparation-crevaison
+  - cause: "Changer deux pneus"
+    explication: "S'ils sont trop abîmés pour être réparés. Prix de deux pneus, posés."
+    pieces:
+      - pneus
 ---
 
 ## Quelle pression mettre dans ses pneus ?
 
-Celle que le constructeur indique pour votre voiture, et aucune autre : elle dépend du modèle, de la dimension des pneus et de la charge. Dans les cinq notices lues pour cette page, elle est écrite sur une étiquette placée sur la porte du conducteur ou son encadrement ; la notice Toyota la donne aussi dans ses caractéristiques. Ce site ne donne volontairement aucune valeur générale en bars : une valeur moyenne peut être fausse pour votre voiture.
+Celle que donne l'étiquette de votre voiture, et aucune autre : elle dépend du modèle, de la taille des pneus et du chargement. Cette page ne donne donc aucune valeur en bars, car une moyenne peut être fausse pour vous. Voici où cinq notices placent l'étiquette, et quand elles demandent de contrôler ({{cite:notice-peugeot-208|p. 110 et 198}} ; {{cite:notice-renault-clio-5|p. 207 et 348}} ; {{cite:notice-dacia-sandero-3|p. 179}} ; {{cite:notice-seat-ibiza|p. 306-307}} ; {{cite:notice-toyota-yaris|p. 266 et 333}}).
 
-Les notices lues pour cette page sont celles de ces modèles ; pour une autre voiture, c'est sa notice et son étiquette qui font foi :
+{{tableau:compact}}
 
-- {{notice:notice-dacia-sandero-3}}
-- {{notice:notice-peugeot-208}}
-- {{notice:notice-renault-clio-5}}
-- {{notice:notice-seat-ibiza}}
-- {{notice:notice-toyota-yaris}}
+| Votre voiture | Où est l'étiquette | Quand contrôler |
+|---|---|---|
+| Peugeot 208 (2e génération) | Au niveau de la porte du conducteur | Une fois par mois |
+| Renault Clio 5 (phase 2) | Sur la tranche de la porte du conducteur | Au moins une fois par mois, et avant chaque grand voyage |
+| Dacia Sandero 3 (depuis octobre 2025) | Sur la tranche de la porte du conducteur | Au moins une fois par mois, et avant chaque grand voyage, roue de secours comprise |
+| Seat Ibiza (5e génération) | Sur le cadre de la porte avant gauche, face arrière | Au moins une fois par mois, et avant tout long trajet |
+| Toyota Yaris (depuis 2020) | Sur le cadre de la porte du conducteur. La notice donne aussi les valeurs | Toutes les deux semaines de préférence, au moins une fois par mois |
 
-## Où lire la pression et quand la vérifier, selon la notice de chaque marque
+Vous avez une autre voiture ? Cherchez l'étiquette au même endroit, sinon dans sa notice.
 
-{{tableau}}
+### Pression avant et arrière, à vide ou en charge
 
-| Notice | Où lire la pression | Quand la vérifier | Après avoir gonflé |
-|---|---|---|---|
-| Peugeot 208 | Étiquette « collée au niveau de la porte côté conducteur », avec les pressions à vide et en charge et celle de la roue de secours ({{cite:notice-peugeot-208\|p. 198}}) | Une fois par mois, à froid : voiture arrêtée depuis une heure, ou après moins de 10 km à vitesse modérée ; sinon, ajouter 0,3 bar aux valeurs de l'étiquette ({{cite:notice-peugeot-208\|p. 110}}) | Réinitialiser la détection de sous-gonflage ({{cite:notice-peugeot-208\|p. 111}}) |
-| Renault Clio 5 phase 2 | Étiquette sur le chant de la porte conducteur : pressions avant, arrière et de la roue de secours ({{cite:notice-renault-clio-5\|p. 348}}) | Au moins une fois par mois et avant chaque grand voyage, pneus froids ; si les pneus sont chauds, majorer les valeurs de 0,2 à 0,3 bar et ne jamais dégonfler un pneu chaud ({{cite:notice-renault-clio-5\|p. 207 et 348}}) | Réinitialiser l'avertisseur de perte de pression ({{cite:notice-renault-clio-5\|p. 207-208}}) |
-| Dacia Sandero 3 | Étiquette collée sur le chant de la porte conducteur ({{cite:notice-dacia-sandero-3\|p. 179}}) | Au moins une fois par mois et avant chaque grand voyage, roue de secours comprise, pneus froids ({{cite:notice-dacia-sandero-3\|p. 179}}) | Réinitialiser l'avertisseur de perte de pression ({{cite:notice-dacia-sandero-3\|p. 179-180}}) |
-| Seat Ibiza | Étiquette sur la face arrière du cadre de la porte avant gauche ({{cite:notice-seat-ibiza\|p. 307}}) | Au moins une fois par mois et avant tout long trajet, toujours pneus froids ({{cite:notice-seat-ibiza\|p. 306}}) | Mémoriser la nouvelle pression dans le système ({{cite:notice-seat-ibiza\|p. 312}}) |
-| Toyota Yaris | Étiquette sur le cadre de la porte du conducteur ; valeurs à froid aussi dans la notice ({{cite:notice-toyota-yaris\|p. 266, renvoi p. 333}}) | Au moins une fois par mois ; Toyota recommande toutes les deux semaines ({{cite:notice-toyota-yaris\|p. 266}}) | Initialiser le système dans les cas que la notice énumère ({{cite:notice-toyota-yaris\|p. 261-262}}) |
+L'étiquette peut donner plusieurs valeurs. Prenez celle qui correspond à votre trajet : à vide, chargé, ou sur autoroute.
 
-## Pneus froids : et si on vérifie la pression à chaud ?
+{{illustration}}
 
-Toutes les notices lues donnent des pressions pour des pneus froids. Pour Peugeot, un pneu est froid quand la voiture est arrêtée depuis une heure, ou après un trajet de moins de 10 km à vitesse modérée ({{cite:notice-peugeot-208|p. 110}}).
-
-Si vous ne pouvez contrôler qu'à chaud, deux notices donnent une correction : ajouter 0,3 bar aux valeurs de l'étiquette pour Peugeot ({{cite:notice-peugeot-208|p. 110}}), les majorer de 0,2 à 0,3 bar pour Renault, qui précise qu'il ne faut jamais dégonfler un pneu chaud ({{cite:notice-renault-clio-5|p. 348}}). Pour une autre voiture, suivez sa notice.
-
-## Pression avant et arrière, à vide ou en charge
-
-L'étiquette peut donner des pressions différentes à l'avant et à l'arrière, et selon la charge : la Peugeot 208 indique les pressions à vide et en charge ({{cite:notice-peugeot-208|p. 198}}), la Renault Clio 5 phase 2 les pressions avant, arrière et de la roue de secours ({{cite:notice-renault-clio-5|p. 348}}). Selon la notice Renault, les pressions doivent correspondre à l'usage de la voiture : à vide, en charge, sur autoroute ({{cite:notice-renault-clio-5|p. 207}}).
-
-## Pression des pneus avec une remorque
-
-Aucune notice lue ne donne la pression des pneus d'une remorque : demandez-la à son constructeur ou à un professionnel. Pour la voiture qui tracte, la notice Renault Clio 5 phase 2 demande, à pleine charge avec une remorque, de limiter la vitesse à 100 km/h et d'augmenter de 0,2 bar la pression des pneus, en raison du risque d'éclatement ({{cite:notice-renault-clio-5|p. 349}}).
+Celle de la Peugeot 208 distingue la voiture vide et la voiture chargée. Celle de la Renault Clio 5 donne l'avant, l'arrière et la roue de secours ({{cite:notice-peugeot-208|p. 198}} ; {{cite:notice-renault-clio-5|p. 207 et 348}}).
 
 ## Comment gonfler ses pneus
 
-1. Vérifiez la pression pneus froids, sinon appliquez la correction de votre notice si elle en donne une.
-2. Lisez sur l'étiquette la valeur pour l'avant et pour l'arrière, selon la charge.
-3. Contrôlez les quatre pneus et, si la notice le demande, la roue de secours, avec un manomètre ou un compresseur ; la notice Peugeot cite celui du kit de dépannage provisoire ({{cite:notice-peugeot-208|p. 110}}).
-4. Ajustez chaque pneu à la valeur de l'étiquette.
-5. Réinitialisez le système de surveillance de la pression s'il y en a un : la manipulation de chaque notice est sur la page du [voyant de pression des pneus](/voyants/pression-pneus/).
+1. Contrôlez pneus froids. Pour une Peugeot 208, cela veut dire à l'arrêt depuis une heure, ou après moins de 10 km à vitesse modérée ({{cite:notice-peugeot-208|p. 110}}).
+2. Lisez sur l'étiquette la valeur pour l'avant, puis celle pour l'arrière, selon le chargement.
+3. Mesurez les quatre pneus avec un manomètre ou un compresseur, et la roue de secours si votre notice le demande. Celui du kit de dépannage convient, si votre voiture en a un ({{cite:notice-peugeot-208|p. 110}}).
+4. Mettez chaque pneu à la valeur de l'étiquette.
+5. Réinitialisez la surveillance de la pression, si votre voiture en a une. La page [voyant de pression des pneus](/voyants/pression-pneus/) donne la manœuvre, voiture par voiture.
 
-Où le faire : avec le compresseur du kit de dépannage si votre voiture en a un, ou au garage ; ce site ne recommande ni enseigne ni produit.
+Vous n'avez pas de quoi gonfler ? Un garage peut le faire.
+
+### Pneus froids : et si on vérifie la pression à chaud ?
+
+Vous venez de rouler ? Il faut viser un peu plus haut que l'étiquette. Deux notices disent de combien ({{cite:notice-peugeot-208|p. 110}} ; {{cite:notice-renault-clio-5|p. 348}}) :
+
+- **Peugeot 208** : ajoutez 0,3 bar aux valeurs de l'étiquette ;
+- **Renault Clio 5** : ajoutez 0,2 à 0,3 bar, et ne dégonflez jamais un pneu chaud.
+
+Pour une autre voiture, suivez sa notice, ou attendez que les pneus refroidissent.
 
 ## Pneus sous-gonflés : ce que vous risquez
 
-Selon la notice Peugeot 208, rouler avec des pneus sous-gonflés, surtout chargé, vite ou longtemps, dégrade la tenue de route, allonge les distances de freinage, use les pneus prématurément et augmente la consommation ({{cite:notice-peugeot-208|p. 110}}). La notice Seat Ibiza prévient que des pneus trop peu gonflés, ou gonflés à des pressions différentes, peuvent s'endommager et faire perdre le contrôle de la voiture ({{cite:notice-seat-ibiza|p. 312}}). Selon Peugeot, une perte de pression ne se voit pas toujours sur le pneu : seul le contrôle de la pression le dit.
+La voiture tient moins bien la route et freine moins court. Les pneus s'usent plus vite, et vous consommez plus. C'est pire si vous roulez chargé, vite ou longtemps, dit la notice de la Peugeot 208 ({{cite:notice-peugeot-208|p. 110}}).
 
-## Quand le voyant de pression des pneus s'allume
+Des pneus trop peu gonflés, ou gonflés différemment, peuvent aussi s'abîmer et vous faire perdre le contrôle, prévient celle de la Seat Ibiza ({{cite:notice-seat-ibiza|p. 312}}). Ne vous fiez pas à l'œil : un pneu peut manquer d'air sans que cela se voie. Seule la mesure le dit ({{cite:notice-peugeot-208|p. 110}}).
 
-{{repere:pression-pneus}}
+La voiture ou le volant tremble ? La page [voiture qui tremble](/voiture-qui-tremble/) dit quoi faire.
 
-Ce qu'il faut faire ensuite, et comment éteindre le voyant après le regonflage, est sur la page du [voyant de pression des pneus](/voyants/pression-pneus/).
+## Ce que ça coûte
 
-## Pression des pneus au contrôle technique
+{{pannes}}
 
-Le contrôleur technique vérifie les pneus. Un pneu manifestement sous-gonflé, une pression anormale ou impossible à contrôler, ou un système de contrôle de la pression qui fonctionne mal sont des défaillances mineures ; un système manifestement inopérant est une défaillance majeure ({{cite:arrete-1991-06-18-controle-technique|annexe I, point 5.2.3}}). La fiche « Le texte en bref » résume ces points et la contre-visite.
+## Vous vous demandez aussi
+
+### Quelle pression des pneus avec une remorque ?
+
+Pour la remorque, demandez à son constructeur ou à un garage : aucune notice lue ne le dit. Pour la voiture qui tire, la notice de la Renault Clio 5 demande, à pleine charge, d'ajouter 0,2 bar et de ne pas dépasser 100 km/h, car un pneu peut éclater ({{cite:notice-renault-clio-5|p. 349}}).
+
+### La pression des pneus compte-t-elle au contrôle technique ?
+
+Oui. Un pneu nettement sous-gonflé se corrige sans contre-visite. Une surveillance de la pression qui ne marche plus du tout en demande une ({{cite:arrete-1991-06-18-controle-technique|annexe I, point 5.2.3}}).
+
+{{loi}}

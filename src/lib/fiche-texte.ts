@@ -66,7 +66,7 @@ export function modeleFicheTexte(page: PageTexte, registre: Registre): FicheText
       ...(page.periode !== undefined ? [{ intitule: 'Période', valeur: `Du ${page.periode.debut} au ${page.periode.fin}` }] : []),
       ...(page.zones !== undefined ? [{ intitule: 'Zones', valeur: page.zones.join(' ; ') }] : []),
       ...defaillances.map((d) => ({ intitule: LIBELLE_DEFAILLANCE[d.niveau], valeur: d.signification })),
-      ...(page.contre_visite !== undefined ? [{ intitule: 'Contre-visite', valeur: `${page.contre_visite.delai} : ${page.contre_visite.demarche}` }] : []),
+      ...(page.contre_visite !== undefined ? [{ intitule: 'Contre-visite', valeur: `${page.contre_visite.delai}. ${page.contre_visite.demarche}` }] : []),
     ],
   };
 }
