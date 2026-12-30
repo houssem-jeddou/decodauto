@@ -124,7 +124,8 @@
         ],
         "releve_le": "2026-12-30",
         "pages": [
-          "voyant-huile"
+          "voyant-huile",
+          "moteur-puretech"
         ]
       }
     },
@@ -262,7 +263,18 @@
     {
       "id": "courroie-de-distribution-a-l-echeance",
       "libelle": "Courroie de distribution remplacée à l'échéance du plan d'entretien",
-      "tranche": "entretien"
+      "tranche": "entretien",
+      "fourchette": {
+        "valeur": "300-1000",
+        "sources": [
+          "idgarages-prix-courroie-distribution",
+          "vroomly-prix-courroie-distribution"
+        ],
+        "releve_le": "2026-12-30",
+        "pages": [
+          "moteur-puretech"
+        ]
+      }
     },
     {
       "id": "chaines-ou-chaussettes",

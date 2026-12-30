@@ -501,6 +501,8 @@ export function controlerFormat3(page: PageEditoriale, html: string, fichier: st
     if (marquesLues.length === 0 || el.closest('[data-extraits], [data-sources], [data-sommaire], [data-prise-en-charge], figcaption, .choix').length > 0 || el.find('h2, h3, p, li, dl').length > 0) continue;
     // Page d'un code : la partie des cas décrits par marque nomme les modèles de documents techniques, pas de notices.
     if ('code' in page && el.closest('section').find('[data-cas-par-marque]').length > 0) continue;
+    // Dossier : le tableau des rappels, son élément unique, nomme les modèles des fiches de rappel officielles, pas de notices.
+    if ('journal_modifications' in page && el.closest('[data-element-unique="tableau"]:not([data-causes])').length > 0) continue;
     const ecrit = texte(el);
     for (const m of ecrit.matchAll(marque)) {
       const suite = ecrit.slice(m.index);

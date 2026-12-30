@@ -377,6 +377,8 @@ export const pneusPageSchema = z
 export const dossierPageSchema = z
   .strictObject({
     ...champsCommuns,
+    // Au format 3 : ce que le lecteur peut avoir à payer, avec son prix (demande de changement n° 51, lot 2).
+    causes: causesSchema.optional(),
     journal_modifications: z.array(z.strictObject({ date: dateIso, resume: texte })).min(1),
   })
   .superRefine((page, ctx) => {

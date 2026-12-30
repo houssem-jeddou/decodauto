@@ -1432,5 +1432,31 @@
     "nature": "document-technique",
     "url": "https://www.elring.de/CELUM/10008/10019/Elring_brochure_ZKD_FR_web.pdf",
     "date_consultation": "2026-12-30"
+  },
+  {
+    "id": "rappelconso-47837",
+    "titre": "RappelConso — fiche SR/00887/25 (Citroën) du 07/03/2025 : buses de refroidissement par jet d'huile",
+    "editeur": "RappelConso (DGCCRF)",
+    "categorie": "rappelconso",
+    "url": "https://rappel.conso.gouv.fr/fiche-rappel/47837/rapex",
+    "date_consultation": "2026-12-30"
+  },
+  {
+    "id": "idgarages-prix-courroie-distribution",
+    "titre": "idGarages — Prix du remplacement d'une courroie de distribution",
+    "editeur": "idGarages",
+    "categorie": "secondaire",
+    "nature": "releve-de-prix",
+    "url": "https://www.idgarages.com/fr-fr/prestations/courroie-distribution",
+    "date_consultation": "2026-12-30"
+  },
+  {
+    "id": "vroomly-prix-courroie-distribution",
+    "titre": "Vroomly — Combien coûte un changement de courroie de distribution ?",
+    "editeur": "Vroomly",
+    "categorie": "secondaire",
+    "nature": "releve-de-prix",
+    "url": "https://www.vroomly.com/blog/combien-coute-un-changement-de-courroie-de-distribution/",
+    "date_consultation": "2026-12-30"
   }
 ]
