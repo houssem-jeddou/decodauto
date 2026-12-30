@@ -29,9 +29,9 @@ def bocal() -> str:
     for y, nom in ((150, "MAXI"), (210, "MINI")):
         p.append(f'<line x1="372" y1="{y}" x2="410" y2="{y}" stroke="{TEXTE}" stroke-width="4" stroke-linecap="round"/>')
         p.append(texte(422, y + 8, nom, taille=24, poids=700, ancre="start"))
-    p.append(f'<path d="M520 150 L532 150 L532 210 L520 210" fill="none" stroke="#3ddc84" stroke-width="3" stroke-linejoin="round"/>')
-    p.append(texte(544, 176, "niveau", taille=24, poids=700, couleur="#3ddc84", ancre="start"))
-    p.append(texte(544, 204, "correct", taille=24, poids=700, couleur="#3ddc84", ancre="start"))
+    p.append(f'<path d="M500 150 L512 150 L512 210 L500 210" fill="none" stroke="#3ddc84" stroke-width="3" stroke-linejoin="round"/>')
+    p.append(texte(524, 176, "niveau", taille=24, poids=700, couleur="#3ddc84", ancre="start"))
+    p.append(texte(524, 204, "correct", taille=24, poids=700, couleur="#3ddc84", ancre="start"))
     # Bouchon sur le dessus, entouré : ne jamais l'ouvrir moteur chaud.
     p.append('<rect x="262" y="66" width="76" height="34" rx="8" fill="#3a4350" stroke="#11151a" stroke-width="2"/>')
     p.append('<rect x="270" y="58" width="60" height="12" rx="4" fill="#5d6876"/>')
