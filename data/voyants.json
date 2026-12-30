@@ -1008,7 +1008,7 @@
       }
     ],
     "ecart_marques": "Peugeot et Citroën ne donnent pas de délai et Dacia demande de consulter rapidement pour le témoin seul ; Seat, Renault, Toyota et Dacia (message « Airbag à contrôler ») demandent un contrôle immédiat ou au plus tôt.",
-    "ecart_court": "Plus stricts : Dacia avec message, Seat, Toyota et Renault (contrôle sans attendre). Moins stricts : Peugeot et Citroën (sans délai indiqué), Dacia témoin seul (rapidement).",
+    "ecart_court": "Plus stricts : Seat, Toyota, Renault, et Dacia avec message (sans attendre). Moins stricts : Peugeot et Citroën (sans délai), Dacia témoin seul (rapidement).",
     "validation": "9cfcac77b5439f8b720f5d4f3e41cd441f3913680aa9dec4c11c8dc96e4eeab2"
   },
   {
@@ -1152,7 +1152,7 @@
       }
     ],
     "ecart_marques": "Peugeot et Citroën demandent d'aller au garage en roulant prudemment, sans délai précis, et Renault et Dacia de consulter rapidement pour le témoin seul ; Renault et Dacia (avec le témoin Service), Seat et Toyota demandent un contrôle au plus tôt, dès que possible ou immédiat.",
-    "ecart_court": "Plus stricts : Renault et Dacia avec témoin Service, Seat, Toyota (sans attendre). Moins stricts : Peugeot et Citroën (sans délai), Renault et Dacia témoin seul (rapidement).",
+    "ecart_court": "Plus stricts : Seat, Toyota ; Renault et Dacia si Service s’allume aussi (sans attendre). Moins stricts : Peugeot et Citroën (garage, sans délai).",
     "validation": "ae46101b594afc5ff8b38f8544e7a7325541c75042594e594b9aeb5cf4eabc1e"
   },
   {
@@ -1345,7 +1345,7 @@
       }
     ],
     "ecart_marques": "Peugeot et Citroën demandent d'aller au garage sans indiquer de délai ; Renault et Dacia demandent d'y aller au plus tôt, Seat de vérifier dès que possible, Toyota de faire vérifier immédiatement.",
-    "ecart_court": "Plus stricts : Renault et Dacia (au plus tôt, avec ménagement), Seat et Toyota (sans attendre). Moins stricts : Peugeot et Citroën (garage, sans délai indiqué).",
+    "ecart_court": "Plus stricts : Renault et Dacia (au plus tôt), Seat et Toyota (sans attendre). Moins stricts : Peugeot et Citroën (garage, sans délai indiqué).",
     "validation": "cfd2fa16e0b5130b1faf2bcd4f1dee5591716260cea18a25093b21fb29e78ed2"
   },
   {
@@ -1442,7 +1442,7 @@
       }
     ],
     "ecart_marques": "Peugeot (p. 110), Citroën (p. 88), Seat et Toyota demandent de s'arrêter dès que possible pour contrôler les pneus, Renault et Dacia en cas de message « Crevaison ». Pour un simple sous-gonflage, la liste des témoins de Peugeot (p. 18) et celle de Citroën (p. 11) demandent de contrôler la pression le plus rapidement possible, Renault (p. 211) et Dacia (p. 177) de la vérifier et de l'ajuster à froid.",
-    "ecart_court": "Plus stricts : Seat, Toyota, Peugeot et Citroën ; Renault et Dacia avec « Crevaison » (arrêt). Moins stricts, simple sous-gonflage : Peugeot, Citroën, Renault et Dacia (pression à revoir).",
+    "ecart_court": "Plus stricts : Seat, Toyota, Peugeot, Citroën ; « Crevaison » chez Renault et Dacia (arrêt). Moins stricts : Renault et Dacia sans ce message (pression à ajuster).",
     "validation": "2389fe8e2e092f111fc5eea0db4d9fdd88de0bc0a2f41a3c84694c3dcfc6e60a"
   },
   {
