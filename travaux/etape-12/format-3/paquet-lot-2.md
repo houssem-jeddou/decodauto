@@ -252,7 +252,7 @@ Au téléphone (375 × 667 px), page en ligne → nouvelle page :
 | Code P0420 | 660 → 632 (652) | 1 267 → 1 209 | 13,7 → 9,2 | 1 803 → 1 061 |
 | Code P0087 | 660 → 607 (627) | 1 288 → 1 185 | 11,8 → 8,6 | 1 567 → 1 022 |
 | Code P0299 | 660 → 607 (627) | 1 267 → 1 185 | 14,6 → 9,3 | 2 024 → 1 126 |
-| Batterie faible | 554 → 606 (626) | 2 594 → 1 601 | 16,7 → 11,8 | 2 247 → 1 342 |
+| Batterie faible | 554 → 606 (626) | 2 594 → 1 601 | 16,7 → 11,8 | 2 247 → 1 340 |
 | Changer la batterie | 473 → 486 (507) | 1 683 → 1 068 | 12,8 → 9,0 | 1 475 → 950 |
 | Recharger la batterie | 514 → 569 (612) | 1 783 → 1 272 | 15,6 → 10,8 | 2 052 → 1 192 |
 | Nettoyer le filtre | 676 → 612 (632) | 2 429 → 1 488 | 12,6 → 10,3 | 1 646 → 1 140 |
@@ -271,11 +271,29 @@ premier écran est écrite ainsi pour cette page (demande n° 51, §9), et un co
 **Un signalement** : sur la liste des voyants, le visuel « Comment lire un voyant » arrive à 10 805 px, au-delà de trois écrans. La liste passe avant,
 exprès.
 
-Aucun débordement, sur les 43 pages du site, aux largeurs de 320 à 1 920 px, avec les deux polices.
+Aucun débordement sur les 43 pages du site, à neuf largeurs de 320 à 1 920 px, avec les deux polices et les parties repliées ouvertes (774 mesures).
 
 ## 8. Contrôles
 
-À compléter après la revue.
+État au 30/12/2026, sur la version finale. « Attendu » : ce qui reste rouge jusqu'à une validation, et rien d'autre.
+
+| Contrôle | Résultat |
+|---|---|
+| `npm run schemas` (avec `astro check`) | 0 erreur |
+| `npm run build`, contrôle compris | 43 pages. Attendu : 52 erreurs. 50 empreintes à valider (lots 1 et 2), la page « voiture qui tremble », et la prise en charge du réservoir d'AdBlue (lot 1). 8 alertes, expliquées dessous |
+| `npm test` | 1 116 tests, 1 103 passent. Attendu : les 13 autres lisent les mêmes empreintes |
+| Validation simulée dans une copie jetable | 0 erreur, 1 116 tests sur 1 116, 0 problème de lien. Les constructions de recette et de démonstration, et les quatre modes d'indexation, passent aussi |
+| `npm run liens` | 44 pages, 5 091 liens internes, 0 problème |
+| Indexation durable, comparée à la version en ligne | 0 erreur : adresses, title et H1 inchangés sur les 42 pages en ligne |
+| Largeurs d'écran, deux polices | Contrôle du dépôt à 320, 375 et 1 366 px : 264 mesures, page 404 comprise. Une erreur trouvée, corrigée, mesurée de nouveau : sur « batterie », un lien dépassait de 6 px à 320 px. Puis neuf largeurs de 320 à 1 920 px, parties repliées ouvertes : 774 mesures, aucun débordement |
+| Lighthouse | 16 pages, au téléphone : accessibilité 100, bonnes pratiques 100, performance 99 à 100, stabilité de la page 0,014 au plus |
+| Navigation au clavier, au téléphone et sur ordinateur | De 19 à 92 éléments atteints par page, chacun avec un contour visible, aucun caché |
+| Impression | Huit pages relues en PDF. Les mots gris du schéma des trois codes ne se lisaient presque plus sur le papier, comme sur la page en ligne : il garde maintenant son fond sombre |
+| Recette de l'étape 9, partie statique | 43 pages, 0 défaut : un seul H1, description de 155 caractères au plus, adresse canonique, données structurées, mention sur l'IA, aucun script ni ressource d'un autre site |
+
+**Les alertes R3-NIVEAU-A-VERIFIER** signalent un extrait dont les mots ne correspondent pas tout seuls au niveau enregistré : elles demandent un regard,
+pas une correction. Cinq portent sur la base et sont expliquées dans le paquet du lot 1 (§8). Les deux de « changer la batterie » existaient déjà en
+ligne : « impérativement » y dit qui doit intervenir sur la batterie, un professionnel, pas si l'on peut rouler. La huitième attend la validation de la prise en charge AdBlue.
 
 ## 9. Revue indépendante
 
@@ -347,7 +365,7 @@ après la réponse, sans être recalculées. Celles du lot 1 sont dans son dossi
 | Page : Niveau d'huile (`niveau-huile`) | `src/content/fluide/niveau-huile.md` | `07c4898a632096238ae36b4a654b81d65913b5fa9d02b80d1c015782f4d19961` |
 | Page : Changer la batterie (`batterie-changer`) | `src/content/panne/batterie-changer.md` | `350262e34fb2aafe7ee36e8a3ea9dd4e4de48cf5a41be257de31b1efbafdbd67` |
 | Page : Recharger la batterie (`batterie-recharger`) | `src/content/panne/batterie-recharger.md` | `ef538ede7e9b58bfa3159a2c5e3f0b977a97ff52b0bfe80c5b07d27416fc867e` |
-| Page : Batterie de voiture (`batterie-voiture`) | `src/content/panne/batterie-voiture.md` | `74ea3b08bad621ece2d35783529b66cd8de2976c27906098673cfc02ec25b3f8` |
+| Page : Batterie de voiture (`batterie-voiture`) | `src/content/panne/batterie-voiture.md` | `001f90dad614c9f19843c24deb25f862deb37fdfa89bbca262001f85f55fb734` |
 | Page : Bruit moteur (`bruit-moteur`) | `src/content/panne/bruit-moteur.md` | `6779cacc8be5f7e0cd24ff3f87399cb51166fc0223058336807ddb5fb2921145` |
 | Page : Fumée à l'échappement (`fumee-echappement`) | `src/content/panne/fumee-echappement.md` | `dfb9655e5eec42a704cb3b4bc360048fc74c11fdc78cd95cf5ada4f76167caf3` |
 | Page : Nettoyer le FAP (`nettoyer-fap`) | `src/content/panne/nettoyer-fap.md` | `2e54b31c9938882cccc17cb4f7d24568587c02c672835404c0ffdc58905af79c` |
