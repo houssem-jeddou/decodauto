@@ -3,12 +3,15 @@
 # Houssem le 10/11/2026). Passée de exemples/ à src/content par la pull request du premier lot (règle de passage,
 # travaux/etape-8/regle-de-passage.md). Les lignes de l'encadré sont saisies : elles citent le code de la route
 # (Légifrance) et la Sécurité routière, sources de première main (règle 4 de 01). Textes relevés : travaux/etape-6/textes/.
+# Format 3 le 30/12/2026 (demande de changement n° 51, lot 3) : mêmes title et H1 ; réponse directe nouvelle, situations, texte et
+#   prix récrits, jamais validés : à valider par Houssem avec le lot 3. Tableau des départements : mêmes lignes et mêmes liens.
 id: loi-montagne
 title: "Loi montagne : pneus hiver ou chaînes, où et quand c'est obligatoire"
 h1: "Loi montagne : pneus hiver ou chaînes obligatoires du 1er novembre au 31 mars"
-description: "Loi montagne : du 1er novembre au 31 mars, pneus hiver (symbole alpin et M+S) ou chaînes à bord dans les communes listées par le préfet. Équipements admis."
+description: "Pneus hiver ou chaînes du 1er novembre au 31 mars : dans quels départements, ce qui est accepté (4 saisons, chaussettes à neige), l'amende et les prix."
 libelle_court: Loi montagne
 question_decision: Du 1er novembre au 31 mars, puis-je rouler dans une commune soumise à la loi montagne sans pneus hiver ni chaînes ?
+reponse_directe: "Du 1er novembre au 31 mars, dans les communes listées par le préfet, il faut quatre pneus hiver, ou des chaînes ou chaussettes à bord. Sans l'un ni l'autre, n'y entrez pas ; déjà dedans, arrêtez-vous en lieu sûr."
 situations:
   - situation: "Sans pneus hiver (symbole alpin et M+S) ni chaînes ou chaussettes à neige à bord"
     verdict: non, arrêt dès que possible
@@ -82,9 +85,6 @@ periode:
 zones:
   - "Communes listées par arrêté du préfet de département, dans les massifs de montagne (pour la Sécurité routière : Alpes, Corse, Massif central, Massif jurassien, Pyrénées, Massif vosgien) ; le préfet peut prévoir des dérogations sur certaines routes"
 cout_probable:
-  pieces:
-    - pneus-hiver
-    - chaines-a-neige
   base_de_calcul: "La dépense est l'équipement exigé par le code de la route : pneus hiver, ou chaînes ou chaussettes à neige (liste des pièces du site)."
   sources:
     - code-de-la-route-d314-8
@@ -171,131 +171,196 @@ prochaine_revue: 2027-05-10
 # Pyrénées-Orientales du tableau des départements précisées et validées par Houssem le 29/12/2026 (15 h 30), avec la pull
 # request n° 141 (travaux/etape-12/loi-montagne/paquet-precisions-29-12.md) ; l'encadré et l'empreinte ne changent pas.
 validation: c2907397376ff0d09626d2a80e24cd4b5bbe44fd8623851f413fee1dfb1c00aa
-format: 2
+format: 3
+format3:
+  cas:
+    - place: haut
+      ligne: 1
+      dessin: pneu
+      titre: "Ni pneus hiver, ni chaînes ou chaussettes à bord"
+      consigne: "N'entrez pas dans la zone. Vous y êtes déjà ? Arrêtez-vous dès que possible, en lieu sûr."
+      suite: "Pour y rouler, il faut quatre pneus hiver (symbole alpin et M+S), ou de quoi équiper deux roues motrices : des chaînes ou des chaussettes à neige."
+      lien:
+        vers: Dans quels départements les pneus hiver ou les chaînes sont-ils obligatoires ?
+        libelle: Voir mon département
+    - place: haut
+      ligne: 2
+      dessin: pneu-hiver
+      titre: "Quatre pneus hiver (symbole alpin et M+S)"
+      consigne: "Vous pouvez rouler : vous êtes en règle."
+      suite: "Sur route enneigée, un panonceau peut imposer les chaînes même avec ces pneus : respectez-le."
+    - place: haut
+      ligne: 3
+      dessin: chaines
+      titre: "Des chaînes ou des chaussettes à bord, route sans neige"
+      consigne: "Vous pouvez rouler : vous êtes en règle."
+      suite: "Gardez-les dans le coffre, prêtes à servir. Sans neige ni verglas, elles y restent."
+    - place: haut
+      ligne: 4
+      dessin: panneau-chaines
+      titre: "Route enneigée, panneau « chaînes à neige obligatoires »"
+      consigne: "Montez vos chaînes ou vos chaussettes tout de suite, au premier endroit sûr."
+      suite: "Sur deux roues motrices au moins, avant de continuer. Des pneus hiver suffisent aussi, sauf si un panonceau exige les chaînes."
+      lien:
+        vers: Quand faut-il monter les chaînes ?
+        libelle: Reconnaître ce panneau
+  note_prix: "Montants relevés en décembre 2026 chez deux éditeurs au moins. « Selon la voiture » : le prix des chaînes dépend trop de la taille des roues et du modèle pour donner un chiffre."
+  sommaire:
+    - vers: Dans quels départements les pneus hiver ou les chaînes sont-ils obligatoires ?
+      libelle: Mon département
+    - vers: Quel équipement pour la loi montagne ?
+      libelle: Ce qui est accepté
+    - vers: Quand faut-il monter les chaînes ?
+      libelle: Quand monter les chaînes
+    - vers: Que faire avant de partir en montagne ?
+      libelle: Avant de partir
+    - vers: "Quelle amende pour la loi montagne : peut-on être verbalisé ?"
+      libelle: L'amende
+    - vers: Ce que ça coûte
+      libelle: Ce que ça coûte
+    - vers: Ce que dit la loi
+      libelle: Ce que dit la loi
+  ensuite:
+    pression-des-pneus: "Quelle pression mettre dans vos pneus ?"
+    usure-des-pneus: "Vos pneus sont-ils trop usés ?"
 illustration:
   fichier: loi-montagne-flanc-du-pneu
   alt: "Flanc d'un pneu hiver : le symbole alpin, une montagne à trois pics avec un flocon, à côté du marquage M+S"
-  legende: "Un pneu hiver porte les deux marquages sur son flanc. Sans eux, gardez des chaînes ou chaussettes à neige à bord."
+  legende: "Sur le flanc d'un pneu hiver : le symbole alpin et M+S. Il faut les deux."
+causes:
+  - cause: "Des chaussettes à neige"
+    explication: "Une paire, pour deux roues motrices. Plus simples à poser que des chaînes, moins efficaces quand il y a beaucoup de neige."
+    pieces:
+      - chaussettes-a-neige
+  - cause: "Des chaînes à neige"
+    explication: "Une paire, à la taille de vos roues."
+    pieces:
+      - chaines-a-neige
+    prix: selon la voiture
+  - cause: "Quatre pneus hiver"
+    explication: "Pose comprise."
+    pieces:
+      - pneus-hiver
 ---
-
-## Loi montagne : où et quand faut-il s'équiper ?
-
-Du 1er novembre au 31 mars, l'article D314-8 du code de la route impose un équipement d'hiver dans certaines communes de montagne ({{cite:code-de-la-route-d314-8|article D314-8, I et IV}}). Le préfet de chaque département concerné en fixe la liste par arrêté : « Le texte en bref », ci-dessus, en donne les massifs.
-
-L'entrée dans une zone où l'équipement est obligatoire est annoncée par un panneau B58, complété par un panonceau « du 01/11 au 31/03 » ; un panneau B59 en marque en général la sortie ({{cite:arrete-2021-06-23-signalisation|articles 2 et 7}}). Selon la Sécurité routière, cette signalisation est nécessaire pour que l'obligation puisse vous être opposée ({{cite:securite-routiere-equipements-hivernaux|rubrique « Les panneaux de signalisation »}}).
-
-La période est la même chaque année : du 1er novembre au 31 mars de l'année suivante, par exemple du 1er novembre 2026 au 31 mars 2027 ({{cite:code-de-la-route-d314-8|article D314-8, IV}}). Le texte la fixe par les dates, sans la lier à la neige ou au verglas.
 
 ## Dans quels départements les pneus hiver ou les chaînes sont-ils obligatoires ?
 
-La Sécurité routière liste 48 départements de montagne où le préfet a pris un arrêté ({{cite:securite-routiere-equipements-hivernaux-departements|rubrique « arrêtés préfectoraux dans les départements concernés »}}). Selon l'arrêté, l'obligation vaut dans tout le département, dans les communes qu'il liste, parfois sur certaines routes seulement, ou dans aucune commune.
-
-Arrêtés lus en entier le 30/11/2026 (celui des Hautes-Alpes le 24/12/2026), sur les sites des préfectures ou dans leurs copies publiées par la Sécurité routière. Un arrêté peut changer : la préfecture fait foi.
+La Sécurité routière compte 48 départements de montagne où le préfet a pris un arrêté ({{cite:securite-routiere-equipements-hivernaux-departements|rubrique « arrêtés préfectoraux dans les départements concernés »}}). Selon le cas, l'obligation vaut dans tout le département, dans les communes listées, sur certaines routes, ou nulle part. Trouvez votre ligne, puis ouvrez l'arrêté pour lire la liste.
 
 {{tableau:compact}}
 
-| Département | Obligation | Arrêté en vigueur | Source |
-|---|---|---|---|
-| Ain (01) | Communes listées | Arrêté du 05/07/2021, modifié le 20/09/2021 et rectifié le 18/10/2021 | [préfecture](https://www.ain.gouv.fr/Actions-de-l-Etat/Securite-et-education-routieres.-transports-et-deplacements/Infrastructures-routieres-et-transports/Transports-et-deplacements/Obligation-d-equipement-de-certains-vehicules-en-periode-hivernale) |
-| Allier (03) | Communes listées | Arrêté du 28/09/2021 | [Sécurité routière](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/03-ap.pdf) |
-| Alpes-de-Haute-Provence (04) | 182 communes listées | Arrêté du 27/09/2021 | [Sécurité routière](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/04-ap.pdf) |
-| Hautes-Alpes (05) | Tout le département | Arrêté du 17/12/2026 | [préfecture](https://www.hautes-alpes.gouv.fr/contenu/telechargement/31507/258741/file/recueil-05-2026-502-recueil-des-actes-administratifs-special.pdf) |
-| Alpes-Maritimes (06) | Communes listées | Arrêté du 04/10/2021, modifié le 10/10/2022 | [préfecture](https://www.alpes-maritimes.gouv.fr/Actions-de-l-Etat/Securite-routiere-et-deplacements/La-Securite-Routiere/Obligation-d-equipement-de-certains-vehicules-en-periode-hivernale/Obligation-d-equipement-de-certains-vehicules-en-periode-hivernale) |
-| Ardèche (07) | Communes listées | Arrêté du 01/10/2021 | [préfecture](https://www.ardeche.gouv.fr/Actions-de-l-Etat/Transports.-deplacements-et-securite-routiere/Securite-routiere-et-circulation/Obligation-d-equipement-de-certains-vehicules-en-periode-hivernale) |
-| Ariège (09) | 46 communes listées, sauf certaines voies | Arrêté du 04/10/2021 | [préfecture](https://www.ariege.gouv.fr/Publications/Espace-presse/Communiques-de-presse/Tournee-de-prevention-Bon-ete-bons-reflexes-sante/Conduite-hivernale-s-equiper-pour-rouler-en-toute-securite) |
-| Aude (11) | Communes listées | Arrêté du 01/10/2021 | [préfecture](https://www.aude.gouv.fr/Actions-de-l-Etat/Transport-deplacement-et-securite-routiere/Securite-routiere/Actualites/Rappel-obligation-d-equipements-en-periode-hivernale-du-1er-novembre-au-31-mars) |
-| Aveyron (12) | Communes listées | Arrêté du 06/10/2021 | [Sécurité routière](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/12-ap.pdf) |
-| Cantal (15) | Tout le département | Arrêté du 09/09/2021 | [Sécurité routière](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/15-ap.pdf) |
-| Corrèze (19) | Aucune commune | Arrêté du 06/10/2021 | [Sécurité routière](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/19-ap.pdf) |
-| Corse-du-Sud (2A) | Aucune commune | Arrêté du 29/10/2021 | [Sécurité routière](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/2a-ap.pdf) |
-| Haute-Corse (2B) | Aucune commune | Arrêté du 23/11/2021 | [Sécurité routière](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/2b-ap.pdf) |
-| Côte-d'Or (21) | Aucune commune | Arrêté du 04/10/2021 | [Sécurité routière](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/21-ap.pdf) |
-| Creuse (23) | Aucune commune | Arrêté du 20/09/2021 | [Sécurité routière](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/23-ap.pdf) |
-| Doubs (25) | Communes listées | Arrêté du 29/07/2021 | [Sécurité routière](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/25-ap.pdf) |
-| Drôme (26) | Communes listées | Arrêté du 27/09/2021 | [préfecture](https://www.drome.gouv.fr/Actions-de-l-Etat/Securite-et-protection-des-personnes/Securite-routiere/Communication-et-actions-locales/Equipements-obligatoires-en-periode-hivernale) |
-| Gard (30) | Aucune commune (mesures locales possibles) | Arrêté du 23/09/2021 | [Sécurité routière](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/30-ap.pdf) |
-| Haute-Garonne (31) | Communes listées | Arrêté du 11/10/2021 | [Sécurité routière](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/31-ap.pdf) |
-| Hérault (34) | Aucune commune (mesures temporaires possibles) | Arrêté publié le 07/12/2021 | [Sécurité routière](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/34-ap.pdf) |
-| Isère (38) | Communes listées, en entier ou sur certains axes | Arrêté du 12/01/2026 | [préfecture](https://www.isere.gouv.fr/Actions-de-l-Etat/Securites/Securite-routiere/Equipements-hivernaux-obligatoires-les-regles-a-connaitre-en-Isere) |
-| Jura (39) | Communes listées | Arrêté du 19/08/2021 | [Sécurité routière](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/39-ap.pdf) |
-| Loire (42) | Communes listées, sauf certains tronçons | Arrêté du 28/09/2021 | [préfecture](https://www.loire.gouv.fr/Actualites/Actualite/Les-equipements-hivernaux-obligatoires-entre-le-1er-novembre-et-le-31-mars) |
-| Haute-Loire (43) | Tout le département | Arrêté du 16/09/2021 | [préfecture](https://www.haute-loire.gouv.fr/contenu/telechargement/6035/47765/file/recueil-43-2021-139-recueil-des-actes-administratifs-special.pdf) |
-| Lot (46) | Aucune commune | Arrêté d'octobre 2021 | [Sécurité routière](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/46-ap.pdf) |
-| Lozère (48) | Tout le département | Arrêté du 15/10/2021 | [préfecture](https://www.lozere.gouv.fr/contenu/telechargement/27189/194894/file/arret%C3%A9-pneus-hiverv-Sign%C3%A9.pdf) |
-| Meurthe-et-Moselle (54) | Aucune commune | Arrêté du 15/11/2021 | [Sécurité routière](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/54-ap.pdf) |
-| Moselle (57) | Communes listées | Arrêté du 30/09/2021 | [Sécurité routière](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/57-ap.pdf) |
-| Nièvre (58) | Aucune commune | Arrêté du 28/09/2021 | [préfecture](https://www.nievre.gouv.fr/contenu/telechargement/10616/93004/file/recueil-58-2021-165_du_30_septembre_2021.pdf) |
-| Puy-de-Dôme (63) | Communes listées | Arrêté du 11/10/2022 | [préfecture](https://www.puy-de-dome.gouv.fr/contenu/telechargement/24128/201139/file/63_ap_HIVER.pdf) |
-| Pyrénées-Atlantiques (64) | Communes et voies listées | Arrêté du 26/10/2023 | [préfecture](https://www.pyrenees-atlantiques.gouv.fr/Actions-de-l-Etat/Securite-routiere/Equipements-hivernaux-les-obligations-du-1er-novembre-au-31-mars) |
-| Hautes-Pyrénées (65) | Communes et voies listées | Arrêté du 28/09/2021 | [préfecture](https://www.hautes-pyrenees.gouv.fr/contenu/telechargement/11533/83704/file/recueil-65-2021-223-recueil-des-actes-administratifs.pdf) |
-| Pyrénées-Orientales (66) | Communes listées et routes qui y mènent | Arrêté du 05/10/2021, modifié le 18/10/2021 | [Sécurité routière (liste)](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/66-ap.pdf) ; [préfecture (modification)](https://www.pyrenees-orientales.gouv.fr/contenu/telechargement/33824/240671/file/RS+20211020-01.pdf) |
-| Bas-Rhin (67) | Communes listées | Arrêté du 11/10/2021 | [Sécurité routière](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/67-ap.pdf) |
-| Haut-Rhin (68) | Communes listées | Arrêté du 29/10/2021 | [Sécurité routière](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/68-ap.pdf) |
-| Rhône (69) | Communes listées | Arrêté du 05/10/2021 | [Sécurité routière](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/69-ap.pdf) |
-| Haute-Saône (70) | 42 communes listées, sauf certaines routes | Arrêté du 20/10/2021 | [Sécurité routière](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/70-ap.pdf) |
-| Saône-et-Loire (71) | Aucune commune | Arrêté du 13/09/2021 | [Sécurité routière](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/71-ap.pdf) |
-| Savoie (73) | Tout le département | Arrêté du 27/09/2021 | [préfecture](https://www.savoie.gouv.fr/Actions-de-l-Etat/Transports-deplacements-et-securite-routiere/Securite-routiere/Equipements-obligatoires-en-periode-hivernale-soyez-prets) |
-| Haute-Savoie (74) | Tout le département | Arrêté du 30/09/2021 | [préfecture](https://www.haute-savoie.gouv.fr/Actions-de-l-Etat/Prevenir-le-risque-et-se-proteger/Securite-routiere/Equipements-hivernaux-obligatoires) |
-| Tarn (81) | 18 communes listées | Arrêté de 2021 | [préfecture](https://www.tarn.gouv.fr/Actualites/Securite-routiere-Equipements-hivernaux-obligatoires-dans-le-Tarn) |
-| Tarn-et-Garonne (82) | Aucune commune | Arrêté du 28/09/2021 | [Sécurité routière](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/82-ap.pdf) |
-| Var (83) | Communes listées | Arrêté du 23/09/2021 | [Sécurité routière](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/83-ap.pdf) |
-| Vaucluse (84) | 9 communes listées, en entier ou sur certains axes | Arrêté du 17/10/2022 | [Sécurité routière](https://www.securite-routiere.gouv.fr/sites/default/files/2022-11/84_ap.pdf) |
-| Haute-Vienne (87) | Aucune commune | Arrêté du 27/09/2021 | [Sécurité routière](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/87-ap.pdf) |
-| Vosges (88) | Communes listées, sauf les RN 59 et 159 | Arrêté du 20/09/2021 | [Sécurité routière](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/88-ap.pdf) |
-| Yonne (89) | Aucune commune | Arrêté d'octobre 2021 | [Sécurité routière](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/89-ap.pdf) |
-| Territoire de Belfort (90) | Communes listées, sauf la RD 83 (Vosges) | Arrêtés du 26/08/2021 (massif du Jura) et du 04/10/2021 (massif des Vosges) | [Sécurité routière (Jura)](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/90-ap-massif1.pdf) ; [Sécurité routière (Vosges)](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/90-ap-massif2.pdf) |
+| Département | Obligation | L'arrêté du préfet |
+|---|---|---|
+| Ain (01) | Communes listées | [Arrêté du 05/07/2021](https://www.ain.gouv.fr/Actions-de-l-Etat/Securite-et-education-routieres.-transports-et-deplacements/Infrastructures-routieres-et-transports/Transports-et-deplacements/Obligation-d-equipement-de-certains-vehicules-en-periode-hivernale), modifié le 20/09/2021 et rectifié le 18/10/2021 |
+| Allier (03) | Communes listées | [Arrêté du 28/09/2021](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/03-ap.pdf) |
+| Alpes-de-Haute-Provence (04) | 182 communes listées | [Arrêté du 27/09/2021](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/04-ap.pdf) |
+| Hautes-Alpes (05) | Tout le département | [Arrêté du 17/12/2026](https://www.hautes-alpes.gouv.fr/contenu/telechargement/31507/258741/file/recueil-05-2026-502-recueil-des-actes-administratifs-special.pdf) |
+| Alpes-Maritimes (06) | Communes listées | [Arrêté du 04/10/2021](https://www.alpes-maritimes.gouv.fr/Actions-de-l-Etat/Securite-routiere-et-deplacements/La-Securite-Routiere/Obligation-d-equipement-de-certains-vehicules-en-periode-hivernale/Obligation-d-equipement-de-certains-vehicules-en-periode-hivernale), modifié le 10/10/2022 |
+| Ardèche (07) | Communes listées | [Arrêté du 01/10/2021](https://www.ardeche.gouv.fr/Actions-de-l-Etat/Transports.-deplacements-et-securite-routiere/Securite-routiere-et-circulation/Obligation-d-equipement-de-certains-vehicules-en-periode-hivernale) |
+| Ariège (09) | 46 communes listées, sauf certaines voies | [Arrêté du 04/10/2021](https://www.ariege.gouv.fr/Publications/Espace-presse/Communiques-de-presse/Tournee-de-prevention-Bon-ete-bons-reflexes-sante/Conduite-hivernale-s-equiper-pour-rouler-en-toute-securite) |
+| Aude (11) | Communes listées | [Arrêté du 01/10/2021](https://www.aude.gouv.fr/Actions-de-l-Etat/Transport-deplacement-et-securite-routiere/Securite-routiere/Actualites/Rappel-obligation-d-equipements-en-periode-hivernale-du-1er-novembre-au-31-mars) |
+| Aveyron (12) | Communes listées | [Arrêté du 06/10/2021](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/12-ap.pdf) |
+| Cantal (15) | Tout le département | [Arrêté du 09/09/2021](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/15-ap.pdf) |
+| Corrèze (19) | Aucune commune | [Arrêté du 06/10/2021](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/19-ap.pdf) |
+| Corse-du-Sud (2A) | Aucune commune | [Arrêté du 29/10/2021](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/2a-ap.pdf) |
+| Haute-Corse (2B) | Aucune commune | [Arrêté du 23/11/2021](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/2b-ap.pdf) |
+| Côte-d'Or (21) | Aucune commune | [Arrêté du 04/10/2021](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/21-ap.pdf) |
+| Creuse (23) | Aucune commune | [Arrêté du 20/09/2021](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/23-ap.pdf) |
+| Doubs (25) | Communes listées | [Arrêté du 29/07/2021](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/25-ap.pdf) |
+| Drôme (26) | Communes listées | [Arrêté du 27/09/2021](https://www.drome.gouv.fr/Actions-de-l-Etat/Securite-et-protection-des-personnes/Securite-routiere/Communication-et-actions-locales/Equipements-obligatoires-en-periode-hivernale) |
+| Gard (30) | Aucune commune (mesures locales possibles) | [Arrêté du 23/09/2021](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/30-ap.pdf) |
+| Haute-Garonne (31) | Communes listées | [Arrêté du 11/10/2021](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/31-ap.pdf) |
+| Hérault (34) | Aucune commune (mesures temporaires possibles) | [Arrêté publié le 07/12/2021](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/34-ap.pdf) |
+| Isère (38) | Communes listées, en entier ou sur certains axes | [Arrêté du 12/01/2026](https://www.isere.gouv.fr/Actions-de-l-Etat/Securites/Securite-routiere/Equipements-hivernaux-obligatoires-les-regles-a-connaitre-en-Isere) |
+| Jura (39) | Communes listées | [Arrêté du 19/08/2021](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/39-ap.pdf) |
+| Loire (42) | Communes listées, sauf certains tronçons | [Arrêté du 28/09/2021](https://www.loire.gouv.fr/Actualites/Actualite/Les-equipements-hivernaux-obligatoires-entre-le-1er-novembre-et-le-31-mars) |
+| Haute-Loire (43) | Tout le département | [Arrêté du 16/09/2021](https://www.haute-loire.gouv.fr/contenu/telechargement/6035/47765/file/recueil-43-2021-139-recueil-des-actes-administratifs-special.pdf) |
+| Lot (46) | Aucune commune | [Arrêté d'octobre 2021](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/46-ap.pdf) |
+| Lozère (48) | Tout le département | [Arrêté du 15/10/2021](https://www.lozere.gouv.fr/contenu/telechargement/27189/194894/file/arret%C3%A9-pneus-hiverv-Sign%C3%A9.pdf) |
+| Meurthe-et-Moselle (54) | Aucune commune | [Arrêté du 15/11/2021](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/54-ap.pdf) |
+| Moselle (57) | Communes listées | [Arrêté du 30/09/2021](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/57-ap.pdf) |
+| Nièvre (58) | Aucune commune | [Arrêté du 28/09/2021](https://www.nievre.gouv.fr/contenu/telechargement/10616/93004/file/recueil-58-2021-165_du_30_septembre_2021.pdf) |
+| Puy-de-Dôme (63) | Communes listées | [Arrêté du 11/10/2022](https://www.puy-de-dome.gouv.fr/contenu/telechargement/24128/201139/file/63_ap_HIVER.pdf) |
+| Pyrénées-Atlantiques (64) | Communes et voies listées | [Arrêté du 26/10/2023](https://www.pyrenees-atlantiques.gouv.fr/Actions-de-l-Etat/Securite-routiere/Equipements-hivernaux-les-obligations-du-1er-novembre-au-31-mars) |
+| Hautes-Pyrénées (65) | Communes et voies listées | [Arrêté du 28/09/2021](https://www.hautes-pyrenees.gouv.fr/contenu/telechargement/11533/83704/file/recueil-65-2021-223-recueil-des-actes-administratifs.pdf) |
+| Pyrénées-Orientales (66) | Communes listées et routes qui y mènent | [Arrêté du 05/10/2021](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/66-ap.pdf), [modifié le 18/10/2021](https://www.pyrenees-orientales.gouv.fr/contenu/telechargement/33824/240671/file/RS+20211020-01.pdf) |
+| Bas-Rhin (67) | Communes listées | [Arrêté du 11/10/2021](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/67-ap.pdf) |
+| Haut-Rhin (68) | Communes listées | [Arrêté du 29/10/2021](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/68-ap.pdf) |
+| Rhône (69) | Communes listées | [Arrêté du 05/10/2021](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/69-ap.pdf) |
+| Haute-Saône (70) | 42 communes listées, sauf certaines routes | [Arrêté du 20/10/2021](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/70-ap.pdf) |
+| Saône-et-Loire (71) | Aucune commune | [Arrêté du 13/09/2021](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/71-ap.pdf) |
+| Savoie (73) | Tout le département | [Arrêté du 27/09/2021](https://www.savoie.gouv.fr/Actions-de-l-Etat/Transports-deplacements-et-securite-routiere/Securite-routiere/Equipements-obligatoires-en-periode-hivernale-soyez-prets) |
+| Haute-Savoie (74) | Tout le département | [Arrêté du 30/09/2021](https://www.haute-savoie.gouv.fr/Actions-de-l-Etat/Prevenir-le-risque-et-se-proteger/Securite-routiere/Equipements-hivernaux-obligatoires) |
+| Tarn (81) | 18 communes listées | [Arrêté de 2021](https://www.tarn.gouv.fr/Actualites/Securite-routiere-Equipements-hivernaux-obligatoires-dans-le-Tarn) |
+| Tarn-et-Garonne (82) | Aucune commune | [Arrêté du 28/09/2021](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/82-ap.pdf) |
+| Var (83) | Communes listées | [Arrêté du 23/09/2021](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/83-ap.pdf) |
+| Vaucluse (84) | 9 communes listées, en entier ou sur certains axes | [Arrêté du 17/10/2022](https://www.securite-routiere.gouv.fr/sites/default/files/2022-11/84_ap.pdf) |
+| Haute-Vienne (87) | Aucune commune | [Arrêté du 27/09/2021](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/87-ap.pdf) |
+| Vosges (88) | Communes listées, sauf les RN 59 et 159 | [Arrêté du 20/09/2021](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/88-ap.pdf) |
+| Yonne (89) | Aucune commune | [Arrêté d'octobre 2021](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/89-ap.pdf) |
+| Territoire de Belfort (90) | Communes listées, sauf la RD 83 (Vosges) | [Arrêté du 26/08/2021](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/90-ap-massif1.pdf) (massif du Jura), [arrêté du 04/10/2021](https://www.securite-routiere.gouv.fr/sites/default/files/2021-12/90-ap-massif2.pdf) (massif des Vosges) |
 
-La Sécurité routière publie aussi [les arrêtés des préfets](https://www.securite-routiere.gouv.fr/equipements-hivernaux-departements-et-communes) et, pour trouver une commune précise, [une carte des zones où l'équipement est obligatoire](https://www.securite-routiere.gouv.fr/chacun-son-mode-de-deplacement/dangers-de-la-route-en-voiture/equipement-de-la-voiture/nouveaux).
+Arrêtés lus en entier le 30/11/2026, celui des Hautes-Alpes le 24/12/2026. Un arrêté peut changer : la préfecture fait foi. Pour une commune précise, la Sécurité routière publie [une carte des zones où l'équipement est obligatoire](https://www.securite-routiere.gouv.fr/chacun-son-mode-de-deplacement/dangers-de-la-route-en-voiture/equipement-de-la-voiture/nouveaux) et [les arrêtés des préfets](https://www.securite-routiere.gouv.fr/equipements-hivernaux-departements-et-communes).
+
+Sur la route, un panneau B58 annonce l'entrée dans la zone, avec un panonceau « du 01/11 au 31/03 » ; un panneau B59 en marque en général la sortie ({{cite:arrete-2021-06-23-signalisation|articles 2 et 7}}). Sans cette signalisation, l'obligation ne peut pas vous être opposée, selon la Sécurité routière ({{cite:securite-routiere-equipements-hivernaux|rubrique « Les panneaux de signalisation »}}).
+
+### Peut-on rouler sans pneus hiver ni chaînes en zone de montagne ?
+
+Pas dans une commune listée, du 1er novembre au 31 mars. La période est la même chaque hiver, qu'il neige ou non : du 1er novembre 2026 au 31 mars 2027, par exemple ({{cite:code-de-la-route-d314-8|article D314-8, IV}}).
+
+Hors de ces communes, ou du 1er avril au 31 octobre, l'article D314-8 du code de la route n'impose rien. Mais un panneau « chaînes à neige obligatoires » compte toute l'année.
 
 ## Quel équipement pour la loi montagne ?
 
-Pour une voiture ou un utilitaire léger, le texte laisse le choix : des pneus hiver sur au moins deux roues de chaque essieu, ou des dispositifs antidérapants amovibles à bord, de quoi équiper au moins deux roues motrices. La Sécurité routière y range les chaînes métalliques et les chaussettes à neige.
+Vous avez le choix entre des pneus et un équipement à garder dans le coffre. C'est la règle pour une voiture et pour un utilitaire léger ({{cite:code-de-la-route-d314-8|article D314-8, II et V}} ; {{cite:securite-routiere-equipements-hivernaux|rubriques « Chaînes et pneus hiver » et « Les pneus hiver »}}).
 
-| Équipement | Accepté ? | Ce qu'il faut savoir |
-|---|---|---|
-| Pneus hiver marqués du symbole alpin (montagne à trois pics avec un flocon) et de M+S | Oui | Quatre pneus, sur au moins deux roues de chaque essieu |
-| Pneus 4 saisons ou toutes saisons | Seulement s'ils portent le symbole alpin et M+S | Ce nom n'a pas de définition réglementaire |
-| Pneus neige marqués M+S seulement, sans symbole alpin | Non, depuis le 01/11/2024 | Comptés comme des pneus classiques : gardez des chaînes ou chaussettes à neige à bord |
-| Pneus été, sans ces marquages | Non | Gardez des chaînes ou chaussettes à neige à bord |
-| Chaînes à neige métalliques | Oui | À bord, au moins deux, pour les roues motrices |
-| Chaussettes à neige (chaînes textiles) | Oui | À bord, au moins deux, pour les roues motrices |
-| Pneus à clous | Obligation non applicable | Les voitures qui en portent en sont exonérées ; leur usage a ses propres règles, non traitées ici |
+| Vous avez | Est-ce accepté ? |
+|---|---|
+| Quatre pneus hiver, avec le symbole alpin et M+S | Oui |
+| Des pneus 4 saisons, ou « toutes saisons » | Oui, mais seulement s'ils portent ces deux marquages |
+| Des pneus neige marqués M+S, sans symbole alpin | Non, depuis le 01/11/2024. Gardez des chaînes ou des chaussettes à bord |
+| Des pneus été | Non. Gardez des chaînes ou des chaussettes à bord |
+| Des chaînes en métal | Oui : deux au moins, à bord, pour les roues motrices |
+| Des chaussettes à neige, ou chaînes textiles | Oui : deux au moins, à bord, pour les roues motrices |
+| Des pneus à clous | L'obligation ne s'applique pas. Leur usage a ses propres règles |
 
-Ce tableau reprend l'article D314-8 ({{cite:code-de-la-route-d314-8|article D314-8, V}}) et la Sécurité routière ({{cite:securite-routiere-equipements-hivernaux|rubriques « Chaînes et pneus hiver » et « Les pneus hiver »}}).
+### Pneus neige, 4 saisons, M+S ou 3PMSF : lesquels sont acceptés ?
 
-## Peut-on rouler sans pneus hiver ni chaînes en zone de montagne ?
+Ceux qui portent les deux marquages sur leur flanc : le symbole alpin et M+S.
 
-{{repere:ligne-1}}
+{{illustration}}
 
-Cette consigne vaut dans une commune soumise à l'obligation, du 1er novembre au 31 mars, sans pneus hiver ni chaînes à bord. L'encadré dit comment vous équiper.
+Le symbole alpin est une montagne à trois pics avec un flocon. On l'appelle aussi 3PMSF, pour « 3 Peak Mountain Snow Flake ». M+S peut s'écrire M.S ou M&S.
 
-Hors de ces communes, ou du 1er avril au 31 octobre, l'article D314-8 n'impose aucun équipement. Mais sur une route enneigée, le panneau B26 impose des chaînes, ou des pneus hiver pour une voiture ou un utilitaire léger, y compris hors de la période d'hiver.
+« 4 saisons », en revanche, n'a pas de définition dans la réglementation : regardez les marquages, pas le nom.
+
+### Deux chaussettes à neige suffisent-elles ?
+
+Pour être en règle, oui. Il faut de quoi équiper deux roues motrices, et la Sécurité routière accepte les chaussettes comme les chaînes en métal. Elle les dit plus simples à poser, mais moins efficaces en cas de fort enneigement.
+
+Vérifiez qu'elles vont à la taille de vos roues, et à l'espace entre la roue et la carrosserie. Vous prenez des chaînes en métal ? Entraînez-vous à les poser avant de partir, comme le recommande la Sécurité routière.
+
+## Quand faut-il monter les chaînes ?
+
+Quand la route est enneigée et que vous voyez ce panneau, même en dehors de l'hiver.
 
 {{panneau:panneau-b26|Panneau B26 : disque bleu, une roue équipée de chaînes à neige dessinée en blanc}} **Panneau B26** : chaînes à neige obligatoires sur au moins deux roues motrices. Une voiture ou un utilitaire léger équipé de pneus hiver conformes au code de la route le respecte aussi.
 
-Pour une voiture ou un utilitaire léger, le port de pneus hiver est admis pour respecter ce panneau ({{cite:arrete-1967-11-24-signalisation|article 4, version en vigueur depuis le 24/03/2024}}). Selon la Sécurité routière, ce n'est plus le cas quand un panonceau précise que seules les chaînes sont admises ({{cite:securite-routiere-equipements-hivernaux|rubrique « Le panneau de signalisation B26 »}}).
+Les pneus hiver ne suffisent plus si un panonceau précise que seules les chaînes sont admises ({{cite:arrete-1967-11-24-signalisation|article 4, version en vigueur depuis le 24/03/2024}} ; {{cite:securite-routiere-equipements-hivernaux|rubrique « Le panneau de signalisation B26 »}}).
 
-Sur neige ou verglas sans ce panneau, aucun des textes lus n'impose de monter les chaînes. La Sécurité routière ne prévoit de les laisser dans le coffre qu'en l'absence de neige ou de verglas.
+Il y a de la neige ou du verglas, mais pas ce panneau ? Aucun des textes lus n'impose alors de monter les chaînes. La Sécurité routière ne prévoit pourtant de les laisser dans le coffre que sur une route sans neige ni verglas.
 
-## Deux chaussettes à neige suffisent-elles ?
+## Que faire avant de partir en montagne ?
 
-{{repere:ligne-3}}
-
-Pour l'obligation, oui : le texte demande de quoi équiper au moins deux roues motrices, et la Sécurité routière accepte les chaussettes à neige, qu'elle appelle aussi chaînes textiles, au même titre que les chaînes métalliques. Elle les dit plus simples à poser, mais moins efficaces que les chaînes en cas de fort enneigement.
-
-Vérifiez qu'elles sont adaptées à la taille de vos roues et à l'espace entre la roue et la carrosserie. Pour les chaînes métalliques, la Sécurité routière recommande de s'exercer à les poser avant de partir.
-
-## Pneus neige, 4 saisons, M+S ou 3PMSF : lesquels sont acceptés ?
-
-Depuis le 01/11/2024, un pneu compte comme pneu hiver s'il porte à la fois le symbole alpin et l'un des marquages M+S, M.S ou M&S. La Sécurité routière appelle ces pneus 3PMSF, pour 3 Peak Mountain Snow Flake : on les reconnaît au symbole alpin, une montagne à trois pics avec un flocon.
-
-Un pneu 4 saisons, ou toutes saisons, n'a pas de définition réglementaire : il n'est accepté que s'il porte ces deux marquages. Un pneu vendu comme pneu neige mais marqué M+S seulement ne suffit plus : la Sécurité routière le compte comme un pneu classique, et il faut alors des chaînes ou chaussettes à neige à bord.
+1. Regardez si votre trajet passe par une commune où l'équipement est obligatoire : le tableau des départements, plus haut, mène à la liste.
+2. Équipez la voiture : quatre pneus hiver (symbole alpin et M+S), ou des chaînes ou des chaussettes adaptées à vos roues.
+3. Gardez les chaînes ou les chaussettes à portée de main, prêtes à être montées devant un panneau B26.
 
 ## Quelle amende pour la loi montagne : peut-on être verbalisé ?
 
 {{montant:amende-loi-montagne}}.
 
-Cas par cas, à la date donnée dans l'encadré en haut de page :
+Selon le cas :
 
 - **Zone annoncée par le panneau B58, sans équipement** : 35 €, sans retrait de points. C'est l'amende générale d'un panneau non respecté ; le ministère de l'Intérieur ne l'a confirmée que pour le panneau B26 ({{cite:arrete-2021-06-23-signalisation|articles 2 et 7}} ; {{cite:code-de-la-route-r411-26|article R411-26}} ; {{cite:code-de-procedure-penale-r49|article R49, 3°}} ; {{cite:reponse-ministerielle-an-2023-03-21|question n° 3489}}).
 - **Panneau B26 non respecté** (route enneigée, ni chaînes montées ni pneus hiver) : la même amende. Devant un juge, les deux peuvent monter à 150 € ({{cite:code-penal-131-13|article 131-13, 2°}}).
@@ -306,18 +371,20 @@ Une amende propre à la loi montagne demande un décret, selon le ministère de 
 
 En février 2026, le ministère écrivait que la mesure avait été appliquée jusque-là sans sanction. Aucune source officielle lue ne dit si c'est encore le cas cet hiver : demandez à la préfecture du département où vous allez.
 
-Avec ou sans amende, peut-on y aller sans équipement ? {{verdict:ligne-1}}.
+Avec ou sans amende, n'entrez pas dans la zone sans équipement.
 
-## Loi Montagne II, loi Montagne III : de quel texte parle-t-on ?
+## Ce que ça coûte
 
-L'obligation d'équipement vient de la « loi Montagne II » : le décret du 16 octobre 2020 a été pris pour l'application de l'article 27 de la loi du 28 décembre 2016 ({{cite:decret-2020-1264|visas et notice}}). La loi « Montagne III » (loi n° 2026-797 du 18 août 2026 pour une montagne vivante et souveraine) n'a pas changé cette obligation : elle ne contient pas de disposition sur les pneus, les chaînes ou le code de la route ({{cite:loi-2026-797-montagne-vivante-souveraine|ensemble du texte}}).
+{{pannes}}
 
-## Quels véhicules sont concernés ?
+## Ce que dit la loi
 
-Selon la Sécurité routière, tous les véhicules à quatre roues et plus : voitures, utilitaires, bus et poids lourds. Les voitures sans permis ne sont pas concernées. Les poids lourds avec remorque ou semi-remorque doivent avoir des chaînes à bord, même avec des pneus hiver ({{cite:code-de-la-route-d314-8|article D314-8, II, 4°}}).
+{{loi}}
 
-## Que faire avant de partir en montagne ?
+### Loi Montagne II, loi Montagne III : de quel texte parle-t-on ?
 
-1. Vérifiez si votre trajet passe par une commune soumise à l'obligation : tableau des départements, plus haut, arrêté de votre département, ou panneau à l'entrée de la zone.
-2. Équipez la voiture : quatre pneus hiver (symbole alpin et M+S), ou des chaînes ou chaussettes à neige à bord, adaptées à vos roues.
-3. Gardez les chaînes ou chaussettes prêtes à servir, et montez-les là où le panneau B26 les rend obligatoires. Avec des pneus hiver, elles ne sont obligatoires que si un panonceau exige les chaînes.
+L'obligation vient de la « loi Montagne II » : le décret du 16 octobre 2020 applique l'article 27 de la loi du 28 décembre 2016 ({{cite:decret-2020-1264|visas et notice}}). La « loi Montagne III », du 18 août 2026, n'y change rien : elle ne parle ni de pneus, ni de chaînes, ni du code de la route ({{cite:loi-2026-797-montagne-vivante-souveraine|ensemble du texte}}).
+
+### Quels véhicules sont concernés ?
+
+Tous ceux qui ont quatre roues ou plus, selon la Sécurité routière : voitures, utilitaires, bus et poids lourds. Les voitures sans permis ne le sont pas. Un poids lourd avec remorque ou semi-remorque doit avoir des chaînes à bord, même avec des pneus hiver ({{cite:code-de-la-route-d314-8|article D314-8, II, 4°}}).

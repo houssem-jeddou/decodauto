@@ -48,6 +48,7 @@ import {
   ID_VOITURES,
   MONTANT_AUTOROUTE,
   VOYANT_STOP,
+  adresseDuVoyant,
   ancreCas,
   citationsStop,
   decompteDesSources,
@@ -60,6 +61,7 @@ import {
   signatureFormat3,
   texteDeLaConsigne,
   textesAutoroute,
+  titreDesExtraits,
   voitureDeLaNotice,
   voituresDesRenvois,
   voyantsDuCas,
@@ -69,7 +71,7 @@ import { constatsBlocsDuType, constatsEnClair } from './controle-types-format3.t
 import type { DonneesDeLaListe } from './outil-format3.ts';
 import { TEXTES_FORMAT3 } from './charte.ts';
 import { pagesDuReleve, pagesDuRenvoi } from './pages-citees.ts';
-import { fourchetteAffichee, type DonneesCouts } from './cout.ts';
+import { fourchetteAffichee, montantDate, type DonneesCouts } from './cout.ts';
 import type { LigneResolue } from './calcul.ts';
 import { PRIX_SANS_GARAGE, type Cas, type Format3, type LibelleAutre, type LibelleConsigne, type Voiture } from '../schemas/format3.ts';
 import type { PageEditoriale } from '../schemas/pages.ts';
@@ -521,7 +523,7 @@ export function controlerFormat3(page: PageEditoriale, html: string, fichier: st
   if ($('[data-emplacement-pub], .adsbygoogle').toArray().some((el) => ordre.indexOf(el) <= finSituations)) e('R9-PUB-AVANT-ENCADRE', 'un emplacement publicitaire précède une situation de l\'encadré de décision');
 
   // Signature (FORMAT3-SIGNATURE).
-  const attendue = cheerio.load(signatureFormat3(page, attendus.lienMethode ?? ''));
+  const attendue = cheerio.load(signatureFormat3(page, attendus.lienMethode ?? '', lignes, attendus.sources));
   const lienAttendu = attendue('a').attr('href');
   if (signatures.length !== 1 || texte(signatures) !== n(attendue('[data-signature]').text())) {
     e('FORMAT3-SIGNATURE', `la page affiche une signature : « ${attendue('[data-signature]').text()} » ; trouvé : ${signatures.length === 0 ? 'aucune' : `« ${signatures.text().trim()} »`}`);
@@ -568,8 +570,8 @@ export function controlerFormat3(page: PageEditoriale, html: string, fichier: st
       if (ancre === undefined || bloc.find('a').length !== 1 || bloc.find('a').attr('href') !== `#${ancre}`) e('FORMAT3-CAS', `${nom} : lien « ${libelle} » vers la partie « ${vers} »${ancre !== undefined ? ` (#${ancre})` : ', absente de la page'}`);
     } else if (cas.lien !== undefined) {
       const { page: cible, libelle } = cas.lien;
-      const attendu = `${attendus.liste?.plan.get(cible)?.adresse ?? '?'}#${ID_VOITURES}`;
-      if (bloc.find('a').length !== 1 || bloc.find('a').attr('href') !== attendu) e('FORMAT3-CAS', `${nom} : lien « ${libelle} » vers le choix de la voiture de la page « ${cible} » (${attendu})`);
+      const attendu = adresseDuVoyant({ page: cible, adresse: attendus.liste?.plan.get(cible)?.adresse ?? '?' }, ligne?.voyant, format3.cas, attendus.liste?.casDesVoyants);
+      if (attendu === undefined || bloc.find('a').length !== 1 || bloc.find('a').attr('href') !== attendu) e('FORMAT3-CAS', `${nom} : lien « ${libelle} » vers la page « ${cible} », au choix de la voiture si elle l'a (${attendu ?? 'page refusée'})`);
     }
   }
 
@@ -633,6 +635,12 @@ export function controlerFormat3(page: PageEditoriale, html: string, fichier: st
     if (texte($('[data-notices-lues]')) !== n(lues)) e('FORMAT3-GESTES', `sous les gestes, les voitures dont la notice est lue, avec leur génération : « ${lues} »`);
   }
 
+  // Montant fixé par un texte (FORMAT3-PRIX) : l'encadré ne le date plus, le texte le donne une fois, avec sa date de vérification.
+  for (const id of attendus.montants.filter((m) => m !== MONTANT_AUTOROUTE)) {
+    const fixe = attendus.couts.montants.get(id);
+    if (fixe === undefined || texte($('[data-corps]')).split(n(montantDate(fixe))).length !== 2) e('FORMAT3-PRIX', `montant « ${id} » : donné une fois dans le texte, avec sa date (« ${fixe === undefined ? '?' : montantDate(fixe)} », marqueur {{montant:${id}}})`);
+  }
+
   // Tableau des pannes (FORMAT3-PRIX).
   const causes = 'causes' in page ? (page.causes ?? []) : [];
   if (causes.length > 0) {
@@ -660,10 +668,11 @@ export function controlerFormat3(page: PageEditoriale, html: string, fichier: st
   const voulus = groupes.flatMap((g) => g.citations.map((c) => [n(g.titre), c.source, n(`${nom(c.source)}, ${pageCourte(c.emplacement)}`), n(c.extrait)].join('¶')));
   const manquants = voulus.filter((v) => !vus.includes(v));
   const enTrop = vus.filter((v) => !voulus.includes(v));
+  const titre = titreDesExtraits(groupes, attendus.sources);
   if (partie.length !== (groupes.length > 0 ? 1 : 0) || manquants.length > 0 || enTrop.length > 0 || vus.length !== voulus.length) {
-    e('FORMAT3-EXTRAITS', `« ${FORMAT3.extraits} » : chaque citation des situations, avec sa notice et sa page ; ${voulus.length} attendue(s), ${vus.length} affichée(s)${manquants[0] !== undefined ? ` ; manque : ${manquants[0].replace(/¶/g, ' · ').slice(0, 160)}` : ''}`);
+    e('FORMAT3-EXTRAITS', `« ${titre} » : chaque citation des situations, avec sa notice et sa page ; ${voulus.length} attendue(s), ${vus.length} affichée(s)${manquants[0] !== undefined ? ` ; manque : ${manquants[0].replace(/¶/g, ' · ').slice(0, 160)}` : ''}`);
   }
-  if (partie.length === 1 && (!partie.is('details') || partie.is('[open]') || texte(partie.children('summary')) !== n(FORMAT3.extraits))) e('FORMAT3-EXTRAITS', `les extraits sont dans une partie repliée (details fermé), au titre « ${FORMAT3.extraits} »`);
+  if (partie.length === 1 && (!partie.is('details') || partie.is('[open]') || texte(partie.children('summary')) !== n(titre))) e('FORMAT3-EXTRAITS', `les extraits sont dans une partie repliée (details fermé), au titre « ${titre} »`);
 
   // « Sources » (FORMAT3-SOURCES) : repliée, son titre compte ce qu'elle contient. Leur présence, leur titre et leur date : SOURCES-ABSENTE.
   const sources = $('[data-sources]');

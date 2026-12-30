@@ -931,6 +931,29 @@ export const MOTS_TEXTE_LONG_DEUX_COLONNES = 20;
 const motsDuTexte = (html: string): number => motsDe(decoderEntites(html.replace(/<[^>]+>/g, ' ')));
 
 /**
+ * Rôles d'un tableau que les styles passent en blocs ou en grille au téléphone : sans eux, un lecteur d'écran perd le tableau. La
+ * première cellule de chaque rangée en devient le titre (th scope="row"). `libelles` : le nom de la colonne que porte chaque cellule
+ * suivante au format 2 (cartes).
+ */
+export function rolesDuTableau(table: string, libelles?: readonly string[]): string {
+  return table
+    .replace(/<table\b/, '<table role="table"')
+    .replace(/<(thead|tbody)\b/g, '<$1 role="rowgroup"')
+    .replace(/<tr\b/g, '<tr role="row"')
+    .replace(/<th\b(?![^>]*\bscope=)/g, '<th scope="col" role="columnheader"')
+    .replace(/<tr role="row"([^>]*)>([\s\S]*?)<\/tr>/g, (rangee, attributs: string, cellules: string) => {
+      if (!/<td\b/.test(cellules)) return rangee;
+      let i = 0;
+      const avecTitre = cellules.replace(/<td\b([^>]*)>([\s\S]*?)<\/td>/g, (_c, a: string, contenu: string) => {
+        const rang = i++;
+        const libelle = libelles !== undefined ? ` data-libelle="${attributHtml(libelles[rang] ?? '')}"` : '';
+        return rang === 0 ? `<th scope="row" role="rowheader"${a}>${contenu}</th>` : `<td role="cell"${a}${libelle}>${contenu}</td>`;
+      });
+      return `<tr role="row"${attributs}>${avecTitre}</tr>`;
+    });
+}
+
+/**
  * Tableaux du texte rédigé au format 2 (charte graphique §4, « Tableaux ») : dans un bloc `tableau` (en-tête sombre, angles,
  * défilement en largeur) ; en cartes sur téléphone (`tableau-cartes`, chaque cellule portant le libellé de sa colonne) à partir
  * de trois colonnes, ou à deux colonnes quand une cellule du corps porte un texte long (`MOTS_TEXTE_LONG_DEUX_COLONNES`). Le
@@ -944,21 +967,7 @@ export function tableauxDuTexteFormat2(html: string): string {
     if (entetes.length < 3 && !texteLong) return { table, cartes: false };
     // Cartes (revue de F1.3b) : la première cellule de chaque rangée en devient le titre (th scope="row"), et les rôles du
     // tableau sont écrits, comme pour les cas par marque : un lecteur d'écran garde le tableau quand l'affichage passe en blocs.
-    const corps = table
-      .replace(/<table\b/, '<table role="table"')
-      .replace(/<(thead|tbody)\b/g, '<$1 role="rowgroup"')
-      .replace(/<tr\b/g, '<tr role="row"')
-      .replace(/<th\b(?![^>]*\bscope=)/g, '<th scope="col" role="columnheader"')
-      .replace(/<tr role="row"([^>]*)>([\s\S]*?)<\/tr>/g, (rangee, attributs: string, cellules: string) => {
-        if (!/<td\b/.test(cellules)) return rangee;
-        let i = 0;
-        const avecTitre = cellules.replace(/<td\b([^>]*)>([\s\S]*?)<\/td>/g, (_c, a: string, contenu: string) => {
-          const rang = i++;
-          return rang === 0 ? `<th scope="row" role="rowheader"${a}>${contenu}</th>` : `<td role="cell"${a} data-libelle="${attributHtml(entetes[rang] ?? '')}">${contenu}</td>`;
-        });
-        return `<tr role="row"${attributs}>${avecTitre}</tr>`;
-      });
-    return { table: corps, cartes: true };
+    return { table: rolesDuTableau(table, entetes), cartes: true };
   };
   // Tableau élément unique, déjà dans son bloc (variante compacte : « {{tableau:compact}} », charte graphique §4).
   const avecBloc = html.replace(/<div class="tableau-corps( tableau-compact)?"([^>]*)>(<table\b[\s\S]*?<\/table>)<\/div>/g, (_tout, compact: string | undefined, attributs: string, table: string) => {

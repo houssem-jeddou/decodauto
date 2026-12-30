@@ -16,13 +16,15 @@
 # - Le bouillonnement dans le bocal reste sur la page « moteur qui surchauffe » (une intention, une page) : le texte y
 #   renvoie par la paire du plan.
 # - Illustration : `liquide-refroidissement-vase`, dessinée pour cette page (travaux/etape-11/generer-illustrations.py).
+# Format 3 le 30/12/2026 (demande de changement n° 51, lot 3) : mêmes title et H1 ; réponse directe, situations, texte et prix
+#   récrits, jamais validés : à valider par Houssem avec le lot 3.
 id: liquide-de-refroidissement
 title: "Liquide de refroidissement : lequel mettre, niveau et appoint"
 h1: "Liquide de refroidissement : quel liquide mettre, comment lire le niveau, que faire s'il baisse ?"
-description: "Mettez le liquide que demande votre notice et lisez le niveau moteur froid. Vase vide : arrêtez-vous. Ce que disent les notices des constructeurs."
+description: "Quel liquide de refroidissement mettre, où lire le niveau et comment en rajouter sans se brûler. Bocal vide, niveau qui baisse, liquide marron : que faire."
 libelle_court: Liquide de refroidissement
 question_decision: "Quel liquide de refroidissement mettre, et puis-je rouler s'il en manque ?"
-reponse_directe: "Celui que demande la notice ou le réseau de votre marque : parmi les notices lues pour cette page, seule Seat Ibiza le nomme (G12evo). S'il en manque, faites l'appoint moteur froid ; si le vase d'expansion est vide, arrêtez-vous."
+reponse_directe: "Mettez le liquide que demande votre notice ou un garage de la marque. Le niveau se lit moteur froid, entre MIN et MAX : s'il est bas, complétez. Bocal vide : arrêtez-vous et faites-vous dépanner."
 situations:
   - situation: "Moteur froid, le niveau est proche du repère mini ou en dessous, et il reste du liquide dans le vase d'expansion"
     verdict: oui avec précautions
@@ -105,11 +107,67 @@ situations:
 voyants:
   - temperature-rouge
 element_unique: tableau
-format: 2
+format: 3
+format3:
+  cas:
+    - place: haut
+      ligne: 1
+      dessin: bocal-bas
+      titre: "Le niveau est au MIN ou en dessous"
+      consigne: "Moteur froid, complétez sans attendre jusqu'au MAX."
+      suite: "Il doit rester un peu de liquide dans le bocal. Prenez celui que demande votre notice, ne dépassez pas le MAX, et n'ouvrez jamais le bouchon moteur chaud."
+      lien:
+        vers: Rajouter du liquide de refroidissement
+        libelle: Comment en rajouter
+    - place: haut
+      ligne: 2
+      dessin: bocal-vide
+      titre: "Le bocal est vide"
+      consigne: "Arrêtez-vous dès que c'est sans danger et coupez le moteur."
+      suite: "Ne repartez pas et n'ajoutez pas de liquide vous-même : le moteur pourrait s'abîmer. Appelez un garage ou l'assistance pour un dépannage."
+    - place: haut
+      ligne: 5
+      titre: "Voyant de température rouge"
+      consigne: "Arrêtez-vous dès que c'est sans danger, et laissez refroidir le moteur."
+      suite: "Faut-il le couper tout de suite ? Cela dépend de la voiture. Une fois froid, vérifiez le bocal. Le voyant reste allumé ou se rallume ? Ne repartez pas : appelez un garage ou l'assistance."
+      lien:
+        page: surchauffe-moteur
+        libelle: Voir pour ma voiture
+    - place: haut
+      ligne: 3
+      dessin: bocal-baisse
+      titre: "Le niveau baisse souvent, ou la voiture perd du liquide"
+      consigne: "Vous pouvez rouler. Faites vérifier le circuit au garage dans les jours qui viennent."
+      suite: "D'ici là, surveillez le niveau moteur froid, et complétez-le s'il le faut."
+    - place: question
+      ligne: 4
+      titre: "Le liquide est devenu marron"
+      consigne: "Faites-le remplacer sans attendre par un garage."
+      suite: "Sur une Seat Ibiza, il est lilas à l'origine. S'il a viré au marron, c'est qu'il a été mélangé avec un liquide qui ne convient pas."
+  note_prix: "Aucun montant ici : d'une voiture à l'autre, les prix varient trop pour donner un chiffre. Demandez un devis."
+  sommaire:
+    - vers: Quel liquide de refroidissement pour votre voiture ?
+      libelle: Quel liquide mettre
+    - vers: Où lire le niveau ?
+      libelle: Où lire le niveau
+    - vers: Rajouter du liquide de refroidissement
+      libelle: En rajouter
+    - vers: "Le niveau baisse : est-ce normal ?"
+      libelle: Le niveau baisse
+    - vers: "Rose, lilas, bleu, G12 : peut-on les mélanger ?"
+      libelle: Peut-on les mélanger
+    - vers: Ce que ça coûte
+      libelle: Ce que ça coûte
+    - vers: Vous vous demandez aussi
+      libelle: "Antigel, eau, quand le changer"
+  ensuite:
+    surchauffe-moteur: "Le moteur surchauffe : les gestes, un par un"
+    liquide-de-frein: "Vérifier le liquide de frein"
+    niveau-huile: "Vérifier le niveau d'huile"
 illustration:
   fichier: liquide-refroidissement-vase
   alt: "Le vase d'expansion, grand bocal translucide relié aux durites, bouchon à visser fermé, avec ses repères MAX et MIN sur la paroi : le niveau se lit moteur froid, entre les deux ; le bouchon ne s'ouvre jamais moteur chaud"
-  legende: "Le niveau se lit moteur froid, sur la paroi du vase d'expansion, entre les repères mini et maxi. Les repères et leur nom varient selon la voiture : voyez votre notice."
+  legende: "Moteur froid, le niveau se lit sur le côté du bocal, entre MIN et MAX. Leur emplacement varie selon la voiture : voyez votre notice."
 normes:
   - "Celui que demande la notice ou le réseau de votre marque : un produit agréé par les services techniques de la marque chez Renault et Dacia, un liquide homologué par Seat chez Seat"
   - "chez Seat Ibiza, de l'eau et au moins 40 % d'additif G12evo (TL-VW 774 L), sans dépasser 60 %"
@@ -122,11 +180,6 @@ quand_changer:
     - notice-dacia-sandero-3
     - notice-seat-ibiza
 cout_probable:
-  pieces:
-    - appoint-liquide-de-refroidissement
-    - remplacement-liquide-de-refroidissement
-    - durites-et-colliers
-    - moteur
   base_de_calcul: "La dépense va de l'appoint, que vous faites vous-même, au remplacement du liquide (entretien). Elle peut aller jusqu'au moteur, la tranche la plus lourde : selon la notice Peugeot 208, un niveau insuffisant présente des risques de dommages importants pour le moteur. En cas de fuite, la notice Toyota Yaris fait vérifier les durites et le radiateur : une durite ou un collier à changer est une réparation au garage (liste des pièces du site)."
   sources:
     - notice-peugeot-208
@@ -155,84 +208,94 @@ prochaine_revue: 2027-11-17
 # (heure de Tunis), avec les faits du texte (lot C3, travaux/etape-11/lot-c3/paquet-liquide-de-refroidissement.md).
 # Encadré revalidé par Houssem le 30/11/2026 à 16 h 10 (lot P1, point V7 du paquet travaux/etape-12/lot-p1-grades-huile/paquet-p1.md).
 validation: 23f94cb08630f07e4940ab9f08396fa27acab61100ec0df7e3f2db249c1fbb79
+causes:
+  - cause: "Rajouter du liquide"
+    explication: "Vous le faites vous-même, moteur froid."
+    pieces:
+      - appoint-liquide-de-refroidissement
+    prix: le prix du bidon
+  - cause: "Remplacer tout le liquide"
+    explication: "À la date que donne le carnet d'entretien, ou sans attendre s'il est devenu marron."
+    pieces:
+      - remplacement-liquide-de-refroidissement
+    prix: selon la voiture
+  - cause: "Réparer une fuite"
+    explication: "Une durite ou un collier à changer, par exemple."
+    pieces:
+      - durites-et-colliers
+    prix: selon la panne
+  - cause: "Un moteur abîmé par le manque de liquide"
+    explication: "C'est ce que vous risquez en roulant avec trop peu de liquide, dit la notice de la Peugeot 208."
+    pieces:
+      - moteur
+    prix: selon la panne
 ---
 
-## Quel liquide de refroidissement mettre dans ma voiture ?
+## Quel liquide de refroidissement pour votre voiture ?
 
-Celui que demande la notice ou le réseau de votre marque. Les notices Renault Clio 5 et Dacia Sandero 3 demandent de n'utiliser que les produits agréés par les services techniques de la marque, qui protègent contre le gel et contre la corrosion du circuit. La notice Seat Ibiza interdit de mélanger le liquide d'origine avec un liquide non homologué par Seat ({{cite:notice-renault-clio-5|p. 334-335}} ; {{cite:notice-dacia-sandero-3|p. 298}} ; {{cite:notice-seat-ibiza|p. 297}}).
-
-Parmi les notices lues pour cette page, seule la notice Seat Ibiza nomme son liquide : un mélange d'eau et d'au moins 40 % d'additif G12evo (TL-VW 774 L). Pour un appoint, elle demande de l'eau distillée et au moins 40 % de G12evo. Les notices Peugeot 208 et Citroën C3 ne nomment aucun liquide dans leur rubrique.
-
-## Liquide de refroidissement rose, lilas ou G12 : ce que disent les notices
-
-Parmi les notices lues, seule la notice Seat Ibiza parle de couleur : son liquide d'origine, à l'additif G12evo, est de couleur lilas ; un liquide marron dans le vase d'expansion veut dire qu'il a été mélangé avec un liquide inadapté, et il doit être remplacé immédiatement. Elle demande d'éviter de mélanger le G12evo avec les liquides G13, G12 plus-plus, G12 plus, G12 (rouge) ou G11 (bleu verdâtre), car le mélange dégrade la protection contre la corrosion ({{cite:notice-seat-ibiza|p. 297}}).
-
-Les notices Renault Clio 5 et Dacia Sandero 3 renvoient aux produits agréés par les services techniques de la marque, sans parler de couleur ; les notices Peugeot 208 et Citroën C3 n'en parlent pas dans leur rubrique.
-
-## Antigel : jusqu'à quelle température protège-t-il ?
-
-Selon la notice Seat Ibiza, le mélange d'origine, avec au moins 40 % d'additif, protège jusqu'à -25 °C. Ce taux reste d'au moins 40 % même par temps chaud. Par grand froid, il peut monter jusqu'à 60 %, pas au-delà : la protection contre le gel diminuerait et le refroidissement serait moins bon ({{cite:notice-seat-ibiza|p. 297}}).
-
-La même notice prévient que, sans assez d'antigel, le liquide peut geler par très grand froid et immobiliser la voiture. Pour une autre marque, la notice ou le réseau donne la protection de son liquide.
-
-## Où lire le niveau : le vase d'expansion
-
-Le niveau se lit dans le vase d'expansion, le bocal du liquide de refroidissement, moteur froid, contact coupé et voiture à plat. Il doit se situer entre les repères mini et maxi ; selon les notices Peugeot 208 et Citroën C3, proche du repère maxi sans jamais le dépasser. Selon la notice Seat Ibiza, moteur chaud, il peut se situer légèrement au-dessus de la marque supérieure ({{cite:notice-peugeot-208|p. 167}} ; {{cite:notice-citroen-c3|p. 113}} ; {{cite:notice-seat-ibiza|p. 298}}).
-
-La notice Seat Ibiza demande de ne jamais ouvrir le bouchon du vase d'expansion tant que le moteur est chaud : le circuit est sous pression, risque de brûlures ({{cite:notice-seat-ibiza|p. 298}}). La notice Peugeot 208 demande d'attendre au moins une heure après l'arrêt du moteur ; pour une intervention urgente, elle demande de dévisser le bouchon de deux tours, avec un chiffon, pour laisser retomber la pression ({{cite:notice-peugeot-208|p. 167}}).
-
-## Niveau proche du mini ou en dessous : faire l'appoint
-
-{{repere:ligne-1}}
-
-{{verdict:ligne-1}}, selon l'encadré. Moteur froid, complétez jusqu'au repère maxi avec le liquide que demande votre notice : les notices Peugeot 208 et Citroën C3 jugent l'appoint impératif quand le niveau est proche du repère mini ou en dessous, et les notices Renault Clio 5 et Dacia Sandero 3 demandent de compléter avant qu'il ne l'atteigne.
-
-Selon la notice Seat Ibiza, couvrez le bouchon d'un chiffon et dévissez-le doucement, puis complétez jusqu'à obtenir un niveau stable. Revissez ensuite le bouchon correctement ({{cite:notice-seat-ibiza|p. 298}}).
-
-Les notices Renault Clio 5 et Dacia Sandero 3 rappellent de ne jamais verser de liquide froid dans un moteur très chaud ({{cite:notice-renault-clio-5|p. 387}} ; {{cite:notice-dacia-sandero-3|p. 350}}).
-
-## Vase d'expansion vide : puis-je rouler ?
-
-{{repere:ligne-2}}
-
-{{verdict:ligne-2}}, selon l'encadré. La notice Seat Ibiza demande de ne faire l'appoint que s'il reste du liquide dans le vase, sinon le moteur peut être endommagé. S'il est vide, elle demande de s'arrêter et de faire appel à un spécialiste en mesure de dépanner la voiture.
-
-Les notices Renault Clio 5 et Dacia Sandero 3 parlent du bocal vide dans leur tableau « Le moteur chauffe », témoin de température allumé : ce témoin allumé, elles demandent de s'arrêter, comme la ligne du voyant de température plus bas ({{cite:notice-renault-clio-5|p. 387}} ; {{cite:notice-dacia-sandero-3|p. 349}}).
-
-## Ma voiture consomme du liquide de refroidissement : est-ce normal ?
-
-{{repere:ligne-3}}
-
-Un appoint entre deux révisions est normal, selon la notice Peugeot 208 ({{cite:notice-peugeot-208|p. 167}}). Une baisse anormale ou répétée du niveau ne l'est pas : les notices Renault Clio 5 et Dacia Sandero 3 demandent alors de consulter un représentant de la marque. La notice Seat Ibiza demande de faire inspecter le circuit par un atelier spécialisé si la voiture perd du liquide : {{verdict:ligne-3}}, selon l'encadré.
-
-En cas de fuite, la notice Toyota Yaris demande de vérifier, moteur suffisamment refroidi, que les durites et le radiateur ne présentent pas de fuites ({{cite:notice-toyota-yaris|p. 322-323}}). Si le liquide bouillonne dans le bocal, ou si le moteur chauffe, voyez la page [moteur qui surchauffe](/moteur-qui-surchauffe/).
-
-## Liquide marron dans le vase d'expansion
-
-{{repere:ligne-4}}
-
-{{verdict:ligne-4}}, selon l'encadré. Selon la notice Seat Ibiza, un liquide marron au lieu de lilas veut dire que l'additif G12evo a été mélangé avec un liquide inadapté : il doit être remplacé immédiatement. Aucune autre notice lue ne parle de la couleur du liquide.
-
-## Voyant de température rouge
-
-{{repere:temperature-rouge}}
-
-Le voyant de température rouge signale un moteur qui surchauffe ou un manque de liquide : {{verdict:temperature-rouge}}, selon l'encadré. La page [moteur qui surchauffe](/moteur-qui-surchauffe/) dit quoi faire pas à pas.
-
-## Quand changer le liquide de refroidissement ?
-
-À l'échéance du document d'entretien de votre voiture, selon les notices Renault Clio 5 et Dacia Sandero 3. Parmi les notices lues, aucune ne donne de durée ni de kilométrage ({{cite:notice-renault-clio-5|p. 334-335}} ; {{cite:notice-dacia-sandero-3|p. 298}}). La notice Seat Ibiza demande aussi de remplacer sans attendre un liquide devenu marron.
-
-## Ce que dit chaque notice sur le liquide de refroidissement
+Celui que demande sa notice. Elle ne le nomme pas ? Demandez la référence à un garage de la marque ({{cite:notice-seat-ibiza|p. 297}} ; {{cite:notice-renault-clio-5|p. 334-335}} ; {{cite:notice-dacia-sandero-3|p. 298}} ; {{cite:notice-peugeot-208|p. 167}} ; {{cite:notice-citroen-c3|p. 113}}).
 
 {{tableau}}
 
-| Notice | Liquide à mettre | Contrôle du niveau | Appoint | Vase vide ou perte de liquide |
-|---|---|---|---|---|
-| Peugeot 208 | Non nommé dans la rubrique | Moteur froid ; proche du repère maxi, sans le dépasser | Normal entre deux révisions ; impératif près du repère mini ou en dessous | Non traité dans la rubrique |
-| Citroën C3 | Non nommé dans la rubrique | Proche du repère maxi, sans le dépasser | Impératif près du repère mini ou en dessous | Non traité dans la rubrique |
-| Renault Clio 5 phase 2 | Produits agréés par les services techniques de la marque | À froid, contact coupé, sur sol horizontal ; entre les repères mini et maxi | Avant que le niveau n'atteigne le repère mini | Baisse anormale ou répétée : représentant de la marque ; moteur qui chauffe, témoin allumé : s'arrêter |
-| Dacia Sandero 3 | Comme Renault Clio 5 | Comme Renault Clio 5 | Comme Renault Clio 5 | Comme Renault Clio 5 |
-| Seat Ibiza | Eau et au moins 40 % d'additif G12evo, couleur lilas ; jamais mélangé avec un liquide non homologué | Moteur froid, voiture à plat, contact coupé ; entre les repères | Sous le repère mini, seulement s'il reste du liquide | Vase vide : s'arrêter, spécialiste ; perte : atelier spécialisé |
+| Votre voiture | Le liquide à mettre |
+|---|---|
+| Seat Ibiza (5e génération) | De l'eau distillée et 40 à 60 % d'additif G12evo (TL-VW 774 L), de couleur lilas |
+| Renault Clio 5 (phase 2) et Dacia Sandero 3 (depuis octobre 2025) | Un produit agréé par la marque, contre le gel et contre la corrosion |
+| Peugeot 208 (2e génération) et Citroën C3 (3e génération) | La notice ne le nomme pas : demandez à un garage de la marque |
 
-Le tableau résume les notices lues ({{cite:notice-peugeot-208|p. 167}} ; {{cite:notice-citroen-c3|p. 113}} ; {{cite:notice-renault-clio-5|p. 334-335 et 387}} ; {{cite:notice-dacia-sandero-3|p. 298, 349 et 350}} ; {{cite:notice-seat-ibiza|p. 297-298}}). La notice Toyota Yaris n'a été lue que pour son voyant de température et la surchauffe (durites et radiateur). Pour une autre voiture, sa notice fait foi.
+## Où lire le niveau ?
+
+Sous le capot, sur un bocal transparent qu'on appelle aussi « vase d'expansion ». Pas besoin de l'ouvrir.
+
+{{illustration}}
+
+1. Garez-vous à plat, coupez le contact et laissez refroidir le moteur.
+2. Ouvrez le capot et cherchez le bocal : votre notice montre où il est. Gardez les mains loin du ventilateur, qui peut démarrer même contact coupé ({{cite:notice-seat-ibiza|p. 298}} ; {{cite:notice-renault-clio-5|p. 334}} ; {{cite:notice-dacia-sandero-3|p. 298}}).
+3. Lisez le niveau. Il doit être entre MIN et MAX, et même près du MAX sur une Peugeot 208 ou une Citroën C3 ({{cite:notice-peugeot-208|p. 167}} ; {{cite:notice-citroen-c3|p. 113}}).
+
+Le moteur est encore chaud ? Le niveau monte : sur une Seat Ibiza, il peut dépasser un peu le MAX ({{cite:notice-seat-ibiza|p. 298}}). Attendez qu'il refroidisse pour en être sûr.
+
+## Rajouter du liquide de refroidissement
+
+Seulement s'il en reste dans le bocal. S'il est vide, n'ajoutez rien : la notice de la Seat Ibiza prévient que le moteur pourrait s'abîmer ({{cite:notice-seat-ibiza|p. 298}}).
+
+1. Attendez que le moteur soit froid, au moins une heure après l'avoir coupé ({{cite:notice-peugeot-208|p. 167}}). Le circuit est sous pression : ouvert à chaud, il peut vous brûler.
+2. Couvrez le bouchon d'un chiffon, et dévissez-le doucement.
+3. Versez le liquide que demande votre notice, jusqu'au MAX, sans le dépasser.
+4. Le niveau ne bouge plus ? Revissez bien le bouchon ({{cite:notice-seat-ibiza|p. 298}}).
+
+N'attendez pas que le liquide passe sous le MIN : les notices des Renault Clio 5 et Dacia Sandero 3 demandent de compléter avant ({{cite:notice-renault-clio-5|p. 334}} ; {{cite:notice-dacia-sandero-3|p. 298}}). Et ne versez jamais de liquide froid dans un moteur très chaud ({{cite:notice-renault-clio-5|p. 387}} ; {{cite:notice-dacia-sandero-3|p. 350}}).
+
+## Le niveau baisse : est-ce normal ?
+
+Un appoint de temps en temps, oui. Sur une Peugeot 208, la notice trouve normal d'en faire un entre deux révisions ({{cite:notice-peugeot-208|p. 167}}).
+
+S'il baisse encore et encore, ou si la voiture perd du liquide, montrez-la à un garage de la marque ou à un atelier spécialisé ({{cite:notice-renault-clio-5|p. 335}} ; {{cite:notice-dacia-sandero-3|p. 298}} ; {{cite:notice-seat-ibiza|p. 298}}). En attendant, moteur refroidi, regardez si les durites, ces tuyaux en caoutchouc, ou le radiateur fuient ({{cite:notice-toyota-yaris|p. 322-323}}).
+
+Le liquide bouillonne dans le bocal, ou le moteur chauffe ? Suivez la page [moteur qui surchauffe](/moteur-qui-surchauffe/), pas à pas.
+
+## Rose, lilas, bleu, G12 : peut-on les mélanger ?
+
+Non, pas sans savoir. Pour la Seat Ibiza, dont le liquide est lilas, la notice demande de ne pas mélanger le G12evo avec du G13, du G12++, du G12+, du G12 (rouge) ou du G11 (bleu-vert) : le circuit serait moins bien protégé contre la corrosion ({{cite:notice-seat-ibiza|p. 297}}).
+
+Ne choisissez pas à la couleur. Parmi les notices lues, seule celle de la Seat Ibiza en parle ; les autres renvoient à la marque ou ne disent rien.
+
+{{cas:4}}
+
+## Ce que ça coûte
+
+{{pannes}}
+
+## Vous vous demandez aussi
+
+### Antigel : jusqu'à quelle température protège-t-il ?
+
+Cela dépend du mélange. Sur une Seat Ibiza, celui d'origine protège jusqu'à -25 °C, avec au moins 40 % d'additif. Par grand froid, on peut monter à 60 %, pas plus : au-delà, il protège et refroidit moins bien ({{cite:notice-seat-ibiza|p. 297}}).
+
+### Peut-on mettre seulement de l'eau ?
+
+Pas sur une Seat Ibiza : il faut au moins 40 % d'additif, même l'été. Sans assez d'antigel, le liquide peut geler par grand froid et immobiliser la voiture ({{cite:notice-seat-ibiza|p. 297}}). Pour une autre voiture, suivez sa notice.
+
+### Quand faut-il changer le liquide de refroidissement ?
+
+Quand votre carnet d'entretien le prévoit. Aucune notice lue ne donne de durée ni de kilométrage : celles des Renault Clio 5 et Dacia Sandero 3 renvoient à ce carnet ({{cite:notice-renault-clio-5|p. 335}} ; {{cite:notice-dacia-sandero-3|p. 298}}).

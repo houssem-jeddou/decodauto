@@ -20,13 +20,15 @@
 # - Lot P1 de l'audit n° 2 (30/11/2026) : notices Fiat Panda p. 204, 500 p. 182, 500L p. 226 et Punto p. 252 ajoutées ;
 #   réponse directe changée (Toyota n'est plus la seule notice lue à donner un grade) : encadré à revalider par Houssem
 #   (paquet travaux/etape-12/lot-p1-grades-huile/paquet-p1.md) ; lecture d'un bidon et classes ACEA C rassemblées ici.
+# Format 3 le 30/12/2026 (demande de changement n° 51, lot 3) : mêmes title et H1 ; réponse directe, situations, texte et prix
+#   récrits, jamais validés : à valider par Houssem avec le lot 3.
 id: huile-moteur
 title: "Huile moteur, vidange : quelle huile mettre et quand vidanger ?"
 h1: "Huile moteur : quelle huile mettre dans ma voiture, et quand faire la vidange ?"
-description: "L'huile à mettre est celle du plan d'entretien de votre voiture, pas un grade choisi seul ; la vidange, à son échéance. Erreur d'huile : ce que dit Seat."
+description: "Quelle huile moteur mettre (5W30, 5W40…), que lire sur le bidon, quand faire la vidange et à quel prix. Mauvaise huile versée : que faire."
 libelle_court: Huile moteur
 question_decision: "Quelle huile mettre dans mon moteur, et à quel moment faire la vidange ?"
-reponse_directe: "Celle que demande le plan ou le document d'entretien de votre voiture : parmi les notices lues, celles de Toyota et de Fiat citent des grades. La vidange se fait à l'échéance de ce plan, que rappelle le combiné."
+reponse_directe: "Mettez l'huile que demande la notice ou le carnet d'entretien de votre voiture : le même grade (5W30, 5W40…) et la même norme doivent être sur le bidon. Faites la vidange quand le carnet ou le tableau de bord la réclame."
 situations:
   - voyant: entretien-vidange
   - situation: "Vous avez versé une huile moteur différente de celle que demande la notice ou le plan d'entretien"
@@ -67,11 +69,59 @@ situations:
 voyants:
   - entretien-vidange
 element_unique: tableau
-format: 2
+format: 3
+format3:
+  cas:
+    - place: haut
+      ligne: 1
+      titre: "La voiture réclame une vidange"
+      consigne: "Vous pouvez rouler. Faites la révision ou la vidange dans les jours qui viennent."
+      suite: "Le voyant Service est allumé aussi ? Roulez prudemment et allez-y au plus tôt. Après l'entretien, faites remettre l'indicateur à zéro."
+      lien:
+        page: voyant-huile
+        libelle: Voir pour ma voiture
+    - place: haut
+      ligne: 2
+      dessin: bidon
+      titre: "J'ai mis une autre huile que celle prévue"
+      consigne: "Faites changer l'huile dès que possible par un garage."
+      suite: "Sur une Seat Ibiza, vous pouvez rouler si vous en avez versé un demi-litre au plus. Au-delà, ne forcez pas le moteur : 80 km/h au plus, et pas plus de 300 km. Une autre voiture ? Demandez d'abord à un garage de la marque."
+    - place: haut
+      ligne: 3
+      dessin: bidon-doute
+      titre: "Je ne sais pas si l'huile versée convient"
+      consigne: "Ne démarrez pas le moteur. Demandez d'abord si elle convient."
+      suite: "Appelez un garage de la marque ou l'assistance, avec ce qui est écrit sur le bidon."
+    - place: haut
+      ligne: 4
+      dessin: goutte
+      titre: "J'ai versé autre chose que de l'huile"
+      consigne: "Ne démarrez pas le moteur."
+      suite: "Il pourrait être abîmé. Appelez l'assistance ou un garage de la marque."
+  note_prix: "Montant relevé en décembre 2026 chez deux éditeurs, pièce et main-d'œuvre comprises. « Selon la voiture » : les prix varient trop pour donner un chiffre, demandez un devis."
+  sommaire:
+    - vers: Quelle huile moteur pour votre voiture ?
+      libelle: Quelle huile mettre
+    - vers: "5W30, 5W40, 15W40 : que veulent dire ces chiffres ?"
+      libelle: "5W30, 5W40 : le sens"
+    - vers: Que lire sur le bidon ?
+      libelle: Que lire sur le bidon
+    - vers: Quand faire la vidange ?
+      libelle: Quand faire la vidange
+    - vers: Ce que ça coûte
+      libelle: Ce que ça coûte
+    - vers: Vous vous demandez aussi
+      libelle: "Diesel, quantité, additif"
+  ensuite:
+    niveau-huile: "Vérifier le niveau d'huile, et en rajouter"
+    huile-5w30: "Huile 5W30 : pour quelles voitures ?"
+    huile-5w40: "Huile 5W40 : pour quelles voitures ?"
+    huile-10w40: "Huile 10W40 : pour quelles voitures ?"
+    moteur-puretech: "Moteur PureTech : ce qu'il faut surveiller"
 illustration:
   fichier: huile-moteur-choisir
   alt: "À gauche, le plan d'entretien de la voiture ; à droite, l'étiquette d'un bidon sans marque, avec la norme mise en avant, puis la classe ACEA et le grade"
-  legende: "L'huile à mettre est celle que demande le plan ou le document d'entretien de votre voiture : sur le bidon, cherchez la norme qu'il indique."
+  legende: "Comparez le carnet d'entretien et l'étiquette du bidon : la norme doit être la même."
 normes:
   - "Celles du plan ou du document d'entretien de votre voiture (Peugeot 208, Citroën C3, Renault Clio 5, Dacia Sandero 3)"
   - "chez Seat Ibiza, une huile conforme aux normes VW"
@@ -86,11 +136,6 @@ quand_changer:
     - notice-dacia-sandero-3
     - notice-seat-ibiza
 cout_probable:
-  pieces:
-    - appoint-huile
-    - vidange
-    - filtre-a-huile
-    - moteur
   base_de_calcul: "La dépense va de l'appoint d'huile, que vous faites vous-même, à la vidange avec son filtre à huile (entretien). Elle peut aller jusqu'au moteur, la tranche la plus lourde, si une huile non conforme y reste : la notice Seat Ibiza parle alors d'un danger de dégâts sur le moteur."
   sources:
     - notice-seat-ibiza
@@ -125,114 +170,122 @@ prochaine_revue: 2027-11-17
 # et validée le 17/11/2026 à 22 h 44 (lot C5, travaux/etape-11/lot-c5/paquet-lot-c5.md, §7).
 # Encadré revalidé par Houssem le 30/11/2026 à 16 h 10 (lot P1, point V3 du paquet travaux/etape-12/lot-p1-grades-huile/paquet-p1.md).
 validation: 0d2bef0db0e27bb1f1e870f9ce155535ee7a6d66665e28d2db0899bea1a790a3
+causes:
+  - cause: "Rajouter de l'huile"
+    explication: "Vous le faites vous-même, avec l'huile que demande votre notice."
+    pieces:
+      - appoint-huile
+    prix: le prix du bidon
+  - cause: "Une vidange au garage"
+    explication: "Prix d'une vidange simple, filtre à huile compris : une révision complète coûte plus cher."
+    pieces:
+      - vidange
+  - cause: "Un moteur abîmé par la mauvaise huile"
+    explication: "C'est le risque si elle reste dans le moteur, dit la notice de la Seat Ibiza."
+    pieces:
+      - moteur
+    prix: selon la voiture
 ---
 
-## Quelle huile moteur mettre dans ma voiture ?
+## Quelle huile moteur pour votre voiture ?
 
-Celle que demande le plan ou le document d'entretien de votre voiture pour son moteur. La notice Peugeot 208 demande une huile qui corresponde à la motorisation et soit conforme au plan d'entretien ; la notice Citroën C3, conforme aux recommandations du constructeur. Les notices Renault Clio 5 et Dacia Sandero 3 renvoient la qualité d'huile au document d'entretien du véhicule ({{cite:notice-peugeot-208|p. 166}} ; {{cite:notice-citroen-c3|p. 113}} ; {{cite:notice-renault-clio-5|p. 333}} ; {{cite:notice-dacia-sandero-3|p. 296}}).
-
-La notice Seat Ibiza demande une huile conforme aux normes VW, à la vidange comme pour un appoint, et recommande de confier le changement d'huile à un professionnel. Chez Peugeot, une huile non recommandée peut faire perdre la garantie contractuelle en cas de défaillance du moteur ({{cite:notice-seat-ibiza|p. 293}} ; {{cite:notice-peugeot-208|p. 166}}).
-
-Le plan d'entretien Peugeot est fourni avec le véhicule ou disponible auprès du réseau ou d'un atelier qualifié. Pour la capacité de vidange d'une Renault ou d'une Dacia, la notice renvoie au document d'entretien ou à un représentant de la marque.
-
-## Huile moteur pour diesel ou pour essence : laquelle choisir ?
-
-Celle que le plan d'entretien donne pour votre moteur : parmi les notices lues, aucune ne donne une huile valable pour tous les diesels ou pour tous les moteurs essence. Les notices Fiat lues donnent une huile par moteur : 5W-40 ACEA C3 pour des moteurs essence, 0W-30 pour les TwinAir des 500 et 500L, 5W-30 ou 0W-30 pour les diesels selon la version ({{cite:notice-fiat-panda|p. 204}} ; {{cite:notice-fiat-500|p. 182}}). La notice Seat Ibiza distingue aussi les deux, pour un appoint d'urgence fait une fois, de 0,5 litre au plus, quand l'huile recommandée manque ({{cite:notice-seat-ibiza|p. 293}}).
-
-| Moteur | Huiles admises pour un appoint d'urgence sur une Seat Ibiza, selon sa notice |
-|---|---|
-| Essence | VW 504 00, VW 502 00, VW 508 00, ACEA C3 ou API SN |
-| Diesel | VW 507 00, VW 505 01, ACEA C3 ou API CK-4 |
-
-C'est une solution d'urgence, jusqu'à la prochaine vidange : la notice demande de faire remplacer l'huile par un atelier spécialisé.
-
-## 5W30, 15W40, SAE 30 : que disent les notices des grades ?
-
-Ce sont des grades de viscosité SAE. Selon la notice Toyota Yaris (génération 2020, non hybride), le nombre avant le W dit l'aptitude de l'huile au démarrage à froid ; le nombre après le W, sa viscosité à température élevée. Pour son moteur essence, elle recommande « de préférence » la 0W-16, n'admet la 0W-20 que faute de 0W-16, jusqu'à la vidange suivante, et cite aussi la 5W-30 ({{cite:notice-toyota-yaris|p. 330}}).
-
-Les notices Fiat Panda, 500, 500L et Punto citent la 5W-40, la 5W-30 et la 0W-30, chacune pour des moteurs précis : les pages [huile 5W40](/huile-moteur/5w40/) et [huile 5W30](/huile-moteur/5w30/) en donnent le tableau. Les notices Peugeot 208, Citroën C3, Renault Clio 5 et Dacia Sandero 3 ne citent aucun grade ; la notice Seat Ibiza cite seulement la classe ACEA C3 et des normes VW et API.
-
-Trois notices Ford n'admettent la 10W40 que pour un appoint, faute de l'huile prévue : voyez la page [huile 10W40](/huile-moteur/10w40/). Aucune notice lue ne cite la 15W40, la 20W50, la SAE 30, la 10W50, la 10W60 ni la 85W140 : faute de source, cette page n'en dit pas plus.
-
-Sur le bidon, cherchez la norme que demande votre plan d'entretien.
-
-## Ce qu'on lit sur un bidon d'huile
-
-| Mention sur le bidon | Ce qu'elle veut dire | Selon |
-|---|---|---|
-| SAE 5W-30 (par exemple) | Grade de viscosité : 5W pour le démarrage à froid, 30 pour la viscosité à température élevée | Notice Toyota Yaris |
-| Symbole service API, en haut « API SERVICE » et un code (par exemple SP) | Qualité d'huile désignée par l'API (American Petroleum Institute) | Notice Toyota Yaris |
-| Bas du symbole API : « Resource-Conserving » | L'huile contribue à économiser le carburant et à protéger l'environnement | Notice Toyota Yaris |
-| Symbole de certification ILSAC, sur l'avant du bidon | Certification de l'ILSAC (International Lubricant Specification Advisory Committee) | Notice Toyota Yaris |
-| ACEA C2, C3 ou C4 | Classe C : huile compatible avec le catalyseur et le filtre à particules | Document ACEA (traduction decodauto) |
-| Norme d'un constructeur (par exemple FIAT 9.55535-S2 ou VW 504 00) | La norme que demande la notice : Fiat, une qualification FIAT ; Seat, les normes VW | Notices Fiat et Seat Ibiza |
-
-Le tableau résume les sources lues ({{cite:notice-toyota-yaris|p. 330-331}} ; {{cite:acea-oil-sequences-2023|p. 4}} ; {{cite:notice-fiat-panda|p. 204}} ; {{cite:notice-seat-ibiza|p. 293}}).
-
-Les classes C sont celles du document « Oil Sequences » 2023 de l'ACEA, en anglais (traduction decodauto) : des huiles compatibles avec les catalyseurs et les filtres à particules des moteurs essence et diesel, dites « Low SAPS », un terme que les passages lus ne définissent pas. C2 et C3 sont à niveau de SAPS moyen, C4 à niveau faible, toutes prévues pour des intervalles de vidange allongés ; le document prévient que certaines catégories peuvent ne pas convenir à certains moteurs ({{cite:acea-oil-sequences-2023|p. 4}}).
-
-## Quand faire la vidange ?
-
-{{repere:entretien-vidange}}
-
-À l'échéance du plan ou du document d'entretien, que rappellent l'indicateur d'entretien et le message de vidange : {{verdict:entretien-vidange}}, selon l'encadré. Chez Renault et Dacia, suivant le véhicule, l'autonomie de vidange s'adapte au style de conduite (roulage fréquent à faible vitesse, porte-à-porte, ralenti prolongé, remorque) et peut diminuer plus vite que les kilomètres parcourus ({{cite:notice-renault-clio-5|p. 122}} ; {{cite:notice-dacia-sandero-3|p. 99}}). Chez Seat, le calcul de la vidange, au plus 2 ans, tient compte des conditions d'utilisation et du style de conduite ({{cite:notice-seat-ibiza|p. 90}}).
-
-La notice Seat Ibiza ajoute qu'en conditions difficiles, certains travaux d'entretien se font avant la prochaine date de révision prévue : carburant à forte teneur en soufre, trajets courts fréquents, ralenti prolongé, zones poussiéreuses, remorque, circulation dense en ville, usage surtout en hiver. Elle ne dit pas que la vidange en fait partie. Son entretien flexible utilise une huile longue durée (LongLife) ({{cite:notice-seat-ibiza|p. 316}}).
-
-Le filtre à huile se change à chaque vidange, selon les notices Peugeot 208 et Citroën C3 ({{cite:notice-peugeot-208|p. 168}} ; {{cite:notice-citroen-c3|p. 114}}).
-
-## Vidange : les mises en garde des notices
-
-La notice Seat Ibiza recommande de faire faire la vidange par un service technique, et de ne la faire soi-même qu'avec les connaissances requises. Elle demande de laisser refroidir le moteur, l'huile chaude pouvant brûler, et de porter des lunettes de protection. Les notices Renault Clio 5 et Dacia Sandero 3 mettent aussi en garde contre les brûlures d'une vidange moteur chaud ({{cite:notice-seat-ibiza|p. 296}} ; {{cite:notice-renault-clio-5|p. 333}} ; {{cite:notice-dacia-sandero-3|p. 297}}).
-
-La notice Peugeot 208 demande d'éviter tout contact prolongé de l'huile usagée avec la peau ({{cite:notice-peugeot-208|p. 165}}).
-
-## Que faire de l'huile usagée ?
-
-La notice Peugeot 208 demande de la vider dans les containers réservés à cet usage dans le réseau ou chez un atelier qualifié. Selon la notice Seat Ibiza, elle ne doit jamais aller dans les égouts ni dans le sol, et se garde hors de portée des enfants : elle est toxique ({{cite:notice-peugeot-208|p. 166}} ; {{cite:notice-seat-ibiza|p. 296}}).
-
-## Ma voiture consomme de l'huile : est-ce normal ?
-
-Faire des appoints entre deux vidanges est normal, selon les notices Peugeot 208, Citroën C3, Renault Clio 5 et Dacia Sandero 3 ; la page [niveau d'huile](/huile-moteur/verifier-niveau/) dit comment vérifier le niveau, faire l'appoint et quand une consommation doit vous alerter.
-
-## J'ai mis une autre huile que celle préconisée : que faire ?
-
-{{repere:ligne-2}}
-
-{{verdict:ligne-2}}, selon l'encadré. Parmi les notices lues, seule la notice Seat Ibiza le prévoit : avec 0,5 litre au plus d'une autre huile, vous pouvez continuer à rouler ; au-delà, roulez moteur à faible charge, à 80 km/h au plus et sur 300 km environ au plus. Dans les deux cas, faites changer l'huile dès que possible par un atelier spécialisé.
-
-Ces limites sont celles de la notice Seat Ibiza : pour une autre voiture, demandez l'avis du réseau de la marque. La même notice ne peut pas exclure tout à fait des dégâts sur le moteur ou sur le filtre à particules, et ces dégâts sont à la charge du conducteur.
-
-## Je ne sais pas si l'huile versée convient
-
-{{repere:ligne-3}}
-
-{{verdict:ligne-3}}, selon l'encadré : en cas de doute, la notice Seat Ibiza demande d'éviter de démarrer le moteur et de faire appel à l'assistance du service technique.
-
-## J'ai versé autre chose que de l'huile moteur
-
-{{repere:ligne-4}}
-
-{{verdict:ligne-4}}, selon l'encadré : ne démarrez pas le moteur et faites appel à l'assistance, comme le demande la notice Seat Ibiza, la seule notice lue qui le prévoit.
-
-## Faut-il ajouter un additif à l'huile moteur ?
-
-Non : les notices Peugeot 208 et Citroën C3 demandent de ne jamais utiliser d'additif dans l'huile moteur, pour préserver la fiabilité des moteurs et les dispositifs d'antipollution. La notice Seat Ibiza l'interdit aussi, et précise que les dommages causés par ces additifs ne sont pas couverts par la garantie ({{cite:notice-seat-ibiza|p. 294}}).
-
-## Ce que dit chaque notice sur l'huile moteur
+Aucune huile ne convient à toutes les voitures : la bonne dépend du moteur, et c'est le constructeur qui la choisit. Cherchez-la dans la notice, ou dans le carnet d'entretien (certains disent « plan d'entretien ») ({{cite:notice-peugeot-208|p. 166}} ; {{cite:notice-citroen-c3|p. 113}} ; {{cite:notice-renault-clio-5|p. 333}} ; {{cite:notice-dacia-sandero-3|p. 296}} ; {{cite:notice-seat-ibiza|p. 293}} ; {{cite:notice-toyota-yaris|p. 330}} ; {{cite:notice-fiat-panda|p. 204}} ; {{cite:notice-fiat-punto|p. 252}} ; {{cite:notice-fiat-500|p. 182}} ; {{cite:notice-fiat-500l|p. 226}}).
 
 {{tableau}}
 
-| Notice | Huile à mettre | Vidange |
-|---|---|---|
-| Peugeot 208 | Conforme à la motorisation et au plan d'entretien fourni avec le véhicule ; jamais d'additif | À l'échéance du plan d'entretien, rappelée par l'indicateur d'entretien ; filtre à huile changé à chaque vidange |
-| Citroën C3 | Conforme à la motorisation et aux recommandations du constructeur ; jamais d'additif | Filtre à huile changé à chaque vidange |
-| Renault Clio 5 phase 2 | Qualité d'huile : document d'entretien du véhicule | Périodicité : document d'entretien ; suivant le véhicule, l'autonomie de vidange s'adapte au style de conduite |
-| Dacia Sandero 3 | Qualité d'huile : document d'entretien du véhicule | Comme Renault Clio 5 |
-| Seat Ibiza | Conforme aux normes VW ; jamais d'additif ; appoint d'urgence de 0,5 litre au plus, une fois, avec les normes listées plus haut | Au plus 2 ans, selon les conditions d'utilisation et le style de conduite ; vidange par un service technique recommandée |
-| Toyota Yaris | Moteur essence : 0W-16 de préférence ; 0W-20 faute de 0W-16, jusqu'à la vidange suivante ; 5W-30 | Message « Entretien d'huile requis » : faire vidanger l'huile moteur et changer le filtre |
-| Fiat Panda (2e génération), 500, 500L et Punto | Une huile par moteur : 5W-40 ACEA C3 pour des moteurs essence ; 0W-30 pour les 500 et 500L TwinAir ; 5W-30 ou 0W-30 pour les diesels selon la version ; 500 et 500L : faute de l'huile prévue, appoint avec un produit aux caractéristiques indiquées | Selon le plan d'entretien programmé |
+| Votre voiture | L'huile que demande sa notice |
+|---|---|
+| Peugeot 208 (2e génération) | Celle du carnet d'entretien, selon le moteur : la notice ne donne pas de grade |
+| Citroën C3 (3e génération) | Celle que le constructeur recommande pour le moteur : pas de grade non plus |
+| Renault Clio 5 (phase 2) et Dacia Sandero 3 (depuis octobre 2025) | Celle du carnet d'entretien |
+| Seat Ibiza (5e génération) | Une huile aux normes VW |
+| Toyota Yaris essence, non hybride (depuis 2020) | 0W-16 de préférence, ou 5W-30. La 0W-20 dépanne, jusqu'à la vidange suivante |
+| Fiat Panda (2e génération) et Fiat Punto (notice de 2011) | 5W-40 en essence, 5W-30 en diesel |
+| Fiat 500 (notice de 2017) | 5W-40 en essence, 0W-30 pour le TwinAir et le diesel Euro 6, 5W-30 pour le diesel Euro 5 |
+| Fiat 500L (notice de 2018) | 5W-40 en essence, 0W-30 pour le TwinAir et le diesel |
 
-Le tableau résume les notices lues ({{cite:notice-peugeot-208|p. 19-20, 166 et 168}} ; {{cite:notice-citroen-c3|p. 112-114}} ; {{cite:notice-renault-clio-5|p. 122 et 333}} ; {{cite:notice-dacia-sandero-3|p. 99 et 296}} ; {{cite:notice-seat-ibiza|p. 90, 293-294 et 296}} ; {{cite:notice-toyota-yaris|p. 300 et 330}} ; {{cite:notice-fiat-panda|p. 204}} ; {{cite:notice-fiat-500|p. 182}} ; {{cite:notice-fiat-500l|p. 226}} ; {{cite:notice-fiat-punto|p. 252}}). Pour une autre voiture, sa notice et son plan d'entretien font foi.
+Vous n'avez plus le carnet ? Demandez la référence à un garage de la marque. Sur une Peugeot 208, une huile non recommandée peut faire perdre la garantie si le moteur casse ({{cite:notice-peugeot-208|p. 166}}).
 
-La page [voyant huile](/voyants/huile/) explique les voyants d'huile, et le dossier [moteur PureTech](/moteur-puretech/) traite de l'huile de ces moteurs.
+### La bonne huile est introuvable
+
+Sur une Seat Ibiza, la notice permet un dépannage : un demi-litre au plus, une seule fois, avec une huile à l'une de ces normes ({{cite:notice-seat-ibiza|p. 293}}).
+
+- **Essence** : VW 504 00, VW 502 00, VW 508 00, ACEA C3 ou API SN.
+- **Diesel** : VW 507 00, VW 505 01, ACEA C3 ou API CK-4.
+
+Un atelier doit ensuite remplacer l'huile. Pour une autre voiture, demandez à un garage de la marque avant de verser quoi que ce soit.
+
+## 5W30, 5W40, 15W40 : que veulent dire ces chiffres ?
+
+C'est le grade de l'huile, autrement dit sa fluidité à froid et à chaud ({{cite:notice-toyota-yaris|p. 330}}).
+
+- **Avant le W, le froid.** Plus le chiffre est petit, plus le moteur démarre facilement par temps froid.
+- **Après le W, le chaud.** Plus le chiffre est grand, mieux l'huile convient à la vitesse et aux grosses charges.
+
+Pour les grades courants, une page dit quelles voitures les demandent : [5W30](/huile-moteur/5w30/), [5W40](/huile-moteur/5w40/) et [10W40](/huile-moteur/10w40/). La 15W40, la 20W50, la SAE 30, la 10W50, la 10W60 et la 85W140 ne sont citées par aucune des notices lues ici.
+
+## Que lire sur le bidon ?
+
+Le grade ne suffit pas. La Toyota Yaris essence et la Fiat Panda diesel acceptent toutes deux une 5W-30, mais pas avec la même norme ({{cite:notice-toyota-yaris|p. 330}} ; {{cite:notice-fiat-panda|p. 204}}). Cherchez donc aussi, sur l'étiquette, la norme que demande votre notice.
+
+| Sur le bidon | Ce que ça veut dire |
+|---|---|
+| SAE 5W-30 | Le grade : à froid, puis à chaud |
+| VW 504 00, par exemple | La norme du constructeur : la même doit être dans votre notice |
+| ACEA C2, C3 ou C4 | Une huile faite pour les voitures à catalyseur et à filtre à particules |
+| API SERVICE et un code, comme SP | Le niveau de qualité, selon l'institut américain du pétrole |
+| Resource-Conserving | Une huile qui aide à moins consommer de carburant |
+| ILSAC | Une autre certification, elle aussi internationale |
+
+Ces mentions sont expliquées par la notice de la Toyota Yaris et par l'ACEA, l'association des constructeurs européens, dont le texte est en anglais (traduction decodauto) ({{cite:notice-toyota-yaris|p. 330-331}} ; {{cite:acea-oil-sequences-2023|p. 4}} ; {{cite:notice-fiat-panda|p. 204}} ; {{cite:notice-seat-ibiza|p. 293}}).
+
+Attention à « C3 » : sur un bidon, c'est une classe d'huile, pas la Citroën C3. Et une huile de classe C ne convient pas à tous les moteurs, prévient l'ACEA ({{cite:acea-oil-sequences-2023|p. 4}}).
+
+## Quand faire la vidange ?
+
+Quand votre carnet d'entretien le prévoit. Le tableau de bord vous le rappelle, par une clé ou un message.
+
+- **Renault Clio 5, Dacia Sandero 3** : sur certaines versions, la date se rapproche si vous roulez souvent lentement, faites du porte-à-porte, laissez tourner au ralenti ou tirez une remorque ({{cite:notice-renault-clio-5|p. 122}} ; {{cite:notice-dacia-sandero-3|p. 99}}).
+- **Seat Ibiza** : avec l'entretien flexible, tous les 2 ans au plus tard, et plus tôt selon votre façon de rouler. Il faut alors une huile longue durée, dite LongLife ({{cite:notice-seat-ibiza|p. 90 et 316}}).
+- **Toyota Yaris** : le message « Entretien d'huile requis » demande une vidange et un filtre neuf ({{cite:notice-toyota-yaris|p. 300}}).
+- **Peugeot 208, Citroën C3** : le filtre à huile se change à chaque vidange ({{cite:notice-peugeot-208|p. 168}} ; {{cite:notice-citroen-c3|p. 114}}).
+
+Petits trajets, embouteillages, poussière, froid, remorque : la notice de la Seat Ibiza avance alors certains entretiens, sans dire si la vidange en fait partie ({{cite:notice-seat-ibiza|p. 316}}).
+
+### Faire la vidange soi-même
+
+La notice de la Seat Ibiza conseille de la confier à un atelier, sauf si vous savez déjà la faire. Dans ce cas :
+
+- laissez d'abord refroidir le moteur : l'huile chaude brûle ({{cite:notice-seat-ibiza|p. 296}} ; {{cite:notice-renault-clio-5|p. 333}} ; {{cite:notice-dacia-sandero-3|p. 297}}) ;
+- portez des lunettes de protection ({{cite:notice-seat-ibiza|p. 296}}) ;
+- ne gardez pas d'huile usagée sur la peau ({{cite:notice-peugeot-208|p. 165}}).
+
+## Ce que ça coûte
+
+{{pannes}}
+
+## Vous vous demandez aussi
+
+### Diesel ou essence : est-ce la même huile ?
+
+Pas forcément. Sur les Fiat Panda, 500, 500L et Punto, l'essence et le diesel n'ont pas la même, et deux moteurs essence d'un même modèle peuvent en demander deux différentes. Aucune notice lue ne donne une huile pour tous les diesels.
+
+### Combien de litres d'huile faut-il ?
+
+Cela dépend du moteur. Pour les Renault Clio 5 et Dacia Sandero 3, la notice renvoie au carnet d'entretien ou à un garage de la marque ({{cite:notice-renault-clio-5|p. 333}} ; {{cite:notice-dacia-sandero-3|p. 296}}).
+
+### Ma voiture consomme de l'huile : est-ce normal ?
+
+Un peu, oui. La page [niveau d'huile](/huile-moteur/verifier-niveau/) dit à partir de quelle quantité il faut s'inquiéter, et comment en rajouter.
+
+### Faut-il ajouter un additif ?
+
+Non. Les notices des Peugeot 208, Citroën C3 et Seat Ibiza l'interdisent ({{cite:notice-peugeot-208|p. 166}} ; {{cite:notice-citroen-c3|p. 112-113}} ; {{cite:notice-seat-ibiza|p. 294}}). Sur la Seat Ibiza, les dégâts causés par un additif ne sont pas couverts par la garantie.
+
+### Une mauvaise huile peut-elle abîmer le moteur ?
+
+Oui, et le filtre à particules aussi, même si vous la faites changer vite. La notice de la Seat Ibiza laisse ces dégâts à votre charge ({{cite:notice-seat-ibiza|p. 294}}).
+
+### Que faire de l'huile usagée ?
+
+Rapportez-la à un garage, dans le bac prévu pour cela ({{cite:notice-peugeot-208|p. 166}}). Elle est toxique : jamais à l'égout ni dans la terre, et hors de portée des enfants ({{cite:notice-seat-ibiza|p. 296}}).

@@ -130,7 +130,11 @@
         "releve_le": "2026-12-30",
         "pages": [
           "voyant-huile",
-          "moteur-puretech"
+          "moteur-puretech",
+          "huile-moteur",
+          "huile-5w30",
+          "huile-5w40",
+          "huile-10w40"
         ]
       }
     },
@@ -301,7 +305,18 @@
     {
       "id": "pneus-hiver",
       "libelle": "Pneus hiver",
-      "tranche": "entretien"
+      "tranche": "entretien",
+      "fourchette": {
+        "valeur": "300-1000",
+        "sources": [
+          "mister-auto-prix-pneus",
+          "vroomly-prix-pneus-hiver"
+        ],
+        "releve_le": "2026-12-30",
+        "pages": [
+          "loi-montagne"
+        ]
+      }
     },
     {
       "id": "chaines-a-neige",
@@ -311,7 +326,18 @@
     {
       "id": "chaussettes-a-neige",
       "libelle": "Chaussettes à neige (la paire)",
-      "tranche": "entretien"
+      "tranche": "entretien",
+      "fourchette": {
+        "valeur": "moins-de-100",
+        "sources": [
+          "idgarages-prix-chaussettes-a-neige",
+          "vroomly-prix-chaussettes-a-neige"
+        ],
+        "releve_le": "2026-12-30",
+        "pages": [
+          "loi-montagne"
+        ]
+      }
     },
     {
       "id": "capteur-ou-sonde",

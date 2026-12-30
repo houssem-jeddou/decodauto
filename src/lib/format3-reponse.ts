@@ -32,7 +32,7 @@ export function pageReponseFormat3(page: PageEditoriale, site: DonneesSite, corp
   return pageFinie(
     c,
     [
-      `<div class="sans-bande"><div class="l haut-reponse">${fil}${h1}${signatureFormat3(page, adresseMethode(site.plan))}<p class="reponse" data-reponse-directe>${texteHtml(reponse)}</p>`,
+      `<div class="sans-bande"><div class="l haut-reponse">${fil}${h1}${signatureFormat3(page, adresseMethode(site.plan), c.lignes, site.sources)}<p class="reponse" data-reponse-directe>${texteHtml(reponse)}</p>`,
       situationsHtml(c, (cas) => imageDuCas(c, cas)),
       `${visuel(c, 'dessous')}</div></div>`,
       corpsDePage(c, corpsHtml, rendu, duType),

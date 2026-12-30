@@ -146,7 +146,7 @@ export function pageOutilFormat3(page: PageEditoriale, site: DonneesSite, corpsH
   const absent = `<section class="absent" data-voyant-absent><h2>${texteHtml(VOYANT_ABSENT.titre)}</h2><p class="fais">${texteHtml(VOYANT_ABSENT.consigne)}</p><p>${texteHtml(VOYANT_ABSENT.suite)}</p></section>`;
 
   const html = [
-    `<div class="ouverture tous sans-bande"><div class="l"><div>${fil}${h1}</div><div>${signatureFormat3(page, adresseMethode(site.plan))}<p class="aide">${texteHtml(liste.aide)}</p></div></div></div>`,
+    `<div class="ouverture tous sans-bande"><div class="l"><div>${fil}${h1}</div><div>${signatureFormat3(page, adresseMethode(site.plan), c.lignes, site.sources)}<p class="aide">${texteHtml(liste.aide)}</p></div></div></div>`,
     `<section class="combine" id="voyants" data-outil-index><div class="l"><div class="deuxgroupes">${GROUPES_ACCUEIL.map((g) => groupeDeDessins(g, 'data-outil-index-groupe', dessinsVersLaListe(g, c.format3, site))).join('')}</div></div></section>`,
     `<div class="l liste" data-encadre-decision data-outil-voyants data-element-unique="outil" role="group" aria-label="${attributHtml(typographier(page.question_decision))}">${groupes.join('')}${absent}</div>`,
     corpsDePage(c, corpsHtml, rendu),

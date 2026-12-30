@@ -43,7 +43,7 @@ import { coutDeLaPage, resoudreLignes, sourcesDeLaPageCitees, type LigneResolue 
 import { CLASSE_CITATION_NOTICE, citation } from './tableau-notices.ts';
 import { emplacementPub } from './emplacements-pub.ts';
 import { indexerPlan } from './plan.ts';
-import { FORMAT2, illustrationEnLigne, insecableApresPage, pageCourte, panneauxDuTexte, titresH2, type PageDuMenu } from './format2.ts';
+import { FORMAT2, illustrationEnLigne, insecableApresPage, pageCourte, panneauxDuTexte, rolesDuTableau, titresH2, type PageDuMenu } from './format2.ts';
 import { dimensionsDessin, imgIllustration } from './images-fichiers.ts';
 import { emplacementsSansRedite } from './pages-citees.ts';
 import { LARGEURS_PHOTOS, LARGEUR_PHOTO_DEFAUT, LARGEUR_PHOTO_DONNEES, adressePhoto, creditPhoto, hauteurPhoto, legendePhoto } from './photos.ts';
@@ -92,7 +92,10 @@ export const FORMAT3 = {
   noticesLues: 'Notices lues :',
   sommaire: 'Sur cette page',
   ensuite: 'À lire ensuite',
+  // Titre des extraits repliés, selon ce que citent les situations (titreDesExtraits) : des notices, des textes officiels, ou les deux.
   extraits: 'Ce que dit chaque notice, mot pour mot',
+  extraitsTextes: 'Ce que dit chaque texte officiel, mot pour mot',
+  extraitsMeles: 'Ce que dit chaque source, mot pour mot',
   sources: 'Sources',
   relu: 'Notices et textes relus le',
   signalerSources: 'Signaler une erreur sur cette page',
@@ -179,10 +182,12 @@ export const mentionFormat3 = (): string => `<span data-mention-ia>${texteHtml(M
 /**
  * Signature, juste sous le H1 et avant toute consigne : le texte est rédigé par une IA, qui en répond et ce qu'il vérifie, la
  * date de mise à jour, le lien vers la méthode. Elle réunit la mention en tête, la signature et la ligne de transparence des
- * autres formats.
+ * autres formats. Une page dont les situations ne citent aucune notice (loi montagne, contrôle technique) dit « dans les textes
+ * officiels » : `lignes` et `sources` le disent.
  */
-export function signatureFormat3(page: Pick<PageEditoriale, 'date_modification'>, lienMethode: string): string {
-  return `<p class="signature" data-signature>${mentionFormat3()}${texteHtml(TEXTES_FORMAT3.signature)} ${texteHtml(`Mis à jour le ${dateAffichee(page.date_modification)}.`)} <a href="${attributHtml(lienMethode)}">${texteHtml(TEXTES_FORMAT3.lienSignature)}</a></p>`;
+export function signatureFormat3(page: Pick<PageEditoriale, 'date_modification'>, lienMethode: string, lignes: readonly Pick<LigneResolue, 'sources'>[], sources: DonneesSite['sources']): string {
+  const surNotices = lignes.length === 0 || lignes.some((l) => sourcesDeLaLigne(l.sources, sources).notices.length > 0);
+  return `<p class="signature" data-signature>${mentionFormat3()}${texteHtml(surNotices ? TEXTES_FORMAT3.signature : TEXTES_FORMAT3.signatureTextes)} ${texteHtml(`Mis à jour le ${dateAffichee(page.date_modification)}.`)} <a href="${attributHtml(lienMethode)}">${texteHtml(TEXTES_FORMAT3.lienSignature)}</a></p>`;
 }
 
 /** Un voyant de la base clignote quand son nom le dit (« Voyant moteur orange clignotant »). */
@@ -314,14 +319,26 @@ export function lampeDuCas(c: Contexte, cas: Cas): string {
 const classeDuNombre = (nombre: number): string => (nombre === 3 ? '' : `n${nombre}`);
 
 /**
- * Adresse du lien qui termine une situation : une partie de la page, ou le choix de la voiture de la page d'un voyant. Cette page est liée
- * dans le plan, construite, et donne bien la consigne de chaque voiture ; sinon la construction échoue.
+ * Page d'un voyant où mène une situation : le choix de la voiture (#da-votre-voiture) si la page l'a. La surchauffe ne l'a pas : sa page
+ * est alors admise seule, quand elle est bien celle du voyant de cette situation et que la page du lien s'ouvre sur ses propres dessins,
+ * jamais sur ce voyant. undefined : lien refusé.
+ */
+export function adresseDuVoyant(cible: { page: string; adresse: string }, voyantDeLaLigne: string | undefined, cas: readonly Cas[], casDesVoyants: ReadonlyMap<string, CasDeVoyant> | undefined): string | undefined {
+  if ([...(casDesVoyants?.values() ?? [])].some((v) => v.page === cible.page && v.voitures)) return `${cible.adresse}#${ID_VOITURES}`;
+  const pageDuVoyant = voyantDeLaLigne !== undefined && casDesVoyants?.get(voyantDeLaLigne)?.page === cible.page;
+  return pageDuVoyant && cas.some((c) => c.dessin !== undefined) ? cible.adresse : undefined;
+}
+
+/**
+ * Adresse du lien qui termine une situation : une partie de la page, ou la page d'un voyant (adresseDuVoyant). Cette page est liée dans le
+ * plan et construite ; sinon la construction échoue.
  */
 function adresseDuLien(c: Contexte, cas: Cas, lien: NonNullable<Cas['lien']>): string {
   if ('vers' in lien) return `#${ancreDeLaPartie(c, lien.vers) ?? echec(c.page, `cas « ${cas.titre} » : lien vers « ${lien.vers} », aucun titre de ce nom dans la page`)}`;
   if (!pagesASuivre(c.page.id, c.site).includes(lien.page)) echec(c.page, `cas « ${cas.titre} » : lien vers la page « ${lien.page} », non liée dans le plan ou non construite`);
-  if (![...(c.site.casDesVoyants?.values() ?? [])].some((v) => v.page === lien.page && v.voitures)) echec(c.page, `cas « ${cas.titre} » : la page « ${lien.page} » ne donne pas la consigne de chaque voiture (« voitures »)`);
-  return `${c.site.plan.get(lien.page)?.adresse ?? ''}#${ID_VOITURES}`;
+  const cible = { page: lien.page, adresse: c.site.plan.get(lien.page)?.adresse ?? '' };
+  return adresseDuVoyant(cible, ligneDuCas(c, cas)?.ligne.voyant, c.format3.cas, c.site.casDesVoyants) ??
+    echec(c.page, `cas « ${cas.titre} » : la page « ${lien.page} » ne donne pas la consigne de chaque voiture (« voitures ») et n'est pas celle du voyant de cette situation, ou la page s'ouvre sur un voyant`);
 }
 
 /** Une situation en liste : l'image (voyant allumé, jauge), le titre, la consigne en grand, la suite. */
@@ -385,8 +402,8 @@ const nomVoiture = (v: Pick<Voiture, 'marque' | 'modele'>): string => `${v.marqu
 type Notice = Pick<SourceDuRegistre, 'titre' | 'categorie' | 'modele'>;
 type AutreVoiture = NonNullable<Format3['voitures']>['autre'];
 
-/** Voiture d'une notice, marque et modèle (« Renault Clio 5 ») : son nom au registre des sources, sans la phase. */
-export const voitureDeLaNotice = (notice: Pick<Notice, 'titre' | 'categorie'>): string => nomCourtSource(notice).replace(/ phase \d+$/, '');
+/** Voiture d'une notice, marque et modèle (« Renault Clio 5 », « Fiat Panda ») : son nom au registre des sources, sans la phase ni la génération entre parenthèses. */
+export const voitureDeLaNotice = (notice: Pick<Notice, 'titre' | 'categorie'>): string => nomCourtSource(notice).replace(/ phase \d+$/, '').replace(/ \([^)]*\)$/, '');
 
 /**
  * Génération, phase ou années du modèle dont la notice est lue, tirées du registre des sources : « 2e génération », « phase 2 »,
@@ -546,7 +563,9 @@ function texteFormat3(c: Contexte, corpsHtml: string, rendu: RenduDuTexte, duTyp
   });
   const manquants = Object.keys(duType).filter((m) => poses.filter((p) => p === m).length !== 1);
   if (manquants.length > 0) echec(c.page, `texte rédigé : « {{${manquants.join('}} », « {{')}}} » attendu une fois, seul dans son paragraphe`);
-  const { html, citations } = rendu(prepare);
+  const { html: rendue, citations } = rendu(prepare);
+  // Longue liste à trois colonnes (« {{tableau:compact}} ») : au téléphone, la troisième passe sous la deuxième (charte-c.css) ; ses rôles restent écrits.
+  const html = rendue.replace(/(<div class="tableau-corps tableau-compact"[^>]*>)(<table\b[\s\S]*?<\/table>)/g, (_tout, bloc: string, table: string) => `${bloc}${rolesDuTableau(table)}`);
   if (!html.startsWith(ENVELOPPE_DU_TEXTE)) echec(c.page, 'texte rédigé absent ou sans son enveloppe');
   let interieur = html.slice(ENVELOPPE_DU_TEXTE.length, html.lastIndexOf('</div>'));
   blocs.forEach((bloc, rang) => {
@@ -638,6 +657,13 @@ export function extraitsDeLaPage(page: Pick<PageEditoriale, 'id'>, format3: Pick
   })];
 }
 
+/** Titre des extraits repliés : « chaque notice », « chaque texte officiel » si aucune notice n'est citée, « chaque source » si la page cite les deux. */
+export function titreDesExtraits(groupes: readonly { citations: readonly Pick<ExtraitCite, 'source'>[] }[], sources: DonneesSite['sources']): string {
+  const surNotice = groupes.flatMap((g) => g.citations).map((e) => sources.get(e.source)?.categorie === 'notice-constructeur');
+  if (surNotice.every(Boolean)) return FORMAT3.extraits;
+  return surNotice.some(Boolean) ? FORMAT3.extraitsMeles : FORMAT3.extraitsTextes;
+}
+
 function extraitsHtml(c: Contexte): string {
   const groupes = extraitsDeLaPage(c.page, c.format3, c.lignes, c.site.voyants);
   if (groupes.length === 0) return '';
@@ -651,7 +677,7 @@ function extraitsHtml(c: Contexte): string {
     for (const e of g.citations) parTexte.set(e.extrait, [...(parTexte.get(e.extrait) ?? []), e]);
     return `<h3>${texteHtml(g.titre)}</h3><ul>${[...parTexte].map(([extrait, cites]) => `<li>${cites.map(nom).join(`${INSECABLE}; `)}${INSECABLE}: <span class="${CLASSE_CITATION_NOTICE}">${citation(extrait)}</span></li>`).join('')}</ul>`;
   });
-  return `<details class="sources" data-extraits><summary>${texteHtml(FORMAT3.extraits)}</summary>${html.join('')}</details>`;
+  return `<details class="sources" data-extraits><summary>${texteHtml(titreDesExtraits(groupes, c.site.sources))}</summary>${html.join('')}</details>`;
 }
 
 /** Ce que compte le titre de « Sources » : « 6 notices, 6 sources officielles, 2 documents techniques, 5 relevés de prix ». */
@@ -753,7 +779,7 @@ export function ouvertureHtml(c: Contexte, o: Ouverture): string {
   return [
     `<div class="haut${o.bande === 'orange' ? '' : ` ${o.bande}`}${o.schema === true ? ' schema' : ''}">`,
     `<div class="bande">${fil}${h1}${o.enseigne !== undefined ? `<div class="enseigne">${pictogrammeDecoratif(o.enseigne)}</div>` : ''}</div>`,
-    signatureFormat3(c.page, adresseMethode(c.site.plan)),
+    signatureFormat3(c.page, adresseMethode(c.site.plan), c.lignes, c.site.sources),
     o.enClair !== undefined ? `<p class="clair" data-en-clair>${texteHtml(o.enClair)}</p>` : '',
     situationsHtml(c, o.image, o.enPlus),
     visuel(c, 'vue'),
@@ -869,7 +895,7 @@ export function pageNiveauFormat3(page: PageEditoriale, site: DonneesSite, corps
   const { fil, h1 } = filEtTitre(c);
   const reponse = page.reponse_directe ?? echec(page, 'réponse directe absente (page informative)');
   const html = [
-    `<div class="sans-bande"><div class="l haut-huile">${fil}${h1}${signatureFormat3(page, adresseMethode(site.plan))}<p class="reponse" data-reponse-directe>${texteHtml(reponse)}</p>${visuel(c, 'photo')}</div></div>`,
+    `<div class="sans-bande"><div class="l haut-huile">${fil}${h1}${signatureFormat3(page, adresseMethode(site.plan), c.lignes, site.sources)}<p class="reponse" data-reponse-directe>${texteHtml(reponse)}</p>${visuel(c, 'photo')}</div></div>`,
     gestesHtml(c),
     lectureHtml(c),
     corpsDePage(c, corpsHtml, rendu),

@@ -19,13 +19,15 @@
 # - Demande de changement n° 50, lot 1 (29/12/2026) : notices Ford Fiesta (08/2009) p. 138, Fusion (03/2011) p. 117 et
 #   Kuga (12/2009) p. 159, et Opel Corsa (01/2012) p. 204, 205 et 207, en français, lues à l'écran le 29/12 ; title changé
 #   (config/changements-de-titre.json) ; encadré (réponse directe, ligne 2) validé par Houssem le 30/12/2026.
+# Format 3 le 30/12/2026 (demande de changement n° 51, lot 3) : mêmes title et H1 ; réponse directe, situations, texte et prix
+#   récrits, jamais validés : à valider par Houssem avec le lot 3.
 id: huile-10w40
 title: "Huile 10W40 : pour quelle voiture, essence ou diesel ?"
 h1: "Huile 10W40 : que veut dire 10W40, et puis-je en mettre dans ma voiture ?"
 description: "Pour quelle voiture, l'huile 10W40 ? Celles dont la notice la cite, essence ou diesel : trois Ford l'admettent pour l'appoint. Ce que veut dire 10W40."
 libelle_court: Huile 10W40
 question_decision: "Puis-je mettre de l'huile 10W40 dans ma voiture ?"
-reponse_directe: "Seulement si la notice ou le plan d'entretien de votre voiture la cite. Parmi les notices lues, trois Ford (Fiesta, Fusion, Kuga, 2009 à 2011) l'admettent, essence et diesel, pour un appoint si l'huile prévue est introuvable."
+reponse_directe: "Seulement si la notice ou le carnet d'entretien de votre voiture la cite. Les Ford Fiesta et Kuga de 2009 et Fusion de 2011 l'admettent, essence et diesel, pour un appoint si l'huile prévue est introuvable."
 situations:
   - situation: "Ni la notice ni le plan d'entretien de votre voiture ne citent la 10W40"
     verdict: oui avec précautions
@@ -63,11 +65,42 @@ situations:
         verdict: oui avec précautions
         urgence: aucune
 element_unique: tableau
-format: 2
+format: 3
+format3:
+  cas:
+    - place: haut
+      ligne: 1
+      dessin: notice-non
+      titre: "Ma notice ne cite pas la 10W40"
+      consigne: "Vous pouvez rouler, mais ne versez pas de 10W40."
+      suite: "Prenez l'huile que demande votre notice ou votre carnet d'entretien. Un doute ? Demandez à un garage de la marque."
+    - place: haut
+      ligne: 2
+      dessin: bidon
+      titre: "Ma notice ne la cite que pour un appoint"
+      consigne: "Vous pouvez rouler. La 10W40 ne sert qu'à dépanner, et jamais s'il fait moins de -20 °C."
+      suite: "C'est le cas des Ford Fiesta et Kuga de 2009 et Fusion de 2011. Prenez d'abord l'huile prévue, sinon une 5W30, et la 10W40 en dernier, toujours à la norme ACEA que cite la notice."
+  note_prix: "Montant relevé en décembre 2026 chez deux éditeurs, pièce et main-d'œuvre comprises."
+  sommaire:
+    - vers: "Huile 10W40 : pour quelle voiture ?"
+      libelle: Pour quelle voiture
+    - vers: Que veut dire 10W40 ?
+      libelle: Que veut dire 10W40
+    - vers: "10W40 ou 5W40 : quelle différence ?"
+      libelle: 10W40 ou 5W40
+    - vers: Rajouter de la 10W40
+      libelle: En rajouter
+    - vers: Ce que ça coûte
+      libelle: Ce que ça coûte
+    - vers: Vous vous demandez aussi
+      libelle: "Diesel, froid, ACEA C3"
+  ensuite:
+    huile-5w30: "Huile 5W30 : pour quelles voitures ?"
+    huile-5w40: "Huile 5W40 : pour quelles voitures ?"
 illustration:
   fichier: huile-10w40-bidon
   alt: "L'étiquette d'un bidon d'huile sans marque : le grade SAE 10W-40, une classe ACEA, le symbole API et une norme ; à côté, ce que dit chaque partie du grade : 10W pour le démarrage à froid, 40 pour la viscosité à chaud, et la norme à comparer avec la notice"
-  legende: "Sur le bidon, le grade (10W-40) ne suffit pas : cherchez aussi la norme que demande la notice de votre voiture. Sens du grade selon la notice Toyota Yaris."
+  legende: "Sur le bidon, cherchez le grade, puis la norme ACEA : comparez les deux avec votre notice."
 normes:
   - "Celles que demande la notice ou le plan d'entretien de votre voiture"
   - "Ford Fiesta (2009) et Kuga (2009), appoint en 10W-40 : ACEA A1/B1 de préférence, ou A3/B3"
@@ -83,9 +116,6 @@ quand_changer:
     - notice-renault-clio-5
     - notice-dacia-sandero-3
 cout_probable:
-  pieces:
-    - appoint-huile
-    - vidange
   base_de_calcul: "La dépense va de l'appoint d'huile, que vous faites vous-même, à la vidange (entretien) : le grade ne change pas la nature de la dépense."
   sources:
     - notice-peugeot-208
@@ -116,71 +146,79 @@ prochaine_revue: 2027-11-17
 # Réponse directe et ligne 2 validées par Houssem le 30/12/2026 à 9 h 18 (carte : « Oui, valider et publier » ; demande n° 50, lot 1,
 # travaux/etape-12/demande-50/lot-1/paquet-lot-1.md).
 validation: 3796855eb39c26b1b05c779c84eed4da045e07894c82e52d894d23d1121c4124
+causes:
+  - cause: "Un bidon, pour en rajouter"
+    explication: "Vous versez l'huile vous-même."
+    pieces:
+      - appoint-huile
+    prix: le prix du bidon
+  - cause: "Une vidange au garage"
+    explication: "Prix d'une vidange simple, filtre à huile compris : une révision complète coûte plus cher."
+    pieces:
+      - vidange
 ---
 
 ## Huile 10W40 : pour quelle voiture ?
 
-Une voiture dont la notice cite ce grade. Parmi les notices de voitures lues, trois Ford l'admettent, en essence comme en diesel, pour l'appoint seulement : si l'huile prévue est difficile à trouver, Ford accepte une 5W-30 (de préférence), une 5W-40 (sauf véhicules E85) ou une 10W-40 à la norme ACEA citée ({{cite:notice-ford-fiesta-2009|p. 138}} ; {{cite:notice-ford-fusion-2011|p. 117}} ; {{cite:notice-ford-kuga-2009|p. 159}}).
-
-Ford prévient que ces huiles peuvent allonger le démarrage, réduire les performances et augmenter la consommation de carburant et la pollution ; la notice Fusion ajoute que des huiles inappropriées risquent d'endommager le moteur, hors garantie Ford ({{cite:notice-ford-fusion-2011|p. 117}}). Aucune notice lue ne fait de la 10W-40 l'huile normale d'une voiture vendue en France.
+Aucune notice lue ne fait de la 10W40 l'huile normale d'une voiture vendue en France. Les Ford Fiesta, Kuga et Fusion ci-dessous l'acceptent, en essence comme en diesel, mais seulement en dépannage ({{cite:notice-ford-fiesta-2009|p. 138}} ; {{cite:notice-ford-kuga-2009|p. 159}} ; {{cite:notice-ford-fusion-2011|p. 117}} ; {{cite:notice-opel-corsa-2012|p. 204-207}} ; {{cite:notice-toyota-yaris|p. 330}} ; {{cite:notice-fiat-panda|p. 204}} ; {{cite:notice-fiat-500|p. 182}} ; {{cite:notice-fiat-500l|p. 226}} ; {{cite:notice-fiat-punto|p. 252}}).
 
 {{tableau}}
 
-| Notice | Grades cités | 10W-40 citée ? |
-|---|---|---|
-| Ford Fiesta (notice d'août 2009), essence et diesel | 5W-30 ; à défaut 5W-40 ou 10W-40 | Oui, pour l'appoint : ACEA A1/B1 ou A3/B3 |
-| Ford Fusion (notice de mars 2011), essence et diesel | À défaut de l'huile prévue : 5W-30, 5W-40 ou 10W-40 | Oui, pour l'appoint : ACEA A5/B5 ou A3/B3 |
-| Ford Kuga (notice de décembre 2009), essence et diesel | À défaut de l'huile prévue : 5W-30, 5W-40 ou 10W-40 | Oui, pour l'appoint : ACEA A1/B1 ou A3/B3 |
-| Opel Corsa (notice de janvier 2012), essence et diesel | 5W-30, 5W-40, 0W-30 ou 0W-40 en France | Non en France ; seulement pour des pays hors d'Europe et cinq pays, dont la Turquie |
-| Toyota Yaris (génération 2020, non hybride) | 0W-16 de préférence, 0W-20, 5W-30 | Non |
-| Fiat Panda 2e génération (notice de septembre 2011) | 5W-40 (essence), 5W-30 (diesel 1.3 Multijet 75 ch) | Non |
-| Fiat 500 (notice de juillet 2017) | 5W-40, 0W-30 (TwinAir, diesel Euro 6), 5W-30 (diesel Euro 5) | Non |
-| Fiat 500L (notice de janvier 2018) | 5W-40, 0W-30 (TwinAir, diesel) | Non |
-| Fiat Punto (notice de novembre 2011) | 5W-40 (essence), 5W-30 (diesel) | Non |
-| Peugeot 208, Citroën C3, Renault Clio 5, Dacia Sandero 3, Seat Ibiza | Aucun grade : plan ou document d'entretien, normes VW pour Seat | Non |
+| Votre voiture | La 10W40 convient-elle ? |
+|---|---|
+| Ford Fiesta (notice de 2009) | En dépannage, à la norme ACEA A1/B1 de préférence, sinon A3/B3 |
+| Ford Kuga (notice de 2009) | En dépannage, à la norme ACEA A1/B1 ou A3/B3 |
+| Ford Fusion (notice de 2011) | En dépannage, à la norme ACEA A5/B5 ou A3/B3 |
+| Opel Corsa (notice de 2012) | Non en France : 5W-30, 5W-40, 0W-30 ou 0W-40 |
+| Toyota Yaris non hybride (depuis 2020) | Non : 0W-16 de préférence, 0W-20 ou 5W-30 |
+| Fiat Panda (2e génération) et Fiat Punto (notice de 2011) | Non : 5W-40 en essence, 5W-30 en diesel |
+| Fiat 500 (notice de 2017) | Non : 5W-40, 5W-30 ou 0W-30, selon le moteur |
+| Fiat 500L (notice de 2018) | Non : 5W-40 ou 0W-30, selon le moteur |
+| Peugeot 208, Citroën C3, Renault Clio 5, Dacia Sandero 3, Seat Ibiza | La notice ne donne pas de grade : voyez le carnet d'entretien, ou la norme VW pour la Seat Ibiza |
 
-Le tableau reprend les notices lues ({{cite:notice-opel-corsa-2012|p. 204-207}} ; {{cite:notice-toyota-yaris|p. 330}} ; {{cite:notice-fiat-panda|p. 204}} ; {{cite:notice-fiat-500|p. 182}} ; {{cite:notice-fiat-500l|p. 226}} ; {{cite:notice-fiat-punto|p. 252}}). Chaque ligne ne vaut que pour la notice citée : pour votre voiture, sa notice fait foi.
+Votre voiture n'est pas dans la liste ? Aucun tableau ne remplace sa notice : c'est elle qui dit si la 10W40 convient.
 
 ## Que veut dire 10W40 ?
 
-10W40 se lit en deux temps : 10W, la tenue au démarrage à froid, et 40, la viscosité une fois le moteur chaud. Le sens de ces nombres vient de la notice Toyota Yaris (génération 2020, non hybride) : plus le premier est petit, plus le moteur démarre facilement par temps froid ({{cite:notice-toyota-yaris|p. 330}}).
+C'est le grade de l'huile, en deux chiffres ({{cite:notice-toyota-yaris|p. 330}}).
 
-Un bidon de 10W40 n'en dit pas assez pour décider : la notice exige aussi une norme précise, que la page [huile moteur](/huile-moteur/) apprend à repérer.
+- **10W, pour le froid.** Plus ce chiffre est petit, plus le moteur démarre facilement par temps froid.
+- **40, pour le chaud.** Plus ce chiffre est grand, mieux l'huile convient à la vitesse et aux grosses charges.
 
-## Ma notice ne cite pas la 10W40 : que faire ?
-
-{{repere:ligne-1}}
-
-Suivre la notice, qui seule peut autoriser une 10W40. La plupart de celles lues ne le font pas : Toyota pour la Yaris non hybride s'en tient à 0W-16, 0W-20 et 5W-30 ; Fiat donne, selon le moteur des Panda, 500, 500L et Punto, de la 5W-40, de la 5W-30 ou de la 0W-30 ; Peugeot, Citroën, Renault, Dacia et Seat ne donnent aucun grade ({{cite:notice-toyota-yaris|p. 330}} ; {{cite:notice-fiat-panda|p. 204}} ; {{cite:notice-fiat-500|p. 182}} ; {{cite:notice-fiat-500l|p. 226}} ; {{cite:notice-fiat-punto|p. 252}}). Aucune liste de voitures ne remplace la notice de la vôtre.
-
-Gardez le bidon de 10W40 pour une voiture dont la notice le demande. Peugeot et Citroën font vérifier, avant un appoint ou une vidange, la conformité de l'huile au moteur, et Peugeot lie la garantie contractuelle à l'huile recommandée ({{cite:notice-peugeot-208|p. 166}} ; {{cite:notice-citroen-c3|p. 113}}). {{verdict:ligne-1}}, selon l'encadré : vous pouvez continuer à rouler.
-
-Si vous avez déjà versé une autre huile que celle de la notice, voyez la page [huile moteur](/huile-moteur/).
-
-## Huile 10W40 et température
-
-Ne l'utilisez pas s'il fait moins de -20 °C : les trois notices Ford qui admettent la 10W-40 le précisent ({{cite:notice-ford-fiesta-2009|p. 138}} ; {{cite:notice-ford-fusion-2011|p. 117}} ; {{cite:notice-ford-kuga-2009|p. 159}}). Le graphique de la notice Toyota Yaris, lui, ne montre pas ce grade ({{cite:notice-toyota-yaris|p. 330}}). Selon le document de l'ACEA, en anglais (traduction decodauto), un constructeur peut indiquer des exigences de viscosité selon la température ambiante : c'est la notice de votre voiture qui le dit ({{cite:acea-oil-sequences-2023|p. 6-7}}).
-
-## Huile 10W40 diesel ou essence ?
-
-Le grade ne le dit pas. Les notices Ford Fiesta, Fusion et Kuga admettent la 10W40 pour l'appoint sans distinguer l'essence du diesel : c'est la norme ACEA du bidon qui compte.
-
-Selon le document de l'ACEA (association des constructeurs européens d'automobiles), en anglais (traduction decodauto), les huiles de la classe C sont prévues pour les moteurs essence et diesel ({{cite:acea-oil-sequences-2023|p. 4}}). La page [huile moteur](/huile-moteur/) dit ce que les notices demandent selon le moteur.
-
-## ACEA C sur le bidon : que veut dire cette classe ?
-
-C2, C3 et C4 sont des classes du document « Oil Sequences » 2023 de l'ACEA, en anglais (traduction decodauto) : des huiles compatibles avec le catalyseur et le filtre à particules, prévues pour des intervalles de vidange allongés ({{cite:acea-oil-sequences-2023|p. 4}}). La page [huile moteur](/huile-moteur/) présente ces classes. Seule la notice de votre voiture dit laquelle elle demande ; « C3 » sur un bidon désigne la classe, pas la Citroën C3.
-
-## Faire l'appoint : quelle huile verser ?
-
-Pas une 10W40 prise au hasard : chez Toyota, l'appoint se fait avec une huile du même type que celle du moteur, et une viscosité inadéquate figure parmi les causes d'une consommation d'huile plus forte ({{cite:notice-toyota-yaris|p. 247-248}}). Le niveau se vérifie comme l'explique la page [huile moteur](/huile-moteur/).
+Un bidon de 10W40 n'en dit pas assez pour décider : votre notice exige aussi une norme. La page [huile moteur](/huile-moteur/) montre où la lire sur l'étiquette.
 
 ## 10W40 ou 5W40 : quelle différence ?
 
-Le nombre avant le W : 10 au lieu de 5. Selon le sens que donne la notice Toyota Yaris, plus ce nombre est petit, plus le démarrage par temps froid est facile ({{cite:notice-toyota-yaris|p. 330}}). Ce n'est pas une raison de changer de grade : seule la notice de votre voiture dit lequel convient.
+Le démarrage à froid. La 5W40 le facilite plus que la 10W40, puisque son premier chiffre est plus petit ; à chaud, les deux portent le même chiffre ({{cite:notice-toyota-yaris|p. 330}}).
 
-Les notices Fiat lues citent la 5W-40 pour des moteurs essence, jamais la 10W-40 ; les notices Ford admettent les deux pour l'appoint. La page [huile 5W40](/huile-moteur/5w40/) présente les moteurs Fiat concernés.
+Cela ne permet pas de passer de l'une à l'autre. Les Fiat Panda, 500, 500L et Punto à essence demandent une 5W-40, jamais une 10W-40 : la page [huile 5W40](/huile-moteur/5w40/) dit lesquelles.
 
-## Ce qu'on lit sur un bidon de 10W40
+## Rajouter de la 10W40
 
-Le grade SAE 10W-40, une classe ACEA, parfois les symboles API et ILSAC, et la norme d'un constructeur. Pour un appoint, les notices Ford Fiesta et Kuga demandent la norme ACEA A1/B1 ou A3/B3, la Fusion A5/B5 ou A3/B3 ({{cite:notice-ford-fiesta-2009|p. 138}} ; {{cite:notice-ford-fusion-2011|p. 117}} ; {{cite:notice-ford-kuga-2009|p. 159}}). La page [huile moteur](/huile-moteur/) explique chaque mention d'un bidon.
+Pas si votre notice ne la cite pas. Une huile de mauvaise viscosité peut faire consommer plus d'huile au moteur, prévient la notice de la Toyota Yaris, qui demande de rajouter une huile du même type que celle qui s'y trouve ({{cite:notice-toyota-yaris|p. 247-248}}).
+
+Sur les Ford Fiesta et Kuga de 2009 et Fusion de 2011, l'huile prévue passe d'abord. Si elle est introuvable, la notice préfère une 5W-30 ; elle admet aussi une 5W-40, sauf pour une voiture qui roule à l'E85, ou une 10W-40 ({{cite:notice-ford-fiesta-2009|p. 138}} ; {{cite:notice-ford-kuga-2009|p. 159}} ; {{cite:notice-ford-fusion-2011|p. 117}}). Ces huiles peuvent rendre le démarrage plus long, faire baisser les performances, et augmenter la consommation et la pollution.
+
+Une huile qui ne convient pas peut abîmer le moteur, et la garantie ne joue pas, ajoute la notice de la Ford Fusion ({{cite:notice-ford-fusion-2011|p. 117}}). Vous en avez déjà versé ? La page [huile moteur](/huile-moteur/) dit si vous pouvez rouler.
+
+## Ce que ça coûte
+
+{{pannes}}
+
+## Vous vous demandez aussi
+
+### Ma notice ne cite pas la 10W40 : que faire du bidon ?
+
+Gardez-le pour une voiture dont la notice la cite. Les notices des Peugeot 208 et Citroën C3 demandent de vérifier, avant un appoint ou une vidange, que l'huile est bien celle prévue pour le moteur ({{cite:notice-peugeot-208|p. 166}} ; {{cite:notice-citroen-c3|p. 113}}). Sur la Peugeot 208, une huile non recommandée peut faire perdre la garantie.
+
+### La 10W40, c'est pour l'essence ou pour le diesel ?
+
+Le grade ne le dit pas. Les Ford Fiesta, Kuga et Fusion l'admettent pour les deux : c'est la norme ACEA du bidon qui compte.
+
+### Peut-on s'en servir par grand froid ?
+
+Non, pas sous -20 °C : les notices des Ford Fiesta, Fusion et Kuga l'interdisent ({{cite:notice-ford-fiesta-2009|p. 138}} ; {{cite:notice-ford-fusion-2011|p. 117}} ; {{cite:notice-ford-kuga-2009|p. 159}}). Un constructeur peut fixer une autre limite : regardez votre notice.
+
+### ACEA C2, C3 ou C4 sur le bidon : qu'est-ce que c'est ?
+
+Des huiles faites pour les voitures à catalyseur et à filtre à particules, dit l'ACEA, l'association des constructeurs européens, dans un document en anglais ({{cite:acea-oil-sequences-2023|p. 4}}). Seule votre notice dit laquelle il vous faut. Et « C3 » ne veut pas dire Citroën C3.

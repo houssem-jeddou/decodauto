@@ -203,6 +203,9 @@ export function datesAffichees(montant: TexteDeCout): string[] {
   return [...(montant.en_vigueur_le !== undefined ? [`en vigueur depuis le ${dateAffichee(montant.en_vigueur_le)}`] : []), `vérifié le ${dateAffichee(montant.verifie_le)}`];
 }
 
+/** Montant du texte rédigé au format 3, suivi de ses dates : « … une amende de 135 € (vérifié le 30/12/2026) ». */
+export const montantDate = (montant: TexteDeCout): string => `${montant.texte} (${datesAffichees(montant).join(', ')})`;
+
 /** La plage telle qu'affichée : « Selon le voyant », un libellé, ou « de « X » à « Y » ». */
 export function libellePlage(resolu: CoutResolu): string | undefined {
   if (resolu.selonLeVoyant) return LIBELLE_SELON_LE_VOYANT;

@@ -18,13 +18,15 @@
 #   ligne « autre huile versée » : elle vit sur la page « huile moteur ».
 # - Tableau des viscosités et 85W140 : report de la demande de changement n° 35 maintenu.
 # - Illustration : `huile-5w40-bidon`, dessinée pour cette page (travaux/etape-11/generer-illustrations.py).
+# Format 3 le 30/12/2026 (demande de changement n° 51, lot 3) : mêmes title et H1 ; réponse directe, situations, texte et prix
+#   récrits, jamais validés : à valider par Houssem avec le lot 3.
 id: huile-5w40
 title: "Huile 5W40 : que veut dire ce grade, et pour quel moteur ?"
 h1: "Huile 5W40 : que veut dire 5W40, et puis-je en mettre dans ma voiture ?"
-description: "Une 5W40 convient si la notice de votre voiture la cite, comme celles des Fiat Panda, 500, 500L et Punto essence. Sens de 5W et 40, classe C3, bidon."
+description: "Quelles voitures prennent de la 5W40 : des Fiat Panda, 500, 500L et Punto à essence, avec la norme à lire sur le bidon. 5W40 ou 5W30, C3, grand froid."
 libelle_court: Huile 5W40
 question_decision: "Puis-je mettre de l'huile 5W40 dans ma voiture ?"
-reponse_directe: "Oui, si la notice ou le plan d'entretien de votre voiture la cite : des Fiat Panda, 500, 500L et Punto essence la demandent, en ACEA C3. Sinon, n'en versez pas. Le bidon doit aussi porter la norme demandée."
+reponse_directe: "Oui, si votre notice ou votre carnet d'entretien la cite, comme pour certaines Fiat Panda, 500 et Punto à essence. Le bidon doit aussi porter la bonne norme. Sinon, n'en versez pas."
 situations:
   - situation: "La notice ou le plan d'entretien de votre voiture cite la 5W40 (5W-40) pour son moteur"
     verdict: oui
@@ -57,11 +59,45 @@ situations:
         verdict: oui avec précautions
         urgence: aucune
 element_unique: tableau
-format: 2
+format: 3
+format3:
+  cas:
+    - place: haut
+      ligne: 1
+      dessin: notice
+      titre: "Ma notice cite la 5W40"
+      consigne: "Vous pouvez rouler, et mettre de la 5W40 si le bidon porte aussi la norme demandée."
+      suite: "Cette norme est écrite dans la notice, avec le grade : ACEA C3 pour toutes les voitures du tableau."
+      lien:
+        vers: "Huile 5W40 : pour quelles voitures ?"
+        libelle: Voir pour ma voiture
+    - place: haut
+      ligne: 2
+      dessin: notice-non
+      titre: "Ma notice ne la cite pas"
+      consigne: "Vous pouvez rouler, mais ne versez pas de 5W40."
+      suite: "Prenez l'huile que demande votre notice ou votre carnet d'entretien, même si la 5W40 convient à une autre version du même modèle. Un doute ? Demandez à un garage de la marque."
+  note_prix: "Montant relevé en décembre 2026 chez deux éditeurs, pièce et main-d'œuvre comprises."
+  sommaire:
+    - vers: "Huile 5W40 : pour quelles voitures ?"
+      libelle: Pour quelles voitures
+    - vers: "5W40 ou 5W30 : quelle différence ?"
+      libelle: 5W40 ou 5W30
+    - vers: Que lire sur un bidon de 5W40 ?
+      libelle: Que lire sur le bidon
+    - vers: Rajouter de la 5W40
+      libelle: En rajouter
+    - vers: Ce que ça coûte
+      libelle: Ce que ça coûte
+    - vers: Vous vous demandez aussi
+      libelle: "Diesel, grand froid"
+  ensuite:
+    huile-5w30: "Huile 5W30 : pour quelles voitures ?"
+    huile-10w40: "Huile 10W40 : pour quelles voitures ?"
 illustration:
   fichier: huile-5w40-bidon
   alt: "L'étiquette d'un bidon d'huile sans marque : le grade SAE 5W-40, une classe ACEA, le symbole API et une norme ; à côté, ce que dit chaque partie du grade : 5W pour le démarrage à froid, 40 pour la viscosité à chaud, et la norme à comparer avec la notice"
-  legende: "Sur le bidon, le grade (5W-40) ne suffit pas : cherchez aussi la norme que demande la notice de votre voiture. Sens du grade selon la notice Toyota Yaris."
+  legende: "Sur le bidon, cherchez le grade, puis la norme : votre notice demande les deux."
 normes:
   - "Celles que demande la notice ou le plan d'entretien de votre voiture"
   - "Fiat Panda 2e génération (1.2), Punto essence, 500 (1.2 8V, 1.4 16V) et 500L (1.4 16V) : SAE 5W-40, ACEA C3, qualification FIAT 9.55535-S2"
@@ -77,9 +113,6 @@ quand_changer:
     - notice-renault-clio-5
     - notice-dacia-sandero-3
 cout_probable:
-  pieces:
-    - appoint-huile
-    - vidange
   base_de_calcul: "La dépense va de l'appoint d'huile, que vous faites vous-même, à la vidange (entretien) : le grade ne change pas la nature de la dépense."
   sources:
     - notice-peugeot-208
@@ -97,6 +130,9 @@ sources:
   - notice-fiat-500l
   - notice-fiat-punto
   - notice-opel-corsa-2012
+  - notice-ford-fiesta-2009
+  - notice-ford-fusion-2011
+  - notice-ford-kuga-2009
 auteur: houssem-jeddou
 date_publication: 2026-11-17
 date_modification: 2026-12-30
@@ -106,69 +142,77 @@ prochaine_revue: 2027-11-17
 # (lot C5, travaux/etape-11/lot-c5/paquet-lot-c5.md, §6).
 # Encadré revalidé par Houssem le 30/11/2026 à 16 h 10 (lot P1, point V1 du paquet travaux/etape-12/lot-p1-grades-huile/paquet-p1.md).
 validation: f297323fe51eb00034bbd1581b0f423e6e1af0f4d588c8cefc5474dbcbc77564
+causes:
+  - cause: "Un bidon, pour en rajouter"
+    explication: "Vous versez l'huile vous-même."
+    pieces:
+      - appoint-huile
+    prix: le prix du bidon
+  - cause: "Une vidange au garage"
+    explication: "Prix d'une vidange simple, filtre à huile compris : une révision complète coûte plus cher."
+    pieces:
+      - vidange
 ---
 
-## Que veut dire 5W40 ?
+## Huile 5W40 : pour quelles voitures ?
 
-Deux nombres de viscosité SAE : 5W pour le démarrage à froid, 40 pour la viscosité à chaud. La notice Toyota Yaris (génération 2020, non hybride) en donne le sens : un premier nombre plus petit facilite le démarrage par temps froid, un second plus grand convient à des vitesses élevées ou à des charges extrêmes ({{cite:notice-toyota-yaris|p. 330}}).
-
-Le grade ne suffit pas à choisir une huile : la notice de votre voiture demande aussi une norme, que le bidon doit porter. La page [huile moteur](/huile-moteur/) explique ces codes et chaque mention d'un bidon.
-
-## Huile 5W40 : pour quel moteur ?
-
-{{repere:ligne-1}}
-
-Pour celui dont la notice ou le plan d'entretien la cite. Les notices Fiat lues la donnent pour des moteurs essence : Panda de 2e génération (1.2) et Punto, 500 en 1.2 8V et 1.4 16V, 500L en 1.4 16V, avec la classe ACEA C3 et la qualification FIAT 9.55535-S2. Les versions essence et GPL ou méthane des 500 et 500L demandent une 5W-40 de qualification 9.55535-T2 ({{cite:notice-fiat-panda|p. 204}} ; {{cite:notice-fiat-500|p. 182}} ; {{cite:notice-fiat-500l|p. 226}} ; {{cite:notice-fiat-punto|p. 252}}).
-
-{{verdict:ligne-1}}, selon l'encadré. Un même modèle ne demande pas toujours la même huile : les 500 et 500L TwinAir demandent une 0W-30, leurs diesels une 5W-30 ou une 0W-30 ; la notice Punto, elle, donne la 5W-40 à toutes ses versions essence. Sur un moteur essence MultiAir, elle prévient qu'une huile de classe inférieure à ACEA A3 et de grade autre que 5W-40 risque de causer des dommages au moteur, non couverts par la garantie.
-
-Le tableau en bas de page reprend les voitures dont la notice cite la 5W-40, et la phrase qui le suit celles dont la notice ne la cite pas : aucune liste ne remplace la notice de la vôtre.
-
-## Ni ma notice ni mon plan d'entretien ne citent la 5W40 : puis-je en mettre ?
-
-{{repere:ligne-2}}
-
-N'en versez pas : prenez l'huile que nomme votre notice ou votre plan d'entretien, même si une 5W-40 convient à une autre version du même modèle. Peugeot et Citroën demandent de vérifier, avant tout appoint, que l'huile corresponde à la motorisation ; chez Peugeot, une huile non recommandée peut coûter la garantie contractuelle ({{cite:notice-peugeot-208|p. 166}} ; {{cite:notice-citroen-c3|p. 113}}). {{verdict:ligne-2}}, selon l'encadré : la consigne porte sur l'huile à verser, pas sur la conduite.
-
-Si vous avez déjà versé une autre huile que celle de la notice, voyez la page [huile moteur](/huile-moteur/).
-
-## Huile 5W40 et température
-
-La notice Opel Corsa de janvier 2012 admet la 5W-30 ou la 5W-40 jusqu'à -25 °C, et une 0W-30 ou une 0W-40 en dessous ({{cite:notice-opel-corsa-2012|p. 205}}). Le graphique Toyota s'arrête à la 5W-30 ({{cite:notice-toyota-yaris|p. 330}}). Selon le document de l'ACEA, en anglais (traduction decodauto), un constructeur peut indiquer des exigences de viscosité selon la température ambiante : c'est la notice de votre voiture qui le dit ({{cite:acea-oil-sequences-2023|p. 6-7}}).
-
-## Huile 5W40 diesel ou essence ?
-
-Rien dans « 5W40 » ne désigne un carburant. Sur les Fiat lues, c'est pourtant l'huile de moteurs essence, leurs diesels en ayant une autre, détaillée sur la page [huile 5W30](/huile-moteur/5w30/). Selon le document de l'ACEA, en anglais (traduction decodauto), les huiles de la classe C sont prévues pour les moteurs essence et diesel ({{cite:acea-oil-sequences-2023|p. 4}}).
-
-## 5W40 C3 : que veut dire C3 ?
-
-C3 est une classe du document « Oil Sequences » 2023 de l'ACEA, en anglais (traduction decodauto) : une huile compatible avec le catalyseur et le filtre à particules, à niveau de SAPS moyen, prévue pour des intervalles de vidange allongés ({{cite:acea-oil-sequences-2023|p. 4}}). La page [huile moteur](/huile-moteur/) présente les classes C.
-
-Les notices Fiat lues demandent une 5W-40 ACEA C3 pour les moteurs essence qu'elles citent ; chez Seat Ibiza, ACEA C3 est l'une des normes admises pour un appoint d'urgence ({{cite:notice-seat-ibiza|p. 293}}). La notice Citroën C3 ne cite aucune classe ACEA : « C3 » sur un bidon désigne la classe, pas la voiture.
-
-## Faire l'appoint : quelle huile verser ?
-
-Sur une Fiat 500 ou 500L dont la notice demande une 5W-40, si cette huile manque, l'appoint peut se faire avec un produit aux caractéristiques du tableau de la notice ; les performances optimales du moteur ne sont alors plus garanties ({{cite:notice-fiat-500|p. 182}} ; {{cite:notice-fiat-500l|p. 226}}). La vérification du niveau est expliquée depuis la page [huile moteur](/huile-moteur/).
-
-## 5W40 ou 5W30 : quelle différence ?
-
-Le nombre après le W : 40 au lieu de 30, une viscosité à température élevée plus grande, selon le sens que donne la notice Toyota Yaris ({{cite:notice-toyota-yaris|p. 330}}). Ce n'est pas un choix à faire : sur les Fiat lues, la notice donne la 5W-40 à des moteurs essence et la 5W-30 à certains diesels. La page [huile 5W30](/huile-moteur/5w30/) dit quelles notices citent ce grade.
-
-## Ce qu'on lit sur un bidon de 5W40
-
-Sur un bidon de 5W40 destiné à l'une des Fiat essence citées, cherchez « ACEA C3 » et la qualification « 9.55535-S2 » (ou « T2 » pour une version GPL ou méthane) : sans elles, le grade seul ne suffit pas. Les autres mentions, symboles API et ILSAC compris, sont expliquées sur la page [huile moteur](/huile-moteur/).
-
-## Quelles voitures demandent de la 5W40 ?
+Pour celles dont la notice la cite. Parmi les notices lues, ce sont surtout des Fiat Panda, 500, 500L et Punto à essence ({{cite:notice-fiat-panda|p. 204}} ; {{cite:notice-fiat-500|p. 182}} ; {{cite:notice-fiat-500l|p. 226}} ; {{cite:notice-fiat-punto|p. 252}}).
 
 {{tableau}}
 
-| Voiture (notice) | Moteur | Huile demandée |
-|---|---|---|
-| Fiat Panda 2e génération (notice de septembre 2011) | Essence 1.2 | SAE 5W-40, ACEA C3, qualification FIAT 9.55535-S2 |
-| Fiat 500 (notice de juillet 2017) | Essence 1.2 8V et 1.4 16V | SAE 5W-40, ACEA C3 / API SN, 9.55535-S2 |
-| Fiat 500 (notice de juillet 2017) | Essence et GPL | SAE 5W-40, ACEA C3 / API SN, 9.55535-T2 |
-| Fiat 500L (notice de janvier 2018) | Essence 1.4 16V | SAE 5W-40, ACEA C3, 9.55535-S2 |
-| Fiat 500L (notice de janvier 2018) | Essence et méthane, essence et GPL | SAE 5W-40, ACEA C3, 9.55535-T2 |
-| Fiat Punto (notice de novembre 2011) | Essence | SAE 5W-40, ACEA C3, qualification FIAT 9.55535-S2 |
+| Votre voiture | La norme à chercher sur le bidon |
+|---|---|
+| Fiat Panda essence 1.2 (2e génération) | 9.55535-S2 et ACEA C3 |
+| Fiat Punto essence (notice de 2011) | 9.55535-S2 et ACEA C3 |
+| Fiat 500 essence 1.2 8V ou 1.4 16V (notice de 2017) | 9.55535-S2 et ACEA C3 / API SN |
+| Fiat 500 essence et GPL (notice de 2017) | 9.55535-T2 et ACEA C3 / API SN |
+| Fiat 500L essence 1.4 16V (notice de 2018) | 9.55535-S2 et ACEA C3 |
+| Fiat 500L essence et GPL, ou méthane (notice de 2018) | 9.55535-T2 et ACEA C3 |
 
-Le tableau reprend les notices lues ({{cite:notice-fiat-panda|p. 204}} ; {{cite:notice-fiat-500|p. 182}} ; {{cite:notice-fiat-500l|p. 226}} ; {{cite:notice-fiat-punto|p. 252}}). Ne citent pas la 5W-40 : la notice Toyota Yaris non hybride (0W-16, 0W-20 ou 5W-30) et les notices Peugeot 208, Citroën C3, Renault Clio 5, Dacia Sandero 3 et Seat Ibiza (aucun grade). Pour votre voiture, sa notice fait foi.
+- **Fiat 500 et 500L TwinAir** : pas de 5W40, mais une 0W-30.
+- **Fiat Punto MultiAir** : une huile d'un autre grade que la 5W-40 et d'une classe inférieure à ACEA A3 peut abîmer le moteur, sans que la garantie joue ({{cite:notice-fiat-punto|p. 252}}).
+- **Opel Corsa de 2012** : la 5W-40 convient jusqu'à -25 °C dehors ({{cite:notice-opel-corsa-2012|p. 205}}).
+- **Toyota Yaris non hybride** : pas de 5W40. Sa notice cite la 0W-16, la 0W-20 et la 5W-30 ({{cite:notice-toyota-yaris|p. 330}}).
+- **Peugeot 208, Citroën C3, Renault Clio 5, Dacia Sandero 3, Seat Ibiza** : la notice ne donne pas de grade. Regardez le carnet d'entretien, ou la norme VW pour la Seat Ibiza.
+
+## 5W40 ou 5W30 : quelle différence ?
+
+À froid, aucune : les deux commencent par 5W. À chaud, la 5W40 reste plus visqueuse que la 5W30, et convient mieux à la vitesse et aux grosses charges, selon ce que la notice de la Toyota Yaris dit de ces chiffres ({{cite:notice-toyota-yaris|p. 330}}).
+
+Mais ce n'est pas à vous de choisir. Sur les Fiat Panda, 500 et Punto, la 5W-40 va dans des moteurs essence et la 5W-30 dans des diesels : la page [huile 5W30](/huile-moteur/5w30/) donne la liste.
+
+## Que lire sur un bidon de 5W40 ?
+
+Trois choses, dans cet ordre.
+
+1. **Le grade** : SAE 5W-40. Le 5W compte pour le démarrage à froid, le 40 pour la tenue à chaud.
+2. **La norme du constructeur** : pour les voitures du tableau, 9.55535-S2, ou 9.55535-T2 pour une 500 ou une 500L au GPL ou au méthane. Sans elle, le grade ne suffit pas.
+3. **La classe ACEA** : C3 pour ces mêmes voitures. C'est une huile faite pour le catalyseur et le filtre à particules, dit l'ACEA, l'association des constructeurs européens, dans un document en anglais ({{cite:acea-oil-sequences-2023|p. 4}}).
+
+« C3 » n'a rien à voir avec la Citroën C3. Les autres mentions, comme API ou ILSAC, sont expliquées sur la page [huile moteur](/huile-moteur/).
+
+## Rajouter de la 5W40
+
+Sur une Fiat 500 ou 500L, si la bonne 5W-40 manque, vous pouvez compléter avec une huile qui a les caractéristiques écrites dans la notice. Le moteur risque alors de ne plus donner le meilleur de lui-même ({{cite:notice-fiat-500|p. 182}} ; {{cite:notice-fiat-500l|p. 226}}).
+
+Les Ford Fiesta et Kuga de 2009 et Fusion de 2011 admettent une 5W-40 en dépannage, sauf si elles roulent à l'E85 ({{cite:notice-ford-fiesta-2009|p. 138}} ; {{cite:notice-ford-kuga-2009|p. 159}} ; {{cite:notice-ford-fusion-2011|p. 117}}). La Seat Ibiza, elle, admet une huile ACEA C3 en dépannage, un demi-litre au plus ({{cite:notice-seat-ibiza|p. 293}}).
+
+Vous avez déjà versé une huile que votre notice ne cite pas ? La page [huile moteur](/huile-moteur/) dit si vous pouvez rouler, et mène à la vérification du niveau.
+
+## Ce que ça coûte
+
+{{pannes}}
+
+## Vous vous demandez aussi
+
+### Ma notice ne cite pas la 5W40 : puis-je en mettre quand même ?
+
+Non, même si une autre version de votre voiture en prend. Les notices des Peugeot 208 et Citroën C3 demandent de vérifier, avant chaque appoint, que l'huile est bien celle prévue pour le moteur ({{cite:notice-peugeot-208|p. 166}} ; {{cite:notice-citroen-c3|p. 113}}). Sur la Peugeot 208, une huile non recommandée peut faire perdre la garantie.
+
+### La 5W40, c'est pour l'essence ou pour le diesel ?
+
+Rien dans « 5W40 » ne le dit. Sur les Fiat Panda, 500, 500L et Punto, elle va dans des moteurs essence. Une huile de classe C est pourtant prévue pour les deux carburants, dit l'ACEA : seule votre notice tranche ({{cite:acea-oil-sequences-2023|p. 4}}).
+
+### Convient-elle quand il fait très froid ?
+
+Cela dépend de la voiture. Sur l'Opel Corsa de 2012, la 5W-40 va jusqu'à -25 °C ; en dessous, il faut une 0W-30 ou une 0W-40 ({{cite:notice-opel-corsa-2012|p. 205}}). Votre notice peut fixer une autre limite.

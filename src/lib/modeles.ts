@@ -52,7 +52,7 @@
 import { basDePage, causesDeLaPage, hautDePage, tableauNoticesDeLaPage, type DonneesSite } from './gabarit.ts';
 import { attributHtml, echapper, texteHtml, typographierHtml } from './html.ts';
 import { ANCRE_CONFIDENTIALITE, PAGE_CONFIDENTIALITE, PAGE_METHODE } from './charte.ts';
-import { dateAffichee } from './cout.ts';
+import { dateAffichee, montantDate } from './cout.ts';
 import { mentionsLegalesHtml } from './editeur.ts';
 import { ADRESSE_SIGNALEMENT } from './site.ts';
 import { nomCompletNotice, nomCourtSource, type SourceDuRegistre } from './composants.ts';
@@ -217,7 +217,8 @@ export function texteRedige(
       if (complement !== undefined) echec(`${tout} : pas de complément après le montant`);
       if (!(page.cout_probable.montants ?? []).includes(id)) echec(`${tout} : le montant « ${id} » n'est pas déclaré dans le coût probable de la page`);
       const montant = site.couts.montants.get(id) ?? echec(`${tout} : montant absent de data/couts.json`);
-      return echapper(montant.texte);
+      // Format 3 : plus d'encadré pour dater le montant ; sa dernière vérification le suit dans le texte (charte §2.3).
+      return echapper('format' in page && page.format === 3 ? montantDate(montant) : montant.texte);
     }
     const source = site.sources.get(id) ?? echec(`${tout} : aucune source de ce nom au registre`);
     if (!page.sources.includes(id)) echec(`${tout} : « ${id} » n'est pas dans les sources de la page (« Sources » ne la listerait pas)`);

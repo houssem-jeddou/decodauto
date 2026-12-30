@@ -16,6 +16,8 @@ const BOCAL = '<rect x="13" y="21" width="38" height="33" rx="6"/><path d="M25 2
 const BIDON = '<path d="M14 56V20l8-8h13v8h9q6 0 6 6v30z"/>';
 const LIVRE = '<path d="M32 18q-8-6-22-6v36q14 0 22 6 8-6 22-6V12q-14 0-22 6z"/><path d="M32 18v36"/>';
 const FEUILLE = '<path d="M14 8h25l11 11v37H14z"/>';
+/** Cinq écrous autour du moyeu : une roue sans branches, qui ne rappelle l'emblème d'aucune marque. */
+const ecrous = (x: number, y: number, rayon: number): string => `<path d="${[0, 1, 2, 3, 4].map((i) => { const angle = ((-90 + 72 * i) * Math.PI) / 180; return `M${(x + rayon * Math.cos(angle)).toFixed(1)} ${(y + rayon * Math.sin(angle)).toFixed(1)}h.1`; }).join('')}"/>`;
 const CALENDRIER = '<rect x="9" y="14" width="46" height="41" rx="4"/><path d="M9 26h46M21 8v11M43 8v11"/>';
 
 export const DESSINS_ORGANES: Readonly<Record<DessinOrgane, string>> = {
@@ -44,14 +46,14 @@ export const DESSINS_ORGANES: Readonly<Record<DessinOrgane, string>> = {
   notice: trait(`${LIVRE}<path d="M38 32l4 4 7-8"/>`),
   'notice-non': trait(`${LIVRE}<path d="M39 27l8 8M47 27l-8 8"/>`),
   // Pneus et obligations : le pneu, ce qu'il faut dans le coffre, le panneau, le procès-verbal, la date.
-  pneu: trait('<circle cx="32" cy="32" r="24"/><circle cx="32" cy="32" r="13"/><path d="M32 32V19M32 32l11.300 6.500M32 32l-11.300 6.500"/>'),
+  pneu: trait('<circle cx="32" cy="32" r="24"/><circle cx="32" cy="32" r="15"/>' + ecrous(32, 32, 7)),
   'pneu-hiver': trait('<circle cx="32" cy="32" r="25"/><path d="M32 18v28M19.900 25l24.200 14M44.100 25L19.900 39"/><path d="M28 20.500l4 4 4-4M28 43.500l4-4 4 4"/>'),
   chaines: trait('<path d="M28 36l8-8M22 30l-6 6a8.500 8.500 0 0 0 12 12l6-6M42 34l6-6a8.500 8.500 0 0 0-12-12l-6 6"/>'),
   'panneau-chaines': trait('<circle cx="32" cy="26" r="21"/><path d="M32 47v12"/><path d="M29.500 28.500l5-5M26 25l-3 3a5.300 5.300 0 0 0 7.500 7.500l3-3M38 27l3-3a5.300 5.300 0 0 0-7.500-7.500l-3 3"/>'),
   // Bande de roulement vue de face : le témoin d'usure barre les rainures.
   'pneu-use': trait('<rect x="17" y="6" width="30" height="52" rx="9"/><path d="M27 6v18M37 6v18M27 40v18M37 40v18"/><path d="M22 32h20"/>'),
   'pneu-abime': trait('<path d="M41 9.700a24 24 0 1 0 13.300 13.300"/><circle cx="31" cy="33" r="11"/><path d="M52 7l-9 10 8 2-9 9"/>'),
-  trottoir: trait('<circle cx="22" cy="31" r="18"/><path d="M22 31V21M22 31l8.700 5M22 31l-8.700 5"/><path d="M4 54h33M37 54V42h23v12"/>'),
+  trottoir: trait('<circle cx="22" cy="31" r="18"/><circle cx="22" cy="31" r="9"/><path d="M22 31h.1"/><path d="M4 54h33M37 54V42h23v12"/>'),
   'pv-s': trait(`${FEUILLE}<path d="M38 29q-1-4-6-4t-6 4.500q0 3.500 6 4.500t6 5q0 4.500-6 4.500t-6-4"/>`),
   'pv-r': trait(`${FEUILLE}<path d="M26 45V25h6q6 0 6 5.500T32 36h-6M32 36l7 9"/>`),
   calendrier: trait(`${CALENDRIER}<path d="M24 40l6 6 11-12"/>`),

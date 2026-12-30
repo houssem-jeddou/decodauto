@@ -173,8 +173,17 @@ body:has(main :focus-visible,footer :focus-visible) :is(.menu[open]>.volets,.nav
 .texte table:not(.pannes){width:100%;border-collapse:collapse;border-top:2px solid var(--encre);line-height:1.38}
 .texte table:not(.pannes) :is(th,td){text-align:left;vertical-align:top;padding:.55rem .8rem .6rem 0;border-bottom:1px solid var(--filet);font-weight:400}
 .texte table:not(.pannes) thead th{font-size:.9375rem;color:var(--gris);padding-block:.4rem}
-.texte table:not(.pannes) tbody td:first-child{font-weight:600}
+.texte table:not(.pannes) tbody :is(td:first-child,th){font-weight:600}
 .texte table:not(.pannes) tr>:last-child{padding-right:0}
+/* Longue liste à trois colonnes (« {{tableau:compact}} », départements de la loi montagne) : au téléphone, la troisième sous la deuxième */
+@media (max-width:39.99rem){
+  .texte .tableau-compact table:not(.pannes) tr{display:grid;grid-template-columns:minmax(0,9.5rem) minmax(0,1fr);column-gap:.9rem;padding:.5rem 0 .55rem;border-bottom:1px solid var(--filet)}
+  .texte .tableau-compact table:not(.pannes) :is(th,td){padding:0;border:0}
+  .texte .tableau-compact table:not(.pannes) tr>:first-child{grid-row:1/span 2}
+  .texte .tableau-compact table:not(.pannes) tr>:nth-child(3){grid-column:2;font-size:1rem}
+  /* Un nom à traits d'union (« Alpes-de-Haute-Provence ») se coupe : insécable, il passerait sous la colonne voisine */
+  .tableau-compact .uni{white-space:normal}
+}
 .source{color:var(--gris);font-size:.9375rem;line-height:1.4}
 .pannes{width:100%;border-collapse:collapse;margin-top:.7rem;border-top:2px solid var(--encre)}
 .pannes thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
