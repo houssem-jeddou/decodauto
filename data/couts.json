@@ -579,6 +579,16 @@
       "verifie_le": "2026-11-16",
       "reverifier_apres_jours": 90,
       "validation": "91e0ad2e48cb847ac26effcd87fe3894f29eab0e4e32b51ab5f4bbbf17852ab8"
+    },
+    {
+      "id": "couverture-reservoir-adblue",
+      "texte": "Réservoir d'AdBlue en panne sur un diesel Peugeot, Citroën, DS ou Opel fabriqué de janvier 2014 à août 2020 ? La marque peut payer une partie des pièces, jusqu'aux 8 ans de la voiture et 210 000 km : de 30 à 90 % selon le kilométrage, et 100 % avant 5 ans et 150 000 km. Parlez-en au réparateur agréé avant d'accepter le devis ; si vous avez déjà payé chez lui depuis 2021, demandez un complément sur stellantis-support.com.",
+      "sources": [
+        "stellantis-reservoir-adblue",
+        "commission-ue-reservoir-adblue"
+      ],
+      "verifie_le": "2026-12-29",
+      "reverifier_apres_jours": 90
     }
   ]
 }

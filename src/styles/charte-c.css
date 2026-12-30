@@ -145,6 +145,7 @@ body:has(main :focus-visible,footer :focus-visible) :is(.menu[open]>.volets,.nav
 .pannes td{padding:0}
 .pannes .signe{grid-column:1/-1;grid-row:2;color:#33373d;margin-top:.1rem}
 .pannes .prix{font:700 1.5rem/1 var(--titre);white-space:nowrap;text-align:right}
+.prise{margin:.9rem 0 0}
 .cote{display:none}
 .sommaire{border-top:2px solid var(--encre);margin-bottom:1.9rem}
 .sommaire p{font-weight:600;margin:.6rem 0 .1rem}

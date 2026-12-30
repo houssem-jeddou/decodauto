@@ -55,9 +55,9 @@ export type LibelleAutre = Exclude<LibelleConsigne, 'STOP'> | 'Rouge ou STOP';
  * Ce qui s'affiche à la place d'un prix, quand aucun relevé de deux éditeurs ne permet d'en donner un. « gratuit », « rien à
  * payer » et « le prix du bidon » : ce qui se fait soi-même, sans garage (PRIX_SANS_GARAGE, contrôle FORMAT3-PRIX).
  */
-export const PRIX_SANS_MONTANT = ['selon la voiture', 'selon la panne', 'le plein', 'gratuit', 'rien à payer', 'le prix du bidon'] as const;
+export const PRIX_SANS_MONTANT = ['selon la voiture', 'selon la panne', 'le plein', 'gratuit', 'gratuit ou presque', 'rien à payer', 'le prix du bidon'] as const;
 export type PrixSansMontant = (typeof PRIX_SANS_MONTANT)[number];
-export const PRIX_SANS_GARAGE: readonly PrixSansMontant[] = ['gratuit', 'rien à payer', 'le prix du bidon'];
+export const PRIX_SANS_GARAGE: readonly PrixSansMontant[] = ['gratuit', 'gratuit ou presque', 'rien à payer', 'le prix du bidon'];
 
 /** Situations au plus sous le titre d'une page voyant : la charte graphique en dessine une à quatre. */
 export const CAS_HAUT_MAX = 4;

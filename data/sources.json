@@ -1352,5 +1352,23 @@
     "nature": "document-technique",
     "url": "https://www.hella.com/tibi/ti/fr/electrics/ti_fr_electrics_relais_de_prechauffage.pdf",
     "date_consultation": "2026-12-30"
+  },
+  {
+    "id": "stellantis-reservoir-adblue",
+    "titre": "Stellantis — Réservoir d'urée (AdBlue) : conditions de prise en charge et plateforme de réclamation",
+    "editeur": "Stellantis",
+    "categorie": "secondaire",
+    "nature": "communication-constructeur",
+    "url": "https://www.stellantis.com/fr/contacts/reservoir-d-uree-plateforme-de-reclamation",
+    "date_consultation": "2026-12-29"
+  },
+  {
+    "id": "commission-ue-reservoir-adblue",
+    "titre": "Commission européenne — Stellantis s'engage à indemniser les consommateurs pour les réservoirs d'AdBlue (20/12/2024)",
+    "editeur": "Commission européenne, représentation en France",
+    "categorie": "secondaire",
+    "nature": "administration",
+    "url": "https://france.representation.ec.europa.eu/informations/la-commission-salue-lengagement-pris-par-stellantis-dindemniser-les-consommateurs-pour-les-problemes-2024-12-20_fr",
+    "date_consultation": "2026-11-09"
   }
 ]

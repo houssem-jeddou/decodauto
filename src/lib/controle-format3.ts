@@ -148,9 +148,9 @@ export function gestesTus(action: string, affiche: string): string[] {
 const EUROS = /\d[\s\u00a0\u202f]*(?:€|euros?\b)/i;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'] as const;
 
-/** Numéros de page d'un renvoi : « p. 15, « … » ; renvoi (3) p. 13 » : 15, 13 ; « p. 292-293 » : 292, 293. */
+/** Numéros de page d'un renvoi : « p. 15, « … » ; renvoi (3) p. 13 » : 15, 13 ; « p. 292-293 » : 292, 293 ; « p. 295 et 298 » : 295, 298. */
 export function pagesDuRenvoi(emplacement: string): number[] {
-  return [...emplacement.matchAll(/\bp\.\s*(\d+)(?:\s*-\s*(\d+))?/g)].flatMap((m) => etendue(Number(m[1]), m[2] === undefined ? undefined : Number(m[2])));
+  return [...emplacement.matchAll(/\bp\.\s*(\d+(?:\s*-\s*\d+)?(?:\s+et\s+\d+(?:\s*-\s*\d+)?(?!\d|\.\d))*)/g)].flatMap((m) => pagesDuReleve(m[1] ?? ''));
 }
 /** Pages annoncées sous le nom d'une voiture : « pages 9 à 11 (édition 01-20) » : 9, 10, 11 ; la parenthèse n'en donne pas. */
 export function pagesDuReleve(releve: string): number[] {
@@ -437,13 +437,14 @@ export function controlerFormat3(page: PageEditoriale, html: string, fichier: st
 
   // Une consigne de notice ne vaut que pour son modèle (FORMAT3-MODELE, charte éditoriale §2.5) : hors des extraits, des sources,
   // des légendes et du choix de la voiture, une marque dont une notice est au registre est suivie du modèle de cette notice. Le
-  // réseau et les réparateurs d'une marque se nomment par elle seule. Textes comparés sans accents ni majuscules (n).
+  // réseau et les réparateurs d'une marque se nomment par elle seule, et une prise en charge (texte de data/couts.json, validé)
+  // vaut pour des marques entières, pas pour une notice. Textes comparés sans accents ni majuscules (n).
   const voituresLues = [...attendus.sources.values()].filter((s) => s.categorie === 'notice-constructeur').map((s) => n(voitureDeLaNotice(s)));
   const marquesLues = [...new Set(voituresLues.map((v) => v.split(' ')[0] ?? v))];
   const marque = new RegExp(`(?<!(?:reseau|reparateur) )(?<![\\p{L}\\d])(?:${marquesLues.join('|')})(?![\\p{L}\\d])`, 'gu');
   const seules = new Set<string>();
   for (const el of elements('main h2, main h3, main p, main li, main dt, main dd, main th, main td')) {
-    if (marquesLues.length === 0 || el.closest('[data-extraits], [data-sources], [data-sommaire], figcaption, .choix').length > 0 || el.find('h2, h3, p, li, dl').length > 0) continue;
+    if (marquesLues.length === 0 || el.closest('[data-extraits], [data-sources], [data-sommaire], [data-prise-en-charge], figcaption, .choix').length > 0 || el.find('h2, h3, p, li, dl').length > 0) continue;
     const ecrit = texte(el);
     for (const m of ecrit.matchAll(marque)) {
       const suite = ecrit.slice(m.index);
@@ -497,6 +498,10 @@ export function controlerFormat3(page: PageEditoriale, html: string, fichier: st
     const voulus = causes.map((c) => [n(c.cause), n(prixDeLaCause(c, attendus.couts.pieces, page.id) ?? ''), n(c.explication ?? '')].join('¶'));
     if ($('[data-causes]').length !== 1 || lus.join('¶¶') !== voulus.join('¶¶')) e('FORMAT3-PRIX', 'le tableau des pannes donne chaque cause de la page, dans l\'ordre, avec son prix (fourchette relevée, sinon les mots prévus) et son signe, au texte exact');
     if (texte($('[data-note-prix]')) !== n(format3.note_prix ?? '')) e('FORMAT3-PRIX', `sous le tableau : « ${format3.note_prix ?? ''} »`);
+    const prises = 'cout_probable' in page ? (page.cout_probable?.prise_en_charge ?? []) : [];
+    const affichees = elements('[data-causes] ~ [data-prise-en-charge]').map((p) => [p.attr('data-prise-en-charge') ?? '', texte(p)].join('¶'));
+    const attendues = prises.map((id) => [id, n(attendus.couts.prises_en_charge.get(id)?.texte ?? '')].join('¶'));
+    if (affichees.join('¶¶') !== attendues.join('¶¶') || $('[data-prise-en-charge]').length !== prises.length) e('FORMAT3-PRIX', `sous le tableau, chaque prise en charge déclarée (cout_probable.prise_en_charge), au texte exact de data/couts.json ; attendues : ${prises.length}, trouvées : ${$('[data-prise-en-charge]').length}`);
   }
 
   // Extraits des notices (FORMAT3-EXTRAITS) : mot pour mot, avec leur page, dans l'ordre des situations.

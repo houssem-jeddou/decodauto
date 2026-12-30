@@ -419,10 +419,16 @@ function pannesHtml(c: Contexte): string {
   });
   const [panne, signe, prix] = FORMAT3.colonnesPannes;
   const note = c.format3.note_prix ?? echec(c.page, '« {{pannes}} » : phrase « note_prix » absente (d\'où viennent les prix)');
+  // Ce que le constructeur ou la loi peut payer (data/couts.json, texte validé par Houssem, daté et revérifié), juste sous les prix.
+  const prises = coutDeLaPage(c.page, c.lignes, c.site.couts).prisesEnCharge.map((id) => {
+    const prise = c.site.couts.prises_en_charge.get(id) ?? echec(c.page, `prise en charge « ${id} » absente de data/couts.json`);
+    return `<p class="prise" data-prise-en-charge="${attributHtml(id)}">${texteHtml(prise.texte)}</p>`;
+  });
   return [
     '<table class="pannes" role="table" data-element-unique="tableau" data-causes>',
     `<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">${texteHtml(panne)}</th><th scope="col" role="columnheader">${texteHtml(prix)}</th><th scope="col" role="columnheader">${texteHtml(signe)}</th></tr></thead>`,
     `<tbody role="rowgroup">${lignes.join('')}</tbody></table>`,
+    ...prises,
     `<p class="source" data-note-prix>${texteHtml(note)}</p>`,
   ].join('');
 }
