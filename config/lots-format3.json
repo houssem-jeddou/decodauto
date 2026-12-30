@@ -21,6 +21,12 @@
     "batterie-changer",
     "batterie-recharger",
     "batterie-voiture",
-    "nettoyer-fap"
+    "nettoyer-fap",
+    "surchauffe-moteur",
+    "voiture-ne-demarre-pas",
+    "perte-de-puissance",
+    "voiture-qui-broute",
+    "bruit-moteur",
+    "fumee-echappement"
   ]
 }

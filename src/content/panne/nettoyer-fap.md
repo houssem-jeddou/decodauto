@@ -165,13 +165,13 @@ L'allure change d'une voiture à l'autre. Roulez ainsi jusqu'à ce que le voyant
 
 | Votre voiture | Comment rouler |
 |---|---|
-| Peugeot 208 diesel (2e génération) | À 60 km/h au moins |
-| Citroën C3 diesel (3e génération) | À 60 km/h au moins |
-| Renault Clio 5 diesel (phase 2) | Si possible au-dessus de 2 000 tours par minute, 10 à 20 minutes environ |
-| Renault Clio 5 essence (phase 2) | Entre 50 et 110 km/h, 5 à 20 minutes environ |
+| Peugeot 208 diesel (2e génération) | À 60 km/h au moins |
+| Citroën C3 diesel (3e génération) | À 60 km/h au moins |
+| Renault Clio 5 diesel (phase 2) | Si possible au-dessus de 2 000 tours par minute, 10 à 20 minutes environ |
+| Renault Clio 5 essence (phase 2) | Entre 50 et 110 km/h, 5 à 20 minutes environ |
 | Dacia Sandero 3 diesel (depuis octobre 2025) | Si possible au-dessus de 2 000 tours par minute, 10 à 20 minutes environ |
 | Dacia Sandero 3 essence (depuis octobre 2025) | Entre 50 et 110 km/h, 5 à 20 minutes environ |
-| Seat Ibiza, essence ou diesel (5e génération) | Entre 50 et 120 km/h, 30 minutes au plus |
+| Seat Ibiza, essence ou diesel (5e génération) | Entre 50 et 120 km/h, 30 minutes au plus |
 
 Ces allures viennent des notices ({{cite:notice-peugeot-208|p. 14-15 et 168}} ; {{cite:notice-citroen-c3|p. 114}} ; {{cite:notice-renault-clio-5|p. 186 et 188}} ; {{cite:notice-dacia-sandero-3|p. 160 et 162}} ; {{cite:notice-seat-ibiza|p. 289-290}}).
 

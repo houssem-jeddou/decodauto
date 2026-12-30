@@ -83,7 +83,7 @@ export type Lampe = z.infer<typeof lampeSchema>;
  * Dessin au trait d'une situation sans voyant : l'organe où l'on sent la panne, ou ce que l'on voit (page panne, tutoriel ou dossier ;
  * dessins : src/lib/format3-panne.ts). Il ne dit jamais la gravité.
  */
-export const DESSINS_ORGANE = ['volant', 'pedale', 'moteur', 'cle', 'batterie', 'batterie-abimee', 'cables', 'echappement', 'capot', 'bocal', 'carburant', 'jauge', 'froid', 'rappel'] as const;
+export const DESSINS_ORGANE = ['volant', 'pedale', 'moteur', 'cle', 'batterie', 'batterie-abimee', 'cables', 'echappement', 'capot', 'bocal', 'carburant', 'jauge', 'cadran', 'froid', 'rappel'] as const;
 export type DessinOrgane = (typeof DESSINS_ORGANE)[number];
 
 export const casSchema = z.strictObject({

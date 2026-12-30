@@ -12,10 +12,12 @@
 # - Claquement, sifflement du turbo, poussoirs, injecteurs : aucune source de première main n'en donne la cause ni la
 #   conduite à tenir propre ; la page applique la consigne générale (Toyota p. 291) et le dit.
 # - Illustration dessinée pour le site : bruit-normal-ou-pas (travaux/etape-10/generer-illustrations-b4.py).
+# Format 3 le 30/12/2026 (demande de changement n° 51, lot 2) : mêmes title et H1 ; situations, questions, pannes et textes
+#   récrits, jamais validés : à valider par Houssem avec le lot 2.
 id: bruit-moteur
 title: "Bruit moteur anormal : claquement, cliquetis, que faire ?"
 h1: "Mon moteur fait un bruit : normal, ou faut-il s'arrêter ?"
-description: "Bruit moteur au démarrage, cliquetis, claquement, échappement qui change : ce que les notices jugent normal, et quand faire vérifier la voiture."
+description: "Claquement, cliquetis, sifflement, échappement qui change : les bruits normaux, ceux qui demandent un garage, et quand vous arrêter tout de suite."
 libelle_court: Bruit moteur
 question_decision: "Mon moteur fait un bruit anormal : puis-je continuer à rouler ?"
 situations:
@@ -80,11 +82,64 @@ situations:
 voyants:
   - huile-pression-rouge
 element_unique: arbre-de-decision
-format: 2
+format: 3
+format3:
+  cas:
+    - place: haut
+      ligne: 1
+      titre: "Un bruit, et le voyant d'huile rouge allumé"
+      consigne: "Arrêtez-vous dès que c'est sans danger et coupez le moteur."
+      suite: "Vérifiez le niveau d'huile. Même s'il est bon, ne repartez pas : appelez un garage ou l'assistance."
+    - place: haut
+      ligne: 2
+      dessin: echappement
+      titre: "Le bruit de l'échappement change, ou ça sent les gaz à bord"
+      consigne: "Ouvrez les vitres, puis arrêtez-vous dans un endroit sûr."
+      suite: "Du monoxyde de carbone, un gaz dangereux, fuit peut-être. Ne repartez que jusqu'au garage le plus proche, vitres ouvertes, pour faire vérifier l'échappement immédiatement."
+    - place: haut
+      ligne: 3
+      dessin: moteur
+      titre: "Un cliquetis, un claquement, un sifflement"
+      consigne: "Faites vérifier la voiture dès que possible par un garage."
+      suite: "D'ici là, surveillez le tableau de bord. Un voyant s'allume ? Suivez sa consigne."
+      lien:
+        vers: "Cliquetis, claquement, sifflement : que dire au garage ?"
+        libelle: Quoi lui dire
+    - place: haut
+      ligne: 4
+      dessin: froid
+      titre: "Seulement au démarrage à froid, un court moment"
+      consigne: "C'est normal."
+      suite: "Un moteur froid est un peu plus bruyant pendant quelques instants. Ça dure ? Faites-le vérifier."
+    - place: question
+      ligne: 5
+      titre: "Un léger cliquetis, très bref, en accélérant ou en côte"
+      consigne: "C'est normal s'il reste léger et bref."
+      suite: "Il dure, ou revient souvent ? Faites vérifier la voiture dès que possible par un garage."
+    - place: question
+      ligne: 6
+      titre: "Du bruit pendant que le filtre à particules se nettoie"
+      consigne: "C'est normal."
+      suite: "Il peut aussi y avoir une odeur, et un ralenti plus élevé. Le voyant du filtre est allumé ? Suivez sa consigne."
+  note_prix: "Aucun montant ici : tant qu'on ne sait pas d'où vient le bruit, un chiffre ne voudrait rien dire. Demandez un devis avant d'accepter."
+  sommaire:
+    - vers: Quatre questions pour savoir quoi faire
+      libelle: Quatre questions pour décider
+    - vers: "Cliquetis, claquement, sifflement : que dire au garage ?"
+      libelle: Que dire au garage
+    - vers: Les bruits normaux
+      libelle: Les bruits normaux
+    - vers: "Les pannes possibles, et ce qu'elles coûtent"
+      libelle: Les pannes possibles
+    - vers: Vous vous demandez aussi
+      libelle: Moteur froid, ventilateur, essence
+  ensuite:
+    niveau-huile: "Vérifier le niveau d'huile"
+    moteur-puretech: "Moteur PureTech : rappels et courroie"
 illustration:
   fichier: bruit-normal-ou-pas
   alt: "Deux colonnes : les bruits que les notices jugent normaux, et ceux qui demandent une vérification"
-  legende: "Normal selon les notices lues : un bruit un peu plus fort au démarrage à froid, de légers cliquetis très brefs en accélérant, le nettoyage (régénération) du filtre à particules. À faire vérifier : un cliquetis qui dure, un claquement, un sifflement ou un autre bruit anormal. Un bruit d'échappement qui change est plus grave : voyez l'encadré."
+  legende: "À gauche, les bruits que les notices jugent normaux. À droite, ceux à faire vérifier."
 symptome: "Le moteur fait un bruit inhabituel : cliquetis, claquement, sifflement, ou bruit d'échappement qui change."
 carburant: essence et diesel
 contexte:
@@ -107,77 +162,85 @@ date_revue: 2026-11-16
 prochaine_revue: 2027-11-16
 validation: 9e0425ec7131c3306be33c028895a7d78610358ffad0cd79cb8b6690e6f2166c
 causes:
-  - cause: Bruit normal du moteur froid ou de la régénération
-    explication: "Selon la notice Seat Ibiza, le bruit augmente brièvement au démarrage à froid, et la régénération du filtre à particules peut s'accompagner de bruit, d'odeurs et d'un ralenti plus élevé."
+  - cause: Rien d'anormal
+    explication: "Le moteur est froid, ou le filtre à particules se nettoie."
     pieces:
       - fonctionnement-normal
-  - cause: Carburant inapproprié (essence)
-    explication: "Dans sa rubrique sur le carburant, où elle parle aussi des cliquetis, la notice Toyota Yaris demande une essence sans plomb d'indice d'octane 95 ou plus, et prévient qu'un carburant inapproprié risque d'endommager le moteur. Elle ne dit pas que ce carburant cause les cliquetis."
-    pieces:
-      - moteur
-  - cause: Fuite ou défaut de l'échappement
-    explication: "Selon la notice Toyota Yaris, un bruit d'échappement qui change peut indiquer une fuite dangereuse de monoxyde de carbone."
+    prix: rien à payer
+  - cause: Échappement percé ou défait
+    explication: "Le bruit change, et les gaz peuvent entrer dans la voiture. À faire vérifier immédiatement."
     pieces:
       - tuyau-ou-joint-d-echappement
-  - cause: Défaut mécanique du moteur
-    explication: "La notice Toyota Yaris range le cliquetis et les autres bruits anormaux du moteur parmi les signes d'une réparation à faire, sans nommer la pièce en cause : le diagnostic au garage le dit."
+    prix: selon la voiture
+  - cause: Une pièce du moteur usée ou cassée
+    explication: "Un cliquetis ou un claquement qui dure peut en être le signe. Seul le garage peut dire laquelle."
     pieces:
       - moteur
+    prix: selon la panne
 ---
 
-## Bruit moteur : normal ou pas ?
-
-Un moteur ne fait pas toujours le même bruit, et les notices lues décrivent des bruits normaux. Un bruit qui dure, qui change ou qui s'accompagne d'un voyant demande en revanche une vérification. Suivez les questions ci-dessous.
-
-## Le bon geste selon ce que vous entendez
+## Quatre questions pour savoir quoi faire
 
 {{arbre}}
 
-1. Le voyant de pression d'huile rouge est-il allumé ?
-   - Oui : arrêtez-vous. {{verdict:huile-pression-rouge}}
+1. Le voyant d'huile rouge est-il allumé ?
+   - Oui : arrêtez-vous et coupez le moteur. {{verdict:huile-pression-rouge}}
    - Non : passez à la question 2.
-2. Le bruit vient-il de l'échappement, ou sentez-vous une odeur de gaz d'échappement dans l'habitacle ?
-   - Oui : ouvrez les vitres et arrêtez-vous dans un endroit sûr ; ne repartez, vitres ouvertes, que jusqu'au garage le plus proche. {{verdict:ligne-2}}
+2. Le bruit vient-il de l'échappement, ou sentez-vous les gaz dans la voiture ?
+   - Oui : ouvrez les vitres et arrêtez-vous dans un endroit sûr. Ne repartez que jusqu'au garage le plus proche, vitres ouvertes. {{verdict:ligne-2}}
    - Non : passez à la question 3.
-3. Le bruit apparaît-il seulement au démarrage à froid, un court moment ?
+3. L'entendez-vous seulement au démarrage à froid, un court moment ?
    - Oui : c'est normal. {{verdict:ligne-4}}
    - Non : passez à la question 4.
-4. Est-ce un léger cliquetis, très bref, en accélérant ou en montée ?
+4. Est-ce un léger cliquetis, très bref, en accélérant ou en côte ?
    - Oui : c'est normal. {{verdict:ligne-5}}
    - Non, ou il dure : faites vérifier la voiture dès que possible. {{verdict:ligne-3}}
 
-## Bruit avec le voyant d'huile rouge
+## Cliquetis, claquement, sifflement : que dire au garage ?
 
-{{repere:huile-pression-rouge}}
+Injecteur, poussoir, support moteur, turbo : les notices lues ne disent pas quelle pièce fait quel bruit. Leur consigne est la même pour tous : appelez un réparateur dès que possible ({{cite:notice-toyota-yaris|p. 291 et p. 335}}).
 
-Un bruit du moteur avec le voyant de pression d'huile rouge allumé impose l'arrêt : le circuit de lubrification est défaillant. La consigne de l'encadré est celle de la notice la plus prudente, et le tableau des notices, en bas de page, donne celle de chaque marque.
+Aidez-le à trouver plus vite :
 
-## Bruit d'échappement qui change
+- **Quand** : au ralenti, en accélérant, à froid, à chaud.
+- **Comment** : une fois par tour de moteur, sans arrêt, ou de temps en temps.
+- **Où** : sous le capot, sous la voiture, d'un seul côté.
+- **Depuis quand**, et ce qui s'est passé avant : vidange, plein, choc.
 
-{{repere:ligne-2}}
+Voiture à l'arrêt, enregistrez le bruit avec votre téléphone : il ne reviendra peut-être pas devant le garagiste.
 
-Selon la notice {{notice:notice-toyota-yaris}}, un bruit d'échappement qui change peut indiquer une fuite dangereuse de monoxyde de carbone : elle demande de conduire vitres ouvertes et de faire vérifier le système d'échappement immédiatement ({{cite:notice-toyota-yaris|p. 242}}). Si une odeur de gaz d'échappement entre dans l'habitacle, elle demande d'ouvrir les vitres et de faire vérifier la voiture dès que possible ({{cite:notice-toyota-yaris|p. 36}}).
+Votre turbo siffle sans perte de puissance ? Même consigne : faites-le vérifier dès que possible.
 
-## Cliquetis, claquement, sifflement : faire vérifier
+### Le bruit vient de l'échappement
 
-{{repere:ligne-3}}
+Un échappement qui change de bruit peut laisser fuir du monoxyde de carbone ({{cite:notice-toyota-yaris|p. 242}}). Ce gaz n'a ni couleur ni odeur, et peut tuer ({{cite:notice-seat-ibiza|p. 213}}). Même sans bruit, si vous sentez les gaz à bord, ouvrez les vitres et faites vérifier la voiture ({{cite:notice-toyota-yaris|p. 36}}).
 
-La notice Toyota Yaris range le cliquetis et les autres bruits anormaux du moteur parmi les signes d'un réglage ou d'une réparation à faire : elle demande de contacter un réparateur dès que possible ({{cite:notice-toyota-yaris|p. 291}}). Pour un cliquetis, elle demande aussi de contacter un réparateur ({{cite:notice-toyota-yaris|p. 335}}).
+## Les bruits normaux
 
-Les notices lues ne donnent pas la cause d'un claquement, d'un sifflement du turbo ou d'un bruit d'injecteur, ni de consigne propre à ces bruits. La consigne reste la même : faites vérifier la voiture dès que possible, et décrivez au garage quand le bruit se produit. Si un voyant s'allume, c'est sa consigne qui s'applique.
+{{cas:5}}
 
-## Les bruits que les notices jugent normaux
+C'est la notice de la Toyota Yaris qui le dit ({{cite:notice-toyota-yaris|p. 335}}).
 
-{{repere:ligne-4}}
+{{cas:6}}
 
-Au démarrage à froid, le bruit du moteur peut augmenter brièvement : c'est normal, selon la notice {{notice:notice-seat-ibiza}}, qui demande d'éviter les régimes élevés et les fortes accélérations tant que le moteur est froid, en signalant un risque de panne du moteur ({{cite:notice-seat-ibiza|p. 213}}). La notice Toyota Yaris juge normaux de légers cliquetis, très brefs, en accélérant ou en montée ({{cite:notice-toyota-yaris|p. 335}}). Pendant la régénération du filtre à particules, du bruit, des odeurs et un ralenti plus élevé peuvent se produire ({{cite:notice-seat-ibiza|p. 290}}) ; si le voyant du filtre est allumé, c'est sa consigne qui s'applique.
+La notice de la Seat Ibiza prévient de ces trois signes ({{cite:notice-seat-ibiza|p. 290}}).
 
-## Ventilateur qui se met en marche moteur coupé
+### Le ventilateur tourne encore, moteur coupé
 
-Les notices {{notice:notice-peugeot-208}} et Seat Ibiza préviennent que le ventilateur du radiateur peut se mettre en marche même contact coupé ({{cite:notice-peugeot-208|p. 165}} ; {{cite:notice-seat-ibiza|p. 297-298}}). Elles ne disent pas quand un bruit de ventilateur devient anormal : en cas de doute, demandez l'avis d'un professionnel.
+C'est prévu : il peut démarrer même contact coupé ({{cite:notice-peugeot-208|p. 165}} ; {{cite:notice-seat-ibiza|p. 297-298}}). Sur une Seat Ibiza, cela arrive aussi après un nettoyage du filtre à particules ({{cite:notice-seat-ibiza|p. 290}}). N'approchez pas les mains.
 
-## Le carburant conseillé
+Il fait un bruit inhabituel ? Aucune notice lue ne décrit ce cas : demandez l'avis d'un professionnel.
 
-Dans sa rubrique sur le carburant, où elle parle aussi des cliquetis, la notice Toyota Yaris demande une essence sans plomb d'indice d'octane 95 ou plus, et prévient qu'un carburant inapproprié risque d'endommager le moteur ({{cite:notice-toyota-yaris|p. 335}}). Elle ne dit pas qu'un mauvais carburant cause les cliquetis. Le carburant à utiliser est écrit dans la notice de votre voiture.
+## Les pannes possibles, et ce qu'elles coûtent
 
-Pour le moteur PureTech, voyez la page [moteur PureTech](/moteur-puretech/).
+{{pannes}}
+
+## Vous vous demandez aussi
+
+### Comment rouler avec un moteur froid ?
+
+Partez tout de suite, mais en douceur. Tant qu'il est froid, évitez les hauts régimes et les fortes accélérations : le moteur peut casser ({{cite:notice-seat-ibiza|p. 213}}).
+
+### Est-ce que l'essence peut faire cliqueter le moteur ?
+
+Aucune notice lue ne l'affirme. Celle de la Toyota Yaris demande une essence sans plomb d'indice 95 ou plus, et prévient qu'un mauvais carburant peut abîmer le moteur ({{cite:notice-toyota-yaris|p. 335}}). Le vôtre est écrit dans votre notice.

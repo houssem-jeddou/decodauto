@@ -14,10 +14,12 @@
 # - Illustration dessinée pour le site : broute-voyant-moteur (travaux/etape-10/generer-illustrations-b4.py).
 # - Lot P5 de l'audit n° 2 (30/11/2026) : section sur la fonction SPORT de la Fiat 500 (notice p. 47, lue dans le PDF
 #   officiel le 30/11/2026) ; textes propres au « broute » reformulés (proximité avec « perte de puissance »). Encadré inchangé.
+# Format 3 le 30/12/2026 (demande de changement n° 51, lot 2) : mêmes title et H1 ; situations, questions, pannes et textes
+#   récrits, jamais validés : à valider par Houssem avec le lot 2.
 id: voiture-qui-broute
 title: "Voiture qui broute : causes, et peut-on encore rouler ?"
 h1: "Ma voiture broute ou donne des à-coups : que faire ?"
-description: "Voiture qui broute ou donne des à-coups, essence ou diesel : le voyant moteur qui clignote, quand s'arrêter, et les causes citées par les notices."
+description: "À-coups au démarrage, à l'accélération ou en roulant, essence ou diesel : quand vous arrêter, ce que dit le voyant moteur, les pannes et leur prix."
 libelle_court: Voiture qui broute
 question_decision: "Ma voiture broute : puis-je continuer à rouler ?"
 situations:
@@ -64,11 +66,58 @@ voyants:
   - moteur-orange-clignotant
   - moteur-orange-fixe
 element_unique: arbre-de-decision
-format: 2
+format: 3
+format3:
+  cas:
+    - place: haut
+      ligne: 1
+      titre: "Le voyant moteur clignote"
+      consigne: "Levez le pied et arrêtez-vous dès que c'est sans danger."
+      suite: "Le catalyseur peut être détruit. Ne repartez que si votre notice le permet, à bas régime et jusqu'au garage le plus proche ; sinon, appelez un garage ou l'assistance."
+      lien:
+        page: voyant-moteur
+        libelle: Choisir ma voiture
+    - place: haut
+      ligne: 2
+      titre: "Le voyant moteur est allumé, sans clignoter"
+      consigne: "Arrêtez-vous dès que c'est sans danger. La suite dépend de votre voiture."
+      suite: "Ne repartez que si votre notice le permet, prudemment et droit au garage ; sinon, appelez un garage ou l'assistance."
+      lien:
+        page: voyant-moteur
+        libelle: Choisir ma voiture
+    - place: haut
+      ligne: 3
+      dessin: moteur
+      titre: "Essence, sans voyant moteur"
+      consigne: "Arrêtez-vous dans un endroit sûr."
+      suite: "Faites contrôler la voiture par un garage avant de reprendre la route : le catalyseur peut s'abîmer. Le réservoir est presque vide ? Dites-le, c'est une cause possible."
+      lien:
+        vers: "Pourquoi ne pas continuer comme ça ?"
+        libelle: Pourquoi
+    - place: haut
+      ligne: 4
+      dessin: moteur
+      titre: "Diesel, sans voyant moteur"
+      consigne: "Arrêtez-vous dans un endroit sûr."
+      suite: "Faites contrôler la voiture par un garage avant de reprendre la route : le catalyseur peut s'abîmer, là aussi."
+  note_prix: "Montant relevé en décembre 2026 chez deux éditeurs au moins, pièce et main-d'œuvre comprises. « Selon la panne » : demandez un devis. D'autres causes sont possibles."
+  sommaire:
+    - vers: Trois questions pour savoir quoi faire
+      libelle: Trois questions pour décider
+    - vers: "Pourquoi ne pas continuer comme ça ?"
+      libelle: Pourquoi s'arrêter
+    - vers: Ça broute à quel moment ?
+      libelle: Au démarrage, en accélérant
+    - vers: "Les pannes possibles, et ce qu'elles coûtent"
+      libelle: Les pannes et leur prix
+    - vers: "À dire au garage"
+      libelle: À dire au garage
+  ensuite:
+    voiture-qui-tremble: "La voiture, le volant ou la pédale tremble"
 illustration:
   fichier: broute-voyant-moteur
   alt: "Le voyant moteur orange, fixe ou clignotant : quand la voiture broute, c'est le premier voyant à regarder"
-  legende: "Quand la voiture broute, regardez le voyant moteur : clignotant, il signale des ratés de combustion qui peuvent abîmer le catalyseur ; fixe, une anomalie du moteur. Sa consigne passe en premier."
+  legende: "Regardez d'abord ce voyant. Il clignote : le moteur a des ratés. Il reste fixe : le moteur a un défaut."
 symptome: "La voiture avance par saccades, hoquette ou donne des à-coups, à l'accélération, à bas régime ou en roulant."
 carburant: essence et diesel
 contexte:
@@ -106,6 +155,7 @@ sources:
   - notice-seat-ibiza
   - notice-peugeot-208
   - notice-fiat-500
+  - luk-diagnostic-embrayage-2017
 auteur: houssem-jeddou
 date_publication: 2026-11-16
 date_modification: 2026-11-30
@@ -115,65 +165,79 @@ prochaine_revue: 2027-11-16
 #   alignée sur sa notice ; paquet travaux/etape-12/format-3/paquet-format-3.md, §7).
 validation: 361146e9438585b8c72f891fb99a2f507bcc0488d546c59f62cd0e343b957500
 causes:
-  - cause: Allumage défectueux ou bougie débranchée (essence)
-    explication: "Selon les notices Dacia Sandero 3 et Renault Clio 5, un système d'allumage défectueux ou une bougie débranchée se traduit par des ratés d'allumage et des à-coups ; ces ratés échauffent le pot catalytique et peuvent amener sa destruction."
+  - cause: Allumage en panne ou bougie débranchée (essence)
+    explication: "Le moteur a des ratés. Le pot catalytique chauffe trop."
     pieces:
       - bougies-d-allumage
-      - catalyseur
-  - cause: Réservoir presque vide ou panne d'essence
-    explication: "La notice Seat Ibiza demande de ne pas vider complètement le réservoir : l'alimentation devient irrégulière et peut provoquer des ratés, qui peuvent endommager le catalyseur. La notice Dacia Sandero 3 cite aussi la panne d'essence parmi les causes des ratés et des à-coups."
+    prix: selon la panne
+  - cause: Embrayage qui broute
+    explication: "La voiture vibre quand vous relâchez la pédale pour partir. S'il faut aussi changer le volant moteur, comptez plus."
+    pieces:
+      - embrayage
+  - cause: Réservoir presque vide
+    explication: "Le carburant arrive mal et le moteur a des ratés. Faites le plein, puis faites contrôler la voiture."
     pieces:
       - carburant-et-reamorcage
-      - catalyseur
+    prix: le plein
   - cause: Défaut de la gestion du moteur
-    explication: "Selon la notice Seat Ibiza, tant que les voyants de la gestion du moteur restent allumés, le moteur peut présenter un dysfonctionnement et perdre de la puissance. Elle ne nomme pas la pièce en cause : le diagnostic au garage le dit."
+    explication: "Le voyant moteur est allumé. Le garage lit le code gardé par la voiture pour trouver la pièce en cause."
     pieces:
       - capteur-ou-sonde
       - calculateur
+    prix: selon la panne
 ---
 
-## Voiture qui broute : le voyant moteur d'abord
-
-Quand la voiture broute ou donne des à-coups, regardez d'abord le voyant moteur, qui décide de ce qu'il faut faire. Sans voyant, les notices lues demandent de faire contrôler ou réparer la voiture, et trois d'entre elles signalent un risque pour le catalyseur. Suivez les questions ci-dessous.
-
-## Le bon geste selon ce que vous voyez
+## Trois questions pour savoir quoi faire
 
 {{arbre}}
 
 1. Le voyant moteur clignote-t-il ?
    - Oui : levez le pied. {{verdict:moteur-orange-clignotant}}
    - Non : passez à la question 2.
-2. Le voyant moteur est-il allumé fixe ?
-   - Oui. {{verdict:moteur-orange-fixe}}
+2. Est-il allumé, sans clignoter ?
+   - Oui : c'est lui qui décide. {{verdict:moteur-orange-fixe}}
    - Non : passez à la question 3.
-3. Le moteur est-il à essence ou diesel ?
-   - Essence : arrêtez-vous dans un endroit sûr et faites contrôler la voiture avant de repartir ; si le réservoir est presque vide, dites-le au garage, c'est une cause possible des ratés. {{verdict:ligne-3}}
-   - Diesel : arrêtez-vous dans un endroit sûr et faites contrôler la voiture avant de repartir. {{verdict:ligne-4}}
+3. Essence ou diesel ?
+   - Essence : arrêtez-vous dans un endroit sûr et faites contrôler la voiture avant de repartir. {{verdict:ligne-3}}
+   - Diesel : arrêtez-vous aussi dans un endroit sûr et faites contrôler la voiture avant de repartir. {{verdict:ligne-4}}
 
-## Voyant moteur qui clignote : des ratés de combustion
+## Pourquoi ne pas continuer comme ça ?
 
-{{repere:moteur-orange-clignotant}}
+Un à-coup peut être un raté : du carburant ne brûle pas et part dans l'échappement. Le catalyseur surchauffe alors, et peut s'abîmer ({{cite:notice-seat-ibiza|p. 289}}).
 
-Un voyant moteur qui clignote signale des ratés de combustion, qui peuvent abîmer le catalyseur : sa consigne, dans l'encadré, est celle de la notice la plus prudente. Selon la notice {{notice:notice-seat-ibiza}}, lors des ratés d'allumage, du carburant non brûlé arrive dans l'échappement et peut surchauffer et endommager le catalyseur ({{cite:notice-seat-ibiza|p. 289}}). Le tableau des notices, en bas de page, donne la consigne de chaque marque.
+Sur une essence, les notices des Renault Clio 5 et Dacia Sandero 3 parlent même de destruction, et demandent une réparation au plus vite ({{cite:notice-renault-clio-5|p. 188}} ; {{cite:notice-dacia-sandero-3|p. 162}}). Celle de la Toyota Yaris est moins sévère : elle demande d'appeler un réparateur dès que possible ({{cite:notice-toyota-yaris|p. 291}}).
 
-## Moteur essence : voiture qui broute sans voyant moteur
+Sur un diesel, seule la notice de la Seat Ibiza donne une consigne : l'atelier, pour la même raison ({{cite:notice-seat-ibiza|p. 289}}).
 
-{{repere:ligne-3}}
+## Ça broute à quel moment ?
 
-Une voiture essence qui broute sans voyant n'est pas pour autant sans risque : chaque à-coup peut être un raté d'allumage, et l'essence qui ne brûle pas dans le cylindre chauffe le pot catalytique. C'est pourquoi les notices {{notice:notice-renault-clio-5}} et {{notice:notice-dacia-sandero-3}} demandent une réparation au plus vite, le pot pouvant être détruit ({{cite:notice-renault-clio-5|p. 188}} ; {{cite:notice-dacia-sandero-3|p. 162}}). La notice {{notice:notice-toyota-yaris}} classe ces à-coups parmi les signes d'une réparation à faire dès que possible, et la notice Seat Ibiza renvoie à un atelier spécialisé ({{cite:notice-toyota-yaris|p. 291}}).
+### Au démarrage, quand vous relâchez l'embrayage
 
-D'où viennent ces à-coups ? Les mêmes notices Renault et Dacia nomment un allumage défectueux, une bougie débranchée ou une panne d'essence. Une voiture qui ne broute pas mais manque de reprise relève plutôt de la page [perte de puissance](/perte-de-puissance-voiture/).
+La voiture vibre à chaque départ, puis roule bien ? C'est peut-être l'embrayage. Son fabricant LuK cite une garniture salie par de l'huile, une fourchette ou une butée usée, ou un volant moteur usé ({{cite:luk-diagnostic-embrayage-2017|p. 16-22}}).
 
-## À-coups à l'accélération : le cas de la fonction SPORT de la Fiat 500
+Faites-le contrôler par un garage. Dans le doute, suivez la consigne du haut de la page.
 
-Une notice lie des à-coups à un mode de conduite : la notice {{notice:notice-fiat-500}} prévient que, fonction SPORT activée, « pendant l'accélération, des à-coups caractéristiques de la conduite sportive peuvent se vérifier » ({{cite:notice-fiat-500|p. 47}}). Cette remarque ne vaut que pendant l'accélération, fonction activée, sur les versions qui la prévoient. Si un voyant s'allume ou clignote, ou si les à-coups continuent fonction désactivée ou en dehors des accélérations, suivez la consigne de l'encadré pour votre moteur.
+### À l'accélération
 
-## Moteur diesel : voiture qui broute sans voyant moteur
+Sur une Fiat 500, des à-coups sont prévus quand vous accélérez avec la fonction SPORT ({{cite:notice-fiat-500|p. 47}}). Ils continuent sans elle, ou un voyant s'allume ? Suivez la consigne du haut de la page.
 
-{{repere:ligne-4}}
+La voiture ne broute pas, mais elle manque de reprise ? Voyez plutôt la page [perte de puissance](/perte-de-puissance-voiture/).
 
-Un diesel qui broute n'a, dans les notices lues, qu'une consigne écrite : celle de Seat Ibiza, dont le passage ne se limite pas à l'essence, qui renvoie à un atelier spécialisé et craint pour le catalyseur ({{cite:notice-seat-ibiza|p. 289}}). Les passages des notices Renault Clio 5 et Dacia Sandero 3 ne visent que les versions essence, et la notice Toyota Yaris lue ne couvre aucune version diesel. Aucun des documents lus ne donne de cause propre au diesel : un code défaut lu au garage peut la préciser.
+### À bas régime, ou en roulant
 
-## Réservoir presque vide et ratés
+Aucune notice lue ne donne de cause propre à ces moments-là. Notez la vitesse et le régime du moteur, et dites-les au garage.
 
-La notice Seat Ibiza demande de ne pas vider complètement le réservoir : l'alimentation devient irrégulière et peut provoquer des ratés ({{cite:notice-seat-ibiza|p. 289}}). Sur les versions essence, la notice Dacia Sandero 3 range le roulage prolongé avec le voyant de carburant mini allumé parmi les conditions qui échauffent le pot catalytique ({{cite:notice-dacia-sandero-3|p. 162}}). La notice {{notice:notice-peugeot-208}} demande de ne jamais rouler jusqu'à la panne sèche, qui pourrait endommager les systèmes d'antipollution et d'injection ({{cite:notice-peugeot-208|p. 15}}).
+### Quand le réservoir est presque vide
+
+Le carburant arrive mal, et le moteur a des ratés ({{cite:notice-seat-ibiza|p. 289}}). Ne roulez jamais jusqu'à la panne sèche : elle peut abîmer l'injection et l'antipollution ({{cite:notice-peugeot-208|p. 15}}).
+
+## Les pannes possibles, et ce qu'elles coûtent
+
+{{pannes}}
+
+## À dire au garage
+
+- Le moment où ça broute : au départ, à l'accélération, à vitesse stable.
+- À froid, à chaud, ou tout le temps.
+- Les voyants allumés, même s'ils se sont éteints depuis.
+- Le niveau de carburant à ce moment-là, et le dernier plein.

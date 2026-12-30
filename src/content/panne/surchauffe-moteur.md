@@ -10,10 +10,12 @@
 # - Corrigée le 16/11/2026 après la revue indépendante (travaux/etape-10/paquet-lot-b3-fin.md, encadré « Revue indépendante »).
 # - Pièces à créer dans data/couts.json avec le lot : motoventilateur (réparation), joint-de-culasse (organe).
 # - Illustration dessinée pour le site : refroidissement-bocal (travaux/etape-10/generer-illustrations-b3.py).
+# Format 3 le 30/12/2026 (demande de changement n° 51, lot 2) : mêmes title et H1 ; situations, questions, tableau, pannes et textes
+#   récrits, jamais validés : à valider par Houssem avec le lot 2.
 id: surchauffe-moteur
 title: "Moteur qui surchauffe : que faire, et peut-on rouler ?"
 h1: "Mon moteur surchauffe : faut-il s'arrêter, et que vérifier ?"
-description: "Moteur qui surchauffe, voyant de température rouge, vapeur sous le capot : quand s'arrêter, quoi vérifier moteur froid, et les causes selon les notices."
+description: "Moteur qui surchauffe, voyant de température rouge ou vapeur : arrêtez-vous. Couper le moteur ou non selon la voiture, vérifier le bocal, les causes."
 libelle_court: Moteur qui surchauffe
 question_decision: "Mon moteur surchauffe : puis-je continuer à rouler ?"
 situations:
@@ -93,11 +95,66 @@ situations:
 voyants:
   - temperature-rouge
 element_unique: arbre-de-decision
-format: 2
+format: 3
+format3:
+  cas:
+    - place: haut
+      ligne: 1
+      titre: "Voyant de température rouge, ou aiguille dans le rouge"
+      consigne: "Arrêtez-vous dès que c'est sans danger, et laissez refroidir le moteur."
+      suite: "Faut-il le couper tout de suite ? Cela dépend de la voiture. Une fois froid, vérifiez le bocal. Le voyant reste allumé ou se rallume ? Ne repartez pas : appelez un garage ou l'assistance."
+      lien:
+        vers: "Couper le moteur, ou le laisser tourner ?"
+        libelle: Voir pour ma voiture
+    - place: haut
+      ligne: 2
+      dessin: capot
+      titre: "De la vapeur ou de la fumée sort du capot"
+      consigne: "Arrêtez-vous dès que c'est sans danger, coupez le contact et éloignez-vous de la voiture."
+      suite: "N'ouvrez pas le capot tant que ça fume. Appelez un garage ou l'assistance."
+    - place: haut
+      ligne: 6
+      dessin: cadran
+      titre: "L'aiguille reste plus haut que d'habitude, sans voyant"
+      consigne: "Faites vérifier la voiture dès que possible par un garage."
+      suite: "En attendant, surveillez-la. Elle entre dans le rouge, ou le voyant s'allume ? Arrêtez-vous dès que c'est sans danger."
+    - place: question
+      ligne: 4
+      titre: "Il est vide"
+      consigne: "Ne démarrez pas, et n'ajoutez pas de liquide."
+      suite: "Remplir un bocal vide peut abîmer le moteur. Appelez un garage ou l'assistance pour vous dépanner."
+    - place: question
+      ligne: 5
+      titre: "Le niveau est bas, mais il reste du liquide"
+      consigne: "Faites l'appoint sans attendre, moteur froid."
+      suite: "Prenez le liquide que demande votre notice, et ne dépassez pas le repère maxi."
+    - place: question
+      ligne: 3
+      titre: "Le liquide bouillonne"
+      consigne: "Arrêtez-vous, coupez le moteur et ne repartez pas."
+      suite: "Le joint de culasse est peut-être abîmé : c'est une grosse panne. Appelez un garage ou l'assistance."
+  note_prix: "Aucun montant ici : d'une voiture à l'autre, les prix varient trop pour donner un chiffre. Demandez un devis avant d'accepter, et un second pour un joint de culasse."
+  sommaire:
+    - vers: Quatre questions pour savoir quoi faire
+      libelle: Quatre questions pour décider
+    - vers: "Couper le moteur, ou le laisser tourner ?"
+      libelle: Couper le moteur, ou non
+    - vers: "Moteur froid : que montre le bocal ?"
+      libelle: Vérifier le bocal
+    - vers: Peut-on repartir ?
+      libelle: Peut-on repartir ?
+    - vers: "Voyant bleu, rouge, ou qui clignote"
+      libelle: Ce que dit le voyant
+    - vers: "Les pannes possibles, et ce qu'elles coûtent"
+      libelle: Les pannes possibles
+  ensuite:
+    fumee-echappement: "Fumée à l'échappement : ce que dit sa couleur"
+    perte-de-puissance: "La voiture n'avance plus : perte de puissance"
+    voyants: "Tous les voyants du tableau de bord"
 illustration:
   fichier: refroidissement-bocal
-  alt: "Le bocal du liquide de refroidissement et son bouchon : le niveau se lit moteur froid, entre les repères mini et maxi ; moteur chaud, on attend avant d'ouvrir le bouchon"
-  legende: "Niveau à lire moteur froid, entre les repères mini et maxi. Le circuit est sous pression : la notice Seat Ibiza interdit d'ouvrir le bouchon moteur chaud ; les notices Peugeot 208 et Citroën C3 demandent d'attendre au moins une heure, ou, en urgence, de le dévisser de deux tours avec un chiffon."
+  alt: "Le bocal du liquide de refroidissement, son bouchon et ses deux repères, mini et maxi"
+  legende: "Lisez le niveau moteur froid, entre les deux repères. N'ouvrez jamais le bouchon à chaud."
 symptome: "Le voyant de température s'allume en rouge, l'aiguille monte dans la zone rouge, ou de la vapeur sort du capot."
 carburant: essence et diesel
 contexte:
@@ -126,91 +183,109 @@ date_revue: 2026-11-16
 prochaine_revue: 2027-11-16
 validation: 949bba7c0c0ef41f809bff797235cb9743892660f0c76685f5acb394595c758c
 causes:
-  - cause: Niveau de liquide de refroidissement trop bas
-    explication: "Un appoint entre deux révisions est normal, selon les notices Peugeot 208 et Citroën C3, mais un niveau insuffisant présente des risques de dommages importants pour le moteur."
+  - cause: "Il manque du liquide"
+    explication: "Un petit appoint entre deux révisions est normal. S'il en manque beaucoup, il y a peut-être une fuite."
     pieces:
       - appoint-liquide-de-refroidissement
-  - cause: Fuite de liquide de refroidissement
-    explication: "C'est une cause du tableau des anomalies des notices Renault Clio 5 et Dacia Sandero 3 quand le moteur chauffe. La notice Seat Ibiza demande de faire inspecter le système de refroidissement par un atelier spécialisé si vous perdez du liquide."
+    prix: le prix du bidon
+  - cause: "Une fuite"
+    explication: "Une durite ou le radiateur laisse partir le liquide. C'est au garage de la trouver."
     pieces:
       - durites-et-colliers
-  - cause: Motoventilateur en panne
-    explication: "Autre cause du même tableau des notices Renault Clio 5 et Dacia Sandero 3, quand l'aiguille est dans la zone d'alerte et que le voyant s'allume. La notice Toyota Yaris demande aussi de contrôler le ventilateur."
+    prix: selon la panne
+  - cause: "Le ventilateur ne tourne plus"
+    explication: "C'est lui qui refroidit le liquide quand le moteur est chaud. S'il tombe en panne, le moteur chauffe."
     pieces:
       - motoventilateur
-  - cause: Joint de culasse détérioré
-    explication: "Selon les notices Renault Clio 5 et Dacia Sandero 3, c'est la cause d'un liquide qui bouillonne dans le bocal : une panne mécanique."
+    prix: selon la voiture
+  - cause: "Le joint de culasse est abîmé"
+    explication: "Le liquide bouillonne dans le bocal. C'est la réparation la plus lourde de cette page."
     pieces:
       - joint-de-culasse
-  - cause: Court-circuit sous le capot
-    explication: "Selon les notices Renault Clio 5 et Dacia Sandero 3, une fumée sous le capot peut venir d'un court-circuit, ou d'une fuite du circuit de refroidissement."
+    prix: selon la voiture
+  - cause: "Un court-circuit"
+    explication: "Il peut faire sortir de la fumée du capot, même si le moteur ne chauffe pas."
     pieces:
       - faisceau-et-connecteurs
+    prix: selon la panne
 ---
 
-## Moteur qui surchauffe : le premier réflexe
-
-Un moteur qui surchauffe se voit au voyant de température rouge, à l'aiguille dans la zone rouge, ou à de la vapeur sous le capot. Le voyant rouge impose l'arrêt dans les cinq notices du tableau des notices ; l'aiguille dans la zone rouge, dans la notice Toyota Yaris ; la fumée ou la vapeur sous le capot, dans les notices Toyota Yaris, Renault Clio 5 et Dacia Sandero 3. Ensuite, tout se vérifie moteur froid : suivez les questions ci-dessous.
-
-## Le bon geste selon ce que vous voyez
+## Quatre questions pour savoir quoi faire
 
 {{arbre}}
 
-1. Le voyant de température est-il allumé en rouge, ou l'aiguille dans la zone rouge ?
-   - Oui : arrêtez-vous et laissez refroidir le moteur ; moteur froid, vérifiez le bocal (question 4). Si le voyant reste allumé ou se rallume, ne repartez pas. {{verdict:temperature-rouge}}
+1. Le voyant de température est-il rouge, ou l'aiguille dans le rouge ?
+   - Oui : arrêtez-vous et laissez refroidir le moteur, puis passez à la question 4. Le voyant reste allumé ou se rallume : ne repartez pas. {{verdict:temperature-rouge}}
    - Non : passez à la question 2.
-2. De la fumée ou de la vapeur sort-elle de sous le capot ?
-   - Oui : coupez le contact, éloignez-vous de la voiture et n'ouvrez pas le capot. {{verdict:ligne-2}}
+2. De la vapeur ou de la fumée sort-elle du capot ?
+   - Oui : coupez le contact et éloignez-vous, sans ouvrir le capot. {{verdict:ligne-2}}
    - Non : passez à la question 3.
-3. Sans ouvrir le bocal, voyez-vous le liquide de refroidissement bouillonner ?
-   - Oui : arrêtez le moteur. {{verdict:ligne-3}}
+3. Sans rien ouvrir, voyez-vous le liquide bouillonner dans le bocal ?
+   - Oui : coupez le moteur. {{verdict:ligne-3}}
    - Non : passez à la question 4.
 4. Moteur froid, que montre le bocal ?
-   - Il est vide : ne roulez pas. {{verdict:ligne-4}}
-   - Le niveau est proche du repère mini, ou en dessous : faites l'appoint. {{verdict:ligne-5}}
-   - Le niveau est correct, mais la température reste au-dessus de la normale : faites vérifier la voiture. {{verdict:ligne-6}}
-   - Le niveau est correct et la température est normale : surveillez le voyant et l'aiguille ; s'ils signalent de nouveau une surchauffe, reprenez à la question 1.
+   - Il est vide : ne démarrez pas. {{verdict:ligne-4}}
+   - Le niveau est bas : faites l'appoint. {{verdict:ligne-5}}
+   - Le niveau est bon, mais l'aiguille reste plus haut que d'habitude : faites vérifier la voiture. {{verdict:ligne-6}}
+   - Tout est normal : surveillez le voyant et l'aiguille. S'ils signalent encore une surchauffe, reprenez à la question 1.
 
-## Voyant de température rouge : s'arrêter
+## Couper le moteur, ou le laisser tourner ?
 
-{{repere:temperature-rouge}}
+Cela dépend de la voiture. Une fois garé :
 
-Le voyant de température rouge impose l'arrêt dans les cinq notices du tableau des notices, plus bas, qui donne la consigne de chaque marque. Elles diffèrent ensuite sur le moteur : coupé tout de suite, ou laissé au ralenti une à deux minutes puis coupé, selon la marque.
+| Votre voiture | Que faire du moteur |
+|---|---|
+| Peugeot 208 (2e génération) | Coupez le contact |
+| Citroën C3 (3e génération) | Coupez le contact |
+| Seat Ibiza (5e génération) | Coupez le moteur |
+| Toyota Yaris (depuis 2020) | Coupez la climatisation, puis le moteur |
+| Renault Clio 5 (phase 2) | Laissez-le tourner au ralenti une ou deux minutes. Le voyant ne redevient pas bleu ? Coupez-le |
+| Dacia Sandero 3 (depuis octobre 2025) | Laissez-le tourner au ralenti une ou deux minutes. Le voyant ne s'éteint pas et ne redevient pas bleu ? Coupez-le |
 
-La notice {{notice:notice-toyota-yaris}} range aussi parmi les signes de surchauffe l'aiguille dans la zone rouge, une perte de puissance du moteur et de la vapeur sous le capot, et demande alors d'arrêter la voiture dans un endroit sûr ({{cite:notice-toyota-yaris|p. 322-323}}). Elle demande aussi de contrôler que le ventilateur fonctionne, et d'arrêter immédiatement le moteur s'il ne tourne pas.
+Laissez-le ensuite refroidir ({{cite:notice-peugeot-208|p. 13}} ; {{cite:notice-citroen-c3|p. 9-10}} ; {{cite:notice-seat-ibiza|p. 89}} ; {{cite:notice-toyota-yaris|p. 323}} ; {{cite:notice-renault-clio-5|p. 139}} ; {{cite:notice-dacia-sandero-3|p. 111}}).
 
-## Vapeur ou fumée sous le capot
+Votre voiture n'est pas dans la liste ? Suivez sa notice. Si vous ne l'avez pas avec vous, coupez le moteur : quatre des six notices lues le demandent tout de suite.
 
-{{repere:ligne-2}}
+## Moteur froid : que montre le bocal ?
 
-Une fumée sous le capot peut venir d'un court-circuit ou d'une fuite du circuit de refroidissement : les notices {{notice:notice-renault-clio-5}} et {{notice:notice-dacia-sandero-3}} demandent de s'arrêter, de couper le contact et de s'éloigner de la voiture ({{cite:notice-renault-clio-5|p. 386}} ; {{cite:notice-dacia-sandero-3|p. 348-349}}). La notice {{notice:notice-seat-ibiza}} interdit d'ouvrir le capot tant que de la vapeur ou du liquide de refroidissement s'en échappe ({{cite:notice-seat-ibiza|p. 290}}).
+Attendez au moins une heure après avoir coupé le moteur ({{cite:notice-peugeot-208|p. 167}} ; {{cite:notice-citroen-c3|p. 113}}). N'ouvrez jamais le bouchon à chaud : le circuit est sous pression, et vous pourriez vous brûler ({{cite:notice-seat-ibiza|p. 298}}).
 
-## Le liquide bouillonne dans le bocal
+Voiture à plat, contact coupé, le niveau se lit sur le côté du bocal, entre les repères mini et maxi ({{cite:notice-seat-ibiza|p. 298}}).
 
-{{repere:ligne-3}}
+{{cas:4}}
 
-Selon les notices Renault Clio 5 et Dacia Sandero 3, un liquide de refroidissement qui bouillonne dans le bocal signale une panne mécanique : un joint de culasse détérioré. Elles demandent d'arrêter le moteur et de faire appel à un représentant de la marque ({{cite:notice-renault-clio-5|p. 387}} ; {{cite:notice-dacia-sandero-3|p. 348-349}}).
+{{cas:5}}
 
-## Bocal vide : ne pas faire l'appoint
+Quel liquide choisir ? La réponse est sur la page [liquide de refroidissement](/liquide-de-refroidissement/). Et ne versez jamais de liquide froid dans un moteur très chaud ({{cite:notice-renault-clio-5|p. 387}}).
 
-{{repere:ligne-4}}
+{{cas:3}}
 
-La notice Seat Ibiza ne permet l'appoint que s'il reste du liquide dans le vase d'expansion : sinon, le moteur pourrait être endommagé. Le bocal vide, elle demande de s'arrêter et de faire appel à un spécialiste ({{cite:notice-seat-ibiza|p. 298}}).
+### Le niveau baisse d'une fois sur l'autre
 
-Les notices Renault Clio 5 et Dacia Sandero 3 parlent du bocal vide pour un moteur qui chauffe, témoin de température allumé : elles demandent alors de consulter un représentant de la marque le plus tôt possible ({{cite:notice-renault-clio-5|p. 387}} ; {{cite:notice-dacia-sandero-3|p. 348-349}}). Ce témoin allumé, elles demandent aussi de s'arrêter, comme pour le voyant de température rouge plus haut : {{verdict:temperature-rouge}}.
+Un petit appoint entre deux révisions est normal ({{cite:notice-peugeot-208|p. 167}} ; {{cite:notice-citroen-c3|p. 113}}). S'il baisse beaucoup, faites vérifier le circuit de refroidissement ({{cite:notice-peugeot-208|p. 165}} ; {{cite:notice-seat-ibiza|p. 298}}).
 
-## Faire l'appoint de liquide de refroidissement
+## Peut-on repartir ?
 
-{{repere:ligne-5}}
+Seulement si le voyant est éteint, le moteur froid et le niveau bon. Il reste allumé ou se rallume ? Ne repartez pas.
 
-Le contrôle et l'appoint se font moteur froid, selon les notices {{notice:notice-peugeot-208}} et {{notice:notice-citroen-c3}} : si le niveau est proche du repère mini ou en dessous, l'appoint est impératif, sans dépasser le repère maxi ({{cite:notice-peugeot-208|p. 167}} ; {{cite:notice-citroen-c3|p. 113}}). La notice Seat Ibiza demande de contrôler le niveau voiture à l'horizontale, contact coupé ({{cite:notice-seat-ibiza|p. 298}}). Utilisez le liquide préconisé par votre notice.
+Sur une Renault Clio 5 ou une Dacia Sandero 3, si vous avez dû couper le moteur, appelez un représentant de la marque, même quand il a refroidi ({{cite:notice-renault-clio-5|p. 139}} ; {{cite:notice-dacia-sandero-3|p. 111}}).
 
-Le circuit est sous pression : la notice Seat Ibiza interdit d'ouvrir le bouchon du vase d'expansion tant que le moteur est chaud, à cause du risque de brûlure ({{cite:notice-seat-ibiza|p. 298}}). Les notices Peugeot 208 et Citroën C3 demandent d'attendre au moins une heure après l'arrêt du moteur ; en cas d'urgence, de dévisser le bouchon de deux tours avec un chiffon pour laisser retomber la pression ({{cite:notice-peugeot-208|p. 167}} ; {{cite:notice-citroen-c3|p. 113}}). La notice Renault Clio 5 interdit de remplir avec du liquide froid un moteur très chaud ({{cite:notice-renault-clio-5|p. 387}}).
+Sur une Toyota Yaris, regardez aussi si le ventilateur du radiateur tourne. Sinon, coupez aussitôt le moteur et appelez un réparateur ({{cite:notice-toyota-yaris|p. 323}}).
 
-Un appoint de temps en temps est normal. Si le niveau baisse beaucoup, la notice Peugeot 208 demande de faire vérifier le circuit par le réseau ou un atelier qualifié ({{cite:notice-peugeot-208|p. 165}}), et la notice Seat Ibiza de le faire inspecter si vous perdez du liquide ({{cite:notice-seat-ibiza|p. 298}}).
+Par prudence, faites aussi chercher la cause, même si votre notice ne le demande pas.
 
-## Température au-dessus de la normale, sans voyant
+## Voyant bleu, rouge, ou qui clignote
 
-{{repere:ligne-6}}
+- **Bleu au démarrage** : c'est normal sur une Renault Clio 5 ou une Dacia Sandero 3 ({{cite:notice-renault-clio-5|p. 139}} ; {{cite:notice-dacia-sandero-3|p. 111}}).
+- **Rouge** : le moteur est trop chaud, ou il manque du liquide ({{cite:notice-seat-ibiza|p. 89}}).
+- **Rouge et clignotant**, sur une Seat Ibiza : le système de refroidissement est en panne ({{cite:notice-seat-ibiza|p. 89}}). La consigne est la même : arrêtez-vous.
 
-La notice Toyota Yaris range une température du liquide de refroidissement continuellement au-dessus de la normale parmi les indices d'une réparation nécessaire, sans écrire de délai ({{cite:notice-toyota-yaris|p. 242}}). Elle range aussi l'aiguille de température continuellement au-dessus de la normale parmi les symptômes de sa rubrique « Si vous pensez qu'il y a un problème », qui demande de contacter un réparateur dès que possible ({{cite:notice-toyota-yaris|p. 291}}). Le délai le plus court l'emporte.
+### L'aiguille monte, puis redescend
+
+Sur une Seat Ibiza, elle peut monter quand il fait très chaud et que le moteur force. C'est normal tant que le voyant ne s'allume pas ({{cite:notice-seat-ibiza|p. 89}}).
+
+Une perte de puissance peut aussi être un signe de surchauffe ({{cite:notice-toyota-yaris|p. 322}}).
+
+## Les pannes possibles, et ce qu'elles coûtent
+
+{{pannes}}

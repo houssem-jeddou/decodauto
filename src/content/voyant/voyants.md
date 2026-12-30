@@ -70,8 +70,6 @@ format3:
           - voyant: temperature-rouge
             titre: Voyant de température rouge
             sens: "Le moteur chauffe trop, ou il manque du liquide de refroidissement."
-            consigne: "Arrêtez-vous dès que c'est sans danger, et laissez refroidir le moteur."
-            suite: "PROVISOIRE : à remplacer par la page surchauffe."
           - voyant: batterie-rouge
             titre: Voyant batterie
             sens: "Le circuit qui recharge la batterie est en panne : alternateur, courroie ou cosses."

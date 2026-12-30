@@ -3,10 +3,12 @@
 # (travaux/etape-10/textes/), validée par Houssem le 16/11/2026 à 19 h 26 (« Je valide les exemples de la porte 10 »,
 # journal, PR n° 72) dans la version de preparation/etape-10 à b9b0835. Empreinte posée par la pull request du lot B1,
 # sur la base du lot F2 fusionnée. Passée de exemples/ à src/content par cette pull request (règle de passage).
+# Format 3 le 30/12/2026 (demande de changement n° 51, lot 2) : mêmes title et H1 ; situations, questions, tableaux, pannes et textes
+#   récrits, jamais validés : à valider par Houssem avec le lot 2.
 id: voiture-ne-demarre-pas
 title: "Voiture ne démarre pas : que faire, cas par cas"
 h1: "Ma voiture ne démarre pas : que vérifier, et quand faire appel à un garage ?"
-description: "Voiture qui ne démarre pas ? Regardez d'abord les voyants et le démarreur : batterie à plat, carburant, clé non reconnue. Ce que disent les notices."
+description: "Voyants faibles, démarreur qui tourne pour rien, panne sèche, clé non reconnue : six questions pour trouver la panne, les bons gestes et les prix."
 libelle_court: Voiture qui ne démarre pas
 question_decision: "Ma voiture ne démarre pas : que faire, et puis-je repartir ensuite ?"
 situations:
@@ -111,11 +113,72 @@ voyants:
   - prechauffage
   - batterie-rouge
 element_unique: arbre-de-decision
-format: 2
+format: 3
+format3:
+  cas:
+    - place: haut
+      ligne: 1
+      dessin: cle
+      titre: "Voyants faibles ou éteints, démarreur muet"
+      consigne: "Resserrez les cosses, puis démarrez avec une autre batterie."
+      suite: "Nettoyez-les si elles sont oxydées, et suivez votre notice pour brancher les câbles ou le booster. Rien n'y fait ? Faites contrôler la batterie et le circuit électrique par un garage."
+      lien:
+        vers: "Voyants faibles ou éteints : pensez à la batterie"
+        libelle: Comment faire
+    - place: haut
+      ligne: 4
+      dessin: moteur
+      titre: "Le démarreur tourne, le moteur ne part pas"
+      consigne: "Après quelques essais, arrêtez-vous : vous pourriez abîmer le démarreur et le moteur."
+      suite: "Entre deux essais, coupez le contact et attendez quelques instants. Toujours rien ? Appelez un garage ou l'assistance."
+      lien:
+        vers: "Le démarreur tourne, mais le moteur ne part pas"
+        libelle: Quoi vérifier
+    - place: haut
+      ligne: 3
+      titre: "Diesel : le voyant de préchauffage est allumé"
+      consigne: "C'est normal : attendez qu'il s'éteigne avant de démarrer."
+      suite: "Quelques secondes suffisent. Par grand froid, comptez jusqu'à 30 secondes."
+    - place: haut
+      ligne: 6
+      titre: "Elle a démarré, mais le voyant batterie reste allumé"
+      consigne: "Arrêtez-vous dès que c'est sans danger et coupez le contact."
+      suite: "La batterie ne se recharge plus. Ne repartez que si votre notice le permet : éteignez alors tout ce qui n'est pas indispensable et allez droit à l'atelier le plus proche. Sinon, appelez un garage ou l'assistance."
+      lien:
+        page: voyant-batterie
+        libelle: Choisir ma voiture
+    - place: question
+      ligne: 2
+      titre: "Vous avez démarré avec des câbles"
+      consigne: "Laissez tourner le moteur au moins 30 minutes avant de rouler."
+      suite: "Restez à l'arrêt, hors d'un endroit fermé. Faites ensuite vérifier la voiture et la batterie dès que possible par un garage. Même consigne avec un booster."
+    - place: question
+      ligne: 5
+      titre: "Un diesel tombé en panne sèche"
+      consigne: "Mettez au moins 5 litres de gazole, et ne démarrez pas tout de suite."
+      suite: "Suivez d'abord la procédure de votre notice, pour chasser l'air du circuit. Toujours rien après plusieurs essais ? N'insistez pas : appelez un garage ou l'assistance."
+  note_prix: "Montants relevés en décembre 2026 chez deux éditeurs au moins. Pour la recharge, c'est le prix d'un chargeur ; pour le remplacement, celui de la batterie et de la pose. « Selon la panne » : demandez un devis."
+  sommaire:
+    - vers: Six questions pour trouver la panne
+      libelle: Six questions pour trouver
+    - vers: "Voyants faibles ou éteints : pensez à la batterie"
+      libelle: La batterie est à plat
+    - vers: "Le démarreur tourne, mais le moteur ne part pas"
+      libelle: Le démarreur tourne pour rien
+    - vers: "Clé non reconnue : le démarrage de secours"
+      libelle: La clé n'est pas reconnue
+    - vers: "Les pannes possibles, et ce qu'elles coûtent"
+      libelle: Les pannes et leur prix
+    - vers: Vous vous demandez aussi
+      libelle: Volant bloqué, batterie neuve
+  ensuite:
+    batterie-voiture: "Batterie faible : comment le savoir"
+    batterie-changer: "Changer la batterie, étape par étape"
+    code-p0087: "Code P0087 : le carburant manque de pression"
 illustration:
   fichier: batterie-cosses
   alt: "Une batterie de 12 volts et ses deux cosses, négative et positive, entourées : c'est là qu'il faut regarder"
-  legende: "Cosses mal serrées, débranchées ou oxydées : les notices Renault Clio 5 et Dacia Sandero 3 demandent de les resserrer, de les rebrancher ou de les nettoyer. Sur certaines voitures, la batterie n'est pas directement accessible : suivez votre notice."
+  legende: "Regardez d'abord ces deux pinces, les cosses : elles doivent être propres et bien serrées."
 symptome: "Le moteur ne démarre pas quand vous tournez la clé ou appuyez sur le bouton de démarrage."
 carburant: essence et diesel
 contexte:
@@ -144,136 +207,164 @@ date_revue: 2026-11-16
 prochaine_revue: 2027-11-16
 validation: 23847e5321ab708e7826a64af70ed68deead02f6671676b646f13e5e426e2318
 causes:
-  - cause: Batterie déchargée ou hors d'usage
-    explication: "C'est une des causes du tableau des anomalies des notices Renault Clio 5 et Dacia Sandero 3 quand les voyants faiblissent et que le démarreur ne tourne pas ; la notice Toyota Yaris y ajoute un démarreur qui tourne lentement, avec des éclairages et des phares atténués. La notice Seat Ibiza rappelle qu'en hiver, la puissance de démarrage peut être réduite, et que de courts trajets fréquents ou de longues immobilisations demandent de recharger la batterie."
+  - cause: Batterie à plat
+    explication: "Les voyants faiblissent et le démarreur ne tourne pas, ou tourne lentement. Rechargez-la."
     pieces:
       - recharge-batterie
+  - cause: Batterie en fin de vie
+    explication: "La voiture démarre mal même après une recharge. Faites contrôler la batterie avant d'en acheter une."
+    pieces:
       - batterie
-  - cause: Cosses de batterie mal serrées, débranchées ou oxydées
-    explication: "Autre cause du même tableau des notices Renault Clio 5 et Dacia Sandero 3 : elles demandent de les resserrer, de les rebrancher, ou de les nettoyer si elles sont oxydées. La notice Toyota Yaris cite aussi des bornes desserrées, corrodées ou débranchées."
+  - cause: Cosses desserrées ou oxydées
+    explication: "Le courant passe mal et le démarreur ne tourne pas. Resserrez-les, ou nettoyez-les."
     pieces:
       - cosses-de-batterie
-  - cause: Batterie qui n'est plus rechargée
-    explication: "Si le circuit de charge est défaillant (exemples de la notice Peugeot 208 : cosses sales, courroie d'alternateur détendue ou sectionnée), la batterie n'est plus rechargée normalement, et le voyant batterie s'allume moteur tournant."
+    prix: gratuit ou presque
+  - cause: Batterie qui ne se recharge plus en roulant
+    explication: "Le voyant batterie s'allume, moteur en marche. La courroie de l'alternateur peut être détendue ou cassée."
     pieces:
       - courroie-d-alternateur
       - alternateur
-  - cause: Panne de carburant (diesel à réamorcer)
-    explication: "Sur un diesel tombé en panne sèche, les notices Peugeot 208 et Citroën C3 demandent de remettre au moins 5 litres de gazole et de réamorcer le circuit avant de démarrer ; la notice Dacia Sandero 3 demande aussi de réamorcer, et la notice Renault Clio 5 d'attendre quelques minutes, contact mis. La notice Seat Ibiza ne parle pas de réamorçage : le lancement peut durer jusqu'à une minute environ. La notice Toyota Yaris cite aussi un manque de carburant parmi les causes d'un moteur qui ne démarre pas."
+    prix: selon la panne
+  - cause: Plus assez de carburant
+    explication: "Faites le plein. Sur un diesel tombé en panne sèche, il faut aussi chasser l'air du circuit."
     pieces:
       - carburant-et-reamorcage
-  - cause: Clé ou carte non détectée
-    explication: "Pile de la clé usée ou clé hors de l'habitacle : les notices Peugeot 208, Seat Ibiza et Renault Clio 5 décrivent un démarrage de secours. Un code de clé non reconnu par l'antidémarrage empêche aussi le démarrage (notices Peugeot 208 et Toyota Yaris)."
+    prix: le plein
+  - cause: Clé non reconnue
+    explication: "Sa pile est usée, ou la clé est trop loin. Un démarrage de secours existe."
     pieces:
       - pile-de-cle
-  - cause: Conditions de démarrage non remplies
-    explication: "Pédale de frein ou d'embrayage non enfoncée, levier pas en position P, volant bloqué : un message le dit sur les voitures dont la notice le décrit (Peugeot 208, Renault Clio 5). Sur une Seat Ibiza à boîte automatique, le moteur ne démarre que levier sur P ou N, et seulement sur P sous -10 °C."
+    prix: gratuit ou presque
+  - cause: Un geste oublié
+    explication: "Pied sur le frein ou l'embrayage, levier sur P, volant débloqué : un message le dit sur certaines voitures."
     pieces:
       - fonctionnement-normal
-  - cause: Circuit électrique défectueux
-    explication: "Autre cause du tableau des notices Renault Clio 5 et Dacia Sandero 3, quand les voyants faiblissent ou ne s'allument pas : elles demandent de consulter un représentant de la marque."
+    prix: rien à payer
+  - cause: Un défaut du circuit électrique
+    explication: "Les voyants faiblissent ou restent éteints, alors que la batterie et ses cosses sont bonnes."
     pieces:
       - faisceau-et-connecteurs
+    prix: selon la panne
 ---
 
-## Que faire quand la voiture ne démarre pas ?
-
-Ne multipliez pas les essais : la notice {{notice:notice-peugeot-208}} demande de couper le contact entre deux tentatives, puis de ne pas insister après quelques essais ({{cite:notice-peugeot-208|p. 93}}). Sur les moteurs essence, les notices {{notice:notice-renault-clio-5}} et {{notice:notice-dacia-sandero-3}} demandent aussi de ne pas insister ({{cite:notice-renault-clio-5|p. 188}} ; {{cite:notice-dacia-sandero-3|p. 162}}). Regardez plutôt deux choses, qui orientent tout le reste : les voyants du tableau de bord quand vous mettez le contact, et le bruit du démarreur quand vous tournez la clé ou appuyez sur le bouton.
-
-## Le bon geste selon ce qui se passe
+## Six questions pour trouver la panne
 
 {{arbre}}
 
-1. Quand vous mettez le contact, les voyants du tableau de bord s'allument-ils normalement ?
-   - Non, ou ils faiblissent : batterie déchargée, cosses mal serrées ou circuit défectueux, selon les notices Renault Clio 5 et Dacia Sandero 3 ; une fois le moteur démarré, voyez la question 6. {{verdict:ligne-1}}
+1. Vous mettez le contact : les voyants s'allument-ils normalement ?
+   - Non, ou ils faiblissent : resserrez les cosses, puis démarrez avec une autre batterie. Une fois le moteur lancé, passez à la question 6. {{verdict:ligne-1}}
    - Oui : passez à la question 2.
-2. Un message s'affiche-t-il (clé non détectée, appuyer sur le frein ou l'embrayage, manœuvrer le volant, mettre le levier sur P) ?
-   - Oui : faites ce que demande le message ; pour une clé non détectée, utilisez le démarrage de secours de votre notice (voir plus bas).
+2. Un message s'affiche-t-il ?
+   - Oui : faites ce qu'il demande, comme appuyer sur le frein ou l'embrayage, mettre le levier sur P ou tourner le volant. Pour une clé non détectée, voyez le démarrage de secours, plus bas.
    - Non : passez à la question 3.
 3. Diesel : le voyant de préchauffage est-il encore allumé ?
-   - Oui : attendez qu'il s'éteigne avant de démarrer ; si le moteur ne démarre toujours pas, passez à la question 4. {{verdict:prechauffage}}
-   - Non, ou voiture essence : passez à la question 4.
+   - Oui : attendez qu'il s'éteigne avant de démarrer. Le moteur ne part toujours pas ? Passez à la question 4. {{verdict:prechauffage}}
+   - Non, ou c'est une essence : passez à la question 4.
 4. Le démarreur tourne-t-il ?
-   - Non, alors que les voyants sont normaux et qu'aucun message ne s'affiche : aucune des notices lues ne donne de consigne pour ce cas ; demandez l'avis d'un professionnel.
-   - Oui, mais le moteur ne démarre pas : passez à la question 5.
+   - Oui, mais le moteur ne part pas : passez à la question 5.
+   - Non, alors que les voyants sont normaux et qu'aucun message ne s'affiche : aucune notice lue ne donne de consigne pour ce cas. Demandez l'avis d'un professionnel.
 5. Le réservoir est-il vide ?
    - Oui, sur un diesel : mettez au moins 5 litres de gazole, puis suivez la procédure de votre notice. {{verdict:ligne-5}}
-   - Oui, sur une voiture essence : faites le plein de carburant, comme le demande la notice Toyota Yaris, puis redémarrez.
+   - Oui, sur une essence : faites le plein, puis redémarrez.
    - Non : après quelques essais, n'insistez pas. {{verdict:ligne-4}}
-6. Une fois le moteur démarré, le voyant batterie reste-t-il allumé, ou s'allume-t-il en roulant ?
-   - Oui : la batterie n'est plus rechargée. {{verdict:batterie-rouge}}
-   - Non : si la voiture a démarré grâce à une autre batterie, laissez tourner le moteur avant de rouler, puis faites-la vérifier. {{verdict:ligne-2}}
+6. Le moteur tourne : le voyant batterie est-il allumé ?
+   - Oui : la batterie ne se recharge plus. {{verdict:batterie-rouge}}
+   - Non : si vous avez démarré avec des câbles, laissez tourner le moteur avant de rouler, puis faites vérifier la voiture. {{verdict:ligne-2}}
 
-## Voiture qui ne démarre pas, voyants faibles ou éteints : la batterie
+## Voyants faibles ou éteints : pensez à la batterie
 
-{{repere:ligne-1}}
+La batterie est à plat ou en fin de vie, ou ses cosses sont desserrées, débranchées ou oxydées. Un circuit électrique en panne donne les mêmes signes ({{cite:notice-renault-clio-5|p. 384}} ; {{cite:notice-dacia-sandero-3|p. 347}}).
 
-Dans le tableau des anomalies des notices Renault Clio 5 et Dacia Sandero 3, des voyants qui faiblissent ou ne s'allument pas, avec un démarreur qui ne tourne pas, viennent de trois causes : des cosses de batterie mal serrées, débranchées ou oxydées, une batterie déchargée ou hors d'usage, ou un circuit défectueux ({{cite:notice-renault-clio-5|p. 384}} ; {{cite:notice-dacia-sandero-3|p. 347}}). La notice {{notice:notice-toyota-yaris}} ajoute un signe plus discret : un démarreur qui tourne lentement, avec des éclairages intérieurs et des phares atténués. La batterie est alors peut-être déchargée, ou ses bornes desserrées ou corrodées ({{cite:notice-toyota-yaris|p. 319}}).
+Le démarreur tourne lentement et les phares sont faibles ? Regardez aussi la batterie et ses cosses ({{cite:notice-toyota-yaris|p. 319}}).
 
-Pour démarrer avec une autre batterie, suivez la notice de votre voiture : l'ordre de branchement et le point où se branche le câble noir changent d'une voiture à l'autre. Sur la Peugeot 208, la borne négative n'est pas accessible et un point de masse déporté la remplace ({{cite:notice-peugeot-208|p. 187-188}}) ; sur la Renault Clio 5, les câbles se branchent sur un bornier du compartiment moteur ({{cite:notice-renault-clio-5|p. 363-364}}).
+Pour démarrer avec des câbles, suivez votre notice : ils ne se branchent pas partout au même endroit. Sur une Peugeot 208, le câble noir va sur un point de masse, à l'écart de la batterie ({{cite:notice-peugeot-208|p. 187-188}}). Sur une Renault Clio 5, les câbles vont sur un bornier du compartiment moteur ({{cite:notice-renault-clio-5|p. 363-364}}).
 
-Ce que les notices lues interdisent :
+Les étapes, une par une, sont sur la page [recharger la batterie](/batterie-voiture/recharger/).
 
-- démarrer avec des câbles si l'une des batteries est gelée : « risque d'explosion », selon la notice {{notice:notice-seat-ibiza}} ({{cite:notice-seat-ibiza|p. 57}}) ;
-- démarrer le moteur en branchant un chargeur de batterie, ou utiliser un booster de batterie de 24 V ou plus (notices Peugeot 208 et {{notice:notice-citroen-c3}}) ({{cite:notice-peugeot-208|p. 187}} ; {{cite:notice-citroen-c3|p. 137}}) ;
-- laisser tourner le moteur dans un endroit fermé : « risque d'intoxication », selon la notice Seat Ibiza ({{cite:notice-seat-ibiza|p. 213}}) ;
-- utiliser un aérosol de démarrage à froid, qui peut exploser ou emballer le moteur (notice Seat Ibiza) ({{cite:notice-seat-ibiza|p. 213}}) ;
-- pousser la voiture quand la colonne de direction est verrouillée (notices Renault Clio 5 et Dacia Sandero 3) ({{cite:notice-renault-clio-5|p. 384}} ; {{cite:notice-dacia-sandero-3|p. 347}}).
+{{cas:2}}
 
-## Après le démarrage : peut-on rouler tout de suite ?
+### Ce qu'il ne faut pas faire
 
-{{repere:ligne-2}}
+- Brancher des câbles sur une batterie gelée : elle peut exploser ({{cite:notice-seat-ibiza|p. 57}}).
+- Démarrer en branchant un chargeur, ou avec un booster de 24 volts ou plus ({{cite:notice-peugeot-208|p. 187}} ; {{cite:notice-citroen-c3|p. 137}}).
+- Laisser tourner le moteur dans un endroit fermé : ses gaz intoxiquent ({{cite:notice-seat-ibiza|p. 213}}).
+- Utiliser une bombe d'aide au démarrage : elle peut exploser ou emballer le moteur ({{cite:notice-seat-ibiza|p. 213}}).
 
-Après un démarrage avec une autre batterie, les notices Peugeot 208 et Citroën C3 demandent de laisser tourner le moteur, à l'arrêt, au moins 30 minutes, pour que la batterie retrouve une charge suffisante. Rouler tout de suite peut altérer certaines fonctions de la voiture ({{cite:notice-peugeot-208|p. 188}} ; {{cite:notice-citroen-c3|p. 137}}). La notice Toyota Yaris demande ensuite de faire vérifier la voiture dès que possible ({{cite:notice-toyota-yaris|p. 320}}).
+## Le démarreur tourne, mais le moteur ne part pas
 
-Si le voyant batterie reste allumé moteur tournant, la batterie n'est plus rechargée : {{verdict:batterie-rouge}}.
+Pensez à trois choses ({{cite:notice-toyota-yaris|p. 318}}) :
 
-## Diesel : attendre que le voyant de préchauffage s'éteigne
+- **Le carburant.** Il n'en reste presque plus ? Faites le plein.
+- **Un moteur noyé.** Il a reçu trop de carburant. Redémarrez en suivant la procédure de votre notice.
+- **L'antidémarrage.** Il bloque le moteur quand il ne reconnaît pas la clé. Un message peut s'afficher ({{cite:notice-peugeot-208|p. 92}}).
 
-{{repere:prechauffage}}
+Sur une Seat Ibiza, attendez une minute environ entre deux essais ({{cite:notice-seat-ibiza|p. 212}}). Sur une essence, insister peut aussi abîmer le pot catalytique et user la batterie ({{cite:notice-renault-clio-5|p. 188}} ; {{cite:notice-dacia-sandero-3|p. 162}}).
 
-Sur un diesel, attendez que le voyant de préchauffage s'éteigne avant d'actionner le démarreur : c'est la consigne de toutes les notices lues pour ce voyant. Par temps froid, il reste allumé plus longtemps ({{cite:notice-peugeot-208|p. 93}}).
+### Diesel : le moteur se lance, mais ne démarre pas
 
-S'il reste allumé une fois le moteur démarré, aucune des notices lues ne donne de consigne pour ce cas. Selon la notice Seat Ibiza, le moteur peut alors présenter un dysfonctionnement ({{cite:notice-seat-ibiza|p. 289}}) : demandez l'avis d'un professionnel.
+Laissez d'abord le voyant de préchauffage s'éteindre. Par temps froid, il reste allumé plus longtemps ({{cite:notice-peugeot-208|p. 93}}).
 
-## Le démarreur tourne mais le moteur ne démarre pas
+Il clignote, ou reste allumé moteur en marche ? La réponse est sur la page [voyant de préchauffage](/voyants/prechauffage/).
 
-{{repere:ligne-4}}
+{{cas:5}}
 
-La notice Peugeot 208 demande de couper le contact si le moteur ne démarre pas tout de suite, puis d'attendre quelques instants avant de recommencer. Après quelques tentatives, elle demande de ne pas insister, car le démarreur et le moteur risquent d'être endommagés, et de faire appel au réseau ou à un atelier qualifié ({{cite:notice-peugeot-208|p. 93}}).
+| Votre diesel | Comment redémarrer, une fois le gazole versé |
+|---|---|
+| Peugeot 208 (2e génération), moteur 1.5 BlueHDi | Mettez le contact sans démarrer. Attendez une minute environ, coupez, puis démarrez |
+| Citroën C3 (3e génération), moteur 1.5 BlueHDi | Mettez le contact sans démarrer. Attendez une minute environ, coupez, puis démarrez |
+| Renault Clio 5 (phase 2) | Mettez le contact, attendez quelques minutes, puis démarrez. Recommencez si besoin |
+| Dacia Sandero 3 (depuis octobre 2025) | Réamorcez le circuit avant de démarrer : sa notice le demande |
+| Seat Ibiza (5e génération) | Démarrez : le lancement peut durer une minute environ |
 
-Sur les moteurs essence, les notices Renault Clio 5 et Dacia Sandero 3 demandent aussi de ne pas insister, pour ne pas endommager le pot catalytique, le démarreur ou la batterie, et de faire appel à un représentant de la marque ({{cite:notice-renault-clio-5|p. 188}} ; {{cite:notice-dacia-sandero-3|p. 162}}). La notice Seat Ibiza demande d'interrompre le lancement et de réessayer au bout d'une minute environ ({{cite:notice-seat-ibiza|p. 212}}).
+Un autre moteur ? La marche à suivre change : ouvrez votre notice à la page « Panne de carburant » ({{cite:notice-peugeot-208|p. 175}} ; {{cite:notice-citroen-c3|p. 120}} ; {{cite:notice-renault-clio-5|p. 161}} ; {{cite:notice-dacia-sandero-3|p. 160}} ; {{cite:notice-seat-ibiza|p. 212-213}}).
 
-Quand le démarreur tourne normalement mais que le moteur ne part pas, la notice Toyota Yaris cite trois causes : trop peu de carburant (faites le plein), un moteur noyé (redémarrez en suivant la procédure de démarrage de la notice), ou un dysfonctionnement de l'antidémarrage ({{cite:notice-toyota-yaris|p. 318}}).
+## Clé non reconnue : le démarrage de secours
 
-## Diesel en panne sèche : le réamorçage
+Quand la pile est usée, la voiture ne détecte plus la clé. Un bouton de démarrage ? Vous pouvez quand même partir :
 
-{{repere:ligne-5}}
+| Votre voiture | Où poser la clé |
+|---|---|
+| Peugeot 208 (2e génération) | Contre le lecteur de secours, sur la colonne de direction. Gardez-la là et appuyez sur START/STOP |
+| Renault Clio 5 (phase 2) | Sur la zone que montre le message, pied sur le frein ou l'embrayage. Appuyez ensuite sur le bouton |
+| Seat Ibiza (5e génération) | Appuyez sur le bouton, puis tenez aussitôt la clé à droite de la colonne de direction, près du logo Kessy |
 
-Sur un diesel tombé en panne sèche, refaire le plein ne suffit pas toujours. Les notices Peugeot 208 et Citroën C3 demandent d'abord de mettre au moins 5 litres de gazole, puis de réamorcer le circuit selon la procédure du moteur ({{cite:notice-peugeot-208|p. 175}} ; {{cite:notice-citroen-c3|p. 120}}). La notice Dacia Sandero 3 demande aussi de réamorcer le circuit avant de redémarrer ({{cite:notice-dacia-sandero-3|p. 160}}).
+Changez ensuite la pile ({{cite:notice-peugeot-208|p. 95}} ; {{cite:notice-renault-clio-5|p. 175}} ; {{cite:notice-seat-ibiza|p. 215}}).
 
-Sur la Renault Clio 5, la notice demande d'attendre quelques minutes, contact mis, avant de démarrer, pour réamorcer le circuit, et de répéter la procédure si le moteur ne démarre pas ; s'il ne démarre toujours pas après plusieurs tentatives, elle demande de faire appel à un représentant de la marque ({{cite:notice-renault-clio-5|p. 161}}). La notice Seat Ibiza ne parle pas de réamorçage : après le plein, le lancement du moteur peut durer jusqu'à une minute environ, le temps que le circuit élimine l'air ({{cite:notice-seat-ibiza|p. 212-213}}).
+## Les pannes possibles, et ce qu'elles coûtent
 
-## Clé ou carte non reconnue : le démarrage de secours
+{{pannes}}
 
-Quand la pile de la clé est usée, la voiture peut ne pas la détecter. Les notices lues prévoient un démarrage de secours :
+## Vous vous demandez aussi
 
-- Peugeot 208 : placer la télécommande contre le lecteur de secours, sur la colonne de direction ({{cite:notice-peugeot-208|p. 95}}) ;
-- Seat Ibiza : juste après avoir appuyé sur le bouton de démarrage, tenir la clé près de l'habillage droit de la colonne de direction, au plus près du logo Kessy ({{cite:notice-seat-ibiza|p. 215}}) ;
-- Renault Clio 5 : poser la carte sur la zone indiquée par le message, pédale de frein ou d'embrayage enfoncée ({{cite:notice-renault-clio-5|p. 175}}).
+### La radio fonctionne, mais la voiture ne démarre pas
 
-Si c'est le code de la clé qui n'est pas reconnu, l'antidémarrage empêche la voiture de démarrer et un message s'affiche ; la notice Peugeot 208 demande alors de s'adresser au réseau ({{cite:notice-peugeot-208|p. 92}}).
+Regardez les phares et essayez le klaxon. S'ils sont faibles ou muets, la batterie est peut-être à plat, ou ses cosses desserrées ou oxydées ({{cite:notice-toyota-yaris|p. 319}}).
 
-## Volant bloqué, clé qui ne tourne pas
+S'ils sont normaux, reprenez les questions à partir de la deuxième.
 
-C'est l'antivol de direction. Tournez le volant en même temps que la clé, ou en appuyant sur le bouton de démarrage, comme le décrivent les notices Peugeot 208 et Renault Clio 5 ({{cite:notice-peugeot-208|p. 92 et p. 94}} ; {{cite:notice-renault-clio-5|p. 384}}).
+### Elle a du mal à démarrer, ou pas du premier coup
 
-## Pousser la voiture pour la faire démarrer ?
+Coupez le contact et attendez quelques instants avant de recommencer ({{cite:notice-peugeot-208|p. 93}}). Si cela revient, faites contrôler la batterie : elle est peut-être en fin de vie ({{cite:notice-seat-ibiza|p. 303}}).
 
-Selon la notice Toyota Yaris, il est impossible de mettre le moteur en marche en poussant la voiture ({{cite:notice-toyota-yaris|p. 320}}). La notice Peugeot 208 interdit de pousser une voiture à boîte automatique pour la démarrer ({{cite:notice-peugeot-208|p. 188}}) et, sur les moteurs essence, les notices Renault Clio 5 et Dacia Sandero 3 demandent de ne pas insister en poussant ou en tirant la voiture sans avoir trouvé la cause de la panne ({{cite:notice-renault-clio-5|p. 188}} ; {{cite:notice-dacia-sandero-3|p. 162}}).
+### Elle ne démarre pas malgré une batterie neuve
 
-La notice Seat Ibiza déconseille de démarrer la voiture en la remorquant, l'interdit sur une boîte automatique et limite la distance à 50 m, à cause du risque pour le catalyseur ({{cite:notice-seat-ibiza|p. 58}}). Elle interdit aussi de remorquer la voiture si sa batterie est déchargée ({{cite:notice-seat-ibiza|p. 57}}).
+La batterie neuve se vide peut-être à son tour, parce qu'elle ne se recharge pas en roulant. Des cosses sales ou une courroie d'alternateur détendue ou cassée suffisent ({{cite:notice-peugeot-208|p. 13}}). Le [voyant batterie](/voyants/batterie/) s'allume alors, moteur en marche.
 
-## Ma voiture ne démarre pas malgré une batterie neuve
+### Le volant est bloqué, la clé ne tourne pas
 
-Si une batterie neuve se vide encore, la cause peut être le circuit de charge : la notice Peugeot 208 cite des cosses sales et une courroie d'alternateur détendue ou sectionnée ({{cite:notice-peugeot-208|p. 13}}). Le voyant batterie allumé moteur tournant le signale : {{verdict:batterie-rouge}}.
+C'est l'antivol. Tournez le volant en même temps que la clé, ou en appuyant sur le bouton de démarrage. Il faut parfois forcer un peu ({{cite:notice-peugeot-208|p. 92 et p. 94}} ; {{cite:notice-renault-clio-5|p. 384}}).
+
+### Peut-on la pousser pour la démarrer ?
+
+Mieux vaut éviter. Cela ne marche pas sur une Toyota Yaris, et la notice de la Peugeot 208 l'interdit avec une boîte automatique ({{cite:notice-toyota-yaris|p. 320}} ; {{cite:notice-peugeot-208|p. 188}}). Ne poussez jamais une voiture dont le volant est bloqué ({{cite:notice-renault-clio-5|p. 384}} ; {{cite:notice-dacia-sandero-3|p. 347}}).
+
+La remorquer pour la lancer ? La notice de la Seat Ibiza le déconseille, et l'interdit avec une boîte automatique ou une batterie à plat ({{cite:notice-seat-ibiza|p. 57-58}}).
+
+### Un message parle d'AdBlue
+
+Sur un diesel, le moteur ne redémarre plus quand le compteur d'AdBlue arrive à zéro kilomètre ({{cite:notice-peugeot-208|p. 15-16}} ; {{cite:notice-renault-clio-5|p. 166-167}}). Quelle quantité verser, et que faire si c'est une panne : tout est sur la page [voyant AdBlue](/voyants/adblue/).
+
+### Le démarreur claque, ou fait un drôle de bruit
+
+Les notices lues ne décrivent pas ces bruits. N'insistez pas, et racontez au garage ce que vous entendez : un seul claquement, plusieurs à la suite, un grincement.

@@ -35,6 +35,7 @@ export const DESSINS_ORGANES: Readonly<Record<DessinOrgane, string>> = {
   bocal: trait('<rect x="13" y="21" width="38" height="33" rx="6"/><path d="M25 21v-8h14v8M13 42h38"/><path d="M42 31h9"/>'),
   carburant: trait('<path d="M12 54V14q0-4 4-4h16q4 0 4 4v40zM8 54h32M18 18h12v10H18z"/><path d="M36 34h4q4 0 4 4v7q0 5 4.500 5t4.500-5V25l-8-9"/>'),
   jauge: trait('<circle cx="15" cy="14" r="7"/><path d="M20 19l26 31M36 30l-5 4M43 38l-5 4"/><path d="M53 45q-5 7-1 9t5-3q0-3-4-6z"/>'),
+  cadran: trait('<path d="M9 46a24 24 0 1 1 46 0"/><path d="M32 42L45 24"/><path d="M16 33l3 1.500M32 17v4M48 33l-3 1.500"/><circle cx="32" cy="42" r="3"/>'),
   froid: trait('<path d="M32 8v48M11 20l42 24M53 20L11 44"/><path d="M26 13l6 6 6-6M26 51l6-6 6 6M12 29l8-2-2-8M52 35l-8 2 2 8M52 29l-8-2 2-8M12 35l8 2-2 8"/>'),
   rappel: trait('<rect x="8" y="15" width="48" height="35" rx="3"/><path d="M9 19l23 18 23-18"/>'),
 };

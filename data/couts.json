@@ -64,7 +64,8 @@
         "pages": [
           "batterie-voiture",
           "batterie-changer",
-          "batterie-recharger"
+          "batterie-recharger",
+          "voiture-ne-demarre-pas"
         ]
       }
     },
@@ -462,7 +463,18 @@
     {
       "id": "embrayage",
       "libelle": "Embrayage",
-      "tranche": "organe"
+      "tranche": "organe",
+      "fourchette": {
+        "valeur": "300-1000",
+        "sources": [
+          "idgarages-prix-embrayage",
+          "vroomly-prix-embrayage"
+        ],
+        "releve_le": "2026-12-30",
+        "pages": [
+          "voiture-qui-broute"
+        ]
+      }
     },
     {
       "id": "distribution-cassee-ou-usee",

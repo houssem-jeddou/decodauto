@@ -12,10 +12,12 @@
 #   surchauffe) ; risque « si vous continuez » déclaré ; causes du turbo (MAHLE, source secondaire, sans verdict).
 # - Aucune notice lue ne décrit de « mode dégradé » sous ce nom : la page n'en parle pas comme d'un mode du constructeur.
 # - Illustration dessinée pour le site : puissance-voyants (travaux/etape-10/generer-illustrations-b4.py).
+# Format 3 le 30/12/2026 (demande de changement n° 51, lot 2) : mêmes title et H1 ; situations, questions, pannes et textes
+#   récrits, jamais validés : à valider par Houssem avec le lot 2.
 id: perte-de-puissance
 title: "Perte de puissance voiture : que faire, et peut-on rouler ?"
 h1: "Ma voiture perd de la puissance : que vérifier, et quand s'arrêter ?"
-description: "Perte de puissance, essence ou diesel, avec ou sans voyant, à-coups : quand s'arrêter, quand aller au garage, et les causes citées par les notices."
+description: "Voiture qui n'avance plus, essence ou diesel, avec ou sans voyant : quand vous arrêter, quoi regarder, les pannes possibles et ce qu'elles coûtent."
 libelle_court: Perte de puissance
 question_decision: "Ma voiture perd de la puissance : puis-je continuer à rouler ?"
 situations:
@@ -84,11 +86,74 @@ voyants:
   - moteur-orange-fixe
   - temperature-rouge
 element_unique: arbre-de-decision
-format: 2
+format: 3
+format3:
+  cas:
+    - place: haut
+      ligne: 1
+      titre: "Le voyant moteur clignote"
+      consigne: "Levez le pied et arrêtez-vous dès que c'est sans danger."
+      suite: "Le catalyseur peut être détruit. Ne repartez que si votre notice le permet, à bas régime et jusqu'au garage le plus proche ; sinon, appelez un garage ou l'assistance."
+      lien:
+        page: voyant-moteur
+        libelle: Choisir ma voiture
+    - place: haut
+      ligne: 2
+      titre: "Le voyant moteur est allumé, sans clignoter"
+      consigne: "Arrêtez-vous dès que c'est sans danger. La suite dépend de votre voiture."
+      suite: "Ne repartez que si votre notice le permet, prudemment et droit au garage ; sinon, appelez un garage ou l'assistance."
+      lien:
+        page: voyant-moteur
+        libelle: Choisir ma voiture
+    - place: haut
+      ligne: 5
+      dessin: moteur
+      titre: "Essence, sans voyant moteur"
+      consigne: "Arrêtez-vous dans un endroit sûr."
+      suite: "Faites contrôler la voiture par un garage avant de reprendre la route : le catalyseur peut s'abîmer. Le réservoir est presque vide ? Dites-le, c'est une cause possible."
+    - place: haut
+      ligne: 6
+      dessin: moteur
+      titre: "Diesel, sans voyant moteur"
+      consigne: "Arrêtez-vous dans un endroit sûr."
+      suite: "Faites contrôler la voiture par un garage avant de reprendre la route : le catalyseur peut s'abîmer, là aussi."
+    - place: question
+      ligne: 3
+      titre: "Aiguille dans le rouge, ou voyant de température rouge"
+      consigne: "Arrêtez-vous dès que c'est sans danger, et laissez refroidir le moteur."
+      suite: "Une fois froid, vérifiez le bocal. Si le voyant reste allumé ou se rallume, ne repartez pas : appelez un garage ou l'assistance."
+    - place: question
+      ligne: 4
+      titre: "Le voyant EPC est allumé, sur une essence"
+      consigne: "Faites contrôler le moteur sans attendre par un atelier."
+      suite: "Elle perd aussi de la puissance ? Arrêtez-vous dans un endroit sûr, et faites-la contrôler avant de reprendre la route."
+    - place: question
+      ligne: 7
+      titre: "La perte est légère, après un plein d'une essence moins bonne"
+      consigne: "Roulez à régime moyen, sans forcer le moteur."
+      suite: "Rajoutez dès que possible l'essence que conseille votre notice."
+  note_prix: "Aucun montant ici : tant qu'on ne sait pas quelle pièce est en cause, un chiffre ne voudrait rien dire. Demandez un devis avant d'accepter."
+  sommaire:
+    - vers: Quatre questions pour savoir quoi faire
+      libelle: Quatre questions pour décider
+    - vers: Aucun voyant ne s'allume
+      libelle: Sans voyant, essence ou diesel
+    - vers: Un voyant est allumé
+      libelle: Voyant moteur, EPC, préchauffage
+    - vers: L'aiguille de température est dans le rouge
+      libelle: Le moteur chauffe
+    - vers: "Vous avez changé d'essence"
+      libelle: Vous avez changé d'essence
+    - vers: "Les pannes possibles, et ce qu'elles coûtent"
+      libelle: Les pannes et leur prix
+    - vers: "À dire au garage"
+      libelle: À dire au garage
+  ensuite:
+    voyant-fap: "Voyant du filtre à particules allumé"
 illustration:
   fichier: puissance-voyants
   alt: "Deux voyants à regarder au tableau de bord quand la voiture perd de la puissance : le voyant moteur, fixe ou clignotant, et le voyant EPC"
-  legende: "Quand la voiture perd de la puissance, regardez d'abord le tableau de bord : voyant moteur fixe ou clignotant, voyant EPC sur les voitures dont la notice le décrit, et aiguille de température."
+  legende: "Regardez d'abord le tableau de bord : voyant moteur, fixe ou clignotant, puis voyant EPC sur les voitures qui en ont un."
 symptome: "La voiture accélère moins bien, peine en côte ou ne dépasse plus une certaine vitesse, avec ou sans voyant."
 carburant: essence et diesel
 contexte:
@@ -135,96 +200,110 @@ prochaine_revue: 2027-11-16
 #   alignée sur sa notice ; paquet travaux/etape-12/format-3/paquet-format-3.md, §7).
 validation: 50aaa147472ba6d5fe8177b0f1a749c85cd07b0885da8761d49ebaa9003b35cc
 causes:
-  - cause: Allumage défectueux ou bougie débranchée (essence)
-    explication: "Selon les notices Dacia Sandero 3 et Renault Clio 5, un système d'allumage défectueux ou une bougie débranchée se traduit par des ratés d'allumage et des à-coups ; ces anomalies, comme une perte de puissance, échauffent le pot catalytique et peuvent amener sa destruction."
+  - cause: Allumage en panne ou bougie débranchée (essence)
+    explication: "Le moteur a des ratés et donne des à-coups. Le pot catalytique chauffe trop."
     pieces:
       - bougies-d-allumage
-      - catalyseur
+    prix: selon la panne
   - cause: Défaut de la gestion du moteur
-    explication: "Selon la notice Seat Ibiza, tant que les voyants de la gestion du moteur restent allumés, le moteur peut perdre de la puissance et consommer davantage. Elle ne nomme pas la pièce en cause : le diagnostic au garage le dit."
+    explication: "Le voyant moteur est allumé. Le garage lit le code gardé par la voiture pour trouver la pièce en cause."
     pieces:
       - capteur-ou-sonde
       - calculateur
-  - cause: Panne d'essence ou réservoir presque vide
-    explication: "La notice Dacia Sandero 3 cite la panne d'essence parmi les causes des ratés et des à-coups, qui peuvent détruire le pot catalytique ; la notice Seat Ibiza demande de ne pas vider complètement le réservoir, l'alimentation irrégulière pouvant provoquer des ratés, qui peuvent endommager le catalyseur."
+    prix: selon la panne
+  - cause: Réservoir presque vide
+    explication: "Le carburant arrive mal et le moteur a des ratés. Faites le plein, puis faites contrôler la voiture."
     pieces:
       - carburant-et-reamorcage
-      - catalyseur
-  - cause: Carburant d'indice d'octane trop bas (essence)
-    explication: "Selon la notice Seat Ibiza, une essence d'indice d'octane plus bas que celui conseillé peut causer une légère perte de puissance."
+    prix: le plein
+  - cause: Essence d'indice trop bas
+    explication: "La perte est légère. Le bon indice, 95 ou 98, est écrit dans votre notice."
     pieces:
-      - fonctionnement-normal
+      - carburant-et-reamorcage
+    prix: le plein
   - cause: Moteur qui surchauffe
-    explication: "Selon la notice Toyota Yaris, une perte de puissance du moteur fait partie des signes possibles d'une surchauffe, comme l'aiguille de température dans la zone rouge."
+    explication: "L'aiguille est dans le rouge, ou de la vapeur sort du capot. Il manque peut-être du liquide de refroidissement."
     pieces:
       - appoint-liquide-de-refroidissement
       - motoventilateur
-  - cause: Pression du turbo trop faible (moteur à turbo)
-    explication: "Selon le document technique de MAHLE sur les turbocompresseurs, écrit pour les ateliers, un turbo abîmé peut donner une pression de suralimentation trop faible, et le moteur manque alors de puissance ; un retour d'huile du turbo bouché peut aussi lui en faire perdre. Sa liste de causes n'est pas complète."
+    prix: selon la panne
+  - cause: Turbo qui ne souffle plus assez
+    explication: "Le moteur manque d'air, donc de force. Un turbo abîmé peut en être la cause."
     pieces:
       - turbo
+    prix: selon la voiture
 ---
 
-## Perte de puissance : regarder d'abord les voyants
-
-Quand la voiture perd de la puissance, regardez d'abord le tableau de bord : un voyant allumé, ou l'aiguille de température dans la zone rouge, décide de ce qu'il faut faire. Sans voyant, les notices lues demandent de faire contrôler ou réparer la voiture, et trois d'entre elles signalent un risque pour le catalyseur. Suivez les questions ci-dessous.
-
-## Le bon geste selon ce que vous voyez
+## Quatre questions pour savoir quoi faire
 
 {{arbre}}
 
-1. Le voyant moteur est-il allumé ?
-   - Oui, il clignote : levez le pied. {{verdict:moteur-orange-clignotant}}
-   - Oui, il est fixe. {{verdict:moteur-orange-fixe}}
-   - Non : passez à la question 2.
-2. L'aiguille de température est-elle dans la zone rouge, ou voyez-vous le voyant ou un message de température, ou de la vapeur sous le capot ?
-   - Oui : arrêtez-vous dès que vous pouvez le faire sans danger. {{verdict:temperature-rouge}}
+1. Que montre le voyant moteur ?
+   - Il clignote : levez le pied. {{verdict:moteur-orange-clignotant}}
+   - Il est allumé, sans clignoter. {{verdict:moteur-orange-fixe}}
+   - Il est éteint : passez à la question 2.
+2. Voyez-vous l'aiguille de température dans le rouge, un message de température, ou de la vapeur sous le capot ?
+   - Oui : arrêtez-vous dès que c'est sans danger. {{verdict:temperature-rouge}}
    - Non : passez à la question 3.
-3. Avez-vous dû faire le plein avec une essence d'indice d'octane plus bas que celui conseillé, et la perte de puissance est-elle légère ?
-   - Oui : roulez à régime moyen, et rajoutez le carburant conseillé dès que possible. {{verdict:ligne-7}}
-   - Non, ou la perte de puissance est forte : passez à la question 4.
-4. Le moteur est-il à essence ou diesel ?
+3. La perte est-elle légère, juste après un plein d'une essence moins bonne que d'habitude ?
+   - Oui : roulez à régime moyen, et rajoutez la bonne essence dès que possible. {{verdict:ligne-7}}
+   - Non : passez à la question 4.
+4. Essence ou diesel ?
    - Essence, voyant EPC allumé ou non : arrêtez-vous dans un endroit sûr et faites contrôler la voiture avant de repartir. {{verdict:ligne-5}}
-   - Diesel : arrêtez-vous dans un endroit sûr et faites contrôler la voiture avant de repartir. {{verdict:ligne-6}}
+   - Diesel : arrêtez-vous aussi dans un endroit sûr et faites contrôler la voiture avant de repartir. {{verdict:ligne-6}}
 
-## Voyant moteur allumé avec la perte de puissance
+## Aucun voyant ne s'allume
 
-{{repere:moteur-orange-fixe}}
+### Sur une essence
 
-Fixe ou clignotant, le voyant moteur décide : sa consigne, dans l'encadré, est celle de la notice la plus prudente, et le tableau des notices, en bas de page, donne celle de chaque marque. Un voyant qui clignote signale des ratés de combustion, qui peuvent abîmer le catalyseur. Sur un diesel, un voyant de préchauffage qui clignote signale aussi un défaut de la gestion du moteur, selon la notice {{notice:notice-seat-ibiza}} ({{cite:notice-seat-ibiza|p. 289}}).
+Un allumage en panne, une bougie débranchée ou un réservoir vide donnent des ratés. Le pot catalytique chauffe alors trop, comme avec toute perte de puissance, et peut être détruit ({{cite:notice-renault-clio-5|p. 188}} ; {{cite:notice-dacia-sandero-3|p. 162}}). C'est pour cela qu'il ne faut pas continuer.
 
-## Perte de puissance et surchauffe
+La notice de la Toyota Yaris est moins sévère : elle demande d'appeler un réparateur dès que possible ({{cite:notice-toyota-yaris|p. 291}}).
 
-{{repere:temperature-rouge}}
+### Sur un diesel
 
-La notice {{notice:notice-toyota-yaris}} range la perte de puissance parmi les signes possibles d'une surchauffe, avec l'aiguille de température dans la zone rouge, un message de température ou de la vapeur sous le capot ({{cite:notice-toyota-yaris|p. 322-323}}). Sa première mesure est d'arrêter la voiture dans un endroit sûr, puis de couper la climatisation et le moteur. Regardez donc l'aiguille de température avant de chercher une autre cause.
+Des notices lues, seule celle de la Seat Ibiza donne une consigne : montrer la voiture à un atelier, car le catalyseur peut surchauffer et s'abîmer ({{cite:notice-seat-ibiza|p. 289}}). Aucune ne parle d'un moteur en particulier, comme le 1.6 HDi 110 : suivez la consigne du diesel, en haut de la page.
 
-## Le voyant EPC (essence)
+### Votre moteur a un turbo
 
-{{repere:ligne-4}}
+Un turbo abîmé peut souffler trop peu d'air, et le moteur manque de force. De l'huile qui s'accumule dans l'arrivée d'air peut aussi lui en faire perdre, selon le fabricant MAHLE ({{cite:mahle-turbo-dommages-2024|p. 6-7 et 10-11}}). D'autres causes sont possibles.
 
-Sur la Seat Ibiza, le voyant EPC (Electronic Power Control, appelé témoin dans la notice) signale un dysfonctionnement de la gestion du moteur essence : la notice demande de faire immédiatement contrôler le moteur par un atelier spécialisé ({{cite:notice-seat-ibiza|p. 288}}). Il s'allume à la mise du contact et doit s'éteindre une fois le moteur démarré. C'est la seule des notices lues qui décrit ce voyant : sur une autre voiture, fiez-vous à sa notice.
+Au garage, le code gardé par la voiture met sur la piste : [P0299](/codes-defaut/p0299/) pour le turbo, [P0087](/codes-defaut/p0087/) pour la pression du carburant.
 
-Avec une perte de puissance, la consigne du moteur essence, plus prudente, s'applique aussi : le catalyseur peut être endommagé.
+## Un voyant est allumé
 
-## Moteur essence : perte de puissance sans voyant moteur
+Voyant moteur : la consigne de chaque marque est sur la page [voyant moteur](/voyants/moteur/). Sur un diesel, un voyant de préchauffage qui clignote signale lui aussi un défaut de la gestion du moteur ({{cite:notice-seat-ibiza|p. 289}}). Voyez alors la page [voyant de préchauffage](/voyants/prechauffage/).
 
-{{repere:ligne-5}}
+{{cas:4}}
 
-La notice {{notice:notice-toyota-yaris}} range une perte de puissance importante, des à-coups ou un fonctionnement irrégulier du moteur parmi les signes d'un réglage ou d'une réparation à faire : elle demande de contacter un réparateur dès que possible ({{cite:notice-toyota-yaris|p. 291}}). Sur les versions essence, les notices {{notice:notice-renault-clio-5}} et {{notice:notice-dacia-sandero-3}} précisent qu'une perte de puissance, des ratés ou des à-coups échauffent le pot catalytique et peuvent amener sa destruction : elles demandent de faire réparer la voiture au plus vite ({{cite:notice-renault-clio-5|p. 188}} ; {{cite:notice-dacia-sandero-3|p. 162}}). La notice Seat Ibiza demande de contacter un atelier spécialisé, et prévient que le catalyseur risquerait d'être endommagé par surchauffe ({{cite:notice-seat-ibiza|p. 289}}).
+Ces trois lettres veulent dire « Electronic Power Control ». Sur une Seat Ibiza, le voyant s'allume au contact, puis s'éteint quand le moteur tourne ({{cite:notice-seat-ibiza|p. 288}}). Les autres notices lues n'en parlent pas : sur une Volkswagen ou une Audi, ouvrez la vôtre.
 
-Si la voiture broute ou donne des à-coups, voyez aussi la page [voiture qui broute](/voiture-qui-broute/).
+## L'aiguille de température est dans le rouge
 
-## Moteur diesel : perte de puissance sans voyant moteur
+Un moteur trop chaud peut perdre de la puissance ({{cite:notice-toyota-yaris|p. 322}}). Regardez l'aiguille avant de chercher une autre panne.
 
-{{repere:ligne-6}}
+{{cas:3}}
 
-Pour un diesel, la seule consigne des notices lues est celle de la notice Seat Ibiza, dont le passage ne se limite pas à l'essence : contacter un atelier spécialisé, le catalyseur risquant d'être endommagé par surchauffe ({{cite:notice-seat-ibiza|p. 289}}). Les passages des notices Renault Clio 5 et Dacia Sandero 3 ne visent que les versions essence, et la notice Toyota Yaris lue ne couvre aucune version diesel. Aucune notice lue ne décrit de « mode dégradé » sous ce nom.
+Couper le moteur ou non, vérifier le bocal, repartir : tout est sur la page [moteur qui surchauffe](/moteur-qui-surchauffe/).
 
-Pour un moteur à turbo, un document technique écrit pour les ateliers par l'équipementier MAHLE relie un manque de puissance à une pression de suralimentation trop faible, par exemple avec un turbo abîmé, et une perte de puissance à de l'huile accumulée dans l'admission quand le retour d'huile du turbo est bouché ({{cite:mahle-turbo-dommages-2024|p. 6-7 et 10-11}}). Ce ne sont que des exemples : sa liste de causes n'est pas complète. Un garage peut aussi lire un code défaut : les pages [code P0087](/codes-defaut/p0087/) (pression de carburant trop basse) et [code P0299](/codes-defaut/p0299/) (pression du turbo trop faible) disent ce que ces codes signifient.
+## Vous avez changé d'essence
 
-## Essence d'indice d'octane trop bas
+{{cas:7}}
 
-{{repere:ligne-7}}
+Sur une Seat Ibiza prévue pour du 98, un plein de 95 peut déjà donner une légère perte de puissance ({{cite:notice-seat-ibiza|p. 283}}). Le bon carburant est écrit dans votre notice.
 
-Selon la notice Seat Ibiza, une essence d'un indice d'octane plus bas que celui conseillé peut causer une légère perte de puissance. Si l'on a dû en mettre faute de supercarburant, elle demande de ne faire tourner le moteur qu'à régime moyen, de le solliciter faiblement, et de rajouter dès que possible du supercarburant ({{cite:notice-seat-ibiza|p. 283}}). Le carburant à utiliser est écrit dans la notice de votre voiture.
+## Les pannes possibles, et ce qu'elles coûtent
+
+{{pannes}}
+
+## À dire au garage
+
+- Quand la voiture manque de force : en côte, à l'accélération, à froid ou à chaud.
+- Si c'est venu d'un coup ou petit à petit.
+- Les voyants et les messages, même ceux qui se sont éteints.
+- Si elle donne aussi des à-coups : voyez la page [voiture qui broute](/voiture-qui-broute/).
+- Si elle fume, et de quelle couleur : la page [fumée à l'échappement](/fumee-echappement/) dit pourquoi cela compte.
+
+### Est-ce le « mode dégradé » ?
+
+Aucune notice lue n'emploie ce nom. Que la voiture bride ou non son moteur, la consigne ne change pas : ce sont les voyants et l'aiguille qui décident.

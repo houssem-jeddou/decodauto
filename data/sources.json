@@ -1396,5 +1396,41 @@
     "nature": "releve-de-prix",
     "url": "https://www.mister-auto.com/blog/malin/comment-choisir-mon-chargeur-de-batterie-auto-notre-top-6/",
     "date_consultation": "2026-12-30"
+  },
+  {
+    "id": "luk-diagnostic-embrayage-2017",
+    "titre": "LuK — Diagnostic des pannes : guide d'analyse des dysfonctionnements du système d'embrayage (réf. 999 6002 490/02-2017)",
+    "editeur": "Schaeffler Automotive Aftermarket GmbH & Co. KG",
+    "categorie": "secondaire",
+    "nature": "document-technique",
+    "url": "https://media-aftermarket.schaeffler.com/_storage/asset/258059/storage/master",
+    "date_consultation": "2026-12-30"
+  },
+  {
+    "id": "idgarages-prix-embrayage",
+    "titre": "idGarages — Prix d'un changement d'embrayage",
+    "editeur": "idGarages",
+    "categorie": "secondaire",
+    "nature": "releve-de-prix",
+    "url": "https://www.idgarages.com/fr-fr/prestations/embrayage/prix-d-un-changement-d-embrayage",
+    "date_consultation": "2026-12-30"
+  },
+  {
+    "id": "vroomly-prix-embrayage",
+    "titre": "Vroomly — Prix du changement d'embrayage",
+    "editeur": "Vroomly",
+    "categorie": "secondaire",
+    "nature": "releve-de-prix",
+    "url": "https://www.vroomly.com/intervention/changement-d-embrayage/",
+    "date_consultation": "2026-12-30"
+  },
+  {
+    "id": "elring-joint-de-culasse-2024",
+    "titre": "Elring — « Joints de culasse : pour une étanchéité à toute épreuve » (réf. C510034, 09/24, FR)",
+    "editeur": "ElringKlinger AG (marque Elring)",
+    "categorie": "secondaire",
+    "nature": "document-technique",
+    "url": "https://www.elring.de/CELUM/10008/10019/Elring_brochure_ZKD_FR_web.pdf",
+    "date_consultation": "2026-12-30"
   }
 ]

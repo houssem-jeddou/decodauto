@@ -1672,11 +1672,19 @@
     "situation": "Le voyant de température (thermomètre dans l'eau) s'allume en rouge ou clignote : le moteur surchauffe ou le liquide de refroidissement manque.",
     "verdict": "non, arrêt immédiat",
     "urgence": "immédiate",
-    "action": "Arrêtez-vous dès que vous pouvez le faire sans danger. Suivez la notice de votre voiture : moteur coupé (Peugeot, Seat, Toyota), ou laissé une à deux minutes au ralenti, puis coupé si le voyant ne repasse pas au bleu (Renault, Dacia). Laissez refroidir le moteur avant de vérifier le liquide de refroidissement. Si le voyant reste allumé ou se rallume, ne repartez pas : faites appel à un garage.",
+    "action": "Arrêtez-vous dès que vous pouvez le faire sans danger. Suivez la notice de votre voiture : moteur coupé (Peugeot, Citroën, Seat, Toyota), ou laissé une à deux minutes au ralenti, puis coupé si le voyant ne repasse pas au bleu (Renault, Dacia). Laissez refroidir le moteur avant de vérifier le liquide de refroidissement. Si le voyant reste allumé ou se rallume, ne repartez pas : faites appel à un garage.",
     "citations": [
       {
         "source": "notice-peugeot-208",
         "emplacement": "p. 13, « Température maxi du liquide de refroidissement » ; renvois (1) et (2) p. 13",
+        "extrait": "La température du circuit de refroidissement est trop élevée. Effectuer (1), puis attendre le refroidissement du moteur pour compléter le niveau, si nécessaire. Si le problème persiste, effectuer (2). […] (1) : L'arrêt du véhicule est impératif. Stationner dans les meilleures conditions de sécurité et couper le contact.",
+        "verdict": "non, arrêt immédiat",
+        "urgence": "immédiate",
+        "demande": "S’arrêter impérativement ; moteur refroidi, compléter le niveau si nécessaire"
+      },
+      {
+        "source": "notice-citroen-c3",
+        "emplacement": "p. 10, « Témoins de couleur rouge », Température maxi du liquide de refroidissement ; renvois (1) et (2) p. 9",
         "extrait": "La température du circuit de refroidissement est trop élevée. Effectuer (1), puis attendre le refroidissement du moteur pour compléter le niveau, si nécessaire. Si le problème persiste, effectuer (2). […] (1) : L'arrêt du véhicule est impératif. Stationner dans les meilleures conditions de sécurité et couper le contact.",
         "verdict": "non, arrêt immédiat",
         "urgence": "immédiate",
