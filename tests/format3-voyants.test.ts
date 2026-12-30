@@ -9,8 +9,9 @@ import { join } from 'node:path';
 import { describe, test } from 'node:test';
 import * as cheerio from 'cheerio';
 import { controlerPictogramme } from '../src/lib/controle.ts';
-import { ETATS_NOMMES, GESTES, pagesDuRenvoi } from '../src/lib/controle-format3.ts';
-import { COULEURS_DE_BANDE, ancreCas } from '../src/lib/format3.ts';
+import { ETATS_NOMMES, GESTES } from '../src/lib/controle-format3.ts';
+import { COULEURS_DE_BANDE, ancreCas, motsUnis } from '../src/lib/format3.ts';
+import { emplacementsSansRedite, listeDePages, pagesDuRenvoi } from '../src/lib/pages-citees.ts';
 import { resoudreLignes } from '../src/lib/calcul.ts';
 import { TEXTES_FORMAT3 } from '../src/lib/charte.ts';
 import { pageVoyantF3 } from '../src/lib/modeles.ts';
@@ -279,5 +280,33 @@ describe('format 3 : ce que l\'extension ajoute, et ce qu\'elle refuse', () => {
     assert.deepEqual(pagesDuRenvoi('p. 2 et 5-6'), [2, 5, 6]);
     assert.deepEqual(pagesDuRenvoi('p. 293 et 7.2.4'), [293]);
     assert.deepEqual(pagesDuRenvoi('p. 286-287, « AdBlue » ; quantité minimale p. 287'), [286, 287, 287]);
+    assert.deepEqual(pagesDuRenvoi('p. 13, 17 et 20'), [13, 17, 20]);
+    assert.deepEqual(pagesDuRenvoi('p. 292-293, 7.2.4 « Si un voyant s\'allume »'), [292, 293]);
+  });
+
+  test('« Sources » : les passages nommés, puis chaque page restante une seule fois, dans l\'ordre', () => {
+    const nommes = ['p. 14, « Freinage » ; renvois (1) et (2) p. 13', 'p. 14, « Frein de stationnement manuel »'];
+    assert.deepEqual(emplacementsSansRedite([...nommes, 'p. 14', 'p. 14 ; renvois p. 13', 'p. 14 et p. 17']), [...nommes, 'p. 17']);
+    assert.deepEqual(emplacementsSansRedite(['p. 13', 'p. 117', 'p. 12-13', 'p. 116 et p. 118', 'p. 118']), ['p. 12, 13 et 116 à 118']);
+    assert.deepEqual(emplacementsSansRedite(['annexe I, point 1.1.13', 'article 7']), ['annexe I, point 1.1.13', 'article 7']);
+    assert.deepEqual(emplacementsSansRedite([]), []);
+    assert.equal(listeDePages([166, 163, 164, 163]), 'p. 163, 164 et 166');
+    // Dans les dix pages, aucune notice n'affiche deux fois la même seule page.
+    for (const p of pages) {
+      const $ = cheerio.load(p.html);
+      $('[data-sources] li').each((_i, li) => {
+        const seules = ($(li).text().match(/Cité : ([\s\S]*?)\. Consulté/)?.[1] ?? '').split(' ; ').filter((e) => /^p\.[\s\u00a0]\d+$/.test(e));
+        assert.ok(seules.length <= 1, `${p.page.id} : ${seules.join(' ; ')}`);
+      });
+    }
+  });
+
+  test('mots jamais coupés en fin de ligne : trait d\'union, « pas » d\'une interdiction, modèle et numéro, message de la voiture', () => {
+    const uni = (texte: string): string[] => cheerio.load(motsUnis(`<p>${texte}</p>`))('.uni').get().map((e) => cheerio.load(e).text());
+    assert.deepEqual(uni('Peut-on rouler ? Ralentissez sans à-coup et arrêtez-vous.'), ['Peut-on', 'à-coup', 'arrêtez-vous']);
+    assert.deepEqual(uni('Ne démarrez pas la Clio 5, ni la Citroën C3 ni la Peugeot 208.'), ['Ne démarrez pas', 'Clio 5', 'Citroën C3', 'Peugeot 208']);
+    assert.deepEqual(uni('« … KM blocage remplir AdBlue »'), ['… KM']);
+    // Ni balise, ni attribut : une adresse à trait d'union reste entière.
+    assert.equal(motsUnis('<a href="/voyants/abs-esp/">ABS</a>'), '<a href="/voyants/abs-esp/">ABS</a>');
   });
 });

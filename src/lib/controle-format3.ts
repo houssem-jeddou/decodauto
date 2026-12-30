@@ -61,6 +61,7 @@ import {
   voyantsDuCas,
 } from './format3.ts';
 import { TEXTES_FORMAT3 } from './charte.ts';
+import { pagesDuReleve, pagesDuRenvoi } from './pages-citees.ts';
 import { fourchetteAffichee, type DonneesCouts } from './cout.ts';
 import type { LigneResolue } from './calcul.ts';
 import { PRIX_SANS_GARAGE, type Cas, type Format3, type LibelleAutre, type LibelleConsigne, type Voiture } from '../schemas/format3.ts';
@@ -156,16 +157,6 @@ export const urgenceTue = (ligne: Pick<LigneResolue, 'verdict' | 'urgence'>, aff
 /** Montant en euros écrit à la main. */
 const EUROS = /\d[\s\u00a0\u202f]*(?:€|euros?\b)/i;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'] as const;
-
-/** Numéros de page d'un renvoi : « p. 15, « … » ; renvoi (3) p. 13 » : 15, 13 ; « p. 292-293 » : 292, 293 ; « p. 295 et 298 » : 295, 298. */
-export function pagesDuRenvoi(emplacement: string): number[] {
-  return [...emplacement.matchAll(/\bp\.\s*(\d+(?:\s*-\s*\d+)?(?:\s+et\s+\d+(?:\s*-\s*\d+)?(?!\d|\.\d))*)/g)].flatMap((m) => pagesDuReleve(m[1] ?? ''));
-}
-/** Pages annoncées sous le nom d'une voiture : « pages 9 à 11 (édition 01-20) » : 9, 10, 11 ; la parenthèse n'en donne pas. */
-export function pagesDuReleve(releve: string): number[] {
-  return [...releve.replace(/\([^)]*\)/g, ' ').matchAll(/(\d+)(?:\s*(?:à|-)\s*(\d+))?/g)].flatMap((m) => etendue(Number(m[1]), m[2] === undefined ? undefined : Number(m[2])));
-}
-const etendue = (de: number, a: number | undefined): number[] => (a === undefined || a < de ? [de] : Array.from({ length: a - de + 1 }, (_x, i) => de + i));
 
 const nomVoiture = (v: Pick<Voiture, 'marque' | 'modele'>): string => `${v.marque} ${v.modele}`;
 

@@ -43,6 +43,7 @@ import { emplacementPub } from './emplacements-pub.ts';
 import { indexerPlan } from './plan.ts';
 import { FORMAT2, illustrationEnLigne, insecableApresPage, pageCourte, titresH2, type PageDuMenu } from './format2.ts';
 import { dimensionsDessin, imgIllustration } from './images-fichiers.ts';
+import { emplacementsSansRedite } from './pages-citees.ts';
 import { LARGEURS_PHOTOS, LARGEUR_PHOTO_DEFAUT, LARGEUR_PHOTO_DONNEES, adressePhoto, creditPhoto, hauteurPhoto, legendePhoto } from './photos.ts';
 import { LIBELLES_FOURCHETTES } from '../schemas/cout.ts';
 import { THEMES, type Theme } from '../schemas/listes.ts';
@@ -187,10 +188,11 @@ export function lampe(voyant: { nom: string; couleur: string; pictogramme: strin
 }
 
 /**
- * Mots qui ne se coupent jamais en fin de ligne : « Arrêtez-vous », « au-dessus » et « à-coups » au trait d'union, « Ne démarrez
- * pas » avant « pas », et un modèle de voiture avant son numéro (« Clio 5 », « Peugeot 208 », « Citroën C3 »).
+ * Mots qui ne se coupent jamais en fin de ligne : un mot à trait d'union (« Arrêtez-vous », « peut-on », « à-coup »), « Ne
+ * démarrez pas » avant « pas », un message de la voiture avant « KM » (« … KM blocage »), et un modèle avant son numéro
+ * (« Clio 5 », « Peugeot 208 », « Citroën C3 »).
  */
-const MOTS_UNIS = /[Aa]rrêtez-vous|[Nn]e démarrez pas|[Aa]u-dessus|à-coups|(?<!\p{L})\p{Lu}\p{Ll}+ C?\d{1,3}(?![\p{L}\d])/gu;
+const MOTS_UNIS = /[Nn]e démarrez pas|… KM|\p{L}+(?:-\p{L}+)+|(?<!\p{L})\p{Lu}\p{Ll}+ C?\d{1,3}(?![\p{L}\d])/gu;
 /** Les pose dans un `span` insécable, dans le texte affiché seulement (ni balise, ni attribut). */
 export const motsUnis = (html: string): string => html.replace(/>[^<]+/g, (texte) => texte.replace(MOTS_UNIS, (m) => `<span class="uni">${m}</span>`));
 
@@ -599,7 +601,7 @@ export function sourcesCiteesFormat3(page: PageEditoriale, site: Pick<DonneesSit
 }
 
 function sourcesHtml(c: Contexte, citationsDuTexte: readonly { source: string; emplacement: string }[]): string {
-  const citees = sourcesCiteesFormat3(c.page, c.site, citationsDuTexte);
+  const citees = new Map([...sourcesCiteesFormat3(c.page, c.site, citationsDuTexte)].map(([id, emplacements]) => [id, emplacementsSansRedite(emplacements)] as const));
   const absentes = [...citees.keys()].filter((id) => !c.site.sources.has(id));
   if (absentes.length > 0) echec(c.page, `source(s) absente(s) du registre : ${absentes.join(', ')}`);
   const signaler = `<!--email_off--><a href="${attributHtml(lienSignalement(c.site.plan.get(c.page.id)?.adresse))}" data-signaler-erreur-sources>${texteHtml(FORMAT3.signalerSources)}</a><!--/email_off-->`;
