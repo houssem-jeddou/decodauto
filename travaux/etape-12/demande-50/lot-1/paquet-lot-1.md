@@ -1,6 +1,6 @@
-# Demande n° 50, lot 1 : page huile 10W40 (jamais validé)
+# Demande n° 50, lot 1 : page huile 10W40
 
-**À valider par Houssem** : l'encadré de `/huile-moteur/10w40/` et la mise en ligne du lot. Préparé le 29/12/2026.
+**Validé par Houssem le 30/12/2026 à 9 h 18** (carte : « Oui, valider et publier ») : l'encadré de `/huile-moteur/10w40/` et la mise en ligne du lot. Préparé le 29/12/2026.
 
 ## 1. Titre
 

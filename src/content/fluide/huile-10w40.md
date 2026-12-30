@@ -18,7 +18,7 @@
 #   encadré inchangé ; explications communes raccourcies, renvoyées à la page « huile moteur ».
 # - Demande de changement n° 50, lot 1 (29/12/2026) : notices Ford Fiesta (08/2009) p. 138, Fusion (03/2011) p. 117 et
 #   Kuga (12/2009) p. 159, et Opel Corsa (01/2012) p. 204, 205 et 207, en français, lues à l'écran le 29/12 ; title changé
-#   (config/changements-de-titre.json) ; encadré (réponse directe, ligne 2) soumis à Houssem, jamais validé à ce jour.
+#   (config/changements-de-titre.json) ; encadré (réponse directe, ligne 2) validé par Houssem le 30/12/2026.
 id: huile-10w40
 title: "Huile 10W40 : pour quelle voiture, essence ou diesel ?"
 h1: "Huile 10W40 : que veut dire 10W40, et puis-je en mettre dans ma voiture ?"
@@ -108,12 +108,14 @@ sources:
   - notice-opel-corsa-2012
 auteur: houssem-jeddou
 date_publication: 2026-11-17
-date_modification: 2026-12-29
+date_modification: 2026-12-30
 date_revue: 2026-11-17
 prochaine_revue: 2027-11-17
 # Encadré de décision (question, réponse directe, lignes, coût probable) validé par Houssem le 17/11/2026 à 22 h 44
 # (lot C5, travaux/etape-11/lot-c5/paquet-lot-c5.md, §6).
-validation: c8584fcc990b918304552c17670bcb7a6c1b2d5c847f800620b268c5c8bbb9a5
+# Réponse directe et ligne 2 validées par Houssem le 30/12/2026 à 9 h 18 (carte : « Oui, valider et publier » ; demande n° 50, lot 1,
+# travaux/etape-12/demande-50/lot-1/paquet-lot-1.md).
+validation: 3796855eb39c26b1b05c779c84eed4da045e07894c82e52d894d23d1121c4124
 ---
 
 ## Huile 10W40 : pour quelle voiture ?

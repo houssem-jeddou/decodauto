@@ -117,7 +117,7 @@ sources:
   - acea-oil-sequences-2023
 auteur: houssem-jeddou
 date_publication: 2026-11-17
-date_modification: 2026-12-29
+date_modification: 2026-12-30
 date_revue: 2026-11-17
 prochaine_revue: 2027-11-17
 # Encadré de décision (question, réponse directe, lignes, coût probable) validé par Houssem le 17/11/2026 à 15 h 05
