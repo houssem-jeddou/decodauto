@@ -408,7 +408,8 @@
         "service-public-controle-technique"
       ],
       "verifie_le": "2026-12-30",
-      "reverifier_apres_jours": 90
+      "reverifier_apres_jours": 90,
+      "validation": "1b5ea0e8d2d02ef771eb45f8fd1cb934d7c1a82ec5b82a8b6d33ec06034519da"
     }
   ],
   "prises_en_charge": [

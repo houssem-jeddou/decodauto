@@ -1,10 +1,10 @@
 # Demande n° 50, lot 2 : page « contrôle technique : quand le faire »
 
-**Brouillon, jamais validé.** Préparé le 30/12/2026.
+**Validé par Houssem le 30/12/2026 à 12 h 11** (carte : « Oui, valider et publier ») : l'encadré, le montant de l'amende et la mise en ligne du lot. Préparé le 30/12/2026.
 
-Page : `exemples/pneus/controle-technique-voiture-neuve.md`. Adresse : `/controle-technique-voiture-neuve/`.
+Page : `src/content/pneus/controle-technique-voiture-neuve.md`. Adresse : `/controle-technique-voiture-neuve/`.
 
-## Encadré à valider, mot pour mot
+## Encadré validé, mot pour mot
 
 - **Title** : « Contrôle technique voiture neuve : à 4 ans, puis tous les 2 ans »
 - **H1** : « Contrôle technique d'une voiture neuve : quand passer le premier, puis tous les combien ? »
@@ -19,7 +19,7 @@ Page : `exemples/pneus/controle-technique-voiture-neuve.md`. Adresse : `/control
 
 **Coût probable** : « Entretien ou équipement courant » (pièce nouvelle : contrôle technique). Aucun prix donné.
 
-**Montant à valider** : « Sans contrôle technique valable, vous risquez une amende, en général forfaitaire, de 135 € » (R323-1, 4e classe ; [R49](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000041765693) ; [F2878](https://www.service-public.gouv.fr/particuliers/vosdroits/F2878)). À revérifier tous les 90 jours.
+**Montant validé** : « Sans contrôle technique valable, vous risquez une amende, en général forfaitaire, de 135 € » (R323-1, 4e classe ; [R49](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000041765693) ; [F2878](https://www.service-public.gouv.fr/particuliers/vosdroits/F2878)). À revérifier tous les 90 jours.
 
 ## 1. Sources et façon dont elles ont été lues
 
@@ -36,7 +36,7 @@ Légifrance affichait une vérification anti-robot le 30/12/2026 : elle n'a pas 
 
 - Page nouvelle, illustration `controle-technique-dates`, images de partage et de l'Article.
 - Page contre-visite : la phrase « aucun texte relu ne fixe ce montant » devient « 135 € (article R49) », avec un lien. Encadré inchangé.
-- `data/couts.json` : pièce « Contrôle technique » (tranche entretien) et montant `amende-controle-technique`, à valider.
+- `data/couts.json` : pièce « Contrôle technique » (tranche entretien) et montant `amende-controle-technique`, validés.
 - Registre : R323-22 et trois fiches Service-Public. Plan : une page, deux paires de liens. `docs/05` : trois mots-clés. `docs/02` et `docs/09`.
 
 ## 3. Point connu

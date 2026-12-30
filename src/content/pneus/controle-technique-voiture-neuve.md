@@ -1,5 +1,5 @@
 ---
-# BROUILLON, jamais validé. Demande de changement n° 50, lot 2 : page « contrôle technique : quand le faire » (modèle pneus
+# Validé par Houssem le 30/12/2026 à 12 h 11 (carte : « Oui, valider et publier »). Demande de changement n° 50, lot 2 : page « contrôle technique : quand le faire » (modèle pneus
 # et obligations, sujet contrôle technique, format 2).
 # - Dates : code de la route R323-22 (Légifrance, lu le 30/12/2026 dans une copie datée du 12/12/2026, version en vigueur
 #   depuis le 24/02/2017 : le site affichait une vérification anti-robot, l'article n'a pas été relu à l'écran).
@@ -86,6 +86,8 @@ date_publication: 2026-12-30
 date_modification: 2026-12-30
 date_revue: 2026-12-30
 prochaine_revue: 2027-06-30
+# Encadré de décision validé par Houssem le 30/12/2026 (travaux/etape-12/demande-50/lot-2/paquet-lot-2.md).
+validation: 584565c42a5ea8c5dc87c8bea998c2604a385277e9fa36be3ba3b09d9d866acb
 ---
 
 ## Premier contrôle technique : trouvez votre date
