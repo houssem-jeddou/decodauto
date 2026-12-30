@@ -67,7 +67,7 @@ format3:
       dessin: notice
       titre: "Ma notice ou mon carnet d'entretien cite la 5W40"
       consigne: "Vous pouvez en mettre si le bidon porte aussi la norme demandée."
-      suite: "Cette norme est écrite dans la notice, avec le grade. Pour les Fiat Panda, Punto, 500 et 500L du tableau : ACEA C3 et 9.55535-S2, ou 9.55535-T2 au GPL ou au méthane."
+      suite: "Cette norme est écrite dans la notice, avec le grade. Pour les voitures du tableau : ACEA C3 et 9.55535-S2, ou 9.55535-T2 au GPL ou au méthane."
       lien:
         vers: "Huile 5W40 : pour quelles voitures ?"
         libelle: Voir pour ma voiture
