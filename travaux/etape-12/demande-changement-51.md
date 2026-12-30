@@ -19,6 +19,7 @@ Houssem avec ses captures, puis mis en ligne sur son accord. Aucun verdict ne ch
 | Charte graphique, partie 7 (`docs/11`) | Bande orange ; trois situations ; six voitures | Bande de la couleur du voyant, orange ou rouge ; une à quatre situations ; cinq à sept voitures ; un ou deux voyants dans la tuile |
 | Champ `format3` (`docs/08`) | États « Fixe », « Clignote », « Rouge », « STOP » | Un état par voyant de la base (« Orange », « Clé », « OFF »…) ; champs facultatifs `enseigne` et `lampes` |
 | Phrase d'un cas que la notice ne décrit pas (`docs/10`, §7.1) | Une consigne d'arrêt, la même partout | « Ce cas n'est pas décrit dans les pages relevées. », puis la consigne la plus prudente de cette situation |
+| Phrase d'un cas que la notice décrit avec un autre voyant (`docs/10`, §7.1) | N'existe pas | « Sur cette voiture, un autre voyant s'allume en même temps : suivez la ligne », puis le nom de cette ligne, jamais moins grave |
 | Mots à la place d'un prix | « Selon la voiture », « Selon la panne », « Le plein » | S'ajoutent « Gratuit », « Rien à payer » et « Le prix du bidon », pour ce qui ne passe pas par le garage |
 | Fourchettes de prix (`data/couts.json`) | Deux pièces, sur le voyant moteur | Celles que deux éditeurs au moins placent dans la même tranche, page par page |
 | Base voyants (`data/voyants.json`) | La Citroën C3 n'est citée que pour le voyant moteur | Elle est citée partout où sa notice parle du voyant |
