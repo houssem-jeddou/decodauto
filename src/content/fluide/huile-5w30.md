@@ -25,7 +25,7 @@ h1: "Huile 5W30 : que veut dire 5W30, et puis-je en mettre dans ma voiture ?"
 description: "Puis-je mettre de l'huile 5W30 dans ma voiture ? Oui, si sa notice la cite. Les voitures qui la prennent, la norme à lire sur le bidon, C2, C3 et C4."
 libelle_court: Huile 5W30
 question_decision: "Puis-je mettre de l'huile 5W30 dans ma voiture ?"
-reponse_directe: "Oui, si la notice ou le carnet d'entretien de votre voiture cite la 5W30, et si le bidon porte aussi la norme demandée. Sinon, n'en versez pas."
+reponse_directe: "Les deux chiffres disent comment l'huile coule : 5W au démarrage à froid, 30 à chaud. Mettez-en seulement si votre notice ou votre carnet d'entretien cite la 5W30, et si le bidon porte aussi la norme demandée."
 situations:
   - situation: "La notice ou le plan d'entretien de votre voiture cite la 5W30 (5W-30) pour son moteur"
     verdict: oui

@@ -2,6 +2,7 @@
 // voiture face à l'extrait de sa notice, « Une autre voiture », pannes et prix, puis ce qui change dans la base voyants.
 // Lot 2 : aussi la page de tous les voyants (une rangée par voyant), les textes d'une page de code, la question où s'affiche une
 // situation, et les extraits de notice des situations écrites dans la page.
+// Lot 3 : aussi la réponse directe, avant et après, et les données d'une page fluide, pneus ou obligation comparées à l'état d'avant.
 // Usage (depuis le dépôt) : node travaux/etape-12/format-3/outils/tableaux-lot.ts [--avant <révision Git>] <fichier de sortie> <titre> <page> [<page>…]
 // L'état d'avant est celui de la révision donnée (lot précédent quand il n'est pas encore en ligne), sinon celui de origin/main.
 import { execFileSync } from 'node:child_process';
@@ -101,6 +102,14 @@ pages.forEach((id, rang) => {
   out.push('', `## ${rang + 1}. ${p.h1}`, '', `Adresse : \`${adresse}\` · fichier : \`${chemin}\``, '');
   out.push(`**Description pour Google** : « ${p.description} »${a === undefined ? ' (page nouvelle)' : p.description === a.description ? ' (inchangée)' : ` (avant : « ${a.description} »)`}`);
   if (a !== undefined) for (const [cle, nom] of [['title', 'Title'], ['h1', 'H1']] as const) if (p[cle] !== a[cle]) out.push('', `**${nom} changé** : « ${a[cle]} » → « ${p[cle]} »`);
+  if (p.reponse_directe !== undefined) out.push('', `**Réponse directe, sous le titre** : « ${p.reponse_directe} »${a === undefined ? '' : p.reponse_directe === a.reponse_directe ? ' (inchangée)' : ` (avant : « ${a.reponse_directe ?? '–'} »)`}`);
+  // Lot 3 : fiche d'une page fluide, pneus ou obligation. Ce qui bouge est montré ; le reste est dit inchangé, après comparaison.
+  const DONNEES = { texte_reference: 'texte de référence', periode: 'période', zones: 'zones', defaillances: 'défaillances au contrôle technique', contre_visite: 'contre-visite', normes: 'normes', quand_changer: 'échéance de remplacement', comment_verifier: 'vérification du niveau' } as const;
+  const presentes = Object.entries(DONNEES).filter(([k]) => p[k] !== undefined || a?.[k] !== undefined);
+  if (a !== undefined && presentes.length > 0) {
+    const bougees = presentes.filter(([k]) => JSON.stringify(p[k]) !== JSON.stringify(a[k]));
+    out.push('', `**Données de la page, comparées à l'état d'avant** : ${presentes.filter(([k]) => !bougees.some(([b]) => b === k)).map(([, nom]) => nom).join(', ') || 'aucune'} : inchangé.${bougees.map(([k, nom]) => ` **${nom}, changé** : « ${JSON.stringify(a[k])} » → « ${JSON.stringify(p[k])} ».`).join('')}`);
+  }
   if (f.en_clair !== undefined) out.push('', `**Sous le titre** : « ${f.en_clair} »`);
   if (f.liste !== undefined) {
     out.push('', `**Sous le titre** : « ${f.liste.aide} »`);

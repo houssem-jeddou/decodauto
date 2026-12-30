@@ -3,8 +3,8 @@
 //   node travaux/etape-12/format-3/outils/empreintes-lot.ts <paquet.md>
 //     écrit le tableau des empreintes dans le paquet, entre ses deux repères : c'est ce que Houssem valide.
 //   node travaux/etape-12/format-3/outils/empreintes-lot.ts <paquet.md> --sauf <paquet-deja-presente.md> --hors <id>,<id>
-//     la même chose, sans les empreintes déjà présentées à l'identique dans un autre paquet (celui du lot d'avant), ni celles des
-//     pages nommées, que Houssem valide dans un autre livrable.
+//     la même chose, sans les empreintes déjà présentées à l'identique dans un autre paquet (ceux des lots d'avant : --sauf se répète),
+//     ni celles des pages nommées, que Houssem valide dans un autre livrable.
 //   node travaux/etape-12/format-3/outils/empreintes-lot.ts <paquet.md> --valide-par-houssem AAAA-MM-JJ
 //     après la réponse de Houssem seulement : copie dans chaque fichier l'empreinte lue dans le paquet, jamais recalculée. Si un contenu
 //     a bougé entre-temps, son empreinte ne correspond plus et le contrôle R4 le dit : c'est voulu.
@@ -19,10 +19,10 @@ import { plageValidee, resoudreCout } from '../../../../src/lib/cout.ts';
 
 const { values: options, positionals } = parseArgs({
   allowPositionals: true,
-  options: { sauf: { type: 'string' }, hors: { type: 'string' }, 'valide-par-houssem': { type: 'string' } },
+  options: { sauf: { type: 'string', multiple: true }, hors: { type: 'string' }, 'valide-par-houssem': { type: 'string' } },
 });
 const paquet = positionals[0];
-if (positionals.length !== 1 || !paquet) throw new Error('Usage : empreintes-lot.ts <paquet.md> [--sauf <autre-paquet.md>] [--hors <id>,<id>] | --valide-par-houssem AAAA-MM-JJ');
+if (positionals.length !== 1 || !paquet) throw new Error('Usage : empreintes-lot.ts <paquet.md> [--sauf <autre-paquet.md>]… [--hors <id>,<id>] | --valide-par-houssem AAAA-MM-JJ');
 const jour = options['valide-par-houssem'];
 const DEBUT = '<!-- empreintes : début (empreintes-lot.ts) -->';
 const FIN = '<!-- empreintes : fin -->';
@@ -66,7 +66,7 @@ if (avant === undefined || reste === undefined || apres === undefined) throw new
 const LIGNE_EMPREINTE = /\(`([^`]+)`\) \| `([^`]+)` \| `([0-9a-f]{64})` \|/g;
 
 if (jour === undefined) {
-  const dejaPresentees = new Set(options.sauf ? [...lire(options.sauf).split(DEBUT)[1]!.split(FIN)[0]!.matchAll(LIGNE_EMPREINTE)].map(([, cle, fichier, e]) => `${fichier} ${cle} ${e}`) : []);
+  const dejaPresentees = new Set((options.sauf ?? []).flatMap((autre) => [...lire(autre).split(DEBUT)[1]!.split(FIN)[0]!.matchAll(LIGNE_EMPREINTE)].map(([, cle, fichier, e]) => `${fichier} ${cle} ${e}`)));
   const ailleurs = options.hors?.split(',') ?? [];
   const inconnu = ailleurs.find((id) => !entrees.some((e) => e.cle === id));
   if (inconnu !== undefined) throw new Error(`--hors : ${inconnu} n'est ni une page, ni une ligne de la base`);
@@ -74,7 +74,7 @@ if (jour === undefined) {
   const aValider = changees.filter((e) => !dejaPresentees.has(`${e.fichier} ${e.cle} ${e.nouvelle}`));
   const tableau = ['| Élément | Fichier | Empreinte |', '|---|---|---|', ...aValider.map((e) => `| ${e.quoi} (\`${e.cle}\`) | \`${e.fichier}\` | \`${e.nouvelle}\` |`)].join('\n');
   writeFileSync(paquet, `${avant}${DEBUT}\n${tableau}\n${FIN}${apres}`);
-  console.log(`${aValider.length} empreinte(s) à valider écrite(s) dans ${paquet} ; ${changees.length - aValider.length} déjà présentée(s) à l'identique dans l'autre paquet ; ${entrees.length - changees.length} élément(s) inchangé(s) ou validé(s) ailleurs.`);
+  console.log(`${aValider.length} empreinte(s) à valider écrite(s) dans ${paquet} ; ${changees.length - aValider.length} déjà présentée(s) à l'identique dans un autre paquet ; ${entrees.length - changees.length} élément(s) inchangé(s) ou validé(s) ailleurs.`);
 } else {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(jour)) throw new Error('attendu : --valide-par-houssem AAAA-MM-JJ');
   let copiees = 0;

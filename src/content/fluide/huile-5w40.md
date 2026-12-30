@@ -26,7 +26,7 @@ h1: "Huile 5W40 : que veut dire 5W40, et puis-je en mettre dans ma voiture ?"
 description: "Quelles voitures prennent de la 5W40 : des Fiat Panda, 500, 500L et Punto à essence, avec la norme à lire sur le bidon. 5W40 ou 5W30, C3, grand froid."
 libelle_court: Huile 5W40
 question_decision: "Puis-je mettre de l'huile 5W40 dans ma voiture ?"
-reponse_directe: "Oui, si votre notice ou votre carnet d'entretien la cite, comme pour certaines Fiat Panda, 500 et Punto à essence. Le bidon doit aussi porter la bonne norme. Sinon, n'en versez pas."
+reponse_directe: "Les deux chiffres disent comment l'huile coule : 5W au démarrage à froid, 40 à chaud. Mettez-en seulement si votre notice ou votre carnet d'entretien cite la 5W40, et si le bidon porte aussi la norme demandée."
 situations:
   - situation: "La notice ou le plan d'entretien de votre voiture cite la 5W40 (5W-40) pour son moteur"
     verdict: oui

@@ -74,7 +74,7 @@ format3:
   ensuite:
     usure-des-pneus: "Vos pneus sont-ils trop usés ?"
     loi-montagne: "Loi montagne : pneus hiver ou chaînes"
-reponse_directe: "Celle de l'étiquette collée sur la porte du conducteur ou sur son cadre, propre à chaque voiture. Contrôlez pneus froids, au moins une fois par mois. Le voyant s'allume en roulant ? Arrêtez-vous dès que c'est sans danger."
+reponse_directe: "La bonne pression est écrite sur une étiquette, collée sur la porte du conducteur ou sur son cadre. Contrôlez pneus froids, au moins une fois par mois. Le voyant s'allume en roulant ? Arrêtez-vous dès que c'est sans danger."
 illustration:
   fichier: pression-etiquette-porte
   alt: "Où lire la pression : l'étiquette sur le chant de la porte du conducteur (1) ou sur le cadre de la porte (2), valeurs à vide et en charge propres à chaque voiture"

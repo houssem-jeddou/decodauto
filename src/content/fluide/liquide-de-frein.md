@@ -209,7 +209,7 @@ Sous le capot, sur le côté d'un petit réservoir. Pas besoin de l'ouvrir.
 2. Ouvrez le capot et cherchez le réservoir : votre notice montre où il est. Ne touchez pas le moteur, il peut être brûlant.
 3. Lisez le niveau sur la paroi. Il doit être entre MIN et MAX, et même près du MAX sur une Peugeot 208 ou une Citroën C3 ({{cite:notice-peugeot-208|p. 166}} ; {{cite:notice-citroen-c3|p. 113}}).
 
-La voiture freine un peu moins bien, même à peine ? Regardez le niveau tout de suite ({{cite:notice-renault-clio-5|p. 336}} ; {{cite:notice-dacia-sandero-3|p. 299}}). Par prudence, faites aussi contrôler les freins, même si la notice ne le demande pas.
+Faites ce contrôle souvent, et tout de suite si la voiture freine un peu moins bien, même à peine ({{cite:notice-renault-clio-5|p. 336}} ; {{cite:notice-dacia-sandero-3|p. 299}}). Dans ce cas, par prudence, faites aussi contrôler les freins, même si la notice ne le demande pas.
 
 ## Le niveau baisse : est-ce normal ?
 

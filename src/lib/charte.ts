@@ -101,7 +101,7 @@ export const LIGNE_TRANSPARENCE = {
 export const TEXTES_FORMAT3 = {
   signature: ', qui vérifie les consignes de conduite dans les notices.',
   signatureAccueil: ', qui vérifie les consignes de conduite dans les notices des constructeurs.',
-  signatureTextes: ', qui vérifie les consignes de conduite dans les textes officiels.',
+  signatureTextes: ', qui vérifie les consignes dans les textes officiels.',
   lienSignature: 'Comment ?',
   rappel: 'Texte rédigé par une IA.',
   lienRappel: 'Qui vérifie ?',

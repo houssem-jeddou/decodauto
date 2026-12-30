@@ -88,8 +88,8 @@ format3:
       libelle: Que veut dire 10W40
     - vers: "10W40 ou 5W40 : quelle différence ?"
       libelle: 10W40 ou 5W40
-    - vers: Rajouter de la 10W40
-      libelle: En rajouter
+    - vers: "Quand utiliser de l'huile 10W40 ?"
+      libelle: Quand l'utiliser
     - vers: Ce que ça coûte
       libelle: Ce que ça coûte
     - vers: Vous vous demandez aussi
@@ -193,11 +193,11 @@ Le démarrage à froid. La 5W40 le facilite plus que la 10W40, puisque son premi
 
 Cela ne permet pas de passer de l'une à l'autre. Les Fiat Panda, 500, 500L et Punto à essence demandent une 5W-40, jamais une 10W-40 : la page [huile 5W40](/huile-moteur/5w40/) dit lesquelles.
 
-## Rajouter de la 10W40
+## Quand utiliser de l'huile 10W40 ?
 
-Pas si votre notice ne la cite pas. Une huile de mauvaise viscosité peut faire consommer plus d'huile au moteur, prévient la notice de la Toyota Yaris, qui demande de rajouter une huile du même type que celle qui s'y trouve ({{cite:notice-toyota-yaris|p. 247-248}}).
+Seulement quand votre notice la cite. Une huile de mauvaise viscosité peut faire consommer plus d'huile au moteur, prévient la notice de la Toyota Yaris, qui demande de rajouter une huile du même type que celle qui s'y trouve ({{cite:notice-toyota-yaris|p. 247-248}}).
 
-Sur les Ford Fiesta et Kuga de 2009 et Fusion de 2011, l'huile prévue passe d'abord. Si elle est introuvable, la notice préfère une 5W-30 ; elle admet aussi une 5W-40, sauf pour une voiture qui roule à l'E85, ou une 10W-40 ({{cite:notice-ford-fiesta-2009|p. 138}} ; {{cite:notice-ford-kuga-2009|p. 159}} ; {{cite:notice-ford-fusion-2011|p. 117}}). Ces huiles peuvent rendre le démarrage plus long, faire baisser les performances, et augmenter la consommation et la pollution.
+Sur les Ford Fiesta et Kuga de 2009 et Fusion de 2011, elle sert à un appoint, après l'huile prévue. Si celle-ci est introuvable, la notice préfère une 5W-30 ; elle admet aussi une 5W-40, sauf pour une voiture qui roule à l'E85, ou une 10W-40 ({{cite:notice-ford-fiesta-2009|p. 138}} ; {{cite:notice-ford-kuga-2009|p. 159}} ; {{cite:notice-ford-fusion-2011|p. 117}}). Ces huiles peuvent rendre le démarrage plus long, faire baisser les performances, et augmenter la consommation et la pollution.
 
 Une huile qui ne convient pas peut abîmer le moteur, et la garantie ne joue pas, ajoute la notice de la Ford Fusion ({{cite:notice-ford-fusion-2011|p. 117}}). Vous en avez déjà versé ? La page [huile moteur](/huile-moteur/) dit si vous pouvez rouler.
 

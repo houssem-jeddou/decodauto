@@ -202,7 +202,7 @@ format3:
       consigne: "Montez vos chaînes ou vos chaussettes tout de suite, au premier endroit sûr."
       suite: "Sur deux roues motrices au moins, avant de continuer. Des pneus hiver suffisent aussi, sauf si un panonceau exige les chaînes."
       lien:
-        vers: Quand faut-il monter les chaînes ?
+        vers: "Panneau « chaînes à neige obligatoires » : quand monter les chaînes ?"
         libelle: Reconnaître ce panneau
   note_prix: "Montants relevés en décembre 2026 chez deux éditeurs au moins. « Selon la voiture » : le prix des chaînes dépend trop de la taille des roues et du modèle pour donner un chiffre."
   sommaire:
@@ -210,7 +210,7 @@ format3:
       libelle: Mon département
     - vers: Quel équipement pour la loi montagne ?
       libelle: Ce qui est accepté
-    - vers: Quand faut-il monter les chaînes ?
+    - vers: "Panneau « chaînes à neige obligatoires » : quand monter les chaînes ?"
       libelle: Quand monter les chaînes
     - vers: Que faire avant de partir en montagne ?
       libelle: Avant de partir
@@ -245,7 +245,7 @@ causes:
 
 ## Dans quels départements les pneus hiver ou les chaînes sont-ils obligatoires ?
 
-La Sécurité routière compte 48 départements de montagne où le préfet a pris un arrêté ({{cite:securite-routiere-equipements-hivernaux-departements|rubrique « arrêtés préfectoraux dans les départements concernés »}}). Selon le cas, l'obligation vaut dans tout le département, dans les communes listées, sur certaines routes, ou nulle part. Trouvez votre ligne, puis ouvrez l'arrêté pour lire la liste.
+La Sécurité routière compte 48 départements où le préfet a pris un arrêté, dans six régions de montagne : Alpes, Corse, Massif central, Jura, Pyrénées et Vosges ({{cite:securite-routiere-equipements-hivernaux-departements|rubrique « arrêtés préfectoraux dans les départements concernés »}} ; {{cite:securite-routiere-equipements-hivernaux|en tête de page}}). Selon le cas, l'obligation vaut dans tout le département, dans les communes listées, sur certaines routes, ou nulle part. Trouvez votre ligne, puis ouvrez l'arrêté pour lire la liste.
 
 {{tableau:compact}}
 
@@ -306,7 +306,7 @@ Sur la route, un panneau B58 annonce l'entrée dans la zone, avec un panonceau �
 
 ### Peut-on rouler sans pneus hiver ni chaînes en zone de montagne ?
 
-Pas dans une commune listée, du 1er novembre au 31 mars. La période est la même chaque hiver, qu'il neige ou non : du 1er novembre 2026 au 31 mars 2027, par exemple ({{cite:code-de-la-route-d314-8|article D314-8, IV}}).
+Pas dans une commune listée, du 1er novembre au 31 mars. Les dates sont les mêmes chaque hiver, qu'il neige ou non : du 1er novembre 2026 au 31 mars 2027, par exemple ({{cite:code-de-la-route-d314-8|article D314-8, IV}}).
 
 Hors de ces communes, ou du 1er avril au 31 octobre, l'article D314-8 du code de la route n'impose rien. Mais un panneau « chaînes à neige obligatoires » compte toute l'année.
 
@@ -340,9 +340,9 @@ Pour être en règle, oui. Il faut de quoi équiper deux roues motrices, et la S
 
 Vérifiez qu'elles vont à la taille de vos roues, et à l'espace entre la roue et la carrosserie. Vous prenez des chaînes en métal ? Entraînez-vous à les poser avant de partir, comme le recommande la Sécurité routière.
 
-## Quand faut-il monter les chaînes ?
+## Panneau « chaînes à neige obligatoires » : quand monter les chaînes ?
 
-Quand la route est enneigée et que vous voyez ce panneau, même en dehors de l'hiver.
+Dès que vous voyez ce panneau et que la route est enneigée, même en dehors de l'hiver.
 
 {{panneau:panneau-b26|Panneau B26 : disque bleu, une roue équipée de chaînes à neige dessinée en blanc}} **Panneau B26** : chaînes à neige obligatoires sur au moins deux roues motrices. Une voiture ou un utilitaire léger équipé de pneus hiver conformes au code de la route le respecte aussi.
 
