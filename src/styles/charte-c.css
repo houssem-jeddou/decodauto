@@ -424,8 +424,10 @@ details.sources+details.sources{margin-top:0;border-top:0}
 .rangees>li:target{background:var(--vise);box-shadow:0 0 0 .5rem var(--vise);border-bottom-color:transparent}
 .rangees h3{font:600 1.0625rem/1.3 var(--texte)}
 .rangees p{margin:0;line-height:1.4}
-.rangees .fais{font:700 1.5rem/1.08 var(--titre);margin:.3rem 0;text-wrap:balance}
+.rangees .fais,.absent .fais{font:700 1.5rem/1.08 var(--titre);margin:.3rem 0;text-wrap:balance}
 .rangees .voir a{display:inline-block;padding-block:.6rem;margin-bottom:-.6rem;font-weight:600}
+.absent{border-top:2px solid var(--encre);padding-top:.8rem}
+.absent p{margin:0;line-height:1.4;max-width:48rem}
 .texte .photo{margin:.8rem 0 1.1rem}
 @media (min-width:60rem){
   .ouverture.tous h1{font-size:3.5rem;line-height:.98}
@@ -433,7 +435,7 @@ details.sources+details.sources{margin-top:0;border-top:0}
   .liste section+section{margin-top:3rem}
   .rangees{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 3rem;border-top:0;margin-top:1rem}
   .rangees>li{grid-template-columns:4.25rem minmax(0,1fr);padding:1rem 0 1.3rem;border-top:2px solid var(--encre);border-bottom:0}
-  .rangees .fais{font-size:1.75rem}
+  .rangees .fais,.absent .fais{font-size:1.75rem}
 }
 
 /* Tablette : les photos ne prennent pas tout l'écran, les voyants tiennent sur moins de rangées. */

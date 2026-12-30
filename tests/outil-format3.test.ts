@@ -8,7 +8,7 @@ import { GROUPES_ACCUEIL } from '../src/lib/accueil-format3.ts';
 import { ancreCas } from '../src/lib/format3.ts';
 import { pageOutilF3 } from '../src/lib/modeles.ts';
 import { ancreLigneOutil } from '../src/lib/outil-voyants.ts';
-import { rangeeDuVoyant } from '../src/lib/outil-format3.ts';
+import { VOYANT_ABSENT, rangeeDuVoyant } from '../src/lib/outil-format3.ts';
 import { avec, construire, construite, donnees, erreurs, modifie, regles, site, type Champs } from './format3-commun.ts';
 
 const p = await construire('voyant', 'src/content/voyant/voyants.md');
@@ -44,6 +44,13 @@ describe('format 3 : page de tous les voyants, avec les vraies données (demande
       assert.equal($(el).find('a').attr('href'), cas.ouvre ? adresse : `${adresse}#${ancreCas(id)}`, id);
     }
     assert.equal($('[data-outil-voyants]').find('details, input, [hidden]').length, 0);
+  });
+
+  test('un voyant qui n\'est pas dans la liste : la notice, puis l\'avis d\'un garage avant de rouler, juste après la dernière rangée', () => {
+    const absent = $('[data-outil-voyants]').children().last();
+    assert.ok(absent.is('[data-voyant-absent]'));
+    assert.deepEqual(absent.children().toArray().map((el) => lisible($(el).text())), [VOYANT_ABSENT.titre, VOYANT_ABSENT.consigne, VOYANT_ABSENT.suite].map(lisible));
+    assert.match(VOYANT_ABSENT.suite, /avant de rouler/);
   });
 
   test('dessins à toucher : les mêmes que sur l\'accueil, chacun mène à la rangée la plus grave de ce dessin', () => {
@@ -123,6 +130,9 @@ describe('format 3 : chaque règle refuse une page des voyants construite fausse
       titre: ($$) => void $$('[data-outil-groupe="rouge"] > h2').text('Autre titre'),
       repli: ($$) => void $$('[data-outil-groupe="orange"]').append('<details><summary>Voir</summary></details>'),
       texte: ($$) => void $$('[data-outil-groupe="orange"]').append('<p>En plus.</p>'),
+      'voyant absent, adouci': ($$) => void $$('[data-voyant-absent] .fais').text('Vous pouvez rouler.'),
+      'voyant absent, sans la phrase du doute': ($$) => void $$('[data-voyant-absent] p').last().text('Ouvrez votre notice.'),
+      'voyant absent, avant la liste': ($$) => void $$('[data-outil-voyants]').prepend($$('[data-voyant-absent]')),
     };
     for (const [nom, f] of Object.entries(cas)) assert.ok(refusConstruite(f).includes('FORMAT3-TOUS-VOYANTS'), nom);
   });

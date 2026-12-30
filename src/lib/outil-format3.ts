@@ -3,7 +3,8 @@
 //
 // Ordre : fil d'Ariane, H1, signature (mention IA), une phrase d'aide · les dessins à toucher, rouges puis orange, les mêmes que sur
 // l'accueil · la liste, élément unique et encadré de décision : chaque voyant de la base, ce qu'il veut dire, quoi faire, et le lien vers
-// sa page · sommaire · texte rédigé, avec l'illustration · à lire ensuite · extraits du voyant STOP · sources.
+// sa page, puis quoi faire d'un voyant qui n'y est pas · sommaire · texte rédigé, avec l'illustration · à lire ensuite · extraits du
+// voyant STOP · sources.
 //
 // Rien n'est recopié : la consigne et la suite d'un voyant sont celles que donne sa page (`casDesVoyants`), son niveau vient de la base ;
 // le nom dans les mots du lecteur et ce que le voyant veut dire sont dans la page (`format3.liste`), validés avec elle. Le filtre par
@@ -24,6 +25,17 @@ import type { VoyantBase } from '../schemas/donnees.ts';
 
 /** Fin du libellé du lien d'un voyant vers sa page : « Voyant batterie : causes et prix ». */
 export const FIN_DU_LIEN = 'causes et prix';
+
+/**
+ * Un voyant qui n'est pas dans la liste, juste après elle : la consigne des formats 1 et 2 (`ABSENT_OUTIL`, src/lib/outil-textes.ts, validée
+ * avec le livrable 8.1), dans les mots du format 3. C'est la règle du doute de la charte (§2.4), sans niveau nouveau : la liste n'autorise
+ * jamais à rouler avec un voyant qu'elle ne donne pas.
+ */
+export const VOYANT_ABSENT = {
+  titre: 'Votre voyant n’est pas dans la liste ?',
+  consigne: 'Cherchez-le dans la notice de votre voiture.',
+  suite: 'Dans le doute, demandez l’avis d’un garage avant de rouler : decodauto n’a pas de consigne vérifiée pour ce voyant.',
+} as const;
 
 /** Ce que l'on lit d'une page pour y trouver la consigne d'un voyant : page validée (construction) ou fichier brut (contrôle). */
 type PageLue = { id?: unknown; format?: unknown; situations?: unknown; format3?: unknown };
@@ -131,10 +143,12 @@ export function pageOutilFormat3(page: PageEditoriale, site: DonneesSite, corpsH
   };
   const groupes = liste.groupes.map((g) => `<section data-outil-groupe="${g.couleur}"><h2 id="da-voyants-${g.couleur}">${texteHtml(g.titre)}</h2><ul class="rangees" role="list">${g.voyants.map(rangeeHtml).join('')}</ul></section>`);
 
+  const absent = `<section class="absent" data-voyant-absent><h2>${texteHtml(VOYANT_ABSENT.titre)}</h2><p class="fais">${texteHtml(VOYANT_ABSENT.consigne)}</p><p>${texteHtml(VOYANT_ABSENT.suite)}</p></section>`;
+
   const html = [
     `<div class="ouverture tous sans-bande"><div class="l"><div>${fil}${h1}</div><div>${signatureFormat3(page, adresseMethode(site.plan))}<p class="aide">${texteHtml(liste.aide)}</p></div></div></div>`,
     `<section class="combine" id="voyants" data-outil-index><div class="l"><div class="deuxgroupes">${GROUPES_ACCUEIL.map((g) => groupeDeDessins(g, 'data-outil-index-groupe', dessinsVersLaListe(g, c.format3, site))).join('')}</div></div></section>`,
-    `<div class="l liste" data-encadre-decision data-outil-voyants data-element-unique="outil" role="group" aria-label="${attributHtml(typographier(page.question_decision))}">${groupes.join('')}</div>`,
+    `<div class="l liste" data-encadre-decision data-outil-voyants data-element-unique="outil" role="group" aria-label="${attributHtml(typographier(page.question_decision))}">${groupes.join('')}${absent}</div>`,
     corpsDePage(c, corpsHtml, rendu),
   ].join('');
   verifierTousPoses(c);

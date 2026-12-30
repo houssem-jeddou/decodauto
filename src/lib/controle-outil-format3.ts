@@ -12,7 +12,8 @@
 //  - FORMAT3-PRUDENCE : mêmes règles que pour une situation (arrêt dit en grand, gestes de l'action validée, urgence).
 // Sur la page construite (constatsListeAffichee) :
 //  - FORMAT3-ORDRE : signature, phrase d'aide, dessins, liste, sans rien entre eux ;
-//  - FORMAT3-TOUS-VOYANTS : groupes, titres et rangées au texte exact, niveau, notices, dessins, lien vers la page du voyant ;
+//  - FORMAT3-TOUS-VOYANTS : groupes, titres et rangées au texte exact, niveau, notices, dessins, lien vers la page du voyant ; après la
+//    dernière rangée, quoi faire d'un voyant qui n'est pas dans la liste, au texte exact ;
 //  - FORMAT3-DESSINS : deux groupes aux textes de l'accueil, chaque dessin mène à la première rangée de ce dessin.
 // ---------------------------------------------------------------------------------------------
 import * as cheerio from 'cheerio';
@@ -21,7 +22,7 @@ import { sourcesDeLaLigne, type SourceDuRegistre } from './composants.ts';
 import { GROUPES_ACCUEIL, LIGNES_SANS_ENTREE, dessinsDuGroupe } from './accueil-format3.ts';
 import { ancreLigneOutil } from './outil-voyants.ts';
 import { voyantsDuCas } from './format3.ts';
-import { dessinsVersLaListe, rangeeDuVoyant, voyantsDeLaListe, type DonneesDeLaListe, type Rangee } from './outil-format3.ts';
+import { VOYANT_ABSENT, dessinsVersLaListe, rangeeDuVoyant, voyantsDeLaListe, type DonneesDeLaListe, type Rangee } from './outil-format3.ts';
 import type { Format3 } from '../schemas/format3.ts';
 import type { PageEditoriale } from '../schemas/pages.ts';
 import { rangUrgence, rangVerdict } from '../schemas/listes.ts';
@@ -116,7 +117,12 @@ export function constatsListeAffichee(page: PageEditoriale, format3: Pick<Format
   // Groupes, titres et rangées.
   const groupes = blocs.children('[data-outil-groupe]').toArray().map((el) => $(el) as Selection);
   const titres = groupes.map((g) => `${g.attr('data-outil-groupe') ?? ''} : ${texte(g.children('h2'))}`);
-  if (titres.join('|') !== liste.groupes.map((g) => `${g.couleur} : ${n(g.titre)}`).join('|') || blocs.children().length !== groupes.length) e(`deux groupes, aux titres de la page : ${liste.groupes.map((g) => `« ${g.titre} »`).join(', ')}`);
+  const absent = blocs.children('[data-voyant-absent]');
+  const ditAbsent = absent.children().toArray().map((el) => n($(el).text())).join('|');
+  if (absent.length !== 1 || !absent.is(':last-child') || ditAbsent !== [VOYANT_ABSENT.titre, VOYANT_ABSENT.consigne, VOYANT_ABSENT.suite].map(n).join('|') || texte(absent.find('.fais')) !== n(VOYANT_ABSENT.consigne)) {
+    e(`la liste finit par ce qu'il faut faire d'un voyant qui n'y est pas : « ${VOYANT_ABSENT.titre} », « ${VOYANT_ABSENT.consigne} », « ${VOYANT_ABSENT.suite} »`);
+  }
+  if (titres.join('|') !== liste.groupes.map((g) => `${g.couleur} : ${n(g.titre)}`).join('|') || blocs.children().length !== groupes.length + absent.length) e(`deux groupes, aux titres de la page : ${liste.groupes.map((g) => `« ${g.titre} »`).join(', ')}`);
   liste.groupes.forEach((g, i) => {
     const lus = groupes[i]?.find('[data-outil-ligne]').toArray().map((el) => $(el).attr('data-outil-ligne') ?? '') ?? [];
     if (lus.join(',') !== g.voyants.map((v) => v.voyant).join(',')) e(`groupe « ${g.couleur} » : une rangée par voyant, dans l'ordre de la page ; affiché : ${lus.join(', ') || 'rien'}`);
