@@ -7,18 +7,20 @@ attendre ». **Jamais validé** : rien de ce lot n'est en ligne. Il ne part qu'a
 ## L'essentiel, à lire d'abord
 
 1. **Quinze pages prennent le nouveau style** : la liste de tous les voyants, les codes P0420, P0087 et P0299, dix pannes et le dossier
-   PureTech. Elles ont 40 % de mots en moins.
+   PureTech. Elles ont 38 % de mots en moins.
 2. **Aucun verdict ne change**, ni aucune urgence. Titres, adresses et questions traitées restent aussi. Un seul mot s'ajoute à une action
-   validée : la Citroën C3 rejoint les voitures dont on coupe le moteur quand la température est rouge (§2, n° 1).
-3. **À regarder de près : les dix choix du §2**, là où la page est plus prudente qu'une notice, ou dit quelque chose que la page en ligne ne
+   validée : la Citroën C3 rejoint les voitures dont on coupe le moteur quand la température est rouge (§2, n° 1). **Cinq pages gagnent une
+   situation**, reprise telle quelle de la base des voyants (§2, n° 11 et 12).
+3. **À regarder de près : les treize choix du §2**, là où la page est plus prudente qu'une notice, ou dit quelque chose que la page en ligne ne
    dit pas.
 4. **Un même voyant, une même consigne** : la phrase est désormais la même sur toutes les pages, celle de la page du voyant. Un contrôle le
    vérifie. Deux consignes du niveau d'huile, en ligne depuis le 24/12, changent de mots pour cette raison (§2, n° 10).
 5. **La liste des voyants change de forme** : on touche le dessin qui s'est allumé, on arrive sur sa consigne. Le filtre par couleur
    disparaît, puisque les rouges et les orange sont déjà séparés.
-6. **Quatre prix nouveaux** : batterie, chargeur, embrayage, courroie de distribution (§3). Trois prix déjà relevés servent sur une page de
-   plus.
-7. **Revue indépendante** : à faire. Elle portera sur l'ensemble du lot, ce dossier compris (§9).
+6. **Quatre prix nouveaux** : batterie, chargeur, embrayage, courroie de distribution (§3). Quatre prix déjà relevés servent sur d'autres
+   pages.
+7. **Revue indépendante** : faite le 30/12/2026 sur l'ensemble du lot : « à corriger », 23 constats, dont 3 bloquants. Tous étaient fondés, tous sont traités. Ce qui a été
+   récrit ensuite n'a pas été relu (§9).
 
 Tout le reste se vérifie dans [les tableaux du lot](lot-2/consignes-et-notices.md) : chaque consigne affichée y est face à l'action validée et à
 l'extrait de sa notice, avec la page. Ils sont tirés des données du dépôt, pas recopiés à la main.
@@ -28,8 +30,9 @@ l'extrait de sa notice, avec la page. Ils sont tirés des données du dépôt, p
 | Ce qui change | Ce qui ne change pas |
 |---|---|
 | Le dessin : fond clair, une consigne en grand par situation, un dessin au trait quand aucun voyant n'est en cause | Les verdicts, les urgences et les actions validées (sauf le mot « Citroën » du §2, n° 1) |
-| La liste des voyants : 21 dessins à toucher, puis une ligne par cas, rouges d'abord | Ses 26 lignes, toutes tirées de la base des voyants |
-| Les codes : ce que veut dire le code en une phrase, sous le titre | L'arbre de décision, les étapes ou le tableau de chaque page : son élément unique |
+| La liste des voyants : 21 dessins à toucher (22 en ligne : « ABS et freinage ensemble » n'a plus le sien, un lien du texte y mène), puis une ligne par cas, rouges d'abord | Ses 26 lignes, toutes tirées de la base des voyants |
+| Les codes : ce que veut dire le code en une phrase, sous le titre | Chaque page garde son arbre de décision, ses étapes ou son tableau |
+| Les questions des arbres de décision, récrites plus simplement. Une réponse a été ajoutée sur deux pages : le voyant moteur rouge | Le verdict de chaque réponse, celui d'une situation validée |
 | Un tableau des pannes, avec un prix quand deux sites au moins s'accordent | Les adresses, les titres et les H1 |
 | Des textes plus courts, avec les mots des lecteurs ; les fiches « en bref » sont fondues dans le texte | Les questions traitées (§5) : aucune n'est retirée |
 | La description lue dans Google (avant et après dans les tableaux) | La mention sur l'IA, juste sous le titre, avant toute consigne |
@@ -40,17 +43,21 @@ l'extrait de sa notice, avec la page. Ils sont tirés des données du dépôt, p
 | | Page | Ce que disent les notices, ou la page en ligne | Ce que la page affichera | Pourquoi |
 |---|---|---|---|---|
 | 1 | Surchauffe, **Citroën C3** | « L'arrêt du véhicule est impératif […] couper le contact » (p. 9 et 10). La base ne la citait pas | Le tableau « Couper le moteur, ou le laisser tourner ? » dit « Coupez le contact » ; l'action de la base nomme Citroën avec Peugeot, Seat et Toyota | Même niveau, une voiture de plus |
-| 2 | Surchauffe, **voiture absente de la liste, sans notice sous la main** | Quatre notices coupent le moteur tout de suite, deux le laissent une ou deux minutes au ralenti. En ligne : « Suivez la notice de votre voiture », et rien d'autre | « Si vous ne l'avez pas avec vous, coupez le moteur : quatre des six notices lues le demandent tout de suite. » | Au bord de la route, peu de gens ont leur notice. **C'est mon choix, à valider** |
+| 2 | Surchauffe, **voiture absente de la liste, sans notice sous la main** | Quatre notices coupent le moteur tout de suite. Renault Clio 5 (p. 139 et 387) et Dacia Sandero 3 (p. 111 et 349) le laissent une ou deux minutes au ralenti, sauf si l'aiguille est aussi dans le rouge. En ligne : « Suivez la notice de votre voiture », et rien d'autre | « Si vous ne l'avez pas avec vous, coupez le moteur : quatre des six notices lues le demandent tout de suite. » Et, pour toutes les voitures : coupez-le toujours avec de la vapeur, un liquide qui bouillonne ou le message « Risque casse moteur » | Au bord de la route, peu de gens ont leur notice. **C'est mon choix, à valider** |
 | 3 | Surchauffe, **bouchon du bocal à chaud** | La Seat Ibiza l'interdit (p. 298). La Peugeot 208 (p. 167) et la Citroën C3 (p. 113) décrivent une ouverture d'urgence, deux tours avec un chiffon. La page en ligne donne les deux | « N'ouvrez jamais le bouchon à chaud. » L'ouverture d'urgence n'est plus donnée | Le risque de brûlure : la consigne la plus prudente |
-| 4 | Batterie et « ne démarre pas », **cosses** | En ligne, la page demande de les resserrer sans dire comment se protéger. Peugeot 208 (p. 187) : yeux et visage protégés, loin de toute flamme. Seat Ibiza (p. 301) : l'atelier | « Contact coupé et yeux protégés, nettoyez-les si elles sont oxydées. » Plus bas : loin de toute flamme, et l'atelier pour la Seat Ibiza | Une batterie peut exploser. La page « voyant batterie » dit la même chose, et nomme aussi la Clio 5 (p. 384) et la Sandero 3 (p. 347) |
-| 5 | Perte de puissance, **aiguille de température dans le rouge** | En ligne, une des situations du haut | La question 2 de l'arbre, puis une partie de la page. Les quatre situations du haut demandent déjà toutes l'arrêt | Quatre situations au plus tiennent en haut ; le lecteur qui n'a que l'aiguille va sur la page « moteur qui surchauffe » |
-| 6 | Voiture qui broute, **au démarrage, en relâchant l'embrayage** | Aucune notice lue n'en parle. Le fabricant LuK cite une garniture salie, une butée ou une fourchette usée, un volant moteur usé | Une panne de plus dans le tableau, avec son prix. « Faites-le contrôler par un garage. Dans le doute, suivez la consigne du haut de la page. » | « Voiture qui broute au démarrage » fait partie des recherches visées (100 à 1 000 par mois). La page en ligne n'y répondait pas |
+| 4 | Batterie et « ne démarre pas », **cosses** | En ligne, la page demande de les resserrer sans dire comment se protéger. Peugeot 208 (p. 187) : yeux et visage protégés, loin de toute flamme. Seat Ibiza (p. 301) : l'atelier. **Clio 5 et Sandero 3 se contredisent** : « Resserrez-les » (p. 384 ; p. 347), mais aussi « toutes interventions sur la batterie […] par un professionnel spécialisé » (p. 341 ; p. 302) | La consigne validée ne change pas : « Resserrez les cosses », contact coupé et yeux protégés. Une partie nouvelle dit qui peut le faire : oui pour la Peugeot 208 et la Citroën C3, jamais au bord d'une route ; un garage pour la Seat Ibiza, la Clio 5 et la Sandero 3 | Une batterie peut exploser. Quand une notice se contredit, je retiens la phrase la plus prudente |
+| 5 | Perte de puissance, **température dans le rouge** | En ligne, une des situations du haut | La question 2 de l'arbre (voyant rouge, aiguille, message ou vapeur), puis une partie de la page. Les quatre situations du haut demandent déjà toutes l'arrêt | Quatre situations au plus tiennent en haut ; le lecteur qui n'a que l'aiguille va sur la page « moteur qui surchauffe » |
+| 6 | Voiture qui broute, **au démarrage, en relâchant l'embrayage** | Aucune notice lue n'en parle. Le fabricant LuK cite une garniture salie, une butée ou une fourchette usée. Il prévient aussi que le volant bimasse n'est pas en cause (p. 16) | Une panne de plus dans le tableau, avec son prix. « Faites-le contrôler par un garage. Dans le doute, suivez la consigne du haut de la page. » Et : « Avant d'accepter un volant moteur neuf, demandez ce qui est usé » | « Voiture qui broute au démarrage » fait partie des recherches visées (100 à 1 000 par mois). La page en ligne n'y répondait pas |
 | 7 | Fumée blanche, **joint de culasse** | Aucune notice lue ne fait le lien. Le fabricant Elring cite trois signes | La question « Est-ce le joint de culasse ? », avec ces trois signes et un renvoi à la surchauffe | La page en ligne n'en parlait pas. Les signes viennent d'un fabricant de joints, pas d'un site qui vend, et la consigne du haut ne change pas |
 | 8 | PureTech, **courroie** | Le constructeur : à l'échéance du plan d'entretien, sans chiffre commun | La même chose, plus : « Par prudence, faites-la regarder à chaque révision, même si votre notice ne le demande pas. » | Le constructeur reconnaît qu'elle peut s'abîmer trop tôt |
-| 9 | PureTech, **rappel de mars 2025** | Fiche officielle SR/00887/25 : risque d'incendie sur des Citroën C3, sans nommer le moteur | Deux phrases, sans verdict : demandez tous les rappels de la voiture au concessionnaire | La fiche ne dit pas s'il faut arrêter de rouler : je ne l'invente pas |
+| 9 | PureTech, **rappels de 2025 pour un risque d'incendie** | Quatre fiches officielles, sans nommer le moteur : fuite d'huile (Peugeot 208, SR/00882/25 ; Citroën C3, SR/00887/25 ; Opel Corsa, SR/00881/25), fuite de carburant (Peugeot 208, 308, 408, 2008, 3008 et 5008, SR/02936/25) | Une partie nouvelle : les voitures visées et leurs dates, puis « Contactez un concessionnaire de la marque, comme le demandent ces fiches. » | Les fiches demandent de contacter le concessionnaire. Elles ne disent pas s'il faut arrêter de rouler : je ne l'invente pas |
 | 10 | Niveau d'huile, déjà en ligne, **deux consignes** | « Arrêtez-vous dès que c'est sans danger, coupez le moteur. » et « Vérifiez le niveau sans attendre. S'il en manque, ajoutez de l'huile. » | « Arrêtez-vous dès que c'est sans danger et coupez le moteur. » et « Vérifiez sans attendre le niveau à la jauge, et ajoutez de l'huile s'il en manque. » | Mot pour mot celles du voyant d'huile |
+| 11 | Codes P0420, P0087 et P0299, **voyant moteur qui clignote** | En ligne, une seule situation : le voyant orange fixe | Une deuxième situation, « Voyant moteur qui clignote », avec la consigne et le verdict de la base : « Levez le pied et arrêtez-vous dès que c'est sans danger. » | Le même code peut faire clignoter le voyant, et la consigne n'est pas la même |
+| 12 | Perte de puissance et à-coups, **voyant moteur rouge** | En ligne, les deux pages parlent d'un voyant moteur « fixe » ou qui clignote, sans dire sa couleur | Une situation de plus, « Voyant moteur rouge », avec la consigne et le verdict de la base : « coupez le moteur, ne redémarrez pas ». Les autres situations disent « orange » | Un voyant rouge ne permet jamais de repartir (Peugeot 208, p. 13 ; Citroën C3, p. 10) |
+| 13 | Liste des voyants, **voyant absent de la liste** | En ligne, un message le dit quand le filtre est sur « Tous » : pas de verdict, cherchez dans la notice, avis d'un professionnel | La même consigne, juste après la dernière ligne : « Votre voyant n'est pas dans la liste ? » Une partie ajoute qu'un voyant orange ne se juge pas à sa couleur : sur la Citroën C3, l'eau dans le gazole allume un voyant orange, et il faut appeler un garage (p. 12) | Le filtre a disparu, pas la consigne |
 
-Aucune réponse n'est moins prudente que celle de la page en ligne.
+**Aucune réponse n'est moins prudente que celle de la page en ligne.** Deux l'étaient dans la version relue (§9) ; elles sont corrigées, et j'ai
+ensuite relu les sept arbres de décision à côté de ceux du site.
 
 **La consigne d'un voyant ne donne plus la liste des marques** sur ces pages. Elle dit « La suite dépend de votre voiture » et mène à la page
 du voyant, où l'on choisit sa voiture. La liste des voyants garde l'écart en une phrase, par exemple « Sur les six notices lues ici, seule celle
@@ -83,6 +90,8 @@ un contrôle le vérifie.
 ## 4. Textes communs
 
 - **Consigne d'un voyant** : celle de sa page, mot pour mot, sur toutes les pages du site (contrôle FORMAT3-CONSIGNE).
+- **Un voyant qui n'est pas dans la liste** : « Cherchez-le dans la notice de votre voiture. Dans le doute, demandez l'avis d'un garage avant de
+  rouler » (contrôle FORMAT3-TOUS-VOYANTS).
 - **« Demandez l'avis d'un professionnel »** quand aucune notice lue ne donne de consigne : fumée noire ou bleue, démarreur muet avec des voyants
   normaux, bruit inhabituel du ventilateur.
 - **Autoroute** : la même situation que sur les autres pages, avec le tarif réglementé. La liste des voyants ne la porte pas, comme
@@ -92,7 +101,7 @@ un contrôle le vérifie.
 
 La question posée en tête de l'encadré (« Ma voiture broute : puis-je continuer à rouler ? », « Puis-je changer moi-même la batterie de ma
 voiture ? ») a sa réponse dans les situations du haut. « Causes possibles » devient « Les pannes possibles, et ce qu'elles coûtent », ou une question
-plus précise. « Le bon geste selon ce que vous voyez », titre de l'arbre de décision, devient « Quatre questions pour savoir quoi faire » (de trois à six
+plus précise. « Le bon geste selon ce que vous voyez », titre de l'arbre de décision, devient « Quatre questions pour savoir quoi faire » (de deux à six
 selon la page). Les fiches « en bref » n'existent plus : leurs éléments sont dans le texte. « À lire aussi » et « Dans cette rubrique » deviennent « À lire
 ensuite ».
 
@@ -103,6 +112,7 @@ ensuite ».
 | | « Un voyant s'allume à la mise du contact, puis s'éteint » | « Un voyant s'allume quand on met le contact, puis s'éteint » |
 | | « « Point d'exclamation », « zig zag », « clé », « huile » : quel voyant est-ce ? » | « Point d'exclamation, zigzag, clé, triangle : quel voyant est-ce ? » |
 | | « « Voyant orange Dacia », « tableau de bord Clio » : et votre voiture ? » | « Dacia Sandero 3, Renault Clio 5… et sur votre voiture ? » |
+| | Le message pour un voyant absent de la liste, sous le filtre | « Votre voyant n'est pas dans la liste ? », juste après la dernière ligne |
 | | « Dans cette rubrique » | Un lien vers sa page sous chaque voyant |
 | P0420 | « Peut-on rouler avec le code P0420 et le voyant moteur orange allumé fixe ? » | Première situation |
 | | « Que signifie le code P0420 ? » | « Que veut dire le code P0420 ? » |
@@ -165,13 +175,13 @@ ensuite ».
 | | « Pousser la voiture pour la faire démarrer ? » | « Peut-on la pousser pour la démarrer ? » |
 | | « Ma voiture ne démarre pas malgré une batterie neuve » | « Elle ne démarre pas malgré une batterie neuve » |
 | Perte de puissance | « Perte de puissance : regarder d'abord les voyants » | « Quatre questions pour savoir quoi faire » |
-| | « Voyant moteur allumé avec la perte de puissance » | Première et deuxième situations ; « Un voyant est allumé » |
-| | « Perte de puissance et surchauffe » | « L'aiguille de température est dans le rouge » |
+| | « Voyant moteur allumé avec la perte de puissance » | Première et deuxième situations ; « Un voyant est allumé » (voyant rouge compris) |
+| | « Perte de puissance et surchauffe » | « Le moteur chauffe trop : voyant rouge, aiguille ou vapeur » |
 | | « Le voyant EPC (essence) » | « Le voyant EPC est allumé, sur une essence » |
 | | « Moteur essence : perte de puissance sans voyant moteur » | Troisième situation ; « Sur une essence » |
 | | « Moteur diesel : perte de puissance sans voyant moteur » | Quatrième situation ; « Sur un diesel » |
 | | « Essence d'indice d'octane trop bas » | « Vous avez changé d'essence » |
-| Broute | « Voiture qui broute : le voyant moteur d'abord » | « Trois questions pour savoir quoi faire » |
+| Broute | « Voiture qui broute : le voyant moteur d'abord » | « Deux questions pour savoir quoi faire » |
 | | « Voyant moteur qui clignote : des ratés de combustion » | Première situation ; « Pourquoi ne pas continuer comme ça ? » |
 | | « Moteur essence : voiture qui broute sans voyant moteur » | Troisième situation ; « Pourquoi ne pas continuer comme ça ? » |
 | | « À-coups à l'accélération : le cas de la fonction SPORT de la Fiat 500 » | « À l'accélération » |
@@ -199,11 +209,11 @@ ensuite ».
 
 **Questions ajoutées**, tirées des recherches des lecteurs : les symptômes d'une batterie faible, resserrer les cosses, l'ordre des câbles pour débrancher
 et rebrancher, la régénération à l'arrêt, la radio marche mais la voiture ne démarre pas, elle a du mal à démarrer, le message AdBlue, le démarreur qui
-claque, un turbo, le « mode dégradé », l'embrayage, ça broute au ralenti, le joint de culasse, la fumée au contrôle technique, rouler moteur froid, et cinq
-questions sur le PureTech (diesel ou essence, les récents, le 1.2 VTi, la crépine, l'achat d'occasion).
+claque, un turbo, le « mode dégradé », l'embrayage, ça broute au ralenti, le joint de culasse, la fumée au contrôle technique, rouler moteur froid, le levier
+d'une boîte automatique au démarrage, et cinq questions sur le PureTech (diesel ou essence, les récents, le 1.2 VTi, la crépine, l'achat d'occasion).
 
-**Recherches des lecteurs** : sur les 581 expressions du plan du site rattachées à ces pages, 367 avaient tous leurs mots dans la page en ligne, 392 les
-ont dans la nouvelle. Aucune n'est perdue.
+**Recherches des lecteurs** : sur les 567 expressions du plan du site rattachées à ces quinze pages, 353 avaient tous leurs mots dans la page en ligne,
+378 les ont dans la nouvelle. Aucune n'est perdue.
 
 **Recherches réelles de décembre** : les requêtes de la Search Console (1er au 28 décembre) ont été comparées à chaque page, l'ancienne et la nouvelle.
 Des mots bien placés avaient disparu ou étaient enfouis ; ils sont revenus, avec ce que disent les notices : « Mode sauvegarde batterie », « régénération »,
@@ -214,15 +224,19 @@ l'ordre des câbles de la batterie, « au ralenti ». Le détail est dans
 
 - **Voyant de température rouge** (base des voyants) : l'action nomme la Citroën C3, et une sixième notice est citée. La page « liquide de
   refroidissement », encore dans l'ancien style, reprend ce mot et cette source ; rien d'autre n'y change.
-- **Voyant batterie** (lot 1) : un paragraphe sur les cosses nomme deux voitures de plus et rappelle de se protéger. Son encadré ne change pas.
 - **Voyant de pression des pneus** (lot 1) : une phrase cite le message exact de la Renault Clio 5 et de la Dacia Sandero 3, « Pression pneus init. appui
   long », que des lecteurs cherchent (11e position). Rien d'autre n'y change.
 - **Niveau d'huile** : les deux consignes du §2, n° 10.
-- **Les 24 autres pages** ne bougent pas : comparées une par une avec la version du lot 1, hors menu et feuille de style.
+- **Accueil, voyant moteur, pression des pneus et usure des pneus** : un lien de plus, vers « voiture qui tremble ». Il vient de cette page, pas du lot.
+- **Les 20 autres pages** ne changent pas : comparées une par une avec la version du lot 1, seuls le menu et la feuille de style bougent.
 - **Sources** : le registre passe de 64 à 78 sources secondaires. Ce lot en ajoute onze : le guide LuK (embrayage), la brochure Elring (joint de
-  culasse) et neuf relevés de prix ; les trois autres viennent de la page « voiture qui tremble ». Il ajoute aussi la fiche de rappel SR/00887/25.
-- **Contrôles** : FORMAT3-CONSIGNE (même voyant, même consigne), FORMAT3-CODE (textes d'une page de code), ceux de la page de tous les voyants, et
+  culasse) et neuf relevés de prix ; les trois autres viennent de la page « voiture qui tremble ». Il ajoute aussi quatre fiches de rappel officielles.
+- **Contrôles ajoutés** : FORMAT3-CONSIGNE (même voyant, même consigne), FORMAT3-ARBRE-VOYANT (une réponse nomme le voyant dont elle donne le verdict),
+  FORMAT3-CODE, FORMAT3-TUTORIEL et FORMAT3-HISTORIQUE (textes d'un code, d'un tutoriel, d'un dossier), ceux de la page de tous les voyants, et
   FORMAT3-PRUDENCE élargi aux gestes des actions de ce lot.
+- **Contrôles assouplis, et pourquoi** : FORMAT3-MODELE laisse nommer une marque sans modèle dans les cas par marque d'un code, la prise en charge du
+  constructeur et le tableau des rappels, parce que ces textes viennent d'un document officiel qui parle de la marque. PAGES-ENFANTS et PAGES-LIEES acceptent
+  un lien écrit dans le texte ou sous un voyant, au lieu d'une liste en bas de page. `CONTROLES.md` les décrit.
 - **Schéma d'un dossier** (`docs/08`) : un champ facultatif `causes`, pour le tableau des prix du PureTech.
 
 ## 7. Captures et mesures
@@ -234,27 +248,27 @@ Au téléphone (375 × 667 px), page en ligne → nouvelle page :
 
 | Page | Première situation lue en entier, en px (police de secours) | Haut du visuel, en px | Longueur, en écrans | Mots visibles sans rien déplier |
 |---|---|---|---|---|
-| Liste des voyants | 710 → voir plus bas | 1 825 → 10 558 | 31,9 → 22,2 | 4 354 → 2 467 |
-| Code P0420 | 660 → 632 (652) | 1 267 → 1 209 | 13,7 → 9,1 | 1 803 → 1 059 |
+| Liste des voyants | 710 → voir plus bas | 1 825 → 10 805 | 31,9 → 23,4 | 4 354 → 2 652 |
+| Code P0420 | 660 → 632 (652) | 1 267 → 1 209 | 13,7 → 9,2 | 1 803 → 1 061 |
 | Code P0087 | 660 → 607 (627) | 1 288 → 1 185 | 11,8 → 8,6 | 1 567 → 1 022 |
-| Code P0299 | 660 → 607 (627) | 1 267 → 1 185 | 14,6 → 9,0 | 2 024 → 1 102 |
-| Batterie faible | 554 → 582 (602) | 2 594 → 1 577 | 16,7 → 11,3 | 2 247 → 1 265 |
-| Changer la batterie | 473 → 486 (507) | 1 683 → 1 068 | 12,8 → 8,9 | 1 475 → 923 |
-| Recharger la batterie | 514 → 569 (612) | 1 783 → 1 272 | 15,6 → 10,5 | 2 052 → 1 143 |
+| Code P0299 | 660 → 607 (627) | 1 267 → 1 185 | 14,6 → 9,3 | 2 024 → 1 126 |
+| Batterie faible | 554 → 606 (626) | 2 594 → 1 601 | 16,7 → 11,8 | 2 247 → 1 342 |
+| Changer la batterie | 473 → 486 (507) | 1 683 → 1 068 | 12,8 → 9,0 | 1 475 → 950 |
+| Recharger la batterie | 514 → 569 (612) | 1 783 → 1 272 | 15,6 → 10,8 | 2 052 → 1 192 |
 | Nettoyer le filtre | 676 → 612 (632) | 2 429 → 1 488 | 12,6 → 10,3 | 1 646 → 1 140 |
-| Surchauffe | 650 → 615 (635) | 2 513 → 1 289 | 16,1 → 10,7 | 2 109 → 1 134 |
-| Ne démarre pas | 554 → 639 (659) | 2 721 → 1 658 | 20,2 → 15,7 | 2 782 → 1 781 |
-| Perte de puissance | 698 → 543 (564) | 3 480 → 1 419 | 16,2 → 11,1 | 2 200 → 1 215 |
-| Broute | 674 → 510 (531) | 2 535 → 1 386 | 11,7 → 8,4 | 1 579 → 882 |
-| Bruit | 488 → 511 (531) | 2 435 → 1 381 | 11,9 → 9,0 | 1 517 → 914 |
-| Fumée | 473 → 615 (635) | 1 759 → 1 312 | 11,3 → 8,6 | 1 422 → 868 |
-| PureTech | 534 → 541 (562) | 2 869 → 1 515 | 12,6 → 11,4 | 1 696 → 1 283 |
+| Surchauffe | 650 → 615 (635) | 2 513 → 1 289 | 16,1 → 11,2 | 2 109 → 1 202 |
+| Ne démarre pas | 554 → 639 (659) | 2 721 → 1 658 | 20,2 → 16,0 | 2 782 → 1 859 |
+| Perte de puissance | 698 → 543 (564) | 3 480 → 1 419 | 16,2 → 11,8 | 2 200 → 1 311 |
+| Broute | 674 → 510 (531) | 2 535 → 1 386 | 11,7 → 8,7 | 1 579 → 951 |
+| Bruit | 488 → 511 (531) | 2 435 → 1 405 | 11,9 → 9,2 | 1 517 → 938 |
+| Fumée | 473 → 615 (635) | 1 759 → 1 312 | 11,3 → 8,9 | 1 422 → 909 |
+| PureTech | 534 → 541 (562) | 2 869 → 1 515 | 12,6 → 12,2 | 1 696 → 1 388 |
 
 La première situation tient dans le premier écran sur les quinze pages, avec les deux polices, sauf sur la liste des voyants. Là, c'est la **première
 rangée de dessins à toucher** qui tient dans le premier écran (529 px, 549 en police de secours) ; la consigne arrive dès qu'on touche. La règle du
 premier écran est écrite ainsi pour cette page (demande n° 51, §9), et un contrôle la mesure.
 
-**Un signalement** : sur la liste des voyants, le visuel « Comment lire un voyant » arrive à 10 558 px, au-delà de trois écrans. La liste passe avant,
+**Un signalement** : sur la liste des voyants, le visuel « Comment lire un voyant » arrive à 10 805 px, au-delà de trois écrans. La liste passe avant,
 exprès.
 
 Aucun débordement, sur les 43 pages du site, aux largeurs de 320 à 1 920 px, avec les deux polices.
@@ -265,7 +279,35 @@ Aucun débordement, sur les 43 pages du site, aux largeurs de 320 à 1 920 px, a
 
 ## 9. Revue indépendante
 
-À faire : une seule revue pour le lot, avant la présentation à Houssem.
+Faite le 30/12/2026 sur la version `62cc6bf`, par un relecteur qui n'avait pas participé à la rédaction. Verdict : « à corriger »,
+23 constats, dont 3 bloquants, 7 importants et 13 mineurs. **Tous ont été vérifiés dans les notices, les fiches officielles ou le dépôt, et tous
+étaient fondés.** Le rapport entier est dans le dossier du projet (`refonte-naturelle/lot-2/revue-independante-lot-2.md`).
+
+**Ce que la revue a changé**
+
+| Constat | Correction |
+|---|---|
+| Bloquant : sur « perte de puissance », l'arbre ne nommait plus le voyant rouge de température. Qui n'avait que lui pouvait lire « roulez à régime moyen » | La question 2 nomme le voyant, l'aiguille, le message et la vapeur. Un contrôle nouveau vérifie qu'une réponse nomme le voyant dont elle donne le verdict |
+| Bloquant : sur la liste des voyants, « Avec les autres, vous pouvez rouler » était faux, et la consigne pour un voyant absent de la liste avait disparu | Consigne remise après la dernière ligne, avec un contrôle (§2, n° 13). Le voyant airbag, rouge sur certaines voitures, et l'AdBlue à zéro, orange sur la 208 et la C3, sont dits |
+| Bloquant : sur « fumée », « Oui, vous pouvez rouler » valait pour tous les diesels | La condition revient : avec filtre à particules, en accélérant, après un long ralenti. « Vous ne savez pas » suit la réponse prudente |
+| Bruit : « C'est normal » valait pour tout bruit à froid | Seulement pour « un peu plus de bruit » ; un claquement, un cliquetis ou un bruit qui dure est à faire vérifier |
+| Batterie : deux consignes contraires pour la Clio 5 et la Sandero 3 | La plus prudente partout (§2, n° 4). La page du voyant batterie revient à la version du lot 1 |
+| Surchauffe : la vapeur et « Risque casse moteur » ne passaient pas avant le ralenti | La vapeur est la première question ; trois cas où l'on coupe toujours le moteur (§2, n° 2) |
+| PureTech : un seul des rappels de 2025 était cité, sans la Peugeot 208 | Quatre fiches citées (§2, n° 9), relues une par une sur RappelConso |
+| P0299 : des bruits attribués à la mauvaise source, le marché américain oublié | Sources corrigées, « vendus aux États-Unis » ou « Amérique du Nord » écrit à chaque cas |
+| Ce dossier : des ajouts non signalés, une phrase fausse, un retrait annoncé trop simple | §2, n° 11 à 13, et §10, n° 5 |
+
+Les 13 constats mineurs sont traités aussi : couleur du voyant moteur, gestes oubliés pour les câbles et le débranchement, batterie gelée, boîte
+automatique, volant moteur, attributions, descriptions pour Google et couleurs dans la liste des voyants.
+
+**Laissé de côté, pour plus tard** : dans un arbre, « Non : passez à la question 2 » suit parfois « Non, arrêtez-vous immédiatement ». Écrire « Arrêtez-vous
+immédiatement » seul touche à la grille des verdicts, donc à une demande de changement. Et le jargon de la prise en charge (§10, n° 7).
+
+**Ce qui n'est pas relu** : tout ce qui a été récrit après la revue, c'est-à-dire les corrections de ce tableau et les n° 11 à 13 du §2. Les notices et les
+fiches de rappel ont été rouvertes pour chaque correction.
+
+**Ce que la revue n'a pas pu vérifier** : la notice entière de la Toyota Yaris (seulement les extraits du projet), les bulletins américains, Ross-Tech et
+Hella autrement que par les relevés du dépôt, un vrai téléphone et un autre navigateur que Chrome.
 
 ## 10. Points ouverts
 
@@ -274,14 +316,18 @@ Aucun débordement, sur les 43 pages du site, aux largeurs de 320 à 1 920 px, a
    recharger la batterie (188, 14e). Suivi le 07/01 et le 21/01/2027, page par page. Retour arrière prêt : les retirer de
    `config/lots-format3.json` et leur rendre leur fiche d'avant ; les adresses ne bougent pas.
 2. **Vrai téléphone** : pages vérifiées dans Chrome seulement. Un aperçu est à essayer sur le téléphone de Houssem avant la mise en ligne.
-3. **Dates** : « Mis à jour le » devient le jour de la mise en ligne, sur les quinze pages, le niveau d'huile, le voyant batterie et le voyant de
-   pression des pneus. Le journal du dossier PureTech prend la même date.
-4. **PureTech** : deux rappels officiels plus récents existent (1.2 PureTech 82 et 83 ch d'octobre 2022 à octobre 2024, et 1.2 à chaîne de 2023 à 2025).
-   Ils demandent une consigne nouvelle, donc une validation à part : à proposer après ce lot.
+3. **Dates** : « Mis à jour le » devient le jour de la mise en ligne, sur les quinze pages, le niveau d'huile et le voyant de pression des pneus.
+   Le journal du dossier PureTech prend la même date.
+4. **PureTech** : les quatre rappels de 2025 pour un risque d'incendie sont cités dans le texte (§2, n° 9), sans situation dans le haut de la page : il
+   faudrait un verdict que les fiches ne donnent pas. À proposer à part, après ce lot, avec les rappels de 2026 s'il y en a.
 5. **Page « voiture qui tremble »** : construite dans le même style, sur la même branche, avec sa propre validation, demandée dans l'autre fil. Si elle
-   est refusée, elle sort de la branche avant la mise en ligne.
+   est refusée, elle sort de la branche avant la mise en ligne, sans rien changer aux empreintes de ce lot : la page « voiture qui broute » ne la cite
+   que dans son texte. Seul le voyant moteur la cite dans une partie validée : son empreinte passe de `30522850…`, déjà validée, à `4eb394ce…` avec ce
+   lien, et ne change pas sans lui.
 6. **Six voitures** : beaucoup de lecteurs en ont une autre ; ils lisent la consigne la plus prudente.
-7. **Documents** : `docs/08`, `docs/11` (partie 7) et `CLAUDE.md` changeront avec la mise en ligne, comme prévu par la demande n° 51.
+7. **« Au premier des deux termes échus, sous conditions »**, dans la prise en charge du PureTech, est du jargon. La phrase est déjà validée et en ligne :
+   je ne l'ai pas touchée. À simplifier quand Houssem reverra ce montant.
+8. **Documents** : `docs/08`, `docs/11` (partie 7) et `CLAUDE.md` changeront avec la mise en ligne, comme prévu par la demande n° 51.
 
 ## 11. Validation
 
@@ -294,20 +340,20 @@ après la réponse, sans être recalculées. Celles du lot 1 sont dans son dossi
 |---|---|---|
 | Base voyants : Voyant de température du liquide de refroidissement rouge (`temperature-rouge`) | `data/voyants.json` | `be0742fca525b1cd0f433590d477c7730fcb068e2750cac109e2e08a8de986d5` |
 | Page : Code P0087 (`code-p0087`) | `src/content/code-defaut/code-p0087.md` | `62da15884872dbd6e35047a6ac4c042b1edac83d61917d5b9c36ecfafe1309d5` |
-| Page : Code P0299 (`code-p0299`) | `src/content/code-defaut/code-p0299.md` | `49eff937a72460a35621f21072169058126a80a1cce43b9025f293fb25366966` |
-| Page : Code P0420 (`code-p0420`) | `src/content/code-defaut/code-p0420.md` | `db33740d7d07e67fef5074deb1b1b8a273193712e3d46d425ab22573f3ef3959` |
+| Page : Code P0299 (`code-p0299`) | `src/content/code-defaut/code-p0299.md` | `52e6bf67b9cc00cac6f6f9f76c2186c4efe4ae1661561c2b9278f9ab408e9b29` |
+| Page : Code P0420 (`code-p0420`) | `src/content/code-defaut/code-p0420.md` | `241355372ab39ca3d0fb6b7ded47ca52ac6181e2069a663c8bb51fa6098cde0d` |
 | Page : Moteur PureTech (`moteur-puretech`) | `src/content/dossier/moteur-puretech.md` | `fcef910c775f71db0fa2badd4b3b03da2c3310dd67bf724f995aef4ae78217ee` |
 | Page : Liquide de refroidissement (`liquide-de-refroidissement`) | `src/content/fluide/liquide-de-refroidissement.md` | `381cbd724b9a5862e46d8e65a40922d7f12fc7165a07cc8ea31acac9ab8cc2dc` |
 | Page : Niveau d'huile (`niveau-huile`) | `src/content/fluide/niveau-huile.md` | `07c4898a632096238ae36b4a654b81d65913b5fa9d02b80d1c015782f4d19961` |
 | Page : Changer la batterie (`batterie-changer`) | `src/content/panne/batterie-changer.md` | `350262e34fb2aafe7ee36e8a3ea9dd4e4de48cf5a41be257de31b1efbafdbd67` |
 | Page : Recharger la batterie (`batterie-recharger`) | `src/content/panne/batterie-recharger.md` | `ef538ede7e9b58bfa3159a2c5e3f0b977a97ff52b0bfe80c5b07d27416fc867e` |
-| Page : Batterie de voiture (`batterie-voiture`) | `src/content/panne/batterie-voiture.md` | `18741f036acc1a6f44707a5a2e9593df3b6c1a2e373b628c54e1fcb74421c73e` |
-| Page : Bruit moteur (`bruit-moteur`) | `src/content/panne/bruit-moteur.md` | `6665a63051132325f346ece3ab138c113dcfe91fe3e51096e7d0fc9d9627e604` |
+| Page : Batterie de voiture (`batterie-voiture`) | `src/content/panne/batterie-voiture.md` | `74ea3b08bad621ece2d35783529b66cd8de2976c27906098673cfc02ec25b3f8` |
+| Page : Bruit moteur (`bruit-moteur`) | `src/content/panne/bruit-moteur.md` | `6779cacc8be5f7e0cd24ff3f87399cb51166fc0223058336807ddb5fb2921145` |
 | Page : Fumée à l'échappement (`fumee-echappement`) | `src/content/panne/fumee-echappement.md` | `dfb9655e5eec42a704cb3b4bc360048fc74c11fdc78cd95cf5ada4f76167caf3` |
 | Page : Nettoyer le FAP (`nettoyer-fap`) | `src/content/panne/nettoyer-fap.md` | `2e54b31c9938882cccc17cb4f7d24568587c02c672835404c0ffdc58905af79c` |
-| Page : Perte de puissance (`perte-de-puissance`) | `src/content/panne/perte-de-puissance.md` | `0bef1474566dcc720f98dca61c49c422528c1fc6d87087efe73b5659333aa78f` |
+| Page : Perte de puissance (`perte-de-puissance`) | `src/content/panne/perte-de-puissance.md` | `f9ecb88f59075e19099d85db5e672717dfd4d4eafe933d63e44e39a01a4eb57b` |
 | Page : Moteur qui surchauffe (`surchauffe-moteur`) | `src/content/panne/surchauffe-moteur.md` | `e7ea64ecb43a185904740ac5ace05a39d7cd37f63dd492caee50a01b3178a7e2` |
-| Page : Voiture qui ne démarre pas (`voiture-ne-demarre-pas`) | `src/content/panne/voiture-ne-demarre-pas.md` | `2838f3ee3f4359dea66ff4752493d67cdeca4d4adce98d3e404df0a73c23bf39` |
-| Page : Voiture qui broute (`voiture-qui-broute`) | `src/content/panne/voiture-qui-broute.md` | `9faaa9277e280461b4f4e7b7671ebe4095578be7600f18739c813153391b8636` |
+| Page : Voiture qui ne démarre pas (`voiture-ne-demarre-pas`) | `src/content/panne/voiture-ne-demarre-pas.md` | `24d01cfde2c7b92a02af189c68409df058ee87befc4fd6b4a69a0fdb7c8634a3` |
+| Page : Voiture qui broute (`voiture-qui-broute`) | `src/content/panne/voiture-qui-broute.md` | `258203d098f3b984b792bc6460bf72801ce206236bdca7af0528cc6eedc800f9` |
 | Page : Identifier un voyant (`voyants`) | `src/content/voyant/voyants.md` | `59c927b33346345ef23c9781ea10e953d217069e9528e16792c47bbcdb6d9ef5` |
 <!-- empreintes : fin -->
