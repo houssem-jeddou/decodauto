@@ -57,7 +57,8 @@ describe('format 3 : les dix pages de voyants du lot 1, avec les vraies données
     assert.ok(auFormat3.length >= LOT_1.length + 2);
     for (const p of auFormat3) {
       const { situations } = p.brut as { situations: Parameters<typeof resoudreLignes>[0] };
-      for (const l of resoudreLignes(situations, site.voyants).lignes) assert.ok(GESTES.some((g) => g.demande.test(plat(l.action))), `${p.fichier} : ${l.action}`);
+      // Un fonctionnement normal (« oui », « aucune ») ne demande aucun geste : la grille y refuse une action impérative.
+      for (const l of resoudreLignes(situations, site.voyants).lignes.filter((x) => x.verdict !== 'oui' || x.urgence !== 'aucune')) assert.ok(GESTES.some((g) => g.demande.test(plat(l.action))), `${p.fichier} : ${l.action}`);
     }
   });
 

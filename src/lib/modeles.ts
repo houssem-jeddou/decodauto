@@ -63,6 +63,7 @@ import { NOTE_SOURCES_OUTIL, modeleOutilVoyants, outilVoyants } from './outil-vo
 import { causesFormat2, pageFormat2, pageVoyantFormat2, pastilleVerdict, sommaireHtml, teteSeule, titresDesSections } from './format2.ts';
 import { pageOutilFormat2 } from './outil-format2.ts';
 import { pageNiveauFormat3, pageVoyantFormat3 } from './format3.ts';
+import { pagePanneFormat3 } from './format3-panne.ts';
 import { REPONSES_MIN_ARBRE, fichePanneHtml, ficheTutorielHtml, historiqueDossierHtml, modeleFichePanne, modeleFicheTutoriel } from './fiche-panne.ts';
 import { ficheFluideHtml, modeleFicheFluide } from './fiche-fluide.ts';
 
@@ -639,6 +640,7 @@ export function refusFormat1(type: TypePage, page: Pick<PageEditoriale, 'id' | '
  * format 2 (les pages citées entre parenthèses vont dans « Sources »).
  */
 export const pageVoyantF3: Modele = (page, site, corpsHtml) => pageVoyantFormat3(page, site, corpsHtml, (corps) => texteRedige(corps, page, site, { format2: true }));
+export const pagePanneF3: Modele = (page, site, corpsHtml) => pagePanneFormat3(page, site, corpsHtml, (corps) => texteRedige(corps, page, site, { arbreDuTexte: true, format2: true }));
 export const pageNiveauF3: Modele = (page, site, corpsHtml) => pageNiveauFormat3(page, site, corpsHtml, (corps) => texteRedige(corps, page, site, { format2: true }));
 
 /** Modèle d'une page, ou la raison pour laquelle il n'existe pas encore (la construction échoue alors). */
@@ -646,6 +648,7 @@ export function modeleDeLaPage(type: TypePage, page: PageEditoriale): { modele: 
   if (page.format === 3) {
     if (type === 'voyant' && !('outil' in page && page.outil === true)) return { modele: pageVoyantF3 };
     if (type === 'fluide') return { modele: pageNiveauF3 };
+    if (type === 'panne') return { modele: pagePanneF3 };
     return { absent: `le format 3 des pages « ${type} » n'est pas dessiné (essai de la demande de changement n° 49 : voyant moteur et niveau d'huile)` };
   }
   // Format 2 (demande de changement n° 30, lot F1) : pages voyants (F1.2), page outil (F1.3a), codes défaut et pneus (F1.3b),

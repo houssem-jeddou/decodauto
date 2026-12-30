@@ -211,7 +211,7 @@ function constatsPrudence(page: PageEditoriale, format3: Format3, lignes: readon
 /** Voyants dessinés à côté des situations d'une page voyant, et des voyants liés d'une page fluide (FORMAT3-LAMPE). */
 function constatsLampes(format3: Format3, lignes: readonly LigneResolue[], voyants: ReadonlyMap<string, VoyantBase>, fichier: string): ConstatFormat3[] {
   return format3.cas
-    .filter((cas) => cas.place === 'haut' || cas.place === 'voyant')
+    .filter((cas) => cas.dessin === undefined && (cas.place === 'haut' || cas.place === 'voyant'))
     .flatMap((cas) => {
       const ligne = lignes[(cas.ligne ?? 0) - 1];
       if (ligne === undefined) return [];

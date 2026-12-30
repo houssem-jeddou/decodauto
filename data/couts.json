@@ -179,7 +179,8 @@
         ],
         "releve_le": "2026-12-30",
         "pages": [
-          "voyant-frein"
+          "voyant-frein",
+          "voiture-qui-tremble"
         ]
       }
     },
@@ -202,6 +203,22 @@
       "id": "pneus",
       "libelle": "Pneus à remplacer",
       "tranche": "entretien"
+    },
+    {
+      "id": "equilibrage-des-roues",
+      "libelle": "Équilibrage des roues",
+      "tranche": "entretien",
+      "fourchette": {
+        "valeur": "moins-de-100",
+        "sources": [
+          "idgarages-prix-equilibrage",
+          "vroomly-prix-equilibrage"
+        ],
+        "releve_le": "2026-12-30",
+        "pages": [
+          "voiture-qui-tremble"
+        ]
+      }
     },
     {
       "id": "reparation-crevaison",

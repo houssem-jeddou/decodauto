@@ -44,7 +44,8 @@
         "http://localhost/huile-moteur/5w30/index.html",
         "http://localhost/huile-moteur/5w40/index.html",
         "http://localhost/huile-moteur/10w40/index.html",
-        "http://localhost/controle-technique-voiture-neuve/index.html"
+        "http://localhost/controle-technique-voiture-neuve/index.html",
+        "http://localhost/voiture-qui-tremble/index.html"
       ],
       "numberOfRuns": 3,
       "settings": {

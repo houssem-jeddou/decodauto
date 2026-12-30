@@ -96,10 +96,10 @@ describe('page du socle : schéma et modèle', () => {
 });
 
 describe('politique de confidentialité : texte', () => {
-  test('la page est celle des mentions légales du plan, de type socle (44 pages au plan depuis la demande n° 50)', () => {
+  test('la page est celle des mentions légales du plan, de type socle (45 pages au plan depuis la demande n° 50)', () => {
     assert.equal(brut['id'], PAGE_CONFIDENTIALITE);
     assert.equal(plan.find((p) => p.id === PAGE_CONFIDENTIALITE)?.type, 'socle');
-    assert.equal(plan.length, 44);
+    assert.equal(plan.length, 45);
   });
 
   test('elle garde les rubriques de l’article 13 du RGPD (la présence d’un mot, pas la justesse du texte, que Houssem valide)', () => {

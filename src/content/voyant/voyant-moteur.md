@@ -225,6 +225,7 @@ format3:
   ensuite:
     code-p0420: Le garage a trouvé le code P0420
     voiture-qui-broute: La voiture broute ou donne des à-coups
+    voiture-qui-tremble: La voiture ou le moteur tremble
     perte-de-puissance: Elle manque de puissance
     voyant-fap: "Diesel : le voyant FAP s'est allumé aussi"
     voyant-adblue: "Diesel : le voyant AdBlue s'est allumé aussi"

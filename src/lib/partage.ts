@@ -173,6 +173,7 @@ export const EMPREINTES_PARTAGE: Readonly<Record<string, { source: string; image
   'usure-des-pneus': { source: 'fe3f6dafd01551d3624f762ee717fe1b516d28acb72fb2b790d779f6e3faf4f9', image: '8297328d031d096dd8963cf7a0892356502ae02cba8a4f5d657ec005a7ed3bb1' },
   'voiture-ne-demarre-pas': { source: 'a78b2416eaa2594191a345617bff14c62beb4ec187fab1675e5f2255db4d8361', image: '47e810dab40d7901d8ae306cb45d219c76b4838c303bbffcc52bf47b35a75327' },
   'voiture-qui-broute': { source: 'c830af3848e51272e51f846230464a22108a89323bac7a208edc86cb46f45d2d', image: '14c0f1d0a5692c29f2d11da7bbcc5c20833cbc45c4f2f6afa2db58f1c83703ec' },
+  'voiture-qui-tremble': { source: '7494be8d8cfd25898c420ee5b9b7f9d0d2a5179c40be7271215030d31a9948bc', image: '2923740f605a77d103cfaaa55a1a93bfb627b6307c724d89494ee8e354f53973' },
   'voyant-abs-esp': { source: 'dbf33d0684d9da0608cff67360252ea7850010eb70d199024536a07553929413', image: '5501980d4e1ff4a6954949ab27a3a5265cd497c85ad4951034ecd0799a97d1ce' },
   'voyant-adblue': { source: 'dce5e7e87d8ef283226b0d17048a28743aefb9e50f3677bf32f31003682efce8', image: '28beacdcc5a938710ec54687137d88517f1ae177939e7d43e81a85d5cf16fb72' },
   'voyant-airbag': { source: 'e9298d3531a227b94782d022afd2798768ba851a18479482b2ba5b6a7cc2f25c', image: 'e5e62f1e70b4c5d3ae9e60bec80eac09a9f3c26fbbd76dc6b2204f32a82510ca' },

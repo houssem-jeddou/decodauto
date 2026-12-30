@@ -9,11 +9,11 @@ Menu du site (demande de changement n° 40, acceptée par Houssem le 21/11/2026)
 <!-- vue-plan:resume:debut (généré par npm run plan:vue : ne pas modifier à la main) -->
 ## Chiffres clés
 
-- **Pages :** 44, dont 4 du socle.
-- **Mots-clés rattachés :** 1170 sur 1170, soit 1012 comptés et 158 variantes, chacun sur une seule page.
-- **Volume indicatif rattaché :** 1 150 240 recherches par mois.
-- **Vagues :** A = 23 pages, B = 11, C = 10, comme dans 02 et 03.
-- **Liens :** 70 paires de pages liées, chacune déclarée une seule fois dans le plan. Le lien retour est calculé.
+- **Pages :** 45, dont 4 du socle.
+- **Mots-clés rattachés :** 1186 sur 1186, soit 1028 comptés et 158 variantes, chacun sur une seule page.
+- **Volume indicatif rattaché :** 1 155 296 recherches par mois.
+- **Vagues :** A = 23 pages, B = 12, C = 10, comme dans 02 et 03.
+- **Liens :** 74 paires de pages liées, chacune déclarée une seule fois dans le plan. Le lien retour est calculé.
 - **Parent :** la page mère, reprise dans l'adresse et dans le fil d'Ariane. Elle affiche aussi la liste de ses pages enfants, par un lien calculé.
 - **Accueil :** il liste toutes les pages publiées, par thème, et cette liste est générée depuis le plan. Aucune page n'est donc orpheline.
 
@@ -22,7 +22,7 @@ Menu du site (demande de changement n° 40, acceptée par Houssem le 21/11/2026)
 | Page | Adresse | Type | Vague | Requête principale | Mots-clés (comptés) | Volume / mois | Parent | Liens (aller et retour) |
 |---|---|---|---|---|---|---|---|---|
 | voyants | `/voyants/` | voyant | A | voyant orange voiture | 205 (190) | 142 516 | – | surchauffe-moteur |
-| voyant-moteur | `/voyants/moteur/` | voyant | A | voyant moteur orange | 159 (154) | 119 764 | voyants | code-p0087, code-p0299, code-p0380, code-p0420, code-p1351, contre-visite-controle-technique, nettoyer-fap, perte-de-puissance, voiture-qui-broute, voyant-adblue, voyant-fap, voyant-prechauffage |
+| voyant-moteur | `/voyants/moteur/` | voyant | A | voyant moteur orange | 159 (154) | 119 764 | voyants | code-p0087, code-p0299, code-p0380, code-p0420, code-p1351, contre-visite-controle-technique, nettoyer-fap, perte-de-puissance, voiture-qui-broute, voiture-qui-tremble, voyant-adblue, voyant-fap, voyant-prechauffage |
 | voyant-huile | `/voyants/huile/` | voyant | A | voyant huile moteur | 29 (28) | 51 508 | voyants | huile-moteur, moteur-puretech, niveau-huile |
 | voyant-batterie | `/voyants/batterie/` | voyant | A | voyant batterie | 5 (5) | 4 424 | voyants | batterie-voiture, voiture-ne-demarre-pas, voyant-direction |
 | voyant-frein | `/voyants/frein/` | voyant | A | voyant frein | 21 (20) | 20 540 | voyants | liquide-de-frein, voyant-abs-esp |
@@ -44,7 +44,8 @@ Menu du site (demande de changement n° 40, acceptée par Houssem le 21/11/2026)
 | Page | Adresse | Type | Vague | Requête principale | Mots-clés (comptés) | Volume / mois | Parent | Liens (aller et retour) |
 |---|---|---|---|---|---|---|---|---|
 | voiture-ne-demarre-pas | `/voiture-ne-demarre-pas/` | panne | B | voiture ne demarre pas | 55 (42) | 38 868 | – | batterie-changer, batterie-recharger, batterie-voiture, code-p0087, voyant-adblue, voyant-batterie, voyant-prechauffage |
-| voiture-qui-broute | `/voiture-qui-broute/` | panne | B | voiture qui broute | 11 (11) | 9 164 | – | perte-de-puissance, voyant-moteur |
+| voiture-qui-broute | `/voiture-qui-broute/` | panne | B | voiture qui broute | 11 (11) | 9 164 | – | perte-de-puissance, voiture-qui-tremble, voyant-moteur |
+| voiture-qui-tremble | `/voiture-qui-tremble/` | panne | B | voiture qui tremble | 16 (16) | 5 056 | – | pression-des-pneus, usure-des-pneus, voiture-qui-broute, voyant-moteur |
 | perte-de-puissance | `/perte-de-puissance-voiture/` | panne | B | perte de puissance voiture | 14 (14) | 7 268 | – | code-p0087, code-p0299, fumee-echappement, surchauffe-moteur, voiture-qui-broute, voyant-fap, voyant-moteur, voyant-prechauffage |
 | surchauffe-moteur | `/moteur-qui-surchauffe/` | panne | B | moteur qui surchauffe | 25 (21) | 18 012 | – | fumee-echappement, liquide-de-refroidissement, perte-de-puissance, voyants |
 | bruit-moteur | `/bruit-moteur/` | panne | B | bruit moteur | 24 (24) | 13 272 | – | moteur-puretech, niveau-huile |
@@ -71,8 +72,8 @@ Menu du site (demande de changement n° 40, acceptée par Houssem le 21/11/2026)
 
 | Page | Adresse | Type | Vague | Requête principale | Mots-clés (comptés) | Volume / mois | Parent | Liens (aller et retour) |
 |---|---|---|---|---|---|---|---|---|
-| pression-des-pneus | `/pression-des-pneus/` | pneus | A | pression des pneus | 30 (11) | 88 796 | – | loi-montagne, usure-des-pneus, voyant-pression-pneus |
-| usure-des-pneus | `/usure-des-pneus/` | pneus | C | pneu usé | 9 (6) | 16 116 | – | contre-visite-controle-technique, controle-technique-voiture-neuve, loi-montagne, pression-des-pneus, voyant-pression-pneus |
+| pression-des-pneus | `/pression-des-pneus/` | pneus | A | pression des pneus | 30 (11) | 88 796 | – | loi-montagne, usure-des-pneus, voiture-qui-tremble, voyant-pression-pneus |
+| usure-des-pneus | `/usure-des-pneus/` | pneus | C | pneu usé | 9 (6) | 16 116 | – | contre-visite-controle-technique, controle-technique-voiture-neuve, loi-montagne, pression-des-pneus, voiture-qui-tremble, voyant-pression-pneus |
 | loi-montagne | `/loi-montagne/` | pneus | A | loi montagne | 38 (25) | 101 752 | – | pression-des-pneus, usure-des-pneus |
 | contre-visite-controle-technique | `/contre-visite-controle-technique/` | pneus | C | contre visite controle technique | 50 (29) | 14 852 | – | controle-technique-voiture-neuve, usure-des-pneus, voyant-abs-esp, voyant-airbag, voyant-direction, voyant-moteur |
 | controle-technique-voiture-neuve | `/controle-technique-voiture-neuve/` | pneus | C | controle technique voiture neuve | 3 (3) | 9 480 | – | contre-visite-controle-technique, usure-des-pneus |
@@ -219,6 +220,8 @@ Les deux revues indépendantes recommandent de garder les cas 1 à 10, validés 
 **voiture-ne-demarre-pas** : probleme demarrage voiture · voiture ne demarre pas · voiture qui ne demarre pas · voiture qui ne démarre pas · ma voiture ne demarre plus · ma voiture ne démarre plus · voiture ne demarre plus · voiture ne démarre plus · voiture qui ne demarre plus · voiture qui ne démarre plus · voiture demarre pas · voiture qui demarre pas · voiture démarre · batterie a plat voiture · batterie voiture a plat · voiture batterie a plat · batterie a plat · batterie a plat comment faire · batterie a plat que faire · batterie plat · batterie à plat · batteries à plat · batterie voiture à plat · batterie à plat voiture · voiture batterie à plat · voiture ne démarre pas mais batterie ok · voiture ne démarre pas mais radio fonctionne · la voiture ne demarre plus · ma voiture ne démarre pas du premier coup · voiture ne démarre pas · ma voiture ne démarre pas · probleme de demarrage voiture · voiture demarre plus · voiture qui demarre plus · ma voiture ne demarre pas · ma voiture ne veut pas demarrer · ma voiture ne veut pas démarrer · moteur se lance mais ne démarre pas diesel · bruit démarreur hs · clio 2 ne demarre pas · clio 3 ne demarre pas · clio 4 ne demarre pas · kangoo moteur tourne mais ne démarre pas · le démarreur tourne mais la voiture ne démarre pas · ma voiture a du mal à démarrer · ma voiture demarre pas · ma voiture ne démarre plus mais les voyants s allument · moteur ne demarre pas · moteur qui ne demarre pas · voiture a du mal a demarrer · voiture ne démarre pas tableau de bord éteint · voiture qui a du mal à démarrer · pourquoi ma voiture ne démarre pas · pourquoi ma voiture ne démarre pas malgré une batterie neuve · voiture qui ne démarre plus mais les voyants s'allument
 
 **voiture-qui-broute** : voiture broute · voiture qui broute · ma voiture broute · voiture qui broute au démarrage · voiture qui broute en roulant · voiture qui broute en roulant diesel · voiture qui broute en roulant essence · voiture qui broute et perte de puissance · voiture qui broute à bas régime · voiture qui broute à l accélération diesel · pourquoi ma voiture broute
+
+**voiture-qui-tremble** : voiture qui tremble au freinage · volant tremble · ma voiture tremble quand je roule · moteur qui tremble · voiture qui tremble · voiture qui tremble au démarrage · voiture qui tremble au freinage à haute vitesse · voiture qui tremble en roulant · voiture qui tremble à l arret · voiture qui vibre · voiture qui vibre en roulant · voiture tremble · volant qui tremble en roulant · volant qui tremble à 130 · volant qui tremble à faible vitesse · volant qui vibre
 
 **perte-de-puissance** : perte de puissance voiture · perte de puissance voiture diesel · perte de puissance moteur diesel · manque de puissance voiture · perte de puissance moteur essence · perte puissance moteur · perte puissance voiture · voiture diesel perte de puissance en roulant · voiture manque de puissance · voiture perte de puissance · voiture perte de puissance essence · voyant epc perte de puissance · perte de puissance · perte de puissance 1.6 hdi 110 sans voyant
 

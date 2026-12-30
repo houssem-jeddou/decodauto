@@ -3,8 +3,8 @@
 Figé le 22/10/2026 après trois revues indépendantes. Source : base « Perso_Carte_mots_cles_voiture_v1-1_20261022.xlsx » (onglet Périmètre). Depuis la demande de changement n° 16 (acceptée le 10/11/2026), les fichiers 05 (v3) et 06 (v2) du projet sont la source des mots-clés : la base Excel en est la version d'origine, et les chiffres ci-dessous sont recalculés depuis ces fichiers. Toute modification passe par une demande de changement (voir 03_plan_avancement_et_regles.md).
 
 ## Chiffres clés
-- 1 012 mots-clés comptés (variantes proches exclues), ≈ 1 150 240 recherches indicatives / mois, dont 379 200 sur des requêtes ≥ 10 000 / mois souvent tenues par de gros acteurs.
-- 44 pages, dont l'outil « identifier un voyant » et les 4 pages du socle (détail dans le plan du site, 09 ; la quatrième, « Réutiliser et citer decodauto.com », ajoutée par la demande de changement n° 47, acceptée par Houssem le 30/11/2026 ; la 44e, « contrôle technique d'une voiture neuve », par la demande n° 50, acceptée le 29/12/2026). Publication en 3 vagues, dates cibles : A le 31/10/2026 (cible du minimum en ligne défini dans 03), B vers le 07/11/2026, C vers le 14/11/2026.
+- 1 028 mots-clés comptés (variantes proches exclues), ≈ 1 155 296 recherches indicatives / mois, dont 379 200 sur des requêtes ≥ 10 000 / mois souvent tenues par de gros acteurs.
+- 45 pages, dont l'outil « identifier un voyant » et les 4 pages du socle (détail dans le plan du site, 09 ; la quatrième, « Réutiliser et citer decodauto.com », ajoutée par la demande de changement n° 47, acceptée par Houssem le 30/11/2026 ; la 44e, « contrôle technique d'une voiture neuve », et la 45e, « voiture qui tremble », par la demande n° 50, acceptée le 29/12/2026). Publication en 3 vagues, dates cibles : A le 31/10/2026 (cible du minimum en ligne défini dans 03), B vers le 07/11/2026, C vers le 14/11/2026.
 - Les volumes sont des fourchettes Keyword Planner converties par moyenne géométrique (316 / 3 160 / 31 600 / 316 000) : ils servent à comparer, pas à prévoir un trafic.
 
 ## Les 4 thèmes du site
@@ -36,8 +36,8 @@ Figé le 22/10/2026 après trois revues indépendantes. Source : base « Perso_C
 
 ### Pannes
 - Thème : 2. Pannes et symptômes · Vague B (vers le 07/11/2026)
-- Pages prévues : 6 pages : ne démarre pas (et batterie à plat), broute, perte de puissance, surchauffe (et voyant température), bruit moteur, fumées
-- Mots-clés (comptés) : 131 · Volume indicatif : 92 588 / mois · dont requêtes ≥ 10 000 : 0
+- Pages prévues : 7 pages : ne démarre pas (et batterie à plat), broute, tremble (demande de changement n° 50), perte de puissance, surchauffe (et voyant température), bruit moteur, fumées
+- Mots-clés (comptés) : 147 · Volume indicatif : 97 644 / mois · dont requêtes ≥ 10 000 : 0
 - Requêtes phares : probleme demarrage voiture (1k–10k), voiture ne demarre pas (1k–10k), voiture qui ne demarre pas (1k–10k), ma voiture ne demarre plus (1k–10k), voiture ne demarre plus (1k–10k), voiture qui ne demarre plus (1k–10k)
 
 ### Pannes moteur : dossier PureTech
@@ -107,7 +107,7 @@ Figé le 22/10/2026 après trois revues indépendantes. Source : base « Perso_C
 | Démarches (carte grise, cote, assurance, malus) | 123 | 1 270 320 | Recherches de navigation tenues par l'État, l'ANTS, La Centrale et des acteurs qui paient 4 à 11 $ le clic. |
 | Hors cible, local, enseigne | 115 | 983 392 | Deux-roues, agricole, poids lourds, recherche d'un centre ou d'une enseigne, requêtes génériques des réseaux. |
 | Achat générique (pièces, pneus) | 238 | 641 164 | Requêtes d'achat tenues par les e-commerçants (dimensions de pneus, marques, « batterie voiture »). |
-| Après le lot 1 (à réévaluer) | 504 | 602 928 | Ancien lot 2, retiré le 22/10/2026 pour se concentrer sur un seul lot. Le bloc d'origine est indiqué dans la colonne Précision de l'onglet Mots-clés. |
+| Après le lot 1 (à réévaluer) | 488 | 597 872 | Ancien lot 2, retiré le 22/10/2026 pour se concentrer sur un seul lot. Le bloc d'origine est indiqué dans la colonne Précision de l'onglet Mots-clés. |
 | Frais kilométriques | 18 | 170 640 | Hors thème (fiscalité) et saisonnier : hors périmètre, décision de Houssem du 01/12/2026. |
 | Filtres, bougies, éclairage | 44 | 167 480 | Achat pur. |
 | Valises et lecteurs OBD | 142 | 124 504 | Comparatif retiré : pas de test réel possible. |

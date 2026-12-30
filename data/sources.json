@@ -1405,5 +1405,32 @@
     "nature": "administration",
     "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F16540",
     "date_consultation": "2026-12-30"
+  },
+  {
+    "id": "hella-disque-de-frein",
+    "titre": "Hella Tech World — Disque de frein (information technique : types, broutage, contrôle)",
+    "editeur": "Hella (HELLA GmbH & Co. KGaA, Lippstadt)",
+    "categorie": "secondaire",
+    "nature": "document-technique",
+    "url": "https://www.hella.com/techworld/fr/ti/pdf/disque-de-frein/disque-de-frein.pdf",
+    "date_consultation": "2026-12-30"
+  },
+  {
+    "id": "idgarages-prix-equilibrage",
+    "titre": "idGarages — Prix de l'équilibrage des pneus",
+    "editeur": "idGarages",
+    "categorie": "secondaire",
+    "nature": "releve-de-prix",
+    "url": "https://www.idgarages.com/fr-fr/prestations/equilibrage-des-pneus",
+    "date_consultation": "2026-12-30"
+  },
+  {
+    "id": "vroomly-prix-equilibrage",
+    "titre": "Vroomly — Prix de l'équilibrage des pneus",
+    "editeur": "Vroomly",
+    "categorie": "secondaire",
+    "nature": "releve-de-prix",
+    "url": "https://www.vroomly.com/blog/equilibrage-des-pneus-fonctionnement-et-prix/",
+    "date_consultation": "2026-12-30"
   }
 ]

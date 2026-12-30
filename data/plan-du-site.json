@@ -1000,6 +1000,38 @@
     ]
   },
   {
+    "id": "voiture-qui-tremble",
+    "type": "panne",
+    "theme": "pannes-et-symptomes",
+    "vague": "B",
+    "adresse": "/voiture-qui-tremble/",
+    "requete_principale": "voiture qui tremble",
+    "mots_cles": [
+      "voiture qui tremble au freinage",
+      "volant tremble",
+      "ma voiture tremble quand je roule",
+      "moteur qui tremble",
+      "voiture qui tremble",
+      "voiture qui tremble au démarrage",
+      "voiture qui tremble au freinage à haute vitesse",
+      "voiture qui tremble en roulant",
+      "voiture qui tremble à l arret",
+      "voiture qui vibre",
+      "voiture qui vibre en roulant",
+      "voiture tremble",
+      "volant qui tremble en roulant",
+      "volant qui tremble à 130",
+      "volant qui tremble à faible vitesse",
+      "volant qui vibre"
+    ],
+    "liens": [
+      "voyant-moteur",
+      "voiture-qui-broute",
+      "usure-des-pneus",
+      "pression-des-pneus"
+    ]
+  },
+  {
     "id": "perte-de-puissance",
     "type": "panne",
     "theme": "pannes-et-symptomes",
