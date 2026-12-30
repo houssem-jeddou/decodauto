@@ -1442,6 +1442,30 @@
     "date_consultation": "2026-12-30"
   },
   {
+    "id": "rappelconso-47839",
+    "titre": "RappelConso — fiche SR/00882/25 (Peugeot) du 07/03/2025 : buses de refroidissement par jet d'huile",
+    "editeur": "RappelConso (DGCCRF)",
+    "categorie": "rappelconso",
+    "url": "https://rappel.conso.gouv.fr/fiche-rappel/47839/rapex",
+    "date_consultation": "2026-12-30"
+  },
+  {
+    "id": "rappelconso-47769",
+    "titre": "RappelConso — fiche SR/02936/25 (Peugeot) du 15/08/2025 : fuite de carburant dans le tuyau haute pression",
+    "editeur": "RappelConso (DGCCRF)",
+    "categorie": "rappelconso",
+    "url": "https://rappel.conso.gouv.fr/fiche-rappel/47769/rapex",
+    "date_consultation": "2026-12-30"
+  },
+  {
+    "id": "rappelconso-49960",
+    "titre": "RappelConso — fiche SR/00881/25 (Opel) du 07/03/2025 : buses de refroidissement par jet d'huile",
+    "editeur": "RappelConso (DGCCRF)",
+    "categorie": "rappelconso",
+    "url": "https://rappel.conso.gouv.fr/fiche-rappel/49960/rapex",
+    "date_consultation": "2026-12-30"
+  },
+  {
     "id": "idgarages-prix-courroie-distribution",
     "titre": "idGarages — Prix du remplacement d'une courroie de distribution",
     "editeur": "idGarages",

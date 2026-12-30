@@ -139,7 +139,7 @@ illustration:
   legende: "La jauge d'huile : voiture à plat, moteur arrêté depuis 30 minutes, le niveau est entre les deux repères."
 journal_modifications:
   - date: 2026-12-30
-    resume: "Page récrite plus simplement. Ajoutés : les prix, et un rappel de mars 2025 pour un risque d'incendie sur des Citroën C3. Conditions du constructeur relues : inchangées."
+    resume: "Page récrite plus simplement. Ajoutés : les prix, et des rappels de 2025 pour un risque d'incendie. Conditions du constructeur relues : inchangées."
   - date: 2026-11-21
     resume: "Consigne de sécurité ajoutée sous le tarif du dépannage sur autoroute : feux de détresse et gilet, selon l'article R416-19 du code de la route."
   - date: 2026-11-16
@@ -174,7 +174,10 @@ sources:
   - rappelconso-48835
   - rappelconso-48836
   - rappelconso-48204
+  - rappelconso-47839
   - rappelconso-47837
+  - rappelconso-47769
+  - rappelconso-49960
   - peugeot-puretech-solutions
   - stellantis-puretech-indemnisation-2025
   - notice-peugeot-208
@@ -206,11 +209,20 @@ Trois fiches officielles visent la pompe à vide, une pièce de l'assistance de 
 
 La fiche A11/00077/23 ne nomme pas le moteur, et ne dit pas à quoi correspondent ses dates ({{cite:rappelconso-48204|fiche A11/00077/23}}).
 
+### D'autres rappels en 2025 : un risque d'incendie
+
+Ils visent des voitures plus récentes. Les fiches ne nomment pas le moteur, et ne disent pas à quoi correspondent leurs dates :
+
+- **une fuite d'huile** : Peugeot 208, du 07/10/2022 au 03/12/2024 ({{cite:rappelconso-47839|fiche SR/00882/25}}), et Citroën C3, du 07/10/2022 au 20/06/2024 ({{cite:rappelconso-47837|fiche SR/00887/25}}) ;
+- **une fuite de carburant** : Peugeot 208, 308, 408, 2008, 3008 et 5008, d'octobre 2022 à avril 2025 selon le modèle ({{cite:rappelconso-47769|fiche SR/02936/25}}).
+
+La vôtre est peut-être dans la liste ? Contactez un concessionnaire de la marque, comme le demandent ces fiches. D'autres voitures du groupe Stellantis ont eu un rappel semblable, comme des Opel Corsa ({{cite:rappelconso-49960|fiche SR/00881/25}}).
+
 ### Comment savoir si la réparation est faite ?
 
 Appelez un concessionnaire de la marque, carte grise en main : chaque fiche demande de le contacter ({{cite:rappelconso-48835|fiche A12/01504/20}} ; {{cite:rappelconso-48836|fiche A12/01505/20}}).
 
-Demandez-lui tous les rappels de votre voiture, pas seulement ceux-là. En mars 2025, une autre fiche a signalé un risque d'incendie sur des Citroën C3, sans nommer le moteur ({{cite:rappelconso-47837|fiche SR/00887/25}}). Vous pouvez aussi chercher votre voiture sur RappelConso, le site officiel des rappels.
+Demandez-lui tous les rappels de votre voiture, pas seulement ceux-là. Vous pouvez aussi la chercher sur RappelConso, le site officiel des rappels.
 
 ## Huile : regardez le niveau tous les 5 000 km
 
@@ -257,6 +269,8 @@ Non, c'est un moteur essence du groupe Stellantis ({{cite:rappelconso-48836|fich
 ### Les PureTech récents ont-ils le même problème ?
 
 Le constructeur dit les avoir revus, avec 70 % de pièces nouvelles ({{cite:stellantis-puretech-indemnisation-2025|communiqué du 7 mai 2025}}). Aucune source indépendante lue ici ne permet de le vérifier.
+
+Des voitures récentes ont aussi été rappelées en 2025 pour un risque d'incendie, sans que les fiches nomment le moteur : voyez la liste, plus haut.
 
 ### Et le 1.2 VTi ?
 
