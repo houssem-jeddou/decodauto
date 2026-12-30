@@ -31,6 +31,10 @@ traits clairs, ambre pour « regardez ici »). Brouillon, jamais validé.
   (R), valable le seul jour du contrôle (rouge, couleur de « Non, arrêtez-vous immédiatement ») ; contre-visite
   dans les deux mois ; au-delà, contrôle complet. Arrêté du 18 juin 1991, articles 7 et 8 (relus à l'écran le
   17/11/2026, vers 13 h 15).
+- controle-technique-dates (page « contrôle technique d'une voiture neuve », demande de changement n° 50, lot 2) : frise
+  depuis la première mise en circulation ; premier contrôle entre trois ans et demi et quatre ans (ambre, « regardez
+  ici »), puis un contrôle tous les deux ans. Code de la route, article R323-22 (lu le 30/12/2026 dans une copie datée
+  du 12/12/2026). L'axe est coupé au début : les distances ne sont pas à l'échelle.
 - huile-5w30-bidon, huile-5w40-bidon, huile-10w40-bidon (pages de grade, lot C5) : à gauche, l'étiquette d'un bidon sans
   marque (grade SAE en ambre, classe ACEA, symbole API, norme du constructeur) ; à droite, ce que dit chaque partie du
   grade (nombre avant le W : démarrage à froid ; nombre après : viscosité à chaud), selon la notice Toyota Yaris p. 330
@@ -211,6 +215,32 @@ def contre_visite_delais() -> str:
     return "".join(p)
 
 
+def controle_technique_dates() -> str:
+    p = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340">', FOND]
+    y, debut, ouvre, limite, suivant = 176, 70, 236, 356, 540
+    # Axe : clair avant le premier contrôle, ambre pendant les six mois où il se passe, puis deux ans jusqu'au suivant.
+    p.append(f'<line x1="{debut}" y1="{y}" x2="{ouvre}" y2="{y}" stroke="#3a4553" stroke-width="10" stroke-linecap="round"/>')
+    p.append(f'<line x1="{limite}" y1="{y}" x2="{suivant}" y2="{y}" stroke="#3a4553" stroke-width="10" stroke-linecap="round"/>')
+    p.append(f'<rect x="{ouvre}" y="{y - 22}" width="{limite - ouvre}" height="44" rx="12" fill="{AMBRE}"/>')
+    p.append(texte((ouvre + limite) / 2, y + 9, "6 mois", taille=26, poids=800, couleur="#0d1116"))
+    p.append(f'<circle cx="{debut}" cy="{y}" r="14" fill="#0d1116" stroke="{TEXTE}" stroke-width="5"/>')
+    # Contrôle suivant : case cochée.
+    p.append(f'<rect x="{suivant - 22}" y="{y - 22}" width="44" height="44" rx="10" fill="#0d1116" stroke="{VERT}" stroke-width="5"/>')
+    p.append(f'<path d="M{suivant - 11} {y} L{suivant - 3} {y + 9} L{suivant + 12} {y - 9}" fill="none" stroke="{VERT}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>')
+    # Au-dessus : ce qu'il y a à faire ; dessous : l'âge de la voiture.
+    p.append(texte((ouvre + limite) / 2, 92, "Premier contrôle", taille=28, poids=800, couleur=AMBRE))
+    p.append(texte(suivant, 92, "Suivant", taille=28, poids=800, couleur=VERT))
+    p.append(texte(40, 236, "Mise en", taille=24, poids=600, couleur=DOUX, ancre="start"))
+    p.append(texte(40, 266, "circulation", taille=24, poids=600, couleur=DOUX, ancre="start"))
+    p.append(texte(ouvre, 236, "3 ans ½", taille=26, poids=700))
+    p.append(texte(limite, 236, "4 ans", taille=26, poids=700))
+    p.append(texte(limite, 266, "au plus tard", taille=24, poids=600, couleur=DOUX))
+    p.append(texte(suivant, 236, "2 ans après", taille=24, poids=700))
+    p.append(texte(suivant, 266, "ce contrôle", taille=24, poids=600, couleur=DOUX))
+    p.append("</svg>")
+    return "".join(p)
+
+
 def huile_grade_bidon(froid: str, chaud: str) -> str:
     p = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340">', FOND]
     p.append(texte(40, 62, "Sur le bidon", taille=24, poids=600, couleur=DOUX, ancre="start"))
@@ -239,6 +269,7 @@ if __name__ == "__main__":
                     ("liquide-frein-reservoir", liquide_frein_reservoir),
                     ("usure-pneu-temoin", usure_pneu_temoin),
                     ("contre-visite-delais", contre_visite_delais),
+                    ("controle-technique-dates", controle_technique_dates),
                     ("huile-5w30-bidon", lambda: huile_grade_bidon("5W", "30")),
                     ("huile-5w40-bidon", lambda: huile_grade_bidon("5W", "40")),
                     ("huile-10w40-bidon", lambda: huile_grade_bidon("10W", "40"))):

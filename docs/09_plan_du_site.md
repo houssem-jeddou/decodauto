@@ -9,11 +9,11 @@ Menu du site (demande de changement n° 40, acceptée par Houssem le 21/11/2026)
 <!-- vue-plan:resume:debut (généré par npm run plan:vue : ne pas modifier à la main) -->
 ## Chiffres clés
 
-- **Pages :** 43, dont 4 du socle.
-- **Mots-clés rattachés :** 1167 sur 1167, soit 1009 comptés et 158 variantes, chacun sur une seule page.
-- **Volume indicatif rattaché :** 1 140 760 recherches par mois.
-- **Vagues :** A = 23 pages, B = 11, C = 9, comme dans 02 et 03.
-- **Liens :** 68 paires de pages liées, chacune déclarée une seule fois dans le plan. Le lien retour est calculé.
+- **Pages :** 44, dont 4 du socle.
+- **Mots-clés rattachés :** 1170 sur 1170, soit 1012 comptés et 158 variantes, chacun sur une seule page.
+- **Volume indicatif rattaché :** 1 150 240 recherches par mois.
+- **Vagues :** A = 23 pages, B = 11, C = 10, comme dans 02 et 03.
+- **Liens :** 70 paires de pages liées, chacune déclarée une seule fois dans le plan. Le lien retour est calculé.
 - **Parent :** la page mère, reprise dans l'adresse et dans le fil d'Ariane. Elle affiche aussi la liste de ses pages enfants, par un lien calculé.
 - **Accueil :** il liste toutes les pages publiées, par thème, et cette liste est générée depuis le plan. Aucune page n'est donc orpheline.
 
@@ -72,9 +72,10 @@ Menu du site (demande de changement n° 40, acceptée par Houssem le 21/11/2026)
 | Page | Adresse | Type | Vague | Requête principale | Mots-clés (comptés) | Volume / mois | Parent | Liens (aller et retour) |
 |---|---|---|---|---|---|---|---|---|
 | pression-des-pneus | `/pression-des-pneus/` | pneus | A | pression des pneus | 30 (11) | 88 796 | – | loi-montagne, usure-des-pneus, voyant-pression-pneus |
-| usure-des-pneus | `/usure-des-pneus/` | pneus | C | pneu usé | 9 (6) | 16 116 | – | contre-visite-controle-technique, loi-montagne, pression-des-pneus, voyant-pression-pneus |
+| usure-des-pneus | `/usure-des-pneus/` | pneus | C | pneu usé | 9 (6) | 16 116 | – | contre-visite-controle-technique, controle-technique-voiture-neuve, loi-montagne, pression-des-pneus, voyant-pression-pneus |
 | loi-montagne | `/loi-montagne/` | pneus | A | loi montagne | 38 (25) | 101 752 | – | pression-des-pneus, usure-des-pneus |
-| contre-visite-controle-technique | `/contre-visite-controle-technique/` | pneus | C | contre visite controle technique | 50 (29) | 14 852 | – | usure-des-pneus, voyant-abs-esp, voyant-airbag, voyant-direction, voyant-moteur |
+| contre-visite-controle-technique | `/contre-visite-controle-technique/` | pneus | C | contre visite controle technique | 50 (29) | 14 852 | – | controle-technique-voiture-neuve, usure-des-pneus, voyant-abs-esp, voyant-airbag, voyant-direction, voyant-moteur |
+| controle-technique-voiture-neuve | `/controle-technique-voiture-neuve/` | pneus | C | controle technique voiture neuve | 3 (3) | 9 480 | – | contre-visite-controle-technique, usure-des-pneus |
 
 ## Socle
 
@@ -258,4 +259,6 @@ Les deux revues indépendantes recommandent de garder les cas 1 à 10, validés 
 **loi-montagne** : loi montagne · obligation pneu neige · obligation pneus neige · pneu neige obligation · pneu neige obligatoire · pneu m et s · pneu ete ou 4 saison · pneu 3pmsf · pneu 4 saisons ou hiver · pneus 4 saisons ou hiver · pneus hiver ou 4 saisons · pneu 4 saisons loi montagne · pneu 4 saison homologué hiver · pneu 4 saisons homologué hiver · pneus 4 saison homologué hiver · loi montagne pneu · obligation pneu hiver · pneu hiver obligatoire · pneus hiver obligation · pneu hiver reglementation · reglementation pneu hiver · departement pneu neige obligatoire · zone pneu neige obligatoire · zones pneus neige obligatoire · meilleur pneu 4 saisons homologué hiver · pneu quatre saison · pneu toute saison · pneus quatre saisons · pneu 4 saison loi montagne · loi montagne pneus 4 saisons · loi pneu neige · reglementation pneu neige · loi montagne amende · loi montagne carte · loi montagne communes concernées · loi montagne date · pneu hivers ou 4 saisons · pneus toutes saisons
 
 **contre-visite-controle-technique** : contre visite controle technique · contre visite contrôle technique · controle technique contre visite · controle technique et contre visite · contrôle technique contre visite · contre visite · contre visite ct · ct contre visite · contre visite voiture · delais contre visite · point controle technique voiture · points de contrôle technique · controle technique les points · contrôle technique les points · contrôle technique point · point controle technique · point du controle technique · controle technique points de controle · contrôle technique point de contrôle · point de controle controle technique · controle technique les points de controle · controle technique point de controle · contrôle technique point de controle · point de controle au controle technique · point de controle du controle technique · point de contrôle du contrôle technique · points de controle controle technique · points de contrôle contrôle technique · point de controle technique auto · points de contrôle technique automobile · point de contrôle technique voiture · contre visite controle technique delais · delais contre visite controle technique · delais pour contre visite controle technique · contre visite controle technique refusé · contre visite delais · contre visite dépassée de 1 jour · controle technique critique · controle technique defaillance critique · controle technique defaillance majeure · controle technique delais contre visite · controle technique défaillance critique · defaillance critique ct · defaut critique controle technique · défaillance critique contrôle technique · défaillance majeure contrôle technique · peut on faire plusieurs contre visite · points de contrôle technique véhicule de collection · une contre visite · point pour controle technique
+
+**controle-technique-voiture-neuve** : controle technique voiture neuve · premier controle technique · controle technique tous les combien
 <!-- vue-plan:detail:fin -->

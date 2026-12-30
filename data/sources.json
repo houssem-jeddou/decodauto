@@ -1064,5 +1064,40 @@
     "date_consultation": "2026-12-29",
     "marque": "opel",
     "modele": "Corsa, notice de janvier 2012"
+  },
+  {
+    "id": "code-de-la-route-r323-22",
+    "titre": "Code de la route, article R323-22 (dates du contrôle technique ; en vigueur depuis le 24/02/2017)",
+    "editeur": "Légifrance",
+    "categorie": "legifrance",
+    "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000034075672",
+    "date_consultation": "2026-12-30"
+  },
+  {
+    "id": "service-public-controle-technique",
+    "titre": "Service-public.fr — Contrôle technique d'une voiture particulière (fiche F2878, vérifiée le 1er janvier 2026)",
+    "editeur": "Direction de l'information légale et administrative (Service-public.fr)",
+    "categorie": "secondaire",
+    "nature": "administration",
+    "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2878",
+    "date_consultation": "2026-12-30"
+  },
+  {
+    "id": "service-public-controle-technique-dispenses",
+    "titre": "Service-public.fr — Contrôle technique du véhicule : obligatoire ou dispensé ? (fiche F2880, vérifiée le 23 janvier 2026)",
+    "editeur": "Direction de l'information légale et administrative (Service-public.fr)",
+    "categorie": "secondaire",
+    "nature": "administration",
+    "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2880",
+    "date_consultation": "2026-12-30"
+  },
+  {
+    "id": "service-public-vente-controle-technique",
+    "titre": "Service-public.fr — Peut-on vendre un véhicule d'occasion sans contrôle technique ? (fiche F16540, vérifiée le 30 octobre 2026)",
+    "editeur": "Direction de l'information légale et administrative (Service-public.fr)",
+    "categorie": "secondaire",
+    "nature": "administration",
+    "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F16540",
+    "date_consultation": "2026-12-30"
   }
 ]
