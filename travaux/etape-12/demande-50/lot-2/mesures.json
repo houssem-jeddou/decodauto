@@ -4,7 +4,7 @@
   "w": 375,
   "police": "chargée",
   "largeurPage": 375,
-  "hauteurPage": 6496,
+  "hauteurPage": 7003,
   "hauteurPied": 279,
   "liensPied": [
    "À propos 74×44",
@@ -24,7 +24,7 @@
    "Contrôle technique dépassé : peut-on rouler jusqu’au centre ?",
    "Quelle amende sans contrôle technique ?",
    "Vendre sa voiture : quel contrôle technique ?",
-   "Voiture de collection, camionnette : d’autres délais",
+   "Collection, camionnette, taxi : d’autres délais",
    "À lire aussi"
   ],
   "policesChargees": [
@@ -37,7 +37,7 @@
   "w": 375,
   "police": "secours",
   "largeurPage": 375,
-  "hauteurPage": 6521,
+  "hauteurPage": 7028,
   "hauteurPied": 279,
   "liensPied": [
    "À propos 74×44",
@@ -57,7 +57,7 @@
    "Contrôle technique dépassé : peut-on rouler jusqu’au centre ?",
    "Quelle amende sans contrôle technique ?",
    "Vendre sa voiture : quel contrôle technique ?",
-   "Voiture de collection, camionnette : d’autres délais",
+   "Collection, camionnette, taxi : d’autres délais",
    "À lire aussi"
   ],
   "policesChargees": [],
@@ -68,7 +68,7 @@
   "w": 1366,
   "police": "chargée",
   "largeurPage": 1366,
-  "hauteurPage": 4676,
+  "hauteurPage": 4921,
   "hauteurPied": 144,
   "liensPied": [
    "À propos 74×44",
@@ -88,7 +88,7 @@
    "Contrôle technique dépassé : peut-on rouler jusqu’au centre ?",
    "Quelle amende sans contrôle technique ?",
    "Vendre sa voiture : quel contrôle technique ?",
-   "Voiture de collection, camionnette : d’autres délais",
+   "Collection, camionnette, taxi : d’autres délais",
    "À lire aussi"
   ],
   "policesChargees": [
@@ -101,7 +101,7 @@
   "w": 1366,
   "police": "secours",
   "largeurPage": 1366,
-  "hauteurPage": 4676,
+  "hauteurPage": 4921,
   "hauteurPied": 144,
   "liensPied": [
    "À propos 74×44",
@@ -121,7 +121,7 @@
    "Contrôle technique dépassé : peut-on rouler jusqu’au centre ?",
    "Quelle amende sans contrôle technique ?",
    "Vendre sa voiture : quel contrôle technique ?",
-   "Voiture de collection, camionnette : d’autres délais",
+   "Collection, camionnette, taxi : d’autres délais",
    "À lire aussi"
   ],
   "policesChargees": [],

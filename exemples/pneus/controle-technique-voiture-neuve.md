@@ -34,7 +34,7 @@ situations:
         extrait: "D'un contrôle technique dans les six mois précédant l'expiration d'un délai de quatre ans à compter de la date de leur première mise en circulation"
         verdict: oui
         urgence: sous quelques semaines
-  - situation: "La voiture a moins de trois ans et demi, ou son dernier contrôle favorable a moins de deux ans"
+  - situation: "La voiture a moins de trois ans et demi, ou la date limite de son contrôle est encore loin"
     verdict: oui
     urgence: aucune
     action: "Vous pouvez rouler, sauf si un voyant ou un défaut de la voiture demande de s'arrêter."
@@ -49,7 +49,7 @@ format: 2
 sujet: controle-technique
 texte_reference:
   nature: legifrance
-  reference: "Code de la route, article R323-22 (version en vigueur depuis le 24/02/2017)"
+  reference: "Code de la route, article R323-22 (version en vigueur depuis le 24/02/2017) : premier contrôle dans les six mois avant les quatre ans, puis tous les deux ans"
   source: code-de-la-route-r323-22
 defaillances:
   - niveau: mineure
@@ -90,7 +90,7 @@ prochaine_revue: 2027-06-30
 
 ## Premier contrôle technique : trouvez votre date
 
-Partez du mois de première mise en circulation de la voiture. Le tableau vaut pour une voiture mise en circulation en 2023 ; pour 2024, ajoutez un an à chaque date, pour 2025, deux ans.
+Partez du mois de première mise en circulation de la voiture. Le tableau vaut pour une voiture mise en circulation en 2023 ; retirez un an pour 2022, ajoutez-en un pour 2024. Au jour près, la limite est la veille du quatrième anniversaire : pour une voiture mise en circulation le 1er, c'est donc le dernier jour du mois précédent.
 
 {{tableau}}
 
@@ -109,15 +109,17 @@ Partez du mois de première mise en circulation de la voiture. Le tableau vaut p
 | Novembre 2023 | Mai 2027 à novembre 2027 |
 | Décembre 2023 | Juin 2027 à décembre 2027 |
 
-Au jour près, la limite tombe la veille du quatrième anniversaire. Une voiture mise en circulation le 1er octobre 2022 devait ainsi passer son premier contrôle entre le 1er avril et le 30 septembre 2026 ({{cite:service-public-controle-technique|premier contrôle}}).
+Exemple : une voiture mise en circulation le 1er octobre 2022 devait ainsi passer son premier contrôle entre le 1er avril et le 30 septembre 2026 ({{cite:service-public-controle-technique|premier contrôle}}).
 
 ## Contrôle technique : tous les combien ensuite ?
 
-Tous les deux ans ({{cite:code-de-la-route-r323-22|article R323-22, I}}). Le délai court depuis le jour du dernier contrôle favorable : passé le 14 mai 2025, il est valable jusqu'au 13 mai 2027 ({{cite:service-public-controle-technique|validité}}).
+Tous les deux ans ({{cite:code-de-la-route-r323-22|article R323-22, I}}). Le délai court depuis le jour du contrôle : favorable le 14 mai 2025, il est valable jusqu'au 13 mai 2027 ({{cite:service-public-controle-technique|validité}}).
 
-Conséquence : passer le premier contrôle dès trois ans et demi avance aussi le suivant. Un timbre collé sur la carte grise rappelle la date limite, et vous ne recevez pas de convocation ({{cite:service-public-controle-technique|validité}}).
+**Après une contre-visite favorable**, les deux ans se comptent depuis le premier contrôle, celui qui était défavorable, et non depuis la contre-visite. Contrôle le 5 juin 2026, contre-visite favorable le 4 juillet : la date limite est le 4 juin 2028 ({{cite:service-public-controle-technique|contre-visite}}).
 
-Si le résultat est défavorable, ces deux ans ne s'appliquent pas : voyez la page [contre-visite](/contre-visite-controle-technique/). Avant le rendez-vous, regardez au moins vos pneus : des [pneus usés jusqu'aux témoins](/usure-des-pneus/) sont une défaillance majeure.
+Conséquence : passer le premier contrôle dès trois ans et demi avance aussi le suivant. La date limite est écrite sur la vignette, en bas à droite du pare-brise, et sur le timbre de la carte grise ; vous ne recevez pas de convocation ({{cite:service-public-controle-technique|validité}}).
+
+Si le résultat est défavorable, voyez quoi faire et en combien de temps sur la page [contre-visite](/contre-visite-controle-technique/). Avant le rendez-vous, regardez au moins vos pneus : des [pneus usés jusqu'aux témoins](/usure-des-pneus/) sont une défaillance majeure.
 
 ## Contrôle technique dépassé : peut-on rouler jusqu'au centre ?
 
@@ -125,7 +127,7 @@ Si le résultat est défavorable, ces deux ans ne s'appliquent pas : voyez la pa
 
 {{verdict:ligne-1}}, selon l'encadré. Le propriétaire n'est autorisé à maintenir sa voiture en circulation qu'après un contrôle technique ({{cite:code-de-la-route-r323-1|article R323-1}}). Parmi les textes relus, aucun n'accorde de délai de tolérance, ni d'exception pour aller au rendez-vous.
 
-Un seul cas est prévu : si les forces de l'ordre immobilisent la voiture, elles remettent une fiche de circulation valable sept jours pour faire faire le contrôle ({{cite:service-public-controle-technique|sanctions}}).
+Parmi ces textes, un seul cas est prévu : si les forces de l'ordre immobilisent la voiture, elles remettent une fiche de circulation valable sept jours pour faire faire le contrôle ({{cite:service-public-controle-technique|sanctions}}).
 
 ## Quelle amende sans contrôle technique ?
 
@@ -139,11 +141,13 @@ L'immobilisation de la voiture peut aussi être prescrite, et sa mise en fourri�
 |---|---|
 | Moins de quatre ans | Pas exigé pour la vente |
 | Plus de quatre ans, à un particulier | De moins de six mois le jour où l'acheteur demande sa carte grise |
+| Plus de quatre ans, à un particulier, contre-visite à faire | De moins de deux mois ; en cas de défaillance critique, réparation et contre-visite avant la vente |
 | À un professionnel de l'automobile | Pas exigé, quel que soit l'âge |
 
-Le contrôle est exigé avant tout changement de propriétaire au-delà des quatre ans, sauf s'il en existe un de moins de six mois ({{cite:code-de-la-route-r323-22|article R323-22, I, 3°}} ; {{cite:service-public-vente-controle-technique|vente}}). Un contrôle encore valable pour rouler peut donc être trop ancien pour vendre.
+Le code de la route exige un contrôle avant un changement de propriétaire au-delà des quatre ans, sauf s'il en existe un de moins de six mois ({{cite:code-de-la-route-r323-22|article R323-22, I, 3°}}). Les cas de la contre-visite et du professionnel viennent de Service-Public ({{cite:service-public-vente-controle-technique|vente}}). Un contrôle encore valable pour rouler peut donc être trop ancien pour vendre.
 
-## Voiture de collection, camionnette : d'autres délais
+## Collection, camionnette, taxi : d'autres délais
 
 - **Voiture de collection** : cinq ans entre deux contrôles, sauf en cas de vente ({{cite:code-de-la-route-r323-22|article R323-22, I, 4°}}). Mise en circulation avant 1960, jusqu'à 3,5 tonnes, elle en est dispensée ({{cite:service-public-controle-technique-dispenses|véhicules dispensés}}).
-- **Camionnette (catégorie N1)** : un contrôle complémentaire des émissions polluantes s'ajoute, dans les deux mois qui précèdent la fin de l'année suivant chaque contrôle technique ({{cite:code-de-la-route-r323-22|article R323-22, II}}).
+- **Camionnette (catégorie N1)** : un contrôle complémentaire des émissions polluantes s'ajoute, entre dix et douze mois après chaque contrôle technique ({{cite:code-de-la-route-r323-22|article R323-22, II}}).
+- **Taxi, VTC, ambulance, auto-école** : les dates de cette page ne s'appliquent pas, une autre règle fixe les leurs ({{cite:code-de-la-route-r323-22|article R323-22, III}}). Demandez-les à un centre de contrôle.
