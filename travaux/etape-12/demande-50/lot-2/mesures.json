@@ -1,0 +1,130 @@
+[
+ {
+  "chemin": "/controle-technique-voiture-neuve/",
+  "w": 375,
+  "police": "chargée",
+  "largeurPage": 375,
+  "hauteurPage": 7003,
+  "hauteurPied": 279,
+  "liensPied": [
+   "À propos 74×44",
+   "Méthode 73×44",
+   "Réutiliser 76×44",
+   "Alertes et codes 123×44",
+   "Pannes et symptômes 162×44",
+   "Niveaux et fluides 134×44",
+   "Pneus et obligations 150×44"
+  ],
+  "titres": [
+   "Contrôle technique d’une voiture neuve : quand passer le premier, puis tous les combien ?",
+   "Quand passer le contrôle technique, et puis-je rouler si la date est dépassée ?",
+   "Le texte en bref",
+   "Premier contrôle technique : trouvez votre date",
+   "Contrôle technique : tous les combien ensuite ?",
+   "Contrôle technique dépassé : peut-on rouler jusqu’au centre ?",
+   "Quelle amende sans contrôle technique ?",
+   "Vendre sa voiture : quel contrôle technique ?",
+   "Collection, camionnette, taxi : d’autres délais",
+   "À lire aussi"
+  ],
+  "policesChargees": [
+   "Outfit"
+  ],
+  "sommaire": true
+ },
+ {
+  "chemin": "/controle-technique-voiture-neuve/",
+  "w": 375,
+  "police": "secours",
+  "largeurPage": 375,
+  "hauteurPage": 7028,
+  "hauteurPied": 279,
+  "liensPied": [
+   "À propos 74×44",
+   "Méthode 73×44",
+   "Réutiliser 76×44",
+   "Alertes et codes 123×44",
+   "Pannes et symptômes 162×44",
+   "Niveaux et fluides 134×44",
+   "Pneus et obligations 150×44"
+  ],
+  "titres": [
+   "Contrôle technique d’une voiture neuve : quand passer le premier, puis tous les combien ?",
+   "Quand passer le contrôle technique, et puis-je rouler si la date est dépassée ?",
+   "Le texte en bref",
+   "Premier contrôle technique : trouvez votre date",
+   "Contrôle technique : tous les combien ensuite ?",
+   "Contrôle technique dépassé : peut-on rouler jusqu’au centre ?",
+   "Quelle amende sans contrôle technique ?",
+   "Vendre sa voiture : quel contrôle technique ?",
+   "Collection, camionnette, taxi : d’autres délais",
+   "À lire aussi"
+  ],
+  "policesChargees": [],
+  "sommaire": true
+ },
+ {
+  "chemin": "/controle-technique-voiture-neuve/",
+  "w": 1366,
+  "police": "chargée",
+  "largeurPage": 1366,
+  "hauteurPage": 4921,
+  "hauteurPied": 144,
+  "liensPied": [
+   "À propos 74×44",
+   "Méthode 73×44",
+   "Réutiliser 76×44",
+   "Alertes et codes 123×44",
+   "Pannes et symptômes 162×44",
+   "Niveaux et fluides 134×44",
+   "Pneus et obligations 150×44"
+  ],
+  "titres": [
+   "Contrôle technique d’une voiture neuve : quand passer le premier, puis tous les combien ?",
+   "Quand passer le contrôle technique, et puis-je rouler si la date est dépassée ?",
+   "Le texte en bref",
+   "Premier contrôle technique : trouvez votre date",
+   "Contrôle technique : tous les combien ensuite ?",
+   "Contrôle technique dépassé : peut-on rouler jusqu’au centre ?",
+   "Quelle amende sans contrôle technique ?",
+   "Vendre sa voiture : quel contrôle technique ?",
+   "Collection, camionnette, taxi : d’autres délais",
+   "À lire aussi"
+  ],
+  "policesChargees": [
+   "Outfit"
+  ],
+  "sommaire": true
+ },
+ {
+  "chemin": "/controle-technique-voiture-neuve/",
+  "w": 1366,
+  "police": "secours",
+  "largeurPage": 1366,
+  "hauteurPage": 4921,
+  "hauteurPied": 144,
+  "liensPied": [
+   "À propos 74×44",
+   "Méthode 73×44",
+   "Réutiliser 76×44",
+   "Alertes et codes 123×44",
+   "Pannes et symptômes 162×44",
+   "Niveaux et fluides 134×44",
+   "Pneus et obligations 150×44"
+  ],
+  "titres": [
+   "Contrôle technique d’une voiture neuve : quand passer le premier, puis tous les combien ?",
+   "Quand passer le contrôle technique, et puis-je rouler si la date est dépassée ?",
+   "Le texte en bref",
+   "Premier contrôle technique : trouvez votre date",
+   "Contrôle technique : tous les combien ensuite ?",
+   "Contrôle technique dépassé : peut-on rouler jusqu’au centre ?",
+   "Quelle amende sans contrôle technique ?",
+   "Vendre sa voiture : quel contrôle technique ?",
+   "Collection, camionnette, taxi : d’autres délais",
+   "À lire aussi"
+  ],
+  "policesChargees": [],
+  "sommaire": true
+ }
+]

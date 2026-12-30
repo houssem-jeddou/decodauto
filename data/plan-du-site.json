@@ -1732,5 +1732,22 @@
       "une contre visite",
       "point pour controle technique"
     ]
+  },
+  {
+    "id": "controle-technique-voiture-neuve",
+    "type": "pneus",
+    "theme": "pneus-et-obligations",
+    "vague": "C",
+    "adresse": "/controle-technique-voiture-neuve/",
+    "requete_principale": "controle technique voiture neuve",
+    "mots_cles": [
+      "controle technique voiture neuve",
+      "premier controle technique",
+      "controle technique tous les combien"
+    ],
+    "liens": [
+      "contre-visite-controle-technique",
+      "usure-des-pneus"
+    ]
   }
 ]
