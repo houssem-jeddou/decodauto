@@ -177,6 +177,7 @@ export function constatsTextesFormat3(page: PageEditoriale, lignes: readonly Lig
   return [
     ...constatsPrudence(page, format3, lignes, fichier),
     ...constatsLampes(format3, lignes, donnees.voyants, fichier),
+    ...constatsDessins(page, format3, lignes, fichier),
     ...constatsVoitures(format3, lignes, donnees, fichier),
     ...constatsPrix(page, format3, donnees, fichier),
   ];
@@ -206,6 +207,16 @@ function constatsPrudence(page: PageEditoriale, format3: Format3, lignes: readon
     constats.push(erreur('FORMAT3-PRUDENCE', `la réponse directe dit de ne pas démarrer ou de s'arrêter : la première situation de la page est à « ${premiere.verdict} »`, fichier));
   }
   return constats;
+}
+
+/** Dessin d'organe : seulement sur une page panne, à côté d'une situation sans voyant de la base (FORMAT3-CHAMP). */
+function constatsDessins(page: PageEditoriale, format3: Format3, lignes: readonly LigneResolue[], fichier: string): ConstatFormat3[] {
+  return format3.cas
+    .filter((cas) => cas.dessin !== undefined)
+    .flatMap((cas) => [
+      ...('symptome' in page ? [] : [erreur('FORMAT3-CHAMP', `situation « ${cas.titre} » : un dessin d'organe ne va que sur une page panne ; ailleurs, la page montre le voyant et donne la consigne de chaque voiture`, fichier)]),
+      ...(lignes[(cas.ligne ?? 0) - 1]?.voyant === undefined ? [] : [erreur('FORMAT3-CHAMP', `situation « ${cas.titre} » : sa ligne est un voyant de la base, elle montre ce voyant, pas un dessin d'organe`, fichier)]),
+    ]);
 }
 
 /** Voyants dessinés à côté des situations d'une page voyant, et des voyants liés d'une page fluide (FORMAT3-LAMPE). */

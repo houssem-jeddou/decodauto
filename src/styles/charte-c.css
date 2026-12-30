@@ -220,9 +220,9 @@ details.sources+details.sources{margin-top:0;border-top:0}
   .vue[data-illustration] img{object-fit:contain;object-position:50% 50%}
   .vue figcaption{position:absolute;inset:auto 0 0 0;background:rgba(11,13,16,.8);padding:.35rem .9rem}
   /* Page panne : l'illustration entière, sa légende dessous, dans la bande sombre */
-  .haut.neutre .vue{background:var(--bande);display:flex;flex-direction:column;padding:1rem 0 .6rem}
+  .haut.neutre .vue{background:var(--bande);display:flex;flex-direction:column;padding:1rem max(2rem,calc(50vw - 34rem)) .6rem 0}
   .haut.neutre .vue :is(svg,img){position:static;height:14rem;width:auto;align-self:center}
-  .haut.neutre .vue figcaption{position:static;background:none;padding:.5rem .9rem 0;text-align:center}
+  .haut.neutre .vue figcaption{position:static;background:none;padding:.5rem 0 0;text-align:center;width:26rem;max-width:100%;align-self:center}
   .haut .signature{padding-block:.8rem 1rem}
   .cas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 2.5rem;padding:0 0 1.9rem}
   .cas li,.cas li:first-child{grid-template-columns:4.25rem minmax(0,1fr);border-top:2px solid var(--encre);padding:1rem 0 0}
@@ -406,7 +406,9 @@ details.sources+details.sources{margin-top:0;border-top:0}
   .consignes>.consigne{display:block!important}
   .lampe.cligne svg{animation:none}
   .haut,.corps,.haut-huile{display:block}
-  .haut.rouge{--sur-bande:#111}
+  .haut.rouge,.haut.neutre{--sur-bande:#111}
+  .lampe.organe,.arbre .verdict-cite .forme{color:#111}
+  .haut.neutre .vue svg{max-height:6cm}
   .bande{min-height:0;padding-block:.5rem}
   .bande::before{content:none}
   .bande h1,.haut-huile h1{font-size:22pt;padding-right:0}

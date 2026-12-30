@@ -294,7 +294,7 @@ def tremble_ou_regarder() -> str:
     p.append(f'<g transform="translate({cx - 53} 96) scale(1.75)" stroke="{TEXTE}" stroke-width="3.4" {trait}><path d="M14 24h6v-6h16v6h8l6 6h4v14h-4l-6 6H26l-6-6h-6z"/><path d="M14 30H8v10h6"/><path d="M24 18h-4M32 18v-4M26 14h12"/></g>')
     p.append(ondes(cx + 1, 154, 43, AMBRE))
     p.append(f'<path d="M221 100 V290 M419 100 V290" stroke="#252d37" stroke-width="3" {trait}/>')
-    for x, ou, quoi, suite, couleur in ((122, "Volant", "pneus", "et roues", AMBRE), (320, "Pédale", "ABS au", "freinage", VERT), (518, "À l'arrêt", "moteur", "", AMBRE)):
+    for x, ou, quoi, suite, couleur in ((122, "Volant", "pneus", "et roues", AMBRE), (320, "Pédale", "freinage", "d'urgence", VERT), (518, "À l'arrêt", "moteur", "", AMBRE)):
         p.append(texte(x, 244, ou, taille=28, poids=800))
         p.append(texte(x, 274, quoi, poids=700, couleur=couleur))
         if suite:
