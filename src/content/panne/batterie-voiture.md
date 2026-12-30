@@ -231,7 +231,7 @@ causes:
    - Oui, ou vous n'en êtes pas sûr : ne la rechargez pas, et pas de câbles. {{verdict:ligne-4}}
    - Non : passez à la question 2.
 2. Contact mis, les voyants sont-ils faibles ou éteints, et le démarreur muet ?
-   - Oui : resserrez ou nettoyez les cosses si votre notice le permet, puis démarrez avec une autre batterie. {{verdict:ligne-1}}
+   - Oui : resserrez ou nettoyez les cosses si votre notice le permet, puis démarrez avec une autre batterie. Rien n'y fait ? Appelez un garage. {{verdict:ligne-1}}
    - Non : passez à la question 3.
 3. Le message « Batterie faible » ou « Mode sauvegarde batterie » s'affiche-t-il ?
    - Oui : démarrez le moteur, hors d'un endroit fermé, jusqu'à ce qu'il disparaisse. {{verdict:ligne-2}}
