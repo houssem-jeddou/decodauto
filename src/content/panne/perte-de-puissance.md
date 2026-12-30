@@ -17,7 +17,7 @@
 id: perte-de-puissance
 title: "Perte de puissance voiture : que faire, et peut-on rouler ?"
 h1: "Ma voiture perd de la puissance : que vérifier, et quand s'arrêter ?"
-description: "Voiture qui n'avance plus, essence ou diesel, avec ou sans voyant : quand vous arrêter, quoi regarder, les pannes possibles et ce qu'elles coûtent."
+description: "Perte de puissance, ou voiture qui n'avance plus, essence ou diesel : quand vous arrêter, quoi regarder, les pannes possibles et ce qu'elles coûtent."
 libelle_court: Perte de puissance
 question_decision: "Ma voiture perd de la puissance : puis-je continuer à rouler ?"
 situations:
@@ -81,10 +81,12 @@ situations:
         extrait: "Vous ne devez alors faire tourner le moteur qu'à régime moyen et ne le solliciter que faiblement. Rajoutez dès que possible du supercarburant."
         verdict: oui avec précautions
         urgence: immédiate
+  - voyant: moteur-rouge
 voyants:
   - moteur-orange-clignotant
   - moteur-orange-fixe
   - temperature-rouge
+  - moteur-rouge
 element_unique: arbre-de-decision
 format: 3
 format3:
@@ -99,7 +101,7 @@ format3:
         libelle: Choisir ma voiture
     - place: haut
       ligne: 2
-      titre: "Le voyant moteur est allumé, sans clignoter"
+      titre: "Le voyant moteur orange est allumé, sans clignoter"
       consigne: "Arrêtez-vous dès que c'est sans danger. La suite dépend de votre voiture."
       suite: "Ne repartez que si votre notice le permet, prudemment et droit au garage ; sinon, appelez un garage ou l'assistance."
       lien:
@@ -119,7 +121,7 @@ format3:
       suite: "Faites contrôler la voiture par un garage avant de reprendre la route : le catalyseur peut s'abîmer, là aussi."
     - place: question
       ligne: 3
-      titre: "Aiguille dans le rouge, ou voyant de température rouge"
+      titre: "Voyant de température rouge, ou aiguille dans le rouge"
       consigne: "Arrêtez-vous dès que c'est sans danger, et laissez refroidir le moteur."
       suite: "Une fois froid, vérifiez le bocal. Si le voyant reste allumé ou se rallume, ne repartez pas : appelez un garage ou l'assistance."
     - place: question
@@ -129,9 +131,14 @@ format3:
       suite: "Elle perd aussi de la puissance ? Arrêtez-vous dans un endroit sûr, et faites-la contrôler avant de reprendre la route."
     - place: question
       ligne: 7
-      titre: "La perte est légère, après un plein d'une essence moins bonne"
+      titre: "La perte est légère, après un plein d'essence d'indice trop bas"
       consigne: "Roulez à régime moyen, sans forcer le moteur."
       suite: "Rajoutez dès que possible l'essence que conseille votre notice."
+    - place: question
+      ligne: 8
+      titre: "Voyant moteur rouge"
+      consigne: "Arrêtez-vous dès que c'est sans danger, coupez le moteur, ne redémarrez pas."
+      suite: "Appelez un garage ou l'assistance. Même consigne si la voiture affiche « Risque casse moteur »."
   note_prix: "Aucun montant ici : tant qu'on ne sait pas quelle pièce est en cause, un chiffre ne voudrait rien dire. Demandez un devis avant d'accepter."
   sommaire:
     - vers: Quatre questions pour savoir quoi faire
@@ -140,8 +147,8 @@ format3:
       libelle: Sans voyant, essence ou diesel
     - vers: Un voyant est allumé
       libelle: Voyant moteur, EPC, préchauffage
-    - vers: L'aiguille de température est dans le rouge
-      libelle: Le moteur chauffe
+    - vers: "Le moteur chauffe trop : voyant rouge, aiguille ou vapeur"
+      libelle: Le moteur chauffe trop
     - vers: "Vous avez changé d'essence"
       libelle: Vous avez changé d'essence
     - vers: "Les pannes possibles, et ce qu'elles coûtent"
@@ -222,7 +229,7 @@ causes:
       - carburant-et-reamorcage
     prix: le plein
   - cause: Moteur qui surchauffe
-    explication: "L'aiguille est dans le rouge, ou de la vapeur sort du capot. Il manque peut-être du liquide de refroidissement."
+    explication: "Le voyant de température est rouge, l'aiguille est dans le rouge, ou de la vapeur sort du capot. Il manque peut-être du liquide de refroidissement."
     pieces:
       - appoint-liquide-de-refroidissement
       - motoventilateur
@@ -240,12 +247,13 @@ causes:
 
 1. Que montre le voyant moteur ?
    - Il clignote : levez le pied. {{verdict:moteur-orange-clignotant}}
-   - Il est allumé, sans clignoter. {{verdict:moteur-orange-fixe}}
+   - Il est orange, sans clignoter. {{verdict:moteur-orange-fixe}}
+   - Il est rouge : coupez le moteur, et ne redémarrez pas. {{verdict:moteur-rouge}}
    - Il est éteint : passez à la question 2.
-2. Voyez-vous l'aiguille de température dans le rouge, un message de température, ou de la vapeur sous le capot ?
-   - Oui : arrêtez-vous dès que c'est sans danger. {{verdict:temperature-rouge}}
+2. Voyez-vous le voyant de température en rouge, l'aiguille dans le rouge, un message de température, ou de la vapeur sous le capot ?
+   - Oui : arrêtez-vous dès que c'est sans danger. De la vapeur ? Coupez aussi le contact et éloignez-vous. {{verdict:temperature-rouge}}
    - Non : passez à la question 3.
-3. La perte est-elle légère, juste après un plein d'une essence moins bonne que d'habitude ?
+3. La perte est-elle légère, juste après un plein d'essence d'un indice (95, 98) plus bas que celui de votre notice ?
    - Oui : roulez à régime moyen, et rajoutez la bonne essence dès que possible. {{verdict:ligne-7}}
    - Non : passez à la question 4.
 4. Essence ou diesel ?
@@ -272,17 +280,21 @@ Au garage, le code gardé par la voiture met sur la piste : [P0299](/codes-defau
 
 ## Un voyant est allumé
 
-Voyant moteur : la consigne de chaque marque est sur la page [voyant moteur](/voyants/moteur/). Sur un diesel, un voyant de préchauffage qui clignote signale lui aussi un défaut de la gestion du moteur ({{cite:notice-seat-ibiza|p. 289}}). Voyez alors la page [voyant de préchauffage](/voyants/prechauffage/).
+Voyant moteur orange : la consigne de chaque marque est sur la page [voyant moteur](/voyants/moteur/). Sur un diesel, un voyant de préchauffage qui clignote signale lui aussi un défaut de la gestion du moteur ({{cite:notice-seat-ibiza|p. 289}}). Voyez alors la page [voyant de préchauffage](/voyants/prechauffage/).
+
+{{cas:8}}
 
 {{cas:4}}
 
-Ces trois lettres veulent dire « Electronic Power Control ». Sur une Seat Ibiza, le voyant s'allume au contact, puis s'éteint quand le moteur tourne ({{cite:notice-seat-ibiza|p. 288}}). Les autres notices lues n'en parlent pas : sur une Volkswagen ou une Audi, ouvrez la vôtre.
+Ces trois lettres veulent dire « Electronic Power Control ». Sur une Seat Ibiza, le voyant s'allume au contact, puis s'éteint quand le moteur tourne ({{cite:notice-seat-ibiza|p. 288}}). Les autres notices lues n'en parlent pas : sur une autre voiture, ouvrez la vôtre.
 
-## L'aiguille de température est dans le rouge
+## Le moteur chauffe trop : voyant rouge, aiguille ou vapeur
 
-Un moteur trop chaud peut perdre de la puissance ({{cite:notice-toyota-yaris|p. 322}}). Regardez l'aiguille avant de chercher une autre panne.
+Un moteur trop chaud peut perdre de la puissance ({{cite:notice-toyota-yaris|p. 322}}). Regardez le voyant et l'aiguille avant de chercher une autre panne.
 
 {{cas:3}}
+
+De la vapeur ou de la fumée sort du capot ? Coupez le contact, éloignez-vous de la voiture et appelez un garage ou l'assistance ({{cite:notice-renault-clio-5|p. 386}} ; {{cite:notice-dacia-sandero-3|p. 348-349}}).
 
 Couper le moteur ou non, vérifier le bocal, repartir : tout est sur la page [moteur qui surchauffe](/moteur-qui-surchauffe/).
 

@@ -19,7 +19,7 @@
 id: voiture-qui-broute
 title: "Voiture qui broute : causes, et peut-on encore rouler ?"
 h1: "Ma voiture broute ou donne des à-coups : que faire ?"
-description: "À-coups au démarrage, à l'accélération ou en roulant, essence ou diesel : quand vous arrêter, ce que dit le voyant moteur, les pannes et leur prix."
+description: "Voiture qui broute ou qui donne des à-coups, essence ou diesel : quand vous arrêter, ce que dit le voyant moteur, les pannes et leur prix."
 libelle_court: Voiture qui broute
 question_decision: "Ma voiture broute : puis-je continuer à rouler ?"
 situations:
@@ -62,9 +62,11 @@ situations:
         extrait: "Si vous constatez une panne de combustion, une baisse de puissance ou un fonctionnement irrégulier du moteur, contactez un atelier spécialisé pour faire réviser le véhicule. En règle générale, le témoin de gaz d'échappement s'allume lorsque les symptômes décrits se produisent. […] Par ailleurs, le catalyseur risquerait d'être endommagé par surchauffe."
         verdict: non, arrêt dès que possible
         urgence: immédiate
+  - voyant: moteur-rouge
 voyants:
   - moteur-orange-clignotant
   - moteur-orange-fixe
+  - moteur-rouge
 element_unique: arbre-de-decision
 format: 3
 format3:
@@ -79,7 +81,7 @@ format3:
         libelle: Choisir ma voiture
     - place: haut
       ligne: 2
-      titre: "Le voyant moteur est allumé, sans clignoter"
+      titre: "Le voyant moteur orange est allumé, sans clignoter"
       consigne: "Arrêtez-vous dès que c'est sans danger. La suite dépend de votre voiture."
       suite: "Ne repartez que si votre notice le permet, prudemment et droit au garage ; sinon, appelez un garage ou l'assistance."
       lien:
@@ -100,10 +102,15 @@ format3:
       titre: "Diesel, sans voyant moteur"
       consigne: "Arrêtez-vous dans un endroit sûr."
       suite: "Faites contrôler la voiture par un garage avant de reprendre la route : le catalyseur peut s'abîmer, là aussi."
+    - place: question
+      ligne: 5
+      titre: "Voyant moteur rouge"
+      consigne: "Arrêtez-vous dès que c'est sans danger, coupez le moteur, ne redémarrez pas."
+      suite: "Appelez un garage ou l'assistance. Même consigne si la voiture affiche « Risque casse moteur »."
   note_prix: "Montant relevé en décembre 2026 chez deux éditeurs au moins, pièce et main-d'œuvre comprises. « Selon la panne » : demandez un devis. D'autres causes sont possibles."
   sommaire:
-    - vers: Trois questions pour savoir quoi faire
-      libelle: Trois questions pour décider
+    - vers: Deux questions pour savoir quoi faire
+      libelle: Deux questions pour décider
     - vers: "Pourquoi ne pas continuer comme ça ?"
       libelle: Pourquoi s'arrêter
     - vers: Ça broute à quel moment ?
@@ -112,8 +119,7 @@ format3:
       libelle: Les pannes et leur prix
     - vers: "À dire au garage"
       libelle: À dire au garage
-  ensuite:
-    voiture-qui-tremble: "La voiture, le volant ou la pédale tremble"
+  ensuite: {}
 illustration:
   fichier: broute-voyant-moteur
   alt: "Le voyant moteur orange, fixe ou clignotant : quand la voiture broute, c'est le premier voyant à regarder"
@@ -188,19 +194,20 @@ causes:
     prix: selon la panne
 ---
 
-## Trois questions pour savoir quoi faire
+## Deux questions pour savoir quoi faire
 
 {{arbre}}
 
-1. Le voyant moteur clignote-t-il ?
-   - Oui : levez le pied. {{verdict:moteur-orange-clignotant}}
-   - Non : passez à la question 2.
-2. Est-il allumé, sans clignoter ?
-   - Oui : c'est lui qui décide. {{verdict:moteur-orange-fixe}}
-   - Non : passez à la question 3.
-3. Essence ou diesel ?
+1. Que montre le voyant moteur ?
+   - Il clignote : levez le pied. {{verdict:moteur-orange-clignotant}}
+   - Il est orange, sans clignoter. {{verdict:moteur-orange-fixe}}
+   - Il est rouge : coupez le moteur, et ne redémarrez pas. {{verdict:moteur-rouge}}
+   - Il est éteint : passez à la question 2.
+2. Essence ou diesel ?
    - Essence : arrêtez-vous dans un endroit sûr et faites contrôler la voiture avant de repartir. {{verdict:ligne-3}}
    - Diesel : arrêtez-vous aussi dans un endroit sûr et faites contrôler la voiture avant de repartir. {{verdict:ligne-4}}
+
+{{cas:5}}
 
 ## Pourquoi ne pas continuer comme ça ?
 
@@ -212,11 +219,15 @@ Sur un diesel, seule la notice de la Seat Ibiza donne une consigne : l'atelier, 
 
 ## Ça broute à quel moment ?
 
+C'est le volant, la pédale de frein ou toute la voiture qui tremble ? Voyez plutôt la page [voiture qui tremble](/voiture-qui-tremble/).
+
 ### Au démarrage, quand vous relâchez l'embrayage
 
-La voiture vibre à chaque départ, puis roule bien ? C'est peut-être l'embrayage. Son fabricant LuK cite une garniture salie par de l'huile, une fourchette ou une butée usée, ou un volant moteur usé ({{cite:luk-diagnostic-embrayage-2017|p. 16-22}}).
+La voiture vibre à chaque départ, puis roule bien ? C'est peut-être l'embrayage. LuK, un fabricant d'embrayages, cite une garniture salie par de l'huile ou de la graisse, une fourchette ou une butée usée ({{cite:luk-diagnostic-embrayage-2017|p. 16-22}}).
 
 Faites-le contrôler par un garage. Dans le doute, suivez la consigne du haut de la page.
+
+Avant d'accepter un volant moteur neuf, demandez ce qui est usé : d'après LuK, le broutage ne vient pas d'une panne du volant bimasse ({{cite:luk-diagnostic-embrayage-2017|p. 16}}).
 
 ### À l'accélération
 
