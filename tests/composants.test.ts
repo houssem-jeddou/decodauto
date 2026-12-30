@@ -315,7 +315,7 @@ describe('page de démonstration (tests/demo/voyant-huile.md, vraies données)',
     const html = sectionSources(citees, demo.contexte.sources);
     for (const id of citees.keys()) assert.match(html, new RegExp(`data-source-id="${id}"`));
     // Le dépannage automatique (page d'arrêt) cite ses textes : ils sont dans la liste.
-    assert.ok(citees.has('arrete-2025-12-08-depannage-autoroute'));
+    assert.ok(citees.has('arrete-2026-12-23-depannage-autoroute'));
     // Sa consigne de sécurité (demande de changement n° 39) aussi : l'article R416-19 du code de la route.
     assert.ok(citees.has('code-de-la-route-r416-19'));
     assert.match(html, /Consulté le \d{2}\/\d{2}\/\d{4}/);
