@@ -131,6 +131,8 @@ function mesurerDansLaPage(): Omit<MesurePage, 'adresse' | 'largeur' | 'police' 
   // Page de tous les voyants au format 3 : les dessins à toucher ouvrent la page (première rangée : ceux qui ont le haut du premier).
   const dessins = format3 ? [...document.querySelectorAll('[data-outil-index] .lampes a')] : [];
   const rang = dessins.filter((a) => Math.abs(a.getBoundingClientRect().top - (dessins[0]?.getBoundingClientRect().top ?? 0)) < 2).map((a) => bas(a) ?? 0);
+  // Page informative : la consigne de la première situation suit la réponse, sauf quand les gestes viennent d'abord (niveau d'huile).
+  const gestesDAbord = arbre !== null && premiere !== null && (arbre.compareDocumentPosition(premiere) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0;
   return {
     policeChargee: [...document.fonts].some((f) => f.status === 'loaded'),
     largeurPage: document.documentElement.scrollWidth,
@@ -139,6 +141,7 @@ function mesurerDansLaPage(): Omit<MesurePage, 'adresse' | 'largeur' | 'police' 
     encadre: el('[data-encadre-decision]') !== null,
     basSignature: format3 ? bas(el('.signature')) : null,
     basReponse: bas(el('[data-reponse-directe]')),
+    basConsigne: format3 && !gestesDAbord ? bas(premiere?.querySelector('.fais') ?? null) : null,
     basPremierRang: rang.length === 0 ? null : Math.max(...rang),
     basVerdictUrgence: basDe(['.situation', '.verdict', '.urgence']),
     basPremiereSituation: format3 ? bas(premiere) : basDe(['.situation', '.verdict', '.urgence', '.action']),

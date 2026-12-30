@@ -20,8 +20,8 @@
 // format 3 (data-format="3"), avec ces règles :
 //  - police, débordement, bandeau sur une rangée et sommaire au-delà de six écrans : comme au format 2 ;
 //  - à 375 × 667 : la signature, qui porte la mention « rédigé par une IA », est complète dans le premier écran ; la première
-//    situation aussi (consigne et suite, règle 2a), ou la réponse directe sur une page informative (ses situations viennent
-//    après les gestes : partie 5.1 de la demande), ou la première rangée de dessins sur la page de tous les voyants (le lecteur
+//    situation aussi (consigne et suite, règle 2a), ou, sur une page informative, la réponse directe et la consigne de la première
+//    situation (demande n° 51, §10 ; la réponse seule quand les gestes viennent d'abord, comme sur « niveau d'huile »), ou la première rangée de dessins sur la page de tous les voyants (le lecteur
 //    touche le sien, la consigne vient ensuite : demande de changement n° 51, §9) ;
 //  - haut du visuel et des étapes : donnés, et signalés aux mêmes seuils ; la présence du visuel relève de FORMAT3-VISUEL.
 // ---------------------------------------------------------------------------------------------
@@ -63,6 +63,8 @@ export interface MesurePage {
   basSignature?: number | null | undefined;
   /** Bas de la réponse directe (page informative), sinon null. */
   basReponse: number | null;
+  /** Bas de la consigne de la première situation au format 3 ; null si les gestes d'un tutoriel viennent avant elle. */
+  basConsigne?: number | null | undefined;
   /** Bas de la première rangée de dessins à toucher (page de tous les voyants au format 3), sinon null. */
   basPremierRang?: number | null | undefined;
   /** Bas du verdict et de l'urgence de la première ligne de l'encadré. */
@@ -150,9 +152,14 @@ function evaluerPremierEcranFormat3(m: MesurePage): ConstatMesure[] {
   };
   dansLEcran(m.basSignature, 'signature complète, avec la mention « rédigé par une IA »,', 'demande de changement n° 49');
   if (!m.encadre) return constats;
-  if (m.basReponse !== null) dansLEcran(m.basReponse, 'réponse directe complète', 'demande de changement n° 49, page informative');
-  else if (m.basPremierRang !== null && m.basPremierRang !== undefined) dansLEcran(m.basPremierRang, 'première rangée de dessins complète', 'règle 2a, page de tous les voyants : demande de changement n° 51');
-  else dansLEcran(m.basPremiereSituation, 'première situation complète', 'règle 2a');
+  if (m.basReponse !== null) {
+    dansLEcran(m.basReponse, 'réponse directe complète', 'demande de changement n° 49, page informative');
+    if (m.basConsigne !== null && m.basConsigne !== undefined) dansLEcran(m.basConsigne, 'consigne de la première situation complète', 'demande de changement n° 51, page informative');
+  } else if (m.basPremierRang !== null && m.basPremierRang !== undefined) {
+    dansLEcran(m.basPremierRang, 'première rangée de dessins complète', 'règle 2a, page de tous les voyants : demande de changement n° 51');
+  } else {
+    dansLEcran(m.basPremiereSituation, 'première situation complète', 'règle 2a');
+  }
   return constats;
 }
 

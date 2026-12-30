@@ -125,6 +125,15 @@ describe('FORMAT3-MESURES : premier écran des pages au format 3 (demande de cha
     assert.deepEqual(messages({ ...moteur, largeur: 320, largeurPage: 320, basPremiereSituation: 900 }), [], 'seulement à 375 px');
   });
 
+  test('page informative dont les situations suivent la réponse : la consigne de la première est au premier écran (demande n° 51, lot 3)', () => {
+    // Loi montagne, mesures du 30/12/2026, police chargée puis de secours.
+    const loi: Partial<MesurePage> = { ...moteur, basSignature: 298, basReponse: 482, basConsigne: 619, basPremiereSituation: 756, basEncadre: 1400, hautIllustration: 1432, hauteurPage: 12534 };
+    assert.deepEqual(messages(loi), []);
+    assert.deepEqual(messages({ ...loi, police: 'secours', policeChargee: false, basConsigne: 645, basPremiereSituation: 781 }), []);
+    assert.match(messages({ ...loi, basConsigne: 668 })[0] ?? '', /consigne de la première situation complète à 668 px : 667 au plus/);
+    assert.deepEqual(messages({ ...niveau, basConsigne: null }), [], 'niveau d\'huile : les gestes viennent d\'abord');
+  });
+
   test('page de tous les voyants : la première rangée de dessins au premier écran, à la place de la première situation (demande n° 51)', () => {
     // Mesures du 30/12/2026, police chargée puis de secours.
     const tous: Partial<MesurePage> = { ...moteur, basSignature: 268, basPremierRang: 529, basPremiereSituation: 5017, basEncadre: 10188, hautIllustration: 10558, hauteurPage: 14659 };
