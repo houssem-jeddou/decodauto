@@ -161,7 +161,7 @@ export const EMPREINTES_PARTAGE: Readonly<Record<string, { source: string; image
   'huile-5w30': { source: '928b363e2c3265a2302b7fbe77645817a645cc9379e628aa307408a98804472c', image: '14243cfd7b31ca12a5b49855f1c0930d8615fafeed0a2bc47b1ea2c904ff71a7' },
   'huile-5w40': { source: '52c1b659b41d6ebc74411b981637edcc37ea39f3e620546f99adc0947045ddfb', image: '25800467ef009ed1018e4a0450dbafd8a53c161e647ba8389a3d27ff6717e97f' },
   'huile-moteur': { source: '5c35315f33f11467de2aad7e1701e14c4147a9fdb2515803f45729b4953cbc70', image: '2299abfdf35e483a633b6e590ce89d2266ac6f392d8e6e8bedf9badd2b9a87d3' },
-  'liquide-de-frein': { source: 'caea110ebd127c4c9cd058277de120f438a0d9113a9c4957cc2ea65e7f891450', image: '1552745d2ef0013a0b50e9a790ed9e39b60fd9c2568d9fed96640f29a6fb657f' },
+  'liquide-de-frein': { source: '64fe1cf2d727a53ca47e91748e718d832a6c17f8e065586a0cb2d61923f9ee26', image: 'd49fa1a8d7871a46d961a42b7a5db461f59bf9ea9878e0d29bb0b3ceda61ed2d' },
   'liquide-de-refroidissement': { source: '70862b3c04ac6c4cc6ee3ce6f9612b03724058b45f8ae57859f162fd23c93bcd', image: '680c1456339e776cbd335ac921409d75ed4b5c8a483a282e060c5739be995c2b' },
   'loi-montagne': { source: '0d7bcaa915d5ebfdf7b6f85d4444f8293959e1b91ca5cbf43f90315d2c803d51', image: 'be5d573010dd0cacf892e23dd641d86279775cd84a668b8dc8cecabf3842956a' },
   'moteur-puretech': { source: '729ec0d24fb56915570d47dc1c0300a5e2721817a313df94b8e06197c49b3893', image: '11a223f3a8c78617c4e80a5b87a60fcc7b91e9365e49c047bc97913f46b08eec' },
