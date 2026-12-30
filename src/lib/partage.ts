@@ -154,6 +154,7 @@ export const EMPREINTES_PARTAGE: Readonly<Record<string, { source: string; image
   'code-p0299': { source: '52e83f96bb0051eacdd52e4697d64b59c279c22eb0f189d471297cca0743412c', image: '128242356b8153d05031a215f2d89290395b11bb23a9043afe2dd9755258ee5d' },
   'code-p0420': { source: '24e6373c645d3707d6fe2e5c29a5c6b71e37a8107587f120ad08dec17fefc2b6', image: '3d7ade005dc2c8e33b034567b0e1f911a8fe945a199423aaa0c69950dca18a94' },
   'contre-visite-controle-technique': { source: 'efc01c9bee829315235109cfed11977a1935e8a9283382aa207f3625ec108787', image: '40d3e698c234d438faec1865e45b43f65c24b2be7f7ecb67f2ebf7772ab38df5' },
+  'controle-technique-voiture-neuve': { source: '053b8684aba03d21e26562e4ced9f53b03b2a81d0de77a803a9c4e6159267c29', image: 'f41bf94c46e949e4d9153be9457ef2dd629837de95edaa2d9e90b488f8cc5c2d' },
   'decodauto': { source: '967e112f9accd58d7ad25a8c79f89148dfc4de7216953e437a17ef10249b6795', image: '64b69dc5b434f8e89385013e9614ca2c042ec8d9a898a4710f02891892f3e51d' },
   'fumee-echappement': { source: '9ba4953ef3d9fc3d760ae9ae48b9f437e5df1b5de68f2d0390e861662a54d02d', image: '4e8a955272a4cc7cc6a90749899b3456c9c3371cccfe6e3a5395d35e84664b42' },
   'huile-10w40': { source: '899fe96def42fa1b40d4b14b1078b49149bbc88fcfcf3e9ae9aae886c7cd3ce3', image: 'e280ddff484c2c38d2a90326ab132db9743b293e2ad23cdaefe83f5a259b780c' },

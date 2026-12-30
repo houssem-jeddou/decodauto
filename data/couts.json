@@ -71,6 +71,11 @@
       "tranche": "entretien"
     },
     {
+      "id": "controle-technique",
+      "libelle": "Contrôle technique",
+      "tranche": "entretien"
+    },
+    {
       "id": "appoint-additif-fap",
       "libelle": "Appoint d'additif du filtre à particules (au garage)",
       "tranche": "entretien"
@@ -393,6 +398,17 @@
       "verifie_le": "2026-12-24",
       "reverifier_apres_jours": 30,
       "validation": "97c41572c557e12a5f17f9a4ae604e7b2eefb51194b64e9778f96cf465fc6292"
+    },
+    {
+      "id": "amende-controle-technique",
+      "texte": "Sans contrôle technique valable, vous risquez une amende, en général forfaitaire, de 135 €",
+      "sources": [
+        "code-de-la-route-r323-1",
+        "code-de-procedure-penale-r49",
+        "service-public-controle-technique"
+      ],
+      "verifie_le": "2026-12-30",
+      "reverifier_apres_jours": 90
     }
   ],
   "prises_en_charge": [

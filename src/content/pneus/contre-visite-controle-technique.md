@@ -99,9 +99,10 @@ cout_probable:
 sources:
   - arrete-1991-06-18-controle-technique
   - code-de-la-route-r323-1
+  - code-de-procedure-penale-r49
 auteur: houssem-jeddou
 date_publication: 2026-11-17
-date_modification: 2026-11-21
+date_modification: 2026-12-30
 date_revue: 2026-11-17
 prochaine_revue: 2027-05-17
 # Encadré de décision (question, réponse directe, lignes, coût probable) validé par Houssem le 17/11/2026 à 15 h 05
@@ -171,7 +172,7 @@ Certains de ces points sont des voyants : voyez les pages [voyant moteur](/voyan
 
 Le propriétaire n'est autorisé à mettre ou maintenir sa voiture en circulation qu'après un contrôle technique qui a vérifié son bon état de marche et d'entretien. Le faire sans avoir satisfait aux obligations de contrôle technique est puni de l'amende prévue pour les contraventions de la quatrième classe, et l'immobilisation peut être prescrite ({{cite:code-de-la-route-r323-1|article R323-1}}).
 
-Si la voiture n'est pas présentée aux contrôles obligatoires, ou si les réparations prescrites ne sont pas faites, la mise en fourrière peut aussi être prescrite. La page ne donne pas de montant : aucun texte relu ne le fixe pour ce cas.
+Si la voiture n'est pas présentée aux contrôles obligatoires, ou si les réparations prescrites ne sont pas faites, la mise en fourrière peut aussi être prescrite. L'amende forfaitaire de cette classe est de 135 € ({{cite:code-de-procedure-penale-r49|article R49}}). Pour connaître la date de votre prochain contrôle, voyez la page [date du contrôle technique](/controle-technique-voiture-neuve/).
 
 ## Résultat du contrôle : ce que vous pouvez faire
 
