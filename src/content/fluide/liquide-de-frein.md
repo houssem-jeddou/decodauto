@@ -12,13 +12,16 @@
 #   pas cité sur la page.
 # - Requête principale « liquide de frein » : demande de changement n° 37 (travaux/etape-11/lot-c3), proposée.
 # - Illustration : `liquide-frein-reservoir`, dessinée pour cette page (travaux/etape-11/generer-illustrations.py).
+# Format 3 le 30/12/2026 (demande de changement n° 51, lot 3) : mêmes title et H1 ; réponse directe, situations, texte et prix
+#   récrits, jamais validés : à valider par Houssem avec le lot 3. Corrigé : la notice Dacia Sandero 3 (p. 299) demande aussi
+#   de contrôler le niveau souvent, et dès que le freinage change ; le tableau disait qu'elle ne donnait pas de fréquence.
 id: liquide-de-frein
 title: "Liquide de frein : niveau, quel liquide et quand le changer"
 h1: "Liquide de frein : niveau bas, quel liquide mettre et quand le remplacer ?"
-description: "Niveau sous le mini ou en baisse rapide : arrêtez-vous et faites appel à un spécialiste. Le liquide se change à l'échéance du plan d'entretien."
+description: "Niveau de liquide de frein bas : quand s'arrêter, quel liquide mettre (DOT 4 ou autre, selon votre voiture), quand le changer et à quel prix."
 libelle_court: Liquide de frein
 question_decision: "Puis-je rouler si le niveau de liquide de frein baisse, et quand faut-il le changer ?"
-reponse_directe: "Si le niveau passe sous le repère mini ou baisse vite, arrêtez-vous : selon la notice Seat Ibiza, le circuit n'est peut-être plus étanche. Le liquide se change à l'échéance du plan d'entretien."
+reponse_directe: "Le niveau est sous le repère MIN, ou il baisse vite ? Arrêtez-vous : le circuit de freinage fuit peut-être. Mettez seulement le liquide que demande votre notice, et faites-le changer quand le carnet d'entretien le prévoit."
 situations:
   - situation: "Au réservoir, le niveau de liquide de frein est sous le repère mini, ou il a nettement baissé en peu de temps"
     voyant_lie: frein-rouge
@@ -64,7 +67,7 @@ situations:
         verdict: oui avec précautions
         urgence: sous quelques jours
       - source: notice-renault-clio-5
-        emplacement: "p. 336, « Liquide de freins »"
+        emplacement: "p. 336-337, « Liquide de freins »"
         extrait: "Le niveau baisse normalement en même temps que l'usure des garnitures, mais il ne doit jamais descendre en dessous de la cote d'alerte \"MINI\". […] En cas de baisse anormale ou répétée du niveau, consultez un Représentant de la marque."
         verdict: oui avec précautions
         urgence: sous quelques jours
@@ -77,11 +80,50 @@ situations:
 voyants:
   - frein-rouge
 element_unique: tableau
-format: 2
+format: 3
+format3:
+  cas:
+    - place: haut
+      ligne: 1
+      dessin: bocal-bas
+      titre: "Le niveau est sous le MIN, ou il a baissé vite"
+      consigne: "Ne démarrez pas, ou arrêtez-vous dès que c'est sans danger."
+      suite: "Le circuit de freinage fuit peut-être. Appelez un garage ou l'assistance pour vous dépanner."
+    - place: haut
+      ligne: 3
+      titre: "Le voyant de freinage rouge est allumé"
+      consigne: "Arrêtez-vous dès que c'est sans danger, et ne repartez pas."
+      suite: "Appelez un garage ou l'assistance. Même si vous rajoutez du liquide de frein, la voiture ne doit pas rouler tant que ce voyant reste allumé."
+      lien:
+        page: voyant-frein
+        libelle: Voir pour ma voiture
+    - place: haut
+      ligne: 2
+      dessin: bocal-baisse
+      titre: "Il baisse, mais reste au-dessus du MIN"
+      consigne: "Vous pouvez rouler. Faites contrôler les plaquettes dans les jours qui viennent."
+      suite: "Elles s'usent, et le niveau descend avec elles. S'il continue de baisser, montrez la voiture à un garage de la marque."
+  note_prix: "Montants relevés en décembre 2026 chez deux éditeurs au moins, pièce et main-d'œuvre comprises. « Selon la panne » : tout dépend de l'endroit de la fuite, demandez un devis."
+  sommaire:
+    - vers: Quel liquide de frein pour votre voiture ?
+      libelle: Quel liquide mettre
+    - vers: Où lire le niveau ?
+      libelle: Où lire le niveau
+    - vers: "Le niveau baisse : est-ce normal ?"
+      libelle: Le niveau baisse
+    - vers: Rajouter du liquide de frein
+      libelle: En rajouter
+    - vers: Quand changer le liquide de frein, et par qui ?
+      libelle: Quand le changer
+    - vers: Ce que ça coûte
+      libelle: Ce que ça coûte
+  ensuite:
+    liquide-de-refroidissement: "Vérifier le liquide de refroidissement"
+    niveau-huile: "Vérifier le niveau d'huile"
 illustration:
   fichier: liquide-frein-reservoir
   alt: "Sous le capot, le petit réservoir de liquide de frein posé sur le maître-cylindre, avec son bouchon et ses repères MAX et MIN sur le côté : le niveau se lit à travers la paroi, entre les deux"
-  legende: "Le niveau se lit sur le réservoir, entre les repères mini et maxi, sans ouvrir le bouchon. Sous le mini, ou s'il baisse vite, voyez l'encadré. Les repères et leur nom varient selon la voiture."
+  legende: "Le niveau se lit entre les deux repères, sans ouvrir le bouchon. Leur nom change d'une voiture à l'autre : MIN et MAX, ou MINI et MAXI."
 normes:
   - "La norme que demande la notice de votre voiture, d'un bidon scellé (Peugeot 208, Citroën C3, Renault Clio 5, Dacia Sandero 3) ; un liquide neuf (Seat Ibiza)"
   - "DOT4 chez Peugeot 208 et Citroën C3"
@@ -96,10 +138,6 @@ quand_changer:
     - notice-renault-clio-5
     - notice-dacia-sandero-3
 cout_probable:
-  pieces:
-    - liquide-de-frein
-    - plaquettes-et-disques
-    - circuit-de-freinage
   base_de_calcul: "La dépense va du remplacement du liquide et des plaquettes (entretien) à la réparation du circuit de freinage, quand il n'est plus étanche : c'est la cause que donne la notice Seat Ibiza pour un niveau qui baisse vite. Les notices Peugeot 208 et Citroën C3 relient un niveau bas à l'usure des plaquettes."
   sources:
     - notice-seat-ibiza
@@ -128,62 +166,83 @@ prochaine_revue: 2027-11-17
 # Encadré de décision (question, réponse directe, lignes, coût probable) validé par Houssem le 17/11/2026 à 15 h 05
 # (heure de Tunis), avec les faits du texte (lot C3, travaux/etape-11/lot-c3/paquet-liquide-de-frein.md).
 validation: ea121208896ca344481f4d5d9cf8ee9f1617c8bfa023d201f1ec3c3919887b52
+causes:
+  - cause: "Changer le liquide de frein"
+    explication: "Un garage le remplace quand le carnet d'entretien le prévoit."
+    pieces:
+      - liquide-de-frein
+  - cause: "Des plaquettes usées"
+    explication: "Le niveau baisse à mesure qu'elles s'usent."
+    pieces:
+      - plaquettes-et-disques
+  - cause: "Une fuite du circuit de freinage"
+    explication: "Le niveau baisse vite, ou passe sous le MIN. Ne roulez pas."
+    pieces:
+      - circuit-de-freinage
+    prix: selon la panne
 ---
 
-## Niveau de liquide de frein sous le mini ou qui baisse vite : puis-je rouler ?
+## Quel liquide de frein pour votre voiture ?
 
-{{repere:ligne-1}}
-
-{{verdict:ligne-1}}, selon l'encadré. Selon la notice Seat Ibiza, un niveau qui passe sous le repère mini, ou qui baisse nettement en peu de temps, peut vouloir dire que le circuit de freinage n'est plus étanche : elle demande de faire appel à un spécialiste en mesure de dépanner la voiture ({{cite:notice-seat-ibiza|p. 299}}).
-
-Un niveau bas allume aussi le voyant de freinage rouge. Pour ce voyant, les cinq notices de sa ligne de base demandent de s'arrêter ou de ne pas continuer à rouler : c'est son niveau que prend la ligne de l'encadré. La page [voyant frein](/voyants/frein/) explique ce voyant et ses autres causes.
-
-## Le niveau baisse, mais reste au-dessus du mini
-
-{{repere:ligne-2}}
-
-{{verdict:ligne-2}}, selon l'encadré. Selon les notices Renault Clio 5 et Dacia Sandero 3, le niveau baisse normalement à mesure que les garnitures de frein s'usent, mais il ne doit jamais descendre sous la cote d'alerte mini ; en cas de baisse anormale ou répétée, elles demandent de consulter un représentant de la marque ({{cite:notice-renault-clio-5|p. 336}} ; {{cite:notice-dacia-sandero-3|p. 299}}).
-
-Les notices Peugeot 208 et Citroën C3 demandent un niveau proche du repère maxi ; sinon, de vérifier l'état d'usure des plaquettes de frein ({{cite:notice-peugeot-208|p. 166}} ; {{cite:notice-citroen-c3|p. 113}}).
-
-Le niveau se lit au réservoir, contact coupé et voiture à plat, entre les repères mini et maxi. La notice Renault Clio 5 demande de le contrôler souvent, et chaque fois que le freinage semble différent, même légèrement.
-
-## Niveau bas signalé au tableau de bord
-
-{{repere:frein-rouge}}
-
-{{verdict:frein-rouge}}, selon l'encadré. La notice Seat Ibiza précise qu'un témoin du combiné indique aussi le niveau de liquide de frein ({{cite:notice-seat-ibiza|p. 299}}).
-
-## Quel liquide de frein mettre : DOT 4 ?
-
-Celui que demande la notice de votre voiture. Les notices Peugeot 208 et Citroën C3 demandent uniquement du liquide de freins DOT4, provenant d'un bidon scellé. La notice Seat Ibiza demande un liquide conforme à la norme VW 501 14, sinon un liquide de haute qualité conforme à la norme DIN ISO 4925 CLASS 4 ou à la norme américaine FMVSS 116 DOT 4 ({{cite:notice-peugeot-208|p. 166}} ; {{cite:notice-citroen-c3|p. 113}} ; {{cite:notice-seat-ibiza|p. 299}}).
-
-Les notices Renault Clio 5 et Dacia Sandero 3 ne donnent pas de norme : elles demandent un liquide agréé par les services techniques de la marque, prélevé d'un bidon scellé. Selon la notice Seat Ibiza, le liquide doit être neuf ({{cite:notice-renault-clio-5|p. 336-337}} ; {{cite:notice-dacia-sandero-3|p. 299}}).
-
-## Faire l'appoint de liquide de frein : précautions
-
-La notice Peugeot 208 demande de nettoyer le bouchon avant de le retirer pour faire l'appoint. La notice Seat Ibiza demande de garder le liquide dans son bidon d'origine fermé, hors de portée des enfants, car il est toxique, et de ne pas le laisser toucher la peinture, qu'il abîme.
-
-Si le niveau baisse vite ou passe sous le repère mini, suivez la ligne de l'encadré.
-
-## Quand changer le liquide de frein ?
-
-À l'échéance du plan ou du document d'entretien de votre voiture : les notices Peugeot 208, Citroën C3, Renault Clio 5 et Dacia Sandero 3 y renvoient, sans donner de durée ni de kilométrage. Selon la notice Seat Ibiza, un liquide ancien, avec des freins très sollicités, peut former des bulles de vapeur qui allongent nettement la distance de freinage ({{cite:notice-seat-ibiza|p. 299}}).
-
-## Remplacement du liquide de frein : par qui ?
-
-La notice Seat Ibiza recommande de faire remplacer le liquide de frein par un service technique. Selon les notices Renault Clio 5 et Dacia Sandero 3, toute intervention sur le circuit hydraulique impose de remplacer le liquide, par un spécialiste ({{cite:notice-seat-ibiza|p. 299}} ; {{cite:notice-renault-clio-5|p. 336-337}} ; {{cite:notice-dacia-sandero-3|p. 299}}).
-
-## Ce que dit chaque notice sur le liquide de frein
+Celui que demande sa notice, et pas un autre. DOT 4 est une norme : cherchez la même sur le bidon.
 
 {{tableau}}
 
-| Notice | Liquide à mettre | Contrôle du niveau | Niveau bas | Remplacement |
-|---|---|---|---|---|
-| Peugeot 208 | DOT4, d'un bidon scellé | Proche du repère maxi | Vérifier l'usure des plaquettes | Plan d'entretien du constructeur |
-| Citroën C3 | Comme Peugeot 208 | Comme Peugeot 208 | Comme Peugeot 208 | Comme Peugeot 208 |
-| Renault Clio 5 phase 2 | Agréé par les services techniques de la marque, d'un bidon scellé | Souvent, et à chaque différence de freinage ; contact coupé, sur sol horizontal | Jamais sous la cote d'alerte mini ; baisse anormale ou répétée : représentant de la marque | Document d'entretien ; après toute intervention sur le circuit hydraulique, par un spécialiste |
-| Dacia Sandero 3 | Comme Renault Clio 5 | La page lue ne donne pas de fréquence de contrôle | Comme Renault Clio 5 | Comme Renault Clio 5 |
-| Seat Ibiza | VW 501 14, sinon DIN ISO 4925 CLASS 4 ou FMVSS 116 DOT 4 ; liquide neuf | Entre les repères ; témoin au combiné | Sous le repère mini ou baisse sensible en peu de temps : spécialiste pour un dépannage | Par un service technique, recommandé |
+| Votre voiture | Le liquide à mettre |
+|---|---|
+| Peugeot 208 (2e génération) | DOT 4, et rien d'autre |
+| Citroën C3 (3e génération) | DOT 4, et rien d'autre |
+| Seat Ibiza (5e génération) | Norme VW 501 14. Introuvable ? DIN ISO 4925 CLASS 4, ou FMVSS 116 DOT 4 |
+| Renault Clio 5 (phase 2) | Un liquide agréé par le constructeur. La notice ne donne pas la norme : demandez-la à un garage de la marque |
+| Dacia Sandero 3 (depuis octobre 2025) | Même réponse que pour la Renault Clio 5 |
+| Une autre voiture | La norme écrite dans sa notice, à la rubrique « Liquide de freins » |
 
-Le tableau résume les notices lues ({{cite:notice-peugeot-208|p. 166}} ; {{cite:notice-citroen-c3|p. 113}} ; {{cite:notice-renault-clio-5|p. 336-337}} ; {{cite:notice-dacia-sandero-3|p. 299}} ; {{cite:notice-seat-ibiza|p. 299}}). La notice Toyota Yaris n'a été lue que pour son voyant du système de freinage. Pour une autre voiture, sa notice fait foi.
+Dans tous les cas, prenez un bidon neuf et encore scellé ({{cite:notice-peugeot-208|p. 166}} ; {{cite:notice-citroen-c3|p. 113}} ; {{cite:notice-seat-ibiza|p. 299}} ; {{cite:notice-renault-clio-5|p. 336-337}} ; {{cite:notice-dacia-sandero-3|p. 299}}).
+
+## Où lire le niveau ?
+
+Sous le capot, sur le côté d'un petit réservoir. Pas besoin de l'ouvrir.
+
+{{illustration}}
+
+1. Garez-vous à plat et coupez le contact.
+2. Ouvrez le capot et cherchez le réservoir : votre notice montre où il est. Ne touchez pas le moteur, il peut être brûlant.
+3. Lisez le niveau sur la paroi. Il doit être entre MIN et MAX, et même près du MAX sur une Peugeot 208 ou une Citroën C3 ({{cite:notice-peugeot-208|p. 166}} ; {{cite:notice-citroen-c3|p. 113}}).
+
+La voiture freine un peu moins bien, même à peine ? Regardez le niveau tout de suite ({{cite:notice-renault-clio-5|p. 336}} ; {{cite:notice-dacia-sandero-3|p. 299}}). Par prudence, faites aussi contrôler les freins, même si la notice ne le demande pas.
+
+## Le niveau baisse : est-ce normal ?
+
+Un peu, oui. Les plaquettes s'usent, et le niveau descend avec elles ({{cite:notice-renault-clio-5|p. 336}} ; {{cite:notice-dacia-sandero-3|p. 299}}). C'est pour cela qu'il faut d'abord les faire contrôler ({{cite:notice-peugeot-208|p. 166}} ; {{cite:notice-citroen-c3|p. 113}}).
+
+Trois signes ne sont pas normaux :
+
+- **Il passe sous le MIN.** Ne roulez pas : le circuit fuit peut-être ({{cite:notice-seat-ibiza|p. 299}}).
+- **Il descend nettement en peu de temps.** Ne roulez pas non plus, pour la même raison.
+- **Il baisse encore et encore.** Montrez la voiture à un garage de la marque ({{cite:notice-renault-clio-5|p. 337}} ; {{cite:notice-dacia-sandero-3|p. 299}}).
+
+Quand il manque trop de liquide, le [voyant de freinage](/voyants/frein/) s'allume en rouge ({{cite:notice-seat-ibiza|p. 251}} ; {{cite:notice-peugeot-208|p. 14}}).
+
+## Rajouter du liquide de frein
+
+Sous le MIN, ou si le niveau baisse vite, en rajouter ne suffit pas : une fuite reste une fuite. Faites-vous dépanner.
+
+Pour un simple complément, entre MIN et MAX :
+
+1. Nettoyez le bouchon avant de l'ouvrir ({{cite:notice-peugeot-208|p. 166}} ; {{cite:notice-citroen-c3|p. 113}}).
+2. Versez le liquide que demande votre notice, sans dépasser le MAX.
+3. Refermez le réservoir, puis le bidon.
+
+Ce liquide est toxique : gardez-le dans son bidon d'origine, hors de portée des enfants. Il attaque aussi la peinture de la voiture ({{cite:notice-seat-ibiza|p. 299}}).
+
+## Quand changer le liquide de frein, et par qui ?
+
+Quand votre carnet d'entretien le prévoit : les notices lues ne donnent ni durée ni kilométrage, elles y renvoient ({{cite:notice-peugeot-208|p. 166}} ; {{cite:notice-citroen-c3|p. 113}} ; {{cite:notice-renault-clio-5|p. 337}} ; {{cite:notice-dacia-sandero-3|p. 299}}). Vous ne trouvez pas la date ? Un garage de la marque vous la donnera.
+
+Ne laissez pas passer l'échéance. Dans un vieux liquide, des bulles de vapeur peuvent se former quand les freins travaillent beaucoup, et la voiture met nettement plus de distance à s'arrêter ({{cite:notice-seat-ibiza|p. 299}}).
+
+Confiez ce travail à un garage : la notice de la Seat Ibiza le recommande. Sur une Renault Clio 5 ou une Dacia Sandero 3, toute réparation du circuit de freinage oblige aussi à changer le liquide ({{cite:notice-renault-clio-5|p. 337}} ; {{cite:notice-dacia-sandero-3|p. 299}}).
+
+## Ce que ça coûte
+
+{{pannes}}

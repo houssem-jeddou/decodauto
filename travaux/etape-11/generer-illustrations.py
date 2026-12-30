@@ -19,7 +19,7 @@ traits clairs, ambre pour « regardez ici »). Brouillon, jamais validé.
   Sandero 3 p. 298, Seat Ibiza p. 298 (relues à l'écran le 17/11/2026, vers 12 h 30).
 - liquide-frein-reservoir (page « liquide de frein ») : à gauche, le petit réservoir posé sur le maître-cylindre, son
   bouchon rond, ses repères MAX et MIN et le niveau lu à travers la paroi ; à droite, le niveau normal (vert) et l'alerte (ambre) :
-  sous le MINI, ou en baisse rapide, renvoi à l'encadré. Notices : Peugeot 208 p. 166, Citroën C3 p. 113, Renault
+  sous le MINI, ou en baisse rapide : ne roulez pas. Notices : Peugeot 208 p. 166, Citroën C3 p. 113, Renault
   Clio 5 phase 2 p. 336-337, Dacia Sandero 3 p. 299, Seat Ibiza p. 299 (relues à l'écran le 17/11/2026, vers 12 h 30).
 - usure-pneu-temoin (page « usure des pneus ») : coupe de la bande de roulement, à gauche neuve (témoin d'usure en
   retrait au fond de la rainure), à droite usée (bande au niveau du témoin : 1,6 mm, en ambre) ; en bas, le repère du
@@ -173,7 +173,7 @@ def liquide_frein_reservoir() -> str:
     p.append(texte(372, 172, "à travers la paroi", taille=24, poids=600, ancre="start"))
     p.append(texte(372, 230, "Sous MIN, ou", taille=24, poids=700, couleur=AMBRE, ancre="start"))
     p.append(texte(372, 260, "baisse rapide :", taille=24, poids=700, couleur=AMBRE, ancre="start"))
-    p.append(texte(372, 290, "voir l'encadré", taille=24, poids=700, couleur=AMBRE, ancre="start"))
+    p.append(texte(372, 290, "ne roulez pas", taille=24, poids=700, couleur=AMBRE, ancre="start"))
     p.append("</svg>")
     return "".join(p)
 
