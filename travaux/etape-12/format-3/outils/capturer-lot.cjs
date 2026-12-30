@@ -23,7 +23,7 @@ const mesurer = () => {
   return {
     premiereSituation: bas('[data-encadre-decision] [data-encadre-ligne]') ?? bas('[data-encadre-ligne]'),
     voitures: haut('[data-voitures]'),
-    visuel: haut('[data-illustration]'),
+    visuel: haut('[data-illustration], figure[data-photo]'),
     longueur: document.documentElement.scrollHeight,
     mots: (document.querySelector('main')?.innerText.match(/[\p{L}\p{N}][\p{L}\p{N}'’.,-]*/gu) ?? []).length,
     deborde: document.documentElement.scrollWidth - innerWidth,

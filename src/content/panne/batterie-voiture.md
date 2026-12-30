@@ -108,7 +108,7 @@ format3:
       dessin: cle
       titre: "Ça ne démarre pas, les voyants faiblissent"
       consigne: "Resserrez les cosses, puis démarrez avec une autre batterie."
-      suite: "Nettoyez-les si elles sont oxydées, et suivez votre notice pour brancher les câbles ou le booster. Rien n'y fait ? Faites contrôler la batterie et le circuit électrique par un garage."
+      suite: "Contact coupé et yeux protégés, nettoyez-les si elles sont oxydées. Pour les câbles ou le booster, suivez votre notice. Rien n'y fait ? Faites contrôler la batterie et le circuit électrique par un garage."
     - place: haut
       ligne: 2
       dessin: batterie
@@ -282,7 +282,13 @@ Les petits trajets, la ville, le froid et la radio moteur arrêté la vident ({{
 
 Vous ne faites que de petits trajets, ou la voiture va rester longtemps sans rouler ? Les notices des Peugeot 208 et Citroën C3 conseillent de [recharger la batterie](/batterie-voiture/recharger/) ({{cite:notice-peugeot-208|p. 188}} ; {{cite:notice-citroen-c3|p. 137}}). Et l'hiver, protégez-la du froid ({{cite:notice-seat-ibiza|p. 302}}).
 
-Regardez aussi les cosses, les deux pinces fixées sur ses bornes : elles doivent être propres et bien serrées ({{cite:notice-seat-ibiza|p. 301}} ; {{cite:notice-citroen-c3|p. 114}}).
+### Les cosses : peut-on les resserrer soi-même ?
+
+Ce sont les deux pinces fixées sur les bornes de la batterie. Elles doivent être propres et bien serrées ({{cite:notice-seat-ibiza|p. 301}} ; {{cite:notice-citroen-c3|p. 114}}).
+
+Sur une Peugeot 208, une Citroën C3, une Renault Clio 5 ou une Dacia Sandero 3, oui : leur notice le demande ({{cite:notice-peugeot-208|p. 13}} ; {{cite:notice-citroen-c3|p. 10}} ; {{cite:notice-renault-clio-5|p. 384}} ; {{cite:notice-dacia-sandero-3|p. 347}}). Coupez le contact, protégez-vous les yeux et le visage, et restez loin de toute flamme : une batterie peut exploser ({{cite:notice-peugeot-208|p. 187}} ; {{cite:notice-renault-clio-5|p. 339}}).
+
+Sur une Seat Ibiza, laissez faire un atelier, comme le demande sa notice ({{cite:notice-seat-ibiza|p. 301}}). Avec une autre voiture, suivez la vôtre, ou appelez un garage.
 
 ## Les pannes possibles, et ce qu'elles coûtent
 

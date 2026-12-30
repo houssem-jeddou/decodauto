@@ -1408,11 +1408,11 @@
   },
   {
     "id": "idgarages-prix-embrayage",
-    "titre": "idGarages — Prix d'un changement d'embrayage",
+    "titre": "idGarages — Prix du remplacement d'un kit d'embrayage",
     "editeur": "idGarages",
     "categorie": "secondaire",
     "nature": "releve-de-prix",
-    "url": "https://www.idgarages.com/fr-fr/prestations/embrayage/prix-d-un-changement-d-embrayage",
+    "url": "https://www.idgarages.com/fr-fr/prestations/embrayage",
     "date_consultation": "2026-12-30"
   },
   {

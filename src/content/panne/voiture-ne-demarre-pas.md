@@ -121,7 +121,7 @@ format3:
       dessin: cle
       titre: "Voyants faibles ou éteints, démarreur muet"
       consigne: "Resserrez les cosses, puis démarrez avec une autre batterie."
-      suite: "Nettoyez-les si elles sont oxydées, et suivez votre notice pour brancher les câbles ou le booster. Rien n'y fait ? Faites contrôler la batterie et le circuit électrique par un garage."
+      suite: "Contact coupé et yeux protégés, nettoyez-les si elles sont oxydées. Pour les câbles ou le booster, suivez votre notice. Rien n'y fait ? Faites contrôler la batterie et le circuit électrique par un garage."
       lien:
         vers: "Voyants faibles ou éteints : pensez à la batterie"
         libelle: Comment faire
@@ -277,6 +277,10 @@ causes:
 Un tableau de bord éteint ou très faible, c'est une batterie à plat ou en fin de vie, ou des cosses desserrées, débranchées ou oxydées. Un circuit électrique en panne donne les mêmes signes ({{cite:notice-renault-clio-5|p. 384}} ; {{cite:notice-dacia-sandero-3|p. 347}}).
 
 Le démarreur tourne lentement et les phares sont faibles ? Regardez aussi la batterie et ses cosses ({{cite:notice-toyota-yaris|p. 319}}).
+
+**Avant de toucher aux cosses**, coupez le contact, protégez-vous les yeux et le visage, et restez loin de toute flamme : une batterie peut exploser ({{cite:notice-peugeot-208|p. 187}} ; {{cite:notice-renault-clio-5|p. 339}}).
+
+Vous ne savez pas faire ? Laissez faire un atelier. C'est aussi ce que demande la notice de la Seat Ibiza ({{cite:notice-seat-ibiza|p. 301}}).
 
 Pour démarrer avec des câbles, suivez votre notice : ils ne se branchent pas partout au même endroit. Sur une Peugeot 208, le câble noir va sur un point de masse, à l'écart de la batterie ({{cite:notice-peugeot-208|p. 187-188}}). Sur une Renault Clio 5, les câbles vont sur un bornier du compartiment moteur ({{cite:notice-renault-clio-5|p. 363-364}}).
 
