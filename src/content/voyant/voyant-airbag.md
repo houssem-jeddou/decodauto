@@ -85,7 +85,7 @@ format3:
             texte: "Allez dans le réseau Peugeot ou un atelier qualifié. La notice ne donne pas de délai ; par prudence, faites-le sans attendre."
           - ligne: 2
             libelle: "OFF"
-            texte: "L'airbag du passager est désactivé, avec sa commande sur OFF. Un siège enfant dos à la route est possible à cette place, sauf si le voyant airbag est allumé aussi."
+            texte: "L'airbag du passager est désactivé, avec sa commande sur OFF. Un siège enfant dos à la route est possible à cette place, sauf si le voyant airbag est allumé aussi. Par prudence, remettez la commande sur ON dès que vous retirez le siège, même si la notice ne le demande pas."
       - id: citroen
         notice: notice-citroen-c3
         marque: Citroën
@@ -97,7 +97,7 @@ format3:
             texte: "Allez dans le réseau Citroën ou un atelier qualifié. La notice ne donne pas de délai ; par prudence, faites-le sans attendre."
           - ligne: 2
             libelle: "OFF"
-            texte: "L'airbag du passager est désactivé, avec sa commande sur OFF. Un siège enfant dos à la route est possible à cette place, sauf si le voyant airbag est allumé aussi."
+            texte: "L'airbag du passager est désactivé, avec sa commande sur OFF. Un siège enfant dos à la route est possible à cette place, sauf si le voyant airbag est allumé aussi. Par prudence, remettez la commande sur ON dès que vous retirez le siège, même si la notice ne le demande pas."
       - id: renault
         notice: notice-renault-clio-5
         marque: Renault
@@ -109,7 +109,7 @@ format3:
             texte: "Consultez au plus tôt un représentant de la marque. Même consigne si le voyant ne s'allume pas du tout quand vous mettez le contact."
           - ligne: 2
             libelle: "OFF"
-            texte: "L'airbag du passager est désactivé, et ce témoin vous le confirme : vous pouvez installer un siège enfant à cette place. Vérifiez impérativement qu'il est allumé quand vous mettez le contact."
+            texte: "L'airbag du passager est désactivé, et ce témoin vous le confirme : vous pouvez installer un siège enfant à cette place. Vérifiez impérativement qu'il est allumé quand vous mettez le contact. Dès que vous retirez le siège, remettez l'airbag sur ON."
       - id: dacia
         notice: notice-dacia-sandero-3
         marque: Dacia
@@ -121,7 +121,7 @@ format3:
             texte: "Consultez rapidement un représentant de la marque. Si « Airbag à contrôler » s'affiche, allez-y au plus tôt, en conduisant avec ménagement."
           - ligne: 2
             libelle: "OFF"
-            texte: "L'airbag du passager est désactivé, et ce témoin vous le confirme : vous pouvez installer un siège enfant à cette place. Vérifiez impérativement qu'il est allumé quand vous mettez le contact."
+            texte: "L'airbag du passager est désactivé, et ce témoin vous le confirme : vous pouvez installer un siège enfant à cette place. Vérifiez impérativement qu'il est allumé quand vous mettez le contact. Dès que vous retirez le siège, remettez l'airbag sur ON."
       - id: seat
         notice: notice-seat-ibiza
         marque: Seat

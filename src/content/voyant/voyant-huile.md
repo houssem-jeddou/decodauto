@@ -132,8 +132,8 @@ format3:
         releve: pages 122, 131, 136, 137 et 331
         consignes:
           - ligne: 1
-            libelle: "Rouge"
-            texte: "Il s'allume avec STOP et un signal sonore. Arrêtez-vous impérativement, coupez le contact et vérifiez le niveau d'huile. S'il est normal, la panne vient d'ailleurs : appelez un représentant de la marque."
+            libelle: "STOP"
+            texte: "Le voyant d'huile s'allume avec STOP et un signal sonore. Arrêtez-vous impérativement, coupez le contact et ne redémarrez pas. Vérifiez le niveau d'huile : s'il est normal, la panne vient d'ailleurs. Appelez un représentant de la marque."
           - ligne: 2
             libelle: "Niveau bas"
             texte: "L'alerte s'affiche au démarrage. Lisez le niveau à la jauge : il ne doit jamais descendre sous le repère « MINI »."
@@ -147,8 +147,8 @@ format3:
         releve: pages 98, 105, 110, 111 et 294
         consignes:
           - ligne: 1
-            libelle: "Rouge"
-            texte: "Il s'allume avec STOP et un signal sonore. Arrêtez-vous impérativement, coupez le contact et vérifiez le niveau d'huile. S'il est normal, la panne vient d'ailleurs : appelez rapidement un représentant de la marque."
+            libelle: "STOP"
+            texte: "Le voyant d'huile s'allume avec STOP et un signal sonore. Arrêtez-vous impérativement, coupez le contact et ne redémarrez pas. Vérifiez le niveau d'huile : s'il est normal, la panne vient d'ailleurs. Appelez rapidement un représentant de la marque."
           - ligne: 2
             libelle: "Niveau bas"
             texte: "L'alerte s'affiche au démarrage. Lisez le niveau à la jauge : il ne doit jamais descendre sous le repère « MINI »."
@@ -163,7 +163,7 @@ format3:
         consignes:
           - ligne: 1
             libelle: "Rouge"
-            texte: "Arrêtez-vous immédiatement, éteignez le moteur et vérifiez le niveau d'huile. S'il est bon et que le voyant clignote, ne repartez pas et ne laissez pas tourner le moteur : appelez un professionnel."
+            texte: "Arrêtez-vous immédiatement, éteignez le moteur et vérifiez le niveau d'huile. S'il est bon, ne repartez pas et ne laissez pas tourner le moteur : appelez un professionnel."
           - ligne: 2
             libelle: "Niveau bas"
             texte: "Le voyant est jaune. Contrôlez immédiatement le niveau, et ajoutez de l'huile dès que possible."

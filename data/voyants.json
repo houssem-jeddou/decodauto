@@ -254,7 +254,7 @@
       {
         "source": "notice-seat-ibiza",
         "emplacement": "p. 294, « Huile moteur », Témoin d'alerte",
-        "extrait": "S'allume en rouge. Arrêtez-vous immédiatement ! La pression d'huile moteur est trop faible. Éteignez le moteur. Vérifiez le niveau d'huile moteur.",
+        "extrait": "S'allume en rouge. Arrêtez-vous immédiatement ! La pression d'huile moteur est trop faible. Éteignez le moteur. Vérifiez le niveau d'huile moteur. […] Si le témoin clignote bien que le niveau d'huile soit correct, ne poursuivez pas votre route. Ne faites pas non plus tourner le moteur au ralenti. Demandez l'aide d'un professionnel.",
         "verdict": "non, arrêt immédiat",
         "urgence": "immédiate",
         "demande": "S’arrêter immédiatement, couper le moteur, vérifier l’huile"
@@ -430,11 +430,11 @@
     "citations": [
       {
         "source": "notice-peugeot-208",
-        "emplacement": "p. 13, « Témoins de couleur rouge », Charge batterie 12 V ; renvoi (1) p. 13",
-        "extrait": "Charge batterie 12 V. Fixe. Le circuit de charge de la batterie est défaillant (ex. : cosses sales, courroie d'alternateur détendue ou sectionnée). Effectuer (1). […] (1) : L'arrêt du véhicule est impératif. Stationner dans les meilleures conditions de sécurité et couper le contact.",
+        "emplacement": "p. 13, « Témoins de couleur rouge », Charge batterie 12 V ; renvois (1) et (2) p. 13",
+        "extrait": "Charge batterie 12 V. Fixe. Le circuit de charge de la batterie est défaillant (ex. : cosses sales, courroie d'alternateur détendue ou sectionnée). Effectuer (1). […] Nettoyer et resserrer les cosses. Si le témoin ne s'éteint pas au démarrage du moteur, effectuer (2). […] (1) : L'arrêt du véhicule est impératif. […] couper le contact. (2) : Faire appel au réseau PEUGEOT ou à un atelier qualifié.",
         "verdict": "non, arrêt immédiat",
         "urgence": "immédiate",
-        "demande": "S’arrêter impérativement et couper le contact"
+        "demande": "S’arrêter impérativement, couper le contact, nettoyer les cosses ; témoin toujours allumé : appeler le réseau"
       },
       {
         "source": "notice-citroen-c3",
@@ -477,7 +477,7 @@
         "demande": "Arrêter immédiatement le véhicule dans un endroit sûr"
       }
     ],
-    "ecart_marques": "Seat laisse rouler jusqu'à l'atelier spécialisé le plus proche, immédiatement ; Citroën demande de nettoyer et resserrer les cosses, puis d'appeler le réseau si le voyant ne s'éteint pas ; Peugeot, Renault, Dacia et Toyota imposent l'arrêt.",
+    "ecart_marques": "Seat laisse rouler jusqu'à l'atelier spécialisé le plus proche, immédiatement ; Citroën demande de nettoyer et resserrer les cosses, puis d'appeler le réseau si le voyant ne s'éteint pas ; Peugeot demande la même chose, mais après un arrêt impératif ; Renault, Dacia et Toyota imposent l'arrêt.",
     "ecart_court": "Plus stricts : Peugeot, Renault, Dacia et Toyota (arrêt imposé). Moins stricts : Citroën (cosses, puis réseau), Seat (atelier le plus proche, immédiatement).",
     "validation": "cc30bfdc5ac10977116fecfd4e20e2efaa1e26ee152efa0b08408cc688749f12"
   },
@@ -1049,19 +1049,19 @@
       },
       {
         "source": "notice-renault-clio-5",
-        "emplacement": "p. 106, « Désactivation airbag passager avant »",
-        "extrait": "À la mise sous contact, vérifiez impérativement que le témoin est bien allumé sur l'afficheur. Ce voyant reste allumé en permanence pour vous confirmer que vous pouvez installer un siège enfant.",
+        "emplacement": "p. 106-107, « Désactivation airbag passager avant » et « Activation airbag passager avant »",
+        "extrait": "À la mise sous contact, vérifiez impérativement que le témoin est bien allumé sur l'afficheur. Ce voyant reste allumé en permanence pour vous confirmer que vous pouvez installer un siège enfant. […] Dès que vous enlevez le siège enfant du siège passager avant, réactivez l'airbag afin d'assurer la protection du passager avant en cas de choc.",
         "verdict": "oui",
         "urgence": "aucune",
-        "demande": "Vérifier impérativement que le témoin est allumé (siège enfant possible)"
+        "demande": "Vérifier impérativement que le témoin est allumé ; siège enfant enlevé : réactiver l’airbag"
       },
       {
         "source": "notice-dacia-sandero-3",
-        "emplacement": "p. 84, « Désactivation de l'airbag passager avant »",
-        "extrait": "À la mise sous contact, vérifiez impérativement que le témoin est bien allumé sur l'afficheur. Ce témoin reste allumé en permanence pour vous confirmer que vous pouvez installer un siège enfant.",
+        "emplacement": "p. 84-85, « Désactivation de l'airbag passager avant » et « Activation de l'airbag passager avant »",
+        "extrait": "À la mise sous contact, vérifiez impérativement que le témoin est bien allumé sur l'afficheur. Ce témoin reste allumé en permanence pour vous confirmer que vous pouvez installer un siège enfant. […] Dès que vous enlevez le siège enfant du siège passager avant, réactivez l'airbag afin d'assurer la protection du passager avant en cas de choc.",
         "verdict": "oui",
         "urgence": "aucune",
-        "demande": "Vérifier impérativement que le témoin est allumé (siège enfant possible)"
+        "demande": "Vérifier impérativement que le témoin est allumé ; siège enfant enlevé : réactiver l’airbag"
       },
       {
         "source": "notice-toyota-yaris",
