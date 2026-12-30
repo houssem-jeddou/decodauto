@@ -291,7 +291,7 @@ Vous ne faites que de petits trajets, ou la voiture va rester longtemps sans rou
 
 Ce sont les deux pinces fixées sur les bornes de la batterie. Elles doivent être propres et bien serrées ({{cite:notice-seat-ibiza|p. 301}} ; {{cite:notice-citroen-c3|p. 114}}).
 
-Sur une Peugeot 208 ou une Citroën C3, oui : leur notice le demande ({{cite:notice-peugeot-208|p. 13}} ; {{cite:notice-citroen-c3|p. 10}}). Coupez le contact, protégez-vous les yeux et le visage, et restez loin de toute flamme : une batterie peut exploser ({{cite:notice-peugeot-208|p. 187}} ; {{cite:notice-citroen-c3|p. 136}}). Ne le faites jamais au bord d'une route : appelez plutôt l'assistance.
+Sur une Peugeot 208 ou une Citroën C3, oui : leur notice le demande ({{cite:notice-peugeot-208|p. 13}} ; {{cite:notice-citroen-c3|p. 10}}). Coupez le contact, protégez-vous les yeux et le visage, et restez loin de toute flamme : une batterie peut exploser ({{cite:notice-peugeot-208|p. 187}} ; {{cite:notice-citroen-c3|p. 136}}). Par prudence, ne le faites jamais au bord d'une route, même si la notice ne le dit pas : appelez plutôt l'assistance.
 
 Sur une Renault Clio 5 ou une Dacia Sandero 3, la notice se contredit. Elle demande de resserrer ou de nettoyer les cosses ({{cite:notice-renault-clio-5|p. 384}} ; {{cite:notice-dacia-sandero-3|p. 347}}), mais aussi de laisser à un professionnel tout travail sur la batterie, même la débrancher ({{cite:notice-renault-clio-5|p. 341}} ; {{cite:notice-dacia-sandero-3|p. 302}}). Par prudence, laissez faire un garage.
 
