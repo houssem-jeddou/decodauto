@@ -13,6 +13,7 @@ def pages(d):
 
 
 def texte(s):
+    s = re.sub(r'</?(?:span|b|i|em|strong|abbr|sup|sub|a)\b[^>]*>', '', s)  # balises dans la ligne : aucun espace ajouté
     return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', s))).strip()
 
 
@@ -31,7 +32,8 @@ defauts, titres, descriptions = [], {}, {}
 modifiees = []
 for a, f in sorted(apres.items()):
     s = f.read_text()
-    s0 = avant[a].read_text()
+    nouvelle = a not in avant
+    s0 = s if nouvelle else avant[a].read_text()
     # la différence de mode (noindex) ne compte pas
     norm = lambda x: re.sub(r'<meta name="robots"[^>]*>', '', x)
     if norm(s) != norm(s0):
@@ -70,6 +72,8 @@ for a, f in sorted(apres.items()):
         pb.append('ressource tierce ' + str(tiers[:2]))
     if pb:
         defauts.append((a, pb))
+    if nouvelle:
+        print(f'\n{a}\n  NOUVELLE PAGE · title {len(t)} · description {len(d)} · {"+".join(ld)} · lastmod {lastmod.get(SITE + a)}')
     if a in modifiees:
         corps = s.split('data-sources')[0]
         dit = texte(corps)
@@ -84,6 +88,6 @@ for a, f in sorted(apres.items()):
         for m in ('verdict retenu', 'consigne retenue'):
             if m in dit.lower():
                 print('  EXPRESSION', m)
-print('\npages modifiées', len(modifiees))
+print('\npages modifiées', len(modifiees), '· nouvelles', [a for a in apres if a not in avant])
 print('titles en double', [v for v in titres.values() if len(v) > 1], 'descriptions en double', [v for v in descriptions.values() if len(v) > 1])
 print('défauts', defauts or 'aucun')

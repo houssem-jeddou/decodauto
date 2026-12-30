@@ -470,6 +470,8 @@ details.sources+details.sources{margin-top:0;border-top:0}
   .enseigne,.vue img{position:static;max-height:6cm;object-fit:contain}
   .enseigne{display:none}
   .vue{background:#fff}
+  /* Schéma d'un code : ses mots sont clairs, dessinés pour un fond sombre ; il le garde sur le papier */
+  .haut.schema .vue svg{background:#0b0d10;border-radius:10px}
   .vue figcaption{position:static;background:#fff;color:#333}
   .combine{color:#111}
   .combine .quoi,.combine .tout a,.lampes a{color:#111}
