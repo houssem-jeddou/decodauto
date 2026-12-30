@@ -8,7 +8,7 @@ import { describe, test } from 'node:test';
 import * as cheerio from 'cheerio';
 import { resoudreLignes } from '../src/lib/calcul.ts';
 import { controlerPictogramme } from '../src/lib/controle.ts';
-import { DESSINS_ORGANES } from '../src/lib/format3-panne.ts';
+import { DESSINS_ORGANES } from '../src/lib/format3-dessins.ts';
 import { pagePanneF3 } from '../src/lib/modeles.ts';
 import { DESSINS_ORGANE } from '../src/schemas/format3.ts';
 import { avec, construire, construite, donnees, erreurs, modifie, racine, regles, site } from './format3-commun.ts';

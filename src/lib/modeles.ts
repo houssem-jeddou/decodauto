@@ -65,6 +65,7 @@ import { pageOutilFormat2 } from './outil-format2.ts';
 import { pageNiveauFormat3, pageVoyantFormat3 } from './format3.ts';
 import { pageCodeFormat3 } from './format3-code.ts';
 import { pagePanneFormat3 } from './format3-panne.ts';
+import { pageReponseFormat3 } from './format3-reponse.ts';
 import { pageOutilFormat3 } from './outil-format3.ts';
 import { REPONSES_MIN_ARBRE, fichePanneHtml, ficheTutorielHtml, historiqueDossierHtml, modeleFichePanne, modeleFicheTutoriel } from './fiche-panne.ts';
 import { ficheFluideHtml, modeleFicheFluide } from './fiche-fluide.ts';
@@ -648,16 +649,20 @@ export const pageOutilF3: Modele = (page, site, corpsHtml) => pageOutilFormat3(p
 export const pageCodeF3: Modele = (page, site, corpsHtml) => pageCodeFormat3(page, site, corpsHtml, (corps) => texteRedige(corps, page, site, { format2: true }));
 /** Pages panne, tutoriel et dossier (src/lib/format3-panne.ts). */
 export const pagePanneF3: Modele = (page, site, corpsHtml) => pagePanneFormat3(page, site, corpsHtml, (corps) => texteRedige(corps, page, site, { tableauDuTexte: true, arbreDuTexte: page.tutoriel === undefined && 'symptome' in page, etapesDuTexte: true, format2: true }));
+/** Page « niveau d'huile » : des gestes et une jauge à lire (champ `gestes`, src/lib/format3.ts). */
 export const pageNiveauF3: Modele = (page, site, corpsHtml) => pageNiveauFormat3(page, site, corpsHtml, (corps) => texteRedige(corps, page, site, { format2: true }));
+/** Autres pages informatives : niveaux et fluides, pneus et obligations (demande de changement n° 51, lot 3 ; src/lib/format3-reponse.ts). */
+export const pageReponseF3: Modele = (page, site, corpsHtml) => pageReponseFormat3(page, site, corpsHtml, (corps) => texteRedige(corps, page, site, { tableauDuTexte: true, format2: true }));
 
 /** Modèle d'une page, ou la raison pour laquelle il n'existe pas encore (la construction échoue alors). */
 export function modeleDeLaPage(type: TypePage, page: PageEditoriale): { modele: Modele } | { absent: string } {
   if (page.format === 3) {
     if (type === 'voyant') return { modele: 'outil' in page && page.outil === true ? pageOutilF3 : pageVoyantF3 };
-    if (type === 'fluide') return { modele: pageNiveauF3 };
+    if (type === 'fluide') return { modele: page.format3?.gestes !== undefined ? pageNiveauF3 : pageReponseF3 };
+    if (type === 'pneus') return { modele: pageReponseF3 };
     if (type === 'code-defaut') return { modele: pageCodeF3 };
     if (type === 'panne' || type === 'dossier') return { modele: pagePanneF3 };
-    return { absent: `le format 3 des pages « ${type} » n'est pas dessiné (demandes de changement n° 49 à 51 : voyants, codes, niveau d'huile, pannes et dossiers)` };
+    return { absent: `le format 3 des pages « ${type} » n'est pas dessiné (demandes de changement n° 49 à 51 : voyants, codes, pannes, dossiers, fluides, pneus et obligations)` };
   }
   // Format 2 (demande de changement n° 30, lot F1) : pages voyants (F1.2), page outil (F1.3a), codes défaut et pneus (F1.3b),
   // panne et dossier (F1.3c), fluide (étape 11) ; un autre type au format 2 fait échouer la construction tant que son modèle n'est pas dessiné.

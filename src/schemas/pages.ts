@@ -239,6 +239,14 @@ function reglesCommunes(page: Commun, ctx: z.RefinementCtx, informative = false)
 }
 
 /**
+ * Pages fluide, pneus et dossier : `causes` y dit ce que le lecteur peut avoir à payer, dans le tableau « {{pannes}} » du format 3
+ * (demande de changement n° 51, lots 2 et 3). Les modèles des formats 1 et 2 ne l'affichent pas : elles y déclarent leurs pièces.
+ */
+function reglesDepenses(page: Commun, ctx: z.RefinementCtx): void {
+  if (page.format !== 3 && page.causes !== undefined) probleme(ctx, 'FORMAT3-CHAMP', ['causes'], '« causes » ne s\'affiche sur ce type de page qu\'au format 3 (demande de changement n° 51) ; ailleurs, déclarer cout_probable.pieces');
+}
+
+/**
  * Valeur attendue de element_unique quand le type de page exige son propre élément (arbre de décision pour une
  * panne, tableau pour un fluide). Le format tutoriel ne dispense que du symptôme et de l'arbre de décision
  * (docs/08 §2) : `dispenseTutoriel` n'est donc vrai que pour l'arbre.
@@ -332,11 +340,13 @@ export const fluidePageSchema = z
     normes: z.array(texte).min(1),
     comment_verifier: texte,
     quand_changer: z.strictObject({ texte, sources: z.array(identifiant).min(1) }),
+    causes: causesSchema.optional(),
   })
   .superRefine((page, ctx) => {
     // Page informative (demande de changement n° 30, règle 2c : « huiles et liquides ») : réponse directe admise
     // (demande de changement n° 33, acceptée par Houssem le 17/11/2026, docs/08) ; le modèle l'exige (pageFluideF2).
     reglesCommunes(page, ctx, true);
+    reglesDepenses(page, ctx);
     exigerElement(page, ctx, 'tableau', 'le tableau', false);
   });
 
@@ -355,9 +365,11 @@ export const pneusPageSchema = z
       .array(z.strictObject({ niveau: z.enum(NIVEAUX_DEFAILLANCE), signification: texte }))
       .optional(),
     contre_visite: z.strictObject({ delai: texte, demarche: texte }).optional(),
+    causes: causesSchema.optional(),
   })
   .superRefine((page, ctx) => {
     reglesCommunes(page, ctx, true);
+    reglesDepenses(page, ctx);
     if (page.sujet === 'loi-montagne') {
       if (page.periode === undefined) probleme(ctx, 'R7-CHAMP-MANQUANT', ['periode'], 'la loi montagne indique la période');
       if (page.zones === undefined) probleme(ctx, 'R7-CHAMP-MANQUANT', ['zones'], 'la loi montagne indique les zones');
@@ -377,12 +389,12 @@ export const pneusPageSchema = z
 export const dossierPageSchema = z
   .strictObject({
     ...champsCommuns,
-    // Au format 3 : ce que le lecteur peut avoir à payer, avec son prix (demande de changement n° 51, lot 2).
     causes: causesSchema.optional(),
     journal_modifications: z.array(z.strictObject({ date: dateIso, resume: texte })).min(1),
   })
   .superRefine((page, ctx) => {
     reglesCommunes(page, ctx);
+    reglesDepenses(page, ctx);
     // Revue trimestrielle (docs/02 : dossier PureTech à mise à jour régulière ; docs/04 : revue trimestrielle).
     const limite = plusMois(page.date_revue, 3);
     if (page.prochaine_revue.getTime() > limite.getTime()) {

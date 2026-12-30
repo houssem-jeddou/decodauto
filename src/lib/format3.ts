@@ -11,9 +11,11 @@
 // Ordre d'une page voyant : fil d'Ariane et H1 dans la bande de la couleur du voyant · signature (mention IA) · situations,
 // puis la consigne sur autoroute · photo ou illustration · choix de la voiture · sommaire · texte rédigé (avec le tableau
 // des pannes, élément unique) · à lire ensuite · extraits des notices · sources.
-// Ordre d'une page fluide : fil d'Ariane, H1, signature, réponse directe, photo · les gestes (étapes du tutoriel, avec les
-// temps d'attente par voiture, élément unique) · lecture de la jauge (situations) · sommaire · texte rédigé (avec les
-// voyants liés) · à lire ensuite · extraits · sources.
+// Ordre de la page « niveau d'huile » : fil d'Ariane, H1, signature, réponse directe, photo · les gestes (étapes du tutoriel, avec
+// les temps d'attente par voiture, élément unique) · lecture de la jauge (situations) · sommaire · texte rédigé (avec les
+// voyants liés) · à lire ensuite · extraits · sources. Les autres types de page ont leur modèle dans leur fichier : code
+// (format3-code.ts), panne et dossier (format3-panne.ts), fluide, pneus et obligations (format3-reponse.ts), tous les voyants
+// (outil-format3.ts).
 //
 // Module sans dépendance à l'exécution : tout est reçu en paramètre ; une donnée manquante ou incohérente fait échouer la
 // construction. Contrôles : src/lib/controle-format3.ts (FORMAT3-*).
@@ -41,7 +43,7 @@ import { coutDeLaPage, resoudreLignes, sourcesDeLaPageCitees, type LigneResolue 
 import { CLASSE_CITATION_NOTICE, citation } from './tableau-notices.ts';
 import { emplacementPub } from './emplacements-pub.ts';
 import { indexerPlan } from './plan.ts';
-import { FORMAT2, illustrationEnLigne, insecableApresPage, pageCourte, titresH2, type PageDuMenu } from './format2.ts';
+import { FORMAT2, illustrationEnLigne, insecableApresPage, pageCourte, panneauxDuTexte, titresH2, type PageDuMenu } from './format2.ts';
 import { dimensionsDessin, imgIllustration } from './images-fichiers.ts';
 import { emplacementsSansRedite } from './pages-citees.ts';
 import { LARGEURS_PHOTOS, LARGEUR_PHOTO_DEFAUT, LARGEUR_PHOTO_DONNEES, adressePhoto, creditPhoto, hauteurPhoto, legendePhoto } from './photos.ts';
@@ -84,6 +86,8 @@ export const FORMAT3 = {
   autreGeneration: 'ou une autre génération',
   releve: 'Relevé dans la notice :',
   colonnesPannes: ['Panne', 'À savoir', 'Prix'],
+  // Page informative : ce que l'on paie n'est pas une panne (une vidange, un contrôle technique).
+  colonneDepense: 'Dépense',
   attente: 'Temps d’attente avant de lire la jauge, par voiture',
   noticesLues: 'Notices lues :',
   sommaire: 'Sur cette page',
@@ -357,6 +361,11 @@ export function visuel(c: Contexte, classe: keyof typeof PLACES_PHOTO, dansLeTex
     const principale = PLACES_PHOTO[classe].principale && !dansLeTexte;
     return `<figure class="${classe}" data-photo="${attributHtml(photo.id)}">${imgPhotoFormat3(photo, tailles, principale ? 'principale' : 'differee')}<figcaption><span class="photo-legende">${texteHtml(legendePhoto(photo))}</span> ${creditPhoto(photo)}</figcaption></figure>`;
   }
+  return illustrationHtml(c, classe);
+}
+
+/** L'illustration dessinée pour la page, avec sa légende : son visuel, ou un dessin de plus dans le texte quand une photo l'est déjà. */
+function illustrationHtml(c: Contexte, classe: keyof typeof PLACES_PHOTO): string {
   const { illustration } = c.page;
   if (illustration === undefined) return echec(c.page, 'ni photo au registre, ni illustration (règle 2i)');
   const svg = c.site.illustrations?.get(illustration.fichier) ?? echec(c.page, `illustration « ${illustration.fichier} » introuvable`);
@@ -451,6 +460,9 @@ export function prixDeLaCause(cause: { pieces: readonly string[]; prix?: string 
   return fourchette !== undefined ? LIBELLES_FOURCHETTES[fourchette.valeur] : cause.prix;
 }
 
+/** Page informative (niveaux et fluides, pneus et obligations) : le lecteur y vient avec une question, pas avec une panne. */
+export const informative = (page: PageEditoriale): boolean => 'normes' in page || 'texte_reference' in page;
+
 function pannesHtml(c: Contexte): string {
   const causes = 'causes' in c.page ? (c.page.causes ?? []) : [];
   if (causes.length === 0) echec(c.page, '« {{pannes}} » : la page n\'a pas de causes');
@@ -458,7 +470,8 @@ function pannesHtml(c: Contexte): string {
     const prix = prixDeLaCause(cause, c.site.couts.pieces, c.page.id) ?? echec(c.page, `cause « ${cause.cause} » : ni fourchette relevée, ni « prix » (selon la voiture, selon la panne…)`);
     return `<tr role="row"><th scope="row" role="rowheader">${texteHtml(cause.cause)}</th><td class="prix" role="cell">${texteHtml(prix)}</td><td class="signe" role="cell">${texteHtml(cause.explication)}</td></tr>`;
   });
-  const [panne, signe, prix] = FORMAT3.colonnesPannes;
+  const [, signe, prix] = FORMAT3.colonnesPannes;
+  const panne = informative(c.page) ? FORMAT3.colonneDepense : FORMAT3.colonnesPannes[0];
   const note = c.format3.note_prix ?? echec(c.page, '« {{pannes}} » : phrase « note_prix » absente (d\'où viennent les prix)');
   // Ce que le constructeur ou la loi peut payer (data/couts.json, texte validé par Houssem, daté et revérifié), juste sous les prix.
   const prises = coutDeLaPage(c.page, c.lignes, c.site.couts).prisesEnCharge.map((id) => {
@@ -480,14 +493,16 @@ function pannesHtml(c: Contexte): string {
  * Marqueurs du format 3 dans le texte, chacun seul dans son paragraphe : « {{pannes}} » (tableau des pannes et des prix),
  * « {{voyants}} » (situations des voyants liés, puis la consigne sur autoroute), « {{cas:<n>}} » (n-ième ligne de l'encadré,
  * donnée comme une question et sa réponse), « {{visuel}} » (photo ou illustration de la page, là où le texte dit où regarder : page de
- * tous les voyants). Propres à un type de page, donnés par son modèle (`BlocsDuType`) : « {{marques}} » (code défaut : cas décrits par
- * marque), « {{tutoriel}} » (ce qu'il faut prévoir, et quand laisser faire un garage), « {{historique}} » (dossier).
+ * tous les voyants), « {{illustration}} » (l'illustration d'une page dont le visuel est une photo : elle montre alors autre chose).
+ * Propres à un type de page, donnés par son modèle (`BlocsDuType`) : « {{marques}} » (code défaut : cas décrits par marque),
+ * « {{tutoriel}} » (ce qu'il faut prévoir, et quand laisser faire un garage), « {{historique}} » (dossier), « {{loi}} » (pneus et
+ * obligations : le texte officiel en bref).
  */
-export const MARQUEUR_FORMAT3 = /<p>\s*\{\{(pannes|voyants|visuel|marques|tutoriel|historique|cas:\d+)\}\}\s*<\/p>/g;
-export type MarqueurDuType = 'marques' | 'tutoriel' | 'historique';
+export const MARQUEUR_FORMAT3 = /<p>\s*\{\{(pannes|voyants|visuel|illustration|marques|tutoriel|historique|loi|cas:\d+)\}\}\s*<\/p>/g;
+export type MarqueurDuType = 'marques' | 'tutoriel' | 'historique' | 'loi';
 /** Blocs que le modèle d'un type de page pose dans le texte, à leur marqueur ; chacun une fois. */
 export type BlocsDuType = Partial<Record<MarqueurDuType, string>>;
-const estDuType = (marqueur: string): marqueur is MarqueurDuType => ['marques', 'tutoriel', 'historique'].includes(marqueur);
+const estDuType = (marqueur: string): marqueur is MarqueurDuType => ['marques', 'tutoriel', 'historique', 'loi'].includes(marqueur);
 const ENVELOPPE_DU_TEXTE = '<div class="corps" data-corps>';
 
 function voyantsHtml(c: Contexte): string {
@@ -508,6 +523,10 @@ function blocDuMarqueur(c: Contexte, marqueur: string, duType: BlocsDuType): str
   if (marqueur === 'pannes') return pannesHtml(c);
   if (marqueur === 'voyants') return voyantsHtml(c);
   if (marqueur === 'visuel') return visuel(c, 'photo', true);
+  if (marqueur === 'illustration') {
+    if (c.site.photos?.get(c.page.id) === undefined) echec(c.page, '« {{illustration}} » : sans photo au registre, l\'illustration est déjà le visuel de la page');
+    return illustrationHtml(c, 'photo');
+  }
   return questionHtml(c, Number(marqueur.slice('cas:'.length)));
 }
 
@@ -516,8 +535,10 @@ function texteFormat3(c: Contexte, corpsHtml: string, rendu: RenduDuTexte, duTyp
   const blocs: string[] = [];
   const poses: string[] = [];
   const repere = (rang: number): string => `<!--da:${rang}-->`;
+  // Un dessin de panneau routier et sa légende (« {{panneau:<fichier>|<texte alternatif>}} »), comme au format 2.
+  const avecPanneaux = panneauxDuTexte(corpsHtml, c.site.illustrations, c.page.id);
   // Le bloc est posé après le rendu des références et la typographie du texte : il a déjà les siennes.
-  const prepare = corpsHtml.replace(MARQUEUR_FORMAT3, (_tout, marqueur: string) => {
+  const prepare = avecPanneaux.replace(MARQUEUR_FORMAT3, (_tout, marqueur: string) => {
     blocs.push(blocDuMarqueur(c, marqueur, duType));
     poses.push(marqueur);
     return repere(blocs.length - 1);
@@ -713,22 +734,27 @@ export interface Ouverture {
   schema?: boolean;
 }
 
+/** Situations de place « haut », une à quatre, puis la consigne sur autoroute. `enPlus` : une rangée après celles de l'encadré. */
+export function situationsHtml(c: Contexte, image: (cas: Cas) => string, enPlus?: string): string {
+  const cas = casDePlace(c, 'haut');
+  const nombre = cas.length + (enPlus !== undefined ? 1 : 0);
+  if (cas.length === 0 || nombre > CAS_HAUT_MAX) echec(c.page, `une à ${CAS_HAUT_MAX} situations de place « haut » ; trouvé : ${nombre}`);
+  const classe = classeDuNombre(nombre);
+  return `<ul class="cas${classe === '' ? '' : ` ${classe}`}" role="list" data-encadre-decision aria-label="${attributHtml(typographier(c.page.question_decision))}">${cas.map((k) => casHtml(c, k, 'h2', image(k))).join('')}${enPlus ?? ''}${autorouteHtml(c, 'h2')}</ul>`;
+}
+
 /**
  * Haut des pages qui s'ouvrent sur des situations (voyant, code, panne, tutoriel, dossier) : fil d'Ariane et H1 dans la bande, signature
  * (mention IA), une à quatre situations, la consigne sur autoroute, puis la photo ou l'illustration.
  */
 export function ouvertureHtml(c: Contexte, o: Ouverture): string {
   const { fil, h1 } = filEtTitre(c);
-  const cas = casDePlace(c, 'haut');
-  const nombre = cas.length + (o.enPlus !== undefined ? 1 : 0);
-  if (cas.length === 0 || nombre > CAS_HAUT_MAX) echec(c.page, `une à ${CAS_HAUT_MAX} situations de place « haut » ; trouvé : ${nombre}`);
-  const classe = classeDuNombre(nombre);
   return [
     `<div class="haut${o.bande === 'orange' ? '' : ` ${o.bande}`}${o.schema === true ? ' schema' : ''}">`,
     `<div class="bande">${fil}${h1}${o.enseigne !== undefined ? `<div class="enseigne">${pictogrammeDecoratif(o.enseigne)}</div>` : ''}</div>`,
     signatureFormat3(c.page, adresseMethode(c.site.plan)),
     o.enClair !== undefined ? `<p class="clair" data-en-clair>${texteHtml(o.enClair)}</p>` : '',
-    `<ul class="cas${classe === '' ? '' : ` ${classe}`}" role="list" data-encadre-decision aria-label="${attributHtml(typographier(c.page.question_decision))}">${cas.map((k) => casHtml(c, k, 'h2', o.image(k))).join('')}${o.enPlus ?? ''}${autorouteHtml(c, 'h2')}</ul>`,
+    situationsHtml(c, o.image, o.enPlus),
     visuel(c, 'vue'),
     '</div>',
   ].join('');

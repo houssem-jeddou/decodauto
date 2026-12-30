@@ -313,7 +313,8 @@ details.sources+details.sources{margin-top:0;border-top:0}
 .attendre{margin:.5rem 0 0;width:100%;border-collapse:collapse;font-size:1rem;line-height:1.35}
 .attendre th,.attendre td{text-align:left;vertical-align:top;padding:.35rem 0;border-top:1px solid var(--filet);font-weight:400}
 .attendre th{font-weight:600;padding-right:.8rem;width:46%}
-.photo img{display:block;width:100%;height:auto}
+.photo :is(img,svg){display:block;width:100%;height:auto}
+.photo[data-illustration] svg{background:#0d1116}
 .photo figcaption{font-size:.8125rem;color:var(--gris);margin-top:.3rem;line-height:1.35}
 .lecture{background:var(--creux);padding:1.5rem 0 1rem;margin-top:.6rem}
 .resultats{list-style:none;margin:.8rem 0 0;padding:0;border-top:2px solid var(--encre)}
@@ -344,6 +345,23 @@ details.sources+details.sources{margin-top:0;border-top:0}
   .jauge{width:6.2rem}
   .lecture{padding:2.2rem 0 1.2rem}
   .texte .deux li{grid-template-columns:4.25rem minmax(0,1fr)}
+}
+
+/* Page informative (niveaux et fluides, pneus et obligations) : la réponse, puis une situation par rangée, puis le visuel ; sur
+   ordinateur, le visuel passe à droite de la réponse, et les situations prennent toute la largeur dessous. */
+.haut-reponse .cas{padding-inline:0}
+.haut-reponse .photo{margin-top:.4rem}
+/* Un panneau routier dans le texte, sa légende à côté */
+.panneau-texte{display:grid;grid-template-columns:5.5rem minmax(0,1fr);gap:0 1rem;align-items:center;margin:1rem 0;padding:.8rem 0;border-block:1px solid var(--filet)}
+.panneau-texte svg{display:block;width:100%;height:auto}
+.panneau-texte figcaption{line-height:1.4}
+.panneau-texte .credit{display:block;font-size:.8125rem;color:var(--gris);margin-top:.2rem}
+@media (min-width:60rem){
+  .haut-reponse{display:grid;grid-template-columns:minmax(0,1fr) 26rem;grid-template-rows:auto auto auto 1fr auto;gap:0 3rem;align-items:start}
+  .haut-reponse h1{font-size:3rem}
+  .haut-reponse>*{grid-column:1}
+  .haut-reponse .photo{grid-column:2;grid-row:1/span 4;margin:.5rem 0 1.6rem}
+  .haut-reponse .cas{grid-column:1/-1;grid-row:5}
 }
 
 /* Accueil */
@@ -459,13 +477,13 @@ details.sources+details.sources{margin-top:0;border-top:0}
   .nav,.acces,.menu,[data-sommaire],.choix,[data-pages-liees],[data-emplacement-pub],[data-pied-nav]{display:none!important}
   .consignes>.consigne{display:block!important}
   .lampe.cligne svg{animation:none}
-  .haut,.corps,.haut-huile{display:block}
+  .haut,.corps,.haut-huile,.haut-reponse{display:block}
   .haut.rouge,.haut.neutre{--sur-bande:#111}
   .lampe.organe,.lampe.eteinte,.arbre .verdict-cite .forme{color:#111}
   .haut.neutre .vue svg{max-height:6cm}
   .bande{min-height:0;padding-block:.5rem}
   .bande::before{content:none}
-  .bande h1,.haut-huile h1{font-size:22pt;padding-right:0}
+  .bande h1,.haut-huile h1,.haut-reponse h1{font-size:22pt;padding-right:0}
   .lampe,.enseigne{border:1px solid #9aa4b0}
   .enseigne,.vue img{position:static;max-height:6cm;object-fit:contain}
   .enseigne{display:none}

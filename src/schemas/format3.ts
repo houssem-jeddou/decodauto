@@ -80,10 +80,14 @@ export const lampeSchema = z.union([
 export type Lampe = z.infer<typeof lampeSchema>;
 
 /**
- * Dessin au trait d'une situation sans voyant : l'organe où l'on sent la panne, ou ce que l'on voit (page panne, tutoriel ou dossier ;
- * dessins : src/lib/format3-panne.ts). Il ne dit jamais la gravité.
+ * Dessin au trait d'une situation sans voyant : l'organe où l'on sent la panne, ou ce que l'on regarde (page panne, tutoriel, dossier,
+ * fluide, pneus et obligations ; dessins : src/lib/format3-dessins.ts). Il ne dit jamais la gravité.
  */
-export const DESSINS_ORGANE = ['volant', 'pedale', 'moteur', 'cle', 'batterie', 'batterie-abimee', 'cables', 'echappement', 'capot', 'bocal', 'carburant', 'jauge', 'cadran', 'froid', 'rappel'] as const;
+export const DESSINS_ORGANE = [
+  ...(['volant', 'pedale', 'moteur', 'cle', 'batterie', 'batterie-abimee', 'cables', 'echappement', 'capot', 'bocal', 'carburant', 'jauge', 'cadran', 'froid', 'rappel'] as const),
+  ...(['bocal-bas', 'bocal-vide', 'bocal-baisse', 'goutte', 'bidon', 'bidon-doute', 'notice', 'notice-non'] as const),
+  ...(['pneu', 'pneu-hiver', 'chaines', 'panneau-chaines', 'pneu-use', 'pneu-abime', 'trottoir', 'pv-s', 'pv-r', 'calendrier', 'calendrier-passe', 'sablier'] as const),
+] as const;
 export type DessinOrgane = (typeof DESSINS_ORGANE)[number];
 
 export const casSchema = z.strictObject({
@@ -92,7 +96,7 @@ export const casSchema = z.strictObject({
   ligne: rangDeLigne.optional(),
   // Un ou deux voyants, quand la situation n'est pas un voyant de la base ou en montre deux ; sinon, celui de sa ligne.
   lampes: z.array(lampeSchema).min(1).max(2).optional(),
-  // Page panne : organe où l'on sent la panne, pour une situation sans voyant.
+  // Situation sans voyant : ce que l'on regarde ou ce que l'on sent, au trait.
   dessin: z.enum(DESSINS_ORGANE).optional(),
   titre: texte,
   // La phrase affichée en grand : ce qu'il faut faire.

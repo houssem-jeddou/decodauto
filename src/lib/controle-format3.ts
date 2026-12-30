@@ -52,6 +52,7 @@ import {
   decompteDesSources,
   extraitsDeLaPage,
   generationDeLaNotice,
+  informative,
   noticesLues,
   prixDeLaCause,
   releveDeLaVoiture,
@@ -169,6 +170,33 @@ export const GESTES: readonly { geste: string; demande: RegExp; dit: RegExp }[] 
   { geste: 'rajoutez le carburant que conseille la notice', demande: /\brajoutez des que possible le carburant\b/, dit: /\brajoutez des que possible (?:l essence|le carburant)\b/ },
   { geste: 'faites faire l\'appoint par un atelier', demande: /\bfaites faire l appoint\b/, dit: /\bfaites faire l appoint\b/ },
   { geste: 'arrêtez le moteur', demande: /\barretez le moteur\b/, dit: /\b(?:arretez|coupez) le moteur\b/ },
+  // Pages informatives : niveaux et fluides, pneus et obligations (demande de changement n° 51, lot 3).
+  { geste: 'évitez de démarrer', demande: /\bevitez de demarrer\b/, dit: /\b(?:evitez de demarrer|ne demarrez pas)\b/ },
+  { geste: 'ne poursuivez pas votre trajet', demande: /\bne (?:poursuivez|continuez) pas\b/, dit: /\b(?:ne (?:poursuivez|continuez|roulez|demarrez|repartez) pas|n entrez pas)\b/ },
+  { geste: 'ne roulez plus avec la voiture', demande: /\bne roulez (?:plus|pas) avec la voiture\b/, dit: /\bne (?:roulez|demarrez|repartez) (?:plus|pas)\b/ },
+  { geste: 'n\'en versez pas', demande: /\bne versez pas\b/, dit: /\b(?:n en|ne) (?:versez|mettez) pas\b/ },
+  { geste: 'en cas de doute, demandez au réseau', demande: /\bdemandez (?:au|l avis du) reseau\b/, dit: /\b(?:reseau|concessionnaire|garage de la marque)\b/ },
+  { geste: 'à 80 km/h et 300 km au plus', demande: /\b80 km h au plus\b/, dit: /\b80 km h\b.*\b300 km\b|\b300 km\b.*\b80 km h\b/ },
+  { geste: 'faites changer l\'huile', demande: /\bfaites changer l huile\b/, dit: /\bfaites (?:la )?changer(?: l huile| la)?\b/ },
+  { geste: 'moteur froid', demande: /\bmoteur froid\b/, dit: /\bmoteur froid\b/ },
+  { geste: 'sans dépasser le maxi', demande: /\bsans le depasser\b/, dit: /\b(?:sans (?:jamais )?le depasser|ne depassez (?:pas|jamais) le maxi?)\b/ },
+  { geste: 'n\'ouvrez jamais le bouchon à chaud', demande: /\bn ouvrez jamais le bouchon\b/, dit: /\bn ouvrez jamais (?:\S+ ){0,2}bouchon (?:a chaud|(?:quand le )?moteur (?:est )?chaud)\b/ },
+  { geste: 'surveillez le niveau', demande: /\bsurveillant le niveau\b/, dit: /\bsurveillez (?:le niveau|le)\b/ },
+  { geste: 'faites-le remplacer', demande: /\bfaites l(?:e|es) remplacer\b|\bfaites remplacer le pneu\b/, dit: /\b(?:remplacer|changer)\b/ },
+  { geste: 'en cas de baisse anormale, consultez le réseau', demande: /\bconsultez le reseau\b/, dit: /\b(?:reseau|garage de la marque|garage)\b/ },
+  { geste: 'les deux pneus du même essieu', demande: /\bmeme essieu\b/, dit: /\bmeme essieu\b|\bles deux (?:pneus )?(?:avant|de devant)\b/ },
+  { geste: 'si les pneus ne sont pas endommagés', demande: /\bsi les pneus ne sont pas endommages\b/, dit: /\bsi (?:les pneus|aucun pneu) (?:\S+ ){0,2}(?:endommages?|abimes?|intacts?)\b/ },
+  { geste: 'faites réparer', demande: /\bfaites les reparer\b|\bpour les faire reparer\b/, dit: /\b(?:reparer|reparation)\b/ },
+  { geste: 'la contre-visite dans les deux mois', demande: /\bdans les deux mois\b/, dit: /\bdans les deux mois\b/ },
+  { geste: 'un contrôle technique complet', demande: /\brepasser un controle technique complet\b/, dit: /\bcontrole (?:technique )?complet\b/ },
+  { geste: 'prenez rendez-vous', demande: /\bprenez rendez vous\b/, dit: /\bprenez rendez vous\b/ },
+  { geste: 'demandez comment y amener la voiture', demande: /\bcomment l y amener\b/, dit: /\bcomment (?:l y amener|y amener la voiture)\b/ },
+  { geste: 'sauf si un voyant ou un défaut demande de s\'arrêter', demande: /\bsauf si un voyant\b/, dit: /\bsauf si un voyant ou un defaut\b/ },
+  { geste: 'quatre pneus hiver, ou des chaînes ou chaussettes', demande: /\bil faut quatre pneus hiver\b/, dit: /\bquatre pneus hiver\b.*\bchaussettes\b/ },
+  { geste: 'respectez le panonceau qui impose les chaînes', demande: /\bun panonceau peut imposer\b/, dit: /\bpanonceau\b.*\bmontez\b|\brespectez le\b/ },
+  { geste: 'gardez-les à bord', demande: /\bgardez les a bord\b/, dit: /\b(?:gardez|laissez) les (?:a bord|dans le coffre)\b/ },
+  { geste: 'montez-les sur au moins deux roues motrices', demande: /\bau moins deux roues motrices au premier\b/, dit: /\bmontez\b.*\b(?:au moins )?deux roues motrices\b/ },
+  { geste: 'au premier endroit sûr', demande: /\bau premier endroit sur\b/, dit: /\bau premier endroit sur\b/ },
   { geste: 'n\'ajoutez pas de liquide', demande: /\bne faites pas l appoint\b/, dit: /\bn ajoutez pas de liquide\b/ },
   { geste: 'moteur froid', demande: /\bappoint moteur froid\b/, dit: /\bmoteur froid\b/ },
   { geste: 'le liquide que demande la notice', demande: /\bliquide preconise par votre notice\b/, dit: /\bliquide que demande votre notice\b/ },
@@ -270,13 +298,13 @@ function constatsMemeConsigne(page: PageEditoriale, format3: Format3, lignes: re
   });
 }
 
-/** Dessin au trait : sur une page panne, un tutoriel ou un dossier, à côté d'une situation sans voyant de la base (FORMAT3-CHAMP). */
+/** Dessin au trait : partout sauf sur une page voyant ou code, à côté d'une situation sans voyant de la base (FORMAT3-CHAMP). */
 function constatsDessins(page: PageEditoriale, format3: Format3, lignes: readonly LigneResolue[], fichier: string): ConstatFormat3[] {
   return format3.cas
     .filter((cas) => cas.dessin !== undefined)
     .flatMap((cas) => [
-      ...('contexte' in page || 'journal_modifications' in page ? [] : [erreur('FORMAT3-CHAMP', `situation « ${cas.titre} » : un dessin d'organe ne va que sur une page panne, un tutoriel ou un dossier ; ailleurs, la page montre le voyant et donne la consigne de chaque voiture`, fichier)]),
-      ...(lignes[(cas.ligne ?? 0) - 1]?.voyant === undefined ? [] : [erreur('FORMAT3-CHAMP', `situation « ${cas.titre} » : sa ligne est un voyant de la base, elle montre ce voyant, pas un dessin d'organe`, fichier)]),
+      ...('contexte' in page || 'journal_modifications' in page || informative(page) ? [] : [erreur('FORMAT3-CHAMP', `situation « ${cas.titre} » : un dessin au trait ne va pas sur une page voyant ou code : elle montre le voyant et donne la consigne de chaque voiture`, fichier)]),
+      ...(lignes[(cas.ligne ?? 0) - 1]?.voyant === undefined ? [] : [erreur('FORMAT3-CHAMP', `situation « ${cas.titre} » : sa ligne est un voyant de la base, elle montre ce voyant, pas un dessin au trait`, fichier)]),
     ]);
 }
 
@@ -674,7 +702,7 @@ export function controlerFormat3(page: PageEditoriale, html: string, fichier: st
   const suite = elements('[data-pages-liees] a').map((a) => texte(a));
   if (suite.join('|') !== Object.values(format3.ensuite).map(n).join('|')) e('FORMAT3-ENSUITE', `« ${FORMAT3.ensuite} » : ${Object.values(format3.ensuite).join(' ; ')}`);
 
-  constatsBlocsDuType(page, $, e);
+  constatsBlocsDuType(page, $, attendus.sources, e);
   constats.push(...constatsMethodeDuTexte(html, fichier), ...constatsParagraphes(html, fichier));
   return constats;
 }

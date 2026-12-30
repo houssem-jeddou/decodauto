@@ -7,6 +7,8 @@
 //  - FORMAT3-TUTORIEL : un tutoriel du type panne affiche, avant ses étapes, ce qu'il faut, le temps, la difficulté et quand laisser
 //    faire un garage ;
 //  - FORMAT3-HISTORIQUE : un dossier affiche chaque entrée de son journal des modifications, de la plus récente à la plus ancienne ;
+//  - FORMAT3-LOI : une page pneus et obligations affiche une fois, au texte exact, ce que dit le texte officiel : son nom, où le lire, et
+//    selon la page la période, les zones, les défaillances, le délai (mêmes lignes que la fiche des autres formats, FICHE-TEXTE-*) ;
 //  - FORMAT3-ARBRE-VOYANT : dans l'arbre de décision, une réponse qui donne le verdict d'un voyant de la base nomme ce voyant, elle ou sa
 //    question, et ce qui le distingue d'un autre au même dessin (couleur, fixe ou clignotant).
 // Un de ces blocs sur un autre type de page est une erreur. Module testé par tests/format3-types.test.ts.
@@ -14,6 +16,7 @@
 import type * as cheerio from 'cheerio';
 import { normaliserTexte } from './empreinte.ts';
 import { MOTS_ACTION_ARBRE, MOTS_VERDICT_ARBRE, modeleFicheTutoriel } from './fiche-panne.ts';
+import { modeleFicheTexte } from './fiche-texte.ts';
 import { SANS_VOYANT } from './format3-code.ts';
 import type { PageEditoriale } from '../schemas/pages.ts';
 
@@ -64,8 +67,9 @@ function constatsArbreVoyants($: ReturnType<typeof cheerio.load>, signaler: Sign
 }
 
 /** Sur la page construite : les blocs du type de la page, au texte exact, et ceux-là seulement. */
-export function constatsBlocsDuType(page: PageEditoriale, $: ReturnType<typeof cheerio.load>, signaler: Signaler): void {
+export function constatsBlocsDuType(page: PageEditoriale, $: ReturnType<typeof cheerio.load>, sources: Parameters<typeof modeleFicheTexte>[1], signaler: Signaler): void {
   constatsDuCode(page, $, signaler);
+  constatsDeLaLoi(page, $, sources, signaler);
   constatsArbreVoyants($, signaler);
 
   const fiche = $('[data-fiche-tutoriel]');
@@ -90,6 +94,17 @@ export function constatsBlocsDuType(page: PageEditoriale, $: ReturnType<typeof c
   const jour = (date: Date): string => date.toISOString().slice(0, 10);
   const voulues = [...page.journal_modifications].sort((a, b) => b.date.getTime() - a.date.getTime()).map((e) => `${jour(e.date)} ${n(`${jour(e.date).split('-').reverse().join('/')} : ${e.resume}`)}`);
   if (historique.length !== 1 || lues.join('\n') !== voulues.join('\n')) signaler('FORMAT3-HISTORIQUE', `un dossier affiche une fois son historique, ${voulues.length} entrée(s), de la plus récente à la plus ancienne (date et résumé)`);
+}
+
+function constatsDeLaLoi(page: PageEditoriale, $: ReturnType<typeof cheerio.load>, sources: Parameters<typeof modeleFicheTexte>[1], signaler: Signaler): void {
+  const loi = $('[data-texte-reference]');
+  if (!('texte_reference' in page)) {
+    if (loi.length > 0) signaler('FORMAT3-LOI', 'ce que dit le texte officiel (data-texte-reference) est affiché sur une page qui n\'est pas une page pneus et obligations');
+    return;
+  }
+  const voulues = modeleFicheTexte(page, sources).lignes.map((l) => `${n(l.intitule)} : ${n(l.valeur)}`);
+  const lues = loi.find('[data-fiche-ligne]').toArray().map((el) => `${n($(el).children('dt').text())} : ${n($(el).children('dd').text())}`);
+  if (loi.length !== 1 || lues.join('\n') !== voulues.join('\n')) signaler('FORMAT3-LOI', `une page pneus et obligations affiche une fois ({{loi}}), au texte exact, ce que dit le texte officiel : ${modeleFicheTexte(page, sources).lignes.map((l) => l.intitule).join(', ')}`);
 }
 
 function constatsDuCode(page: PageEditoriale, $: ReturnType<typeof cheerio.load>, signaler: Signaler): void {
