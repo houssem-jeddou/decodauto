@@ -236,7 +236,7 @@ format3:
 
 1. Que montre le voyant moteur ?
    - Il clignote : levez le pied. {{verdict:moteur-orange-clignotant}}
-   - Il est allumé, sans clignoter. {{verdict:moteur-orange-fixe}}
+   - Il est orange, sans clignoter. {{verdict:moteur-orange-fixe}}
    - Il est éteint : passez à la question 2.
 2. Qu'est-ce qui tremble ?
    - La voiture ou le volant, en roulant ou au freinage, ou la pédale à chaque freinage. {{verdict:ligne-1}}

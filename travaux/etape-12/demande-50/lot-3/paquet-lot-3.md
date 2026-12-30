@@ -75,7 +75,7 @@ La notice Seat Ibiza annonce un catalyseur endommagé par surchauffe ; la notice
 
 ## 5. Ce que le lot modifie d'autre
 
-- Page « voyant moteur » : une ligne de plus dans « À lire ensuite » (« La voiture ou le moteur tremble »). Ses consignes ne changent pas, mais son empreinte de validation change.
+- Page « voyant moteur » : une ligne de plus dans « À lire ensuite » (« La voiture ou le moteur tremble »). Ses consignes ne changent pas, mais son empreinte de validation change (`4eb394cebdc61c7bf58f922839c6a5f529a4499464055af81be544ed7a9c10f8`).
 - Modèle des pages panne au format 3 (`src/lib/format3-panne.ts`) : bande sombre sans couleur d'alerte, dessins du volant, de la pédale et du moteur, arbre de décision. Il servira aux autres pages panne.
 - Plan (une page, liens vers voyant moteur, voiture qui broute, usure et pression des pneus), 16 mots-clés, trois sources.
 
@@ -95,4 +95,4 @@ La demande n° 50 (§6) prévoyait cette page à l'ancien format. Houssem a choi
 - **Mineurs, corrigés** : condition du prix des disques, départ en première, question 2, alignement de l'illustration, format noté ici, message technique.
 - **Écarté** : rien.
 - **Non vérifié par la revue** : les pages Toyota (102, 150, 207), lues à l'écran pendant la préparation, et les prix de l'équilibrage, relus ensuite.
-- **Non relu** : tout ce qui a été réécrit après la revue.
+- **Non relu** : tout ce qui a été réécrit après la revue, dont, dans la question 1, « Il est orange, sans clignoter » (au lieu de « allumé »), changé après la présentation, hors encadré.
