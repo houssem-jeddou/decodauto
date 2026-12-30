@@ -6,7 +6,7 @@
 id: voyant-direction
 title: "Voyant volant orange ou rouge : peut-on rouler, que faire ?"
 h1: "Voyant de direction assistée (volant) : que faire quand il s'allume ?"
-description: "Voyant volant orange : roulez prudemment et faites vérifier la direction sans attendre. Rouge, ou avec STOP : arrêtez-vous. Consigne par voiture et prix."
+description: "Voyant volant orange : roulez prudemment et faites vérifier la direction sans attendre. Rouge, ou avec STOP : arrêtez-vous. La consigne de votre voiture."
 libelle_court: Voyant de direction assistée
 question_decision: Puis-je continuer à rouler avec le voyant de direction assistée allumé ?
 situations:
@@ -58,6 +58,7 @@ causes:
     explication: "Le moteur ou la crémaillère qui vous aide à tourner le volant. Le garage dit lequel est en cause."
     pieces:
       - direction-assistee
+    prix: selon la panne
 format: 3
 format3:
   enseigne: direction-orange
@@ -158,7 +159,7 @@ format3:
           libelle: "Rouge ou STOP"
           texte: "Tenez bien le volant et arrêtez-vous dès que c'est sans danger. Ne repartez pas : appelez un garage ou l'assistance."
       fin: "Le volant devient dur d'un coup ? Tenez-le fermement et arrêtez-vous dès que c'est sans danger."
-  note_prix: "Montants relevés en décembre 2026 chez deux éditeurs au moins, pièce et main-d'œuvre comprises. « Selon la voiture » : les prix varient trop pour donner un chiffre, demandez un devis."
+  note_prix: "Montant relevé en décembre 2026 chez deux éditeurs. « Selon la voiture » et « selon la panne » : les prix varient trop pour donner un chiffre, demandez un devis."
   sommaire:
     - vers: "Peut-on rouler avec le voyant volant allumé ?"
       libelle: "Peut-on rouler ?"

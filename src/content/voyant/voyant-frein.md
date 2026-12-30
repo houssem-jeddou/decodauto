@@ -59,7 +59,7 @@ causes:
       - frein-de-stationnement-serre
     prix: rien à payer
   - cause: "Plaquettes usées"
-    explication: "Prix pour les deux roues avant, disques compris. Des plaquettes seules coûtent moins cher."
+    explication: "Prix pour les deux roues avant, disques compris. Des plaquettes seules coûtent moins cher ; sur une grosse voiture, comptez plus."
     pieces:
       - plaquettes-et-disques
   - cause: "Fuite de liquide de frein"

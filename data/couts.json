@@ -95,18 +95,7 @@
     {
       "id": "nettoyage-fap",
       "libelle": "Nettoyage du filtre à particules au garage",
-      "tranche": "reparation",
-      "fourchette": {
-        "valeur": "100-300",
-        "sources": [
-          "mecazen-prix-fap",
-          "vroomly-prix-fap"
-        ],
-        "releve_le": "2026-12-30",
-        "pages": [
-          "voyant-fap"
-        ]
-      }
+      "tranche": "reparation"
     },
     {
       "id": "vidange",
@@ -116,8 +105,7 @@
         "valeur": "moins-de-100",
         "sources": [
           "idgarages-prix-vidange",
-          "mecazen-prix-vidange",
-          "vroomly-prix-vidange"
+          "mecazen-prix-vidange"
         ],
         "releve_le": "2026-12-30",
         "pages": [
@@ -174,8 +162,8 @@
         "valeur": "100-300",
         "sources": [
           "idgarages-prix-plaquettes",
-          "vroomly-prix-plaquettes",
-          "mister-auto-prix-plaquettes"
+          "mecazen-prix-plaquettes",
+          "vroomly-prix-plaquettes"
         ],
         "releve_le": "2026-12-30",
         "pages": [
@@ -324,8 +312,7 @@
         "valeur": "300-1000",
         "sources": [
           "mecazen-prix-alternateur",
-          "vroomly-prix-alternateur",
-          "mister-auto-prix-alternateur"
+          "vroomly-prix-alternateur"
         ],
         "releve_le": "2026-12-30",
         "pages": [
@@ -419,8 +406,7 @@
         "valeur": "300-1000",
         "sources": [
           "idgarages-prix-fap",
-          "vroomly-prix-fap",
-          "mecazen-prix-fap"
+          "vroomly-prix-fap"
         ],
         "releve_le": "2026-12-30",
         "pages": [
@@ -482,18 +468,7 @@
     {
       "id": "direction-assistee",
       "libelle": "Direction assistée (crémaillère, moteur d'assistance)",
-      "tranche": "organe",
-      "fourchette": {
-        "valeur": "300-1000",
-        "sources": [
-          "mister-auto-prix-direction",
-          "vroomly-prix-direction"
-        ],
-        "releve_le": "2026-12-30",
-        "pages": [
-          "voyant-direction"
-        ]
-      }
+      "tranche": "organe"
     },
     {
       "id": "moteur",

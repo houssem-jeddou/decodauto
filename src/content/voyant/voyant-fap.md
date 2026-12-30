@@ -62,8 +62,9 @@ causes:
     explication: "Le voyant reste allumé après 30 minutes de route, ou il s'allume avec le voyant Service. Demandez si un nettoyage suffit avant d'accepter un filtre neuf."
     pieces:
       - nettoyage-fap
+    prix: selon la panne
   - cause: "Filtre à remplacer"
-    explication: "C'est la réparation la plus chère de cette page. Demandez deux devis."
+    explication: "C'est la réparation la plus chère de cette page, et certaines voitures dépassent ce prix. Demandez deux devis."
     pieces:
       - filtre-a-particules
 format: 3
@@ -181,7 +182,7 @@ format3:
           libelle: "Rouge ou STOP"
           texte: "Arrêtez-vous dès que c'est sans danger, coupez le moteur, ne redémarrez pas. Appelez un garage ou l'assistance."
       fin: "Deux voyants sont allumés en même temps ? Suivez la consigne la plus prudente des deux."
-  note_prix: "Montants relevés en décembre 2026 chez deux éditeurs au moins, pièce et main-d'œuvre comprises. D'autres pannes sont possibles : faites chercher pourquoi le filtre se bouche."
+  note_prix: "Montants relevés en décembre 2026 chez deux éditeurs au moins, pièce et main-d'œuvre comprises. « Selon la panne » : le prix d'un nettoyage change avec la méthode, demandez un devis. Faites aussi chercher pourquoi le filtre se bouche."
   sommaire:
     - vers: "Peut-on rouler avec le voyant FAP allumé ?"
       libelle: "Peut-on rouler ?"

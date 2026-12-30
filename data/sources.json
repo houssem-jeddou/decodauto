@@ -1084,15 +1084,6 @@
     "date_consultation": "2026-12-30"
   },
   {
-    "id": "mister-auto-prix-alternateur",
-    "titre": "Mister-Auto — Prix du remplacement d'un alternateur",
-    "editeur": "Mister-Auto",
-    "categorie": "secondaire",
-    "nature": "releve-de-prix",
-    "url": "https://www.mister-auto.com/blog/malin/combien-ca-coute-le-remplacement-dun-alternateur-de-voiture/",
-    "date_consultation": "2026-12-30"
-  },
-  {
     "id": "idgarages-prix-courroie-accessoire",
     "titre": "idGarages — Prix du changement de la courroie d'accessoire",
     "editeur": "idGarages",
@@ -1120,21 +1111,21 @@
     "date_consultation": "2026-12-30"
   },
   {
+    "id": "mecazen-prix-plaquettes",
+    "titre": "mecazen — Prix des disques et des plaquettes de frein avant",
+    "editeur": "mecazen",
+    "categorie": "secondaire",
+    "nature": "releve-de-prix",
+    "url": "https://mecazen.fr/reparation-mecanique/changement-disques-and-plaquettes-av",
+    "date_consultation": "2026-12-30"
+  },
+  {
     "id": "vroomly-prix-plaquettes",
     "titre": "Vroomly — Prix d'un changement de plaquettes de frein",
     "editeur": "Vroomly",
     "categorie": "secondaire",
     "nature": "releve-de-prix",
     "url": "https://www.vroomly.com/blog/quel-est-le-prix-dun-changement-de-plaquettes-de-frein/",
-    "date_consultation": "2026-12-30"
-  },
-  {
-    "id": "mister-auto-prix-plaquettes",
-    "titre": "Mister-Auto — Tarif du changement des plaquettes et des disques de frein",
-    "editeur": "Mister-Auto",
-    "categorie": "secondaire",
-    "nature": "releve-de-prix",
-    "url": "https://www.mister-auto.com/blog/malin/tarif-pour-le-changement-de-vos-plaquettes-et-disques-de-frein/",
     "date_consultation": "2026-12-30"
   },
   {
@@ -1192,15 +1183,6 @@
     "date_consultation": "2026-12-30"
   },
   {
-    "id": "mecazen-prix-fap",
-    "titre": "mecazen — Prix du remplacement ou du nettoyage d'un filtre à particules",
-    "editeur": "mecazen",
-    "categorie": "secondaire",
-    "nature": "releve-de-prix",
-    "url": "https://mecazen.fr/reparation-mecanique/filtre-a-particule",
-    "date_consultation": "2026-12-30"
-  },
-  {
     "id": "idgarages-prix-additif-fap",
     "titre": "idGarages — Prix de la recharge d'additif du filtre à particules",
     "editeur": "idGarages",
@@ -1243,33 +1225,6 @@
     "categorie": "secondaire",
     "nature": "releve-de-prix",
     "url": "https://mecazen.fr/blog/prix-vidange-modele-ville-2026/",
-    "date_consultation": "2026-12-30"
-  },
-  {
-    "id": "vroomly-prix-vidange",
-    "titre": "Vroomly — Prix d'une vidange",
-    "editeur": "Vroomly",
-    "categorie": "secondaire",
-    "nature": "releve-de-prix",
-    "url": "https://www.vroomly.com/blog/combien-coute-une-vidange/",
-    "date_consultation": "2026-12-30"
-  },
-  {
-    "id": "mister-auto-prix-direction",
-    "titre": "Mister-Auto — Prix du changement de la crémaillère de direction",
-    "editeur": "Mister-Auto",
-    "categorie": "secondaire",
-    "nature": "releve-de-prix",
-    "url": "https://www.mister-auto.com/blog/malin/combien-coute-le-changement-de-la-cremaillere-de-direction/",
-    "date_consultation": "2026-12-30"
-  },
-  {
-    "id": "vroomly-prix-direction",
-    "titre": "Vroomly — Prix de la colonne de direction",
-    "editeur": "Vroomly",
-    "categorie": "secondaire",
-    "nature": "releve-de-prix",
-    "url": "https://www.vroomly.com/blog/colonne-de-direction-fonctionnement-entretien-et-prix/",
     "date_consultation": "2026-12-30"
   },
   {

@@ -54,7 +54,7 @@ causes:
       - appoint-huile
     prix: le prix du bidon
   - cause: "Vidange ou révision à faire"
-    explication: "C'est ce qu'annonce la clé. Comptez plus pour une révision complète, qui ajoute des contrôles et des filtres."
+    explication: "C'est ce qu'annonce la clé. Prix d'une vidange simple, filtre à huile compris : une révision complète coûte plus cher."
     pieces:
       - vidange
   - cause: "Capteur d'huile, ou son branchement"
