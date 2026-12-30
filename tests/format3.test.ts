@@ -1,19 +1,16 @@
 // Format 3 (demande de changement n° 49, acceptée par Houssem le 23/12/2026 pour trois pages : src/lib/format3.ts,
 // src/lib/accueil-format3.ts, src/lib/controle-format3.ts, src/schemas/format3.ts). Les pages réelles « voyant moteur » et
 // « niveau d'huile », et l'accueil, rendus avec les vraies données, passent tous leurs contrôles ; puis chaque règle est
-// montrée à une page fausse, qu'elle doit refuser. Le vrai rendu Markdown est celui d'Astro (npm run build) : ici, le corps est
-// converti par une fonction minimale. L'empreinte de validation (R4-EMPREINTE) a ses propres tests (empreinte-format.test.ts) et
-// la construction la contrôle : elle est mise à part ici, pour que ces tests disent la même chose avant et après la validation.
+// montrée à une page fausse, qu'elle doit refuser. Construction des pages et contrôles communs : tests/format3-commun.ts (avec les
+// règles de validation, mises à part). Les dix pages de voyants du lot 1 : tests/format3-voyants.test.ts.
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { dirname, join } from 'node:path';
+import { join } from 'node:path';
 import { describe, test } from 'node:test';
-import { fileURLToPath } from 'node:url';
 import * as cheerio from 'cheerio';
-import { dateDesDonnees } from './date-des-donnees.ts';
-import { construireContexte, controlerPage, type Constat } from '../src/lib/controle.ts';
+import { construireContexte } from '../src/lib/controle.ts';
 import { GESTES, ditDeSArreter, gestesTus, pagesDuReleve, pagesDuRenvoi } from '../src/lib/controle-format3.ts';
-import { ID_VOITURES, ancreCas, decompteDesSources, enteteFormat3, extraitsDeLaPage, generationDeLaNotice, pagesASuivre, piedFormat3, prixDeLaCause, textesAutoroute } from '../src/lib/format3.ts';
+import { ID_VOITURES, ancreCas, decompteDesSources, enteteFormat3, extraitsDeLaPage, generationDeLaNotice, piedFormat3, prixDeLaCause, textesAutoroute } from '../src/lib/format3.ts';
 import { GROUPES_ACCUEIL, SAISON_ACCUEIL, SYMPTOMES_ACCUEIL, TEXTES_ACCUEIL_FORMAT3, VERIFICATIONS_ACCUEIL, accueilFormat3Html, encadresDesPages, textesDeLAccueil, voyantsDuGroupe } from '../src/lib/accueil-format3.ts';
 import { ancreLigneOutil } from '../src/lib/outil-voyants.ts';
 import { pagesListees } from '../src/lib/accueil.ts';
@@ -23,124 +20,27 @@ import { fourchetteAffichee } from '../src/lib/cout.ts';
 import { articleJsonLd, scriptJsonLd } from '../src/lib/donnees-structurees.ts';
 import { creditPhoto, imageDonneesStructurees, legendePhoto, registrePhotos } from '../src/lib/photos.ts';
 import { imgPhotoFormat3, PLACES_PHOTO } from '../src/lib/format3.ts';
-import { modeleDeLaPage, pageNiveauF3, pageVoyantF3 } from '../src/lib/modeles.ts';
-import { PAGE_METHODE } from '../src/lib/charte.ts';
+import { pageNiveauF3, pageVoyantF3 } from '../src/lib/modeles.ts';
 import { ID_OUTIL_VOYANTS } from '../src/lib/plan.ts';
 import { schemasPage, type PageEditoriale } from '../src/schemas/pages.ts';
 import { VOITURES_MAX } from '../src/schemas/format3.ts';
 import { AUTEUR_DES_EXEMPLES } from '../scripts/lib/controler-site.ts';
-import { chargerDonnees, chargerPages, lireFrontmatter, separerFrontmatter } from '../scripts/lib/charger.ts';
-import { donneesDuSite } from '../scripts/lib/donnees-site.ts';
+import { chargerDonnees } from '../scripts/lib/charger.ts';
 import { constatsPhotoDeLaPage, constatsPhotosDeLAccueil } from '../scripts/lib/photos.ts';
 import {
   constatsAccueil,
   constatsExpressionsInterdites,
   constatsIdentifiants,
   constatsImages,
-  constatsMaillage,
   constatsMentionEtSignalement,
   constatsMenuEtPied,
-  constatsPartCitee,
   constatsRessourcesTierces,
-  constatsTexteRedige,
   constatsTypographie,
 } from '../scripts/lib/dist.ts';
+import { A_PROPOS, AUJOURDHUI, MENTIONS, PAGES_DU_MENU, adresse, avec, construire, construite, document, donnees, erreurs, libelles, modifie, pagesEcrites, racine, regles, site, type Champs, type Construite } from './format3-commun.ts';
 
-const racine = join(dirname(fileURLToPath(import.meta.url)), '..');
-const FICHIERS = { voyant: 'src/content/voyant/voyant-moteur.md', fluide: 'src/content/fluide/niveau-huile.md' } as const;
-type TypeEssai = keyof typeof FICHIERS;
-const AUJOURDHUI = await dateDesDonnees(racine, ['data/sources.json', 'data/couts.json', ...Object.values(FICHIERS)]);
-
-const pagesEcrites = await chargerPages(racine);
-const libelles = new Map(
-  pagesEcrites.flatMap((p): [string, string][] => {
-    const brut = p.brut as { id?: unknown; libelle_court?: unknown } | undefined;
-    return p.type !== 'socle' && typeof brut?.id === 'string' && typeof brut.libelle_court === 'string' ? [[brut.id, brut.libelle_court]] : [];
-  }),
-);
-const { site, contexte } = await donneesDuSite(racine, libelles, AUJOURDHUI, [AUTEUR_DES_EXEMPLES]);
-const adresse = (id: string): string => site.plan.get(id)?.adresse ?? assert.fail(`page « ${id} » absente du plan`);
-const PAGES_DU_MENU = pagesListees(site.plan, libelles);
-const A_PROPOS = adresse(PAGE_METHODE);
-const MENTIONS = adresse('mentions-legales');
-
-/** Règles en erreur, triées, une fois chacune ; l'empreinte de validation à part (voir l'en-tête). */
-const regles = (constats: readonly Constat[]): string[] => [...new Set(constats.filter((c) => c.gravite === 'erreur' && c.regle !== 'R4-EMPREINTE').map((c) => c.regle))].sort();
-const erreurs = (constats: readonly Constat[]): string[] => constats.filter((c) => c.gravite === 'erreur' && c.regle !== 'R4-EMPREINTE').map((c) => `${c.regle} : ${c.message}`);
-
-/** Conversion minimale du corps Markdown des deux pages : titres, paragraphes, listes à puces et numérotées, liens, gras. */
-function enHtml(markdown: string): string {
-  const enLigne = (t: string): string => t.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/\s*\n\s*/g, ' ');
-  const ancre = (t: string): string => t.toLowerCase().replace(/[^\p{L}\p{N}\s-]/gu, '').trim().replace(/\s+/g, '-');
-  return markdown
-    .trim()
-    .split(/\n{2,}/)
-    .map((bloc) => {
-      const texte = bloc.trim();
-      const titre = /^(#{2,3}) (.+)$/.exec(texte);
-      if (titre !== null) return `<h${titre[1]?.length} id="${ancre(titre[2] ?? '')}">${titre[2]}</h${titre[1]?.length}>`;
-      if (texte.startsWith('- ')) return `<ul>${texte.slice(2).split(/\n- /).map((i) => `<li>${enLigne(i)}</li>`).join('')}</ul>`;
-      if (/^1\. /.test(texte)) return `<ol>${texte.slice(3).split(/\n\d+\. /).map((i) => `<li>${enLigne(i)}</li>`).join('')}</ol>`;
-      assert.doesNotMatch(texte, /^(?:\*(?!\*)|[\d#>|])/, `bloc non pris en charge par la conversion minimale : ${texte.slice(0, 40)}`);
-      return `<p>${enLigne(texte)}</p>`;
-    })
-    .join('');
-}
-
-/** Document complet, comme Base.astro au format 3 : en-tête, contenu, pied. */
-const document = (contenu: string, tetes: { title: string; description: string }, adressePage: string): string =>
-  [
-    `<!doctype html><html lang="fr" data-format="3"><head><title>${tetes.title}</title><meta name="description" content="${tetes.description.replace(/"/g, '&quot;')}"></head>`,
-    `<body><header class="tete">${enteteFormat3({ pages: PAGES_DU_MENU, adressePage, aPropos: A_PROPOS })}</header><main>${contenu}</main>`,
-    `<footer class="pied">${piedFormat3({ adressePage, adresseConfidentialite: MENTIONS, aPropos: A_PROPOS })}</footer></body></html>`,
-  ].join('');
-
-async function construire(type: TypeEssai) {
-  const contenu = await readFile(join(racine, FICHIERS[type]), 'utf8');
-  const brut = lireFrontmatter(contenu) as Record<string, unknown>;
-  const page = schemasPage[type].parse(brut) as PageEditoriale;
-  const choix = modeleDeLaPage(type, page);
-  assert.ok('modele' in choix, JSON.stringify(choix));
-  const corps = enHtml(separerFrontmatter(contenu).corps);
-  const adressePage = adresse(page.id);
-  const html = document(choix.modele(page, site, corps), page, adressePage);
-  const mere = site.plan.get(page.id)?.parent;
-  return { type, fichier: FICHIERS[type], brut, page, modele: choix.modele, corps, adressePage, html, mere: mere !== undefined && libelles.has(mere) ? adresse(mere) : undefined };
-}
-type Construite = Awaited<ReturnType<typeof construire>>;
-const moteur = await construire('voyant');
-const huile = await construire('fluide');
-
-/** Contrôles des données de la page (frontmatter), sans page construite. */
-const donnees = (p: Construite, brut: Record<string, unknown> = p.brut): Constat[] => controlerPage({ type: p.type, brut, fichier: p.fichier }, contexte).constats;
-/** Tous les contrôles d'une page construite : ses blocs, puis ceux que chaque page du site passe. */
-const construite = (p: Construite, html: string = p.html): Constat[] => [
-  ...controlerPage({ type: p.type, brut: p.brut, fichier: p.fichier }, { ...contexte, pagesEcrites: site.libelles }, html).constats,
-  ...constatsTypographie(html, p.fichier),
-  ...constatsIdentifiants(html, p.fichier),
-  ...constatsExpressionsInterdites(html, p.fichier),
-  ...constatsTexteRedige(html, p.fichier),
-  ...constatsPartCitee(html, p.fichier),
-  ...constatsImages(html, p.fichier),
-  ...constatsRessourcesTierces(html, p.fichier),
-  ...constatsMentionEtSignalement(html, p.fichier, p.adressePage),
-  ...constatsMenuEtPied(html, p.fichier, { pages: PAGES_DU_MENU, aPropos: A_PROPOS }, p.adressePage),
-  ...constatsMaillage(html, p.fichier, { parent: p.mere, enfants: [], liees: pagesASuivre(p.page.id, site).map(adresse) }),
-  ...constatsPhotoDeLaPage(html, p.fichier, site.photos?.get(p.page.id)),
-];
-
-/** Copie du frontmatter, modifiée. */
-type Champs = Record<string, any>;
-const avec = (p: Construite, f: (brut: Champs) => void): Record<string, unknown> => {
-  const copie = structuredClone(p.brut) as Champs;
-  f(copie);
-  return copie;
-};
-const modifie = (html: string, f: ($: cheerio.CheerioAPI) => void): string => {
-  const $ = cheerio.load(html);
-  f($);
-  return $.html();
-};
+const moteur = await construire('voyant', 'src/content/voyant/voyant-moteur.md');
+const huile = await construire('fluide', 'src/content/fluide/niveau-huile.md');
 
 // ---- Pages réelles ---------------------------------------------------------------------------------------------------------
 
@@ -662,11 +562,14 @@ describe('format 3 : accueil (src/lib/accueil-format3.ts)', () => {
     // Voyant moteur rouge : la page s'ouvre sur l'orange fixe ; le lien mène au rouge, dont l'ancre est dans la page construite.
     assert.equal(href('rouge', 'moteur'), `${moteur.adressePage}#${ancreCas('moteur-rouge')}`);
     assert.equal(cheerio.load(moteur.html)(`#${ancreCas('moteur-rouge')}`).attr('data-verdict'), 'non, arrêt immédiat');
-    // Direction assistée : sa page (format 2) s'ouvre sur l'orange.
+    // Direction assistée : sa page (format 3 depuis la demande n° 51) s'ouvre sur l'orange, le rouge a sa situation dans la page.
     assert.equal(href('orange', 'direction'), adresse('voyant-direction'));
-    assert.equal(href('rouge', 'direction'), `${outil}#${ancreLigneOutil('direction-rouge')}`);
+    assert.equal(href('rouge', 'direction'), `${adresse('voyant-direction')}#${ancreCas('direction-rouge')}`);
     assert.equal(href('rouge', 'huile'), adresse('voyant-huile'));
-    assert.equal(href('orange', 'huile-niveau'), `${outil}#${ancreLigneOutil('huile-niveau')}`);
+    // Niveau d'huile : pas de page de voyant à lui, sa situation sur la page du voyant huile (carte de l'outil avant la demande n° 51).
+    assert.equal(href('orange', 'huile-niveau'), `${adresse('voyant-huile')}#${ancreCas('huile-niveau')}`);
+    // Le témoin STOP n'a que sa carte de l'outil.
+    assert.equal(href('rouge', 'stop'), `${outil}#${ancreLigneOutil('stop')}`);
     // Règle générale, sur tous les voyants : jamais une page qui s'ouvre sur un autre voyant.
     for (const g of GROUPES_ACCUEIL) {
       for (const [i, v] of voyantsDuGroupe(g, entree).entries()) {
@@ -675,10 +578,10 @@ describe('format 3 : accueil (src/lib/accueil-format3.ts)', () => {
         assert.ok(v.adresse.includes('#') || (premiere !== undefined && siens.includes(premiere)), `${g.couleur} ${g.pictogrammes[i]} : ${v.adresse}`);
       }
     }
-    // Sans l'outil, la page reste la seule adresse possible.
+    // Sans l'outil, chaque voyant mène à sa page ; le témoin STOP, qui n'a que sa carte de l'outil, n'est plus proposé.
     const sansOutil = new Map([...libelles].filter(([id]) => id !== ID_OUTIL_VOYANTS));
-    const rouges = GROUPES_ACCUEIL.find((q) => q.couleur === 'rouge') ?? assert.fail();
-    assert.ok(voyantsDuGroupe(rouges, { ...entree, libelles: sansOutil }).some((v) => v.adresse === adresse('voyant-direction')));
+    const rouges = voyantsDuGroupe(GROUPES_ACCUEIL.find((q) => q.couleur === 'rouge') ?? assert.fail(), { ...entree, libelles: sansOutil });
+    assert.ok(rouges.some((v) => v.adresse.startsWith(adresse('voyant-direction'))) && rouges.every((v) => !v.adresse.startsWith(`${outil}#`)), rouges.map((v) => v.adresse).join(', '));
   });
 
   test('un voyant ajouté à la base sans place sur l\'accueil, un groupe qui nomme un dessin absent, un dessin qui mène à deux pages : échec', () => {

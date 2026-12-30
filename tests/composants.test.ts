@@ -33,7 +33,7 @@ import {
 import { LIBELLE_SIGNALER_ERREUR, LIGNE_TRANSPARENCE, MENTION_EN_TETE, sectionMethode, signature } from '../src/lib/charte.ts';
 import { ADRESSE_SIGNALEMENT } from '../src/lib/site.ts';
 import { coutDeLaPage, resoudreLignes, sourcesDeLaPageCitees } from '../src/lib/calcul.ts';
-import { dateAffichee, textesAttendusCout, type DonneesCouts, type PieceCout } from '../src/lib/cout.ts';
+import { dateAffichee, fourchetteAffichee, textesAttendusCout, type DonneesCouts, type PieceCout } from '../src/lib/cout.ts';
 import { normaliserTexte } from '../src/lib/empreinte.ts';
 import { controlerComposants, controlerPage, type AttendusPage } from '../src/lib/controle.ts';
 import { GRILLE_URGENCES, GRILLE_VERDICTS } from '../src/schemas/grille.ts';
@@ -307,6 +307,9 @@ describe('page de démonstration (tests/demo/voyant-huile.md, vraies données)',
     for (const s of demo.page.situations) parcourir(demo.contexte.voyants.get(s.voyant ?? '')?.citations, 'citations');
     for (const id of cout.montants) for (const src of demo.contexte.couts.montants.get(id)?.sources ?? []) ids.add(src);
     for (const id of cout.montants) for (const src of demo.contexte.couts.montants.get(id)?.consigne?.sources ?? []) ids.add(src);
+    // Une cause chiffrée affiche sa fourchette, donc ses relevés (la vidange, depuis la demande de changement n° 51).
+    for (const cause of (demo.brut as { causes: { pieces: string[] }[] }).causes) for (const src of fourchetteAffichee(cause.pieces, demo.contexte.couts.pieces, demo.page.id)?.sources ?? []) ids.add(src);
+    assert.ok(ids.has('idgarages-prix-vidange'), 'la vidange de la démonstration est chiffrée');
     assert.deepEqual([...sourcesDeLaPageCitees(demo.page, lignes, demo.contexte.couts, cout).keys()].sort(), [...ids].sort());
   });
 
