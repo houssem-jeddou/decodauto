@@ -283,7 +283,7 @@ export function voyantsDuCas(cas: Pick<Cas, 'lampes'>, voyantDeLaLigne: string |
 }
 
 /** Le voyant allumé d'une situation, ou les deux l'un sous l'autre (« ABS et freinage »). */
-function lampeDuCas(c: Contexte, cas: Cas): string {
+export function lampeDuCas(c: Contexte, cas: Cas): string {
   const allumes =
     voyantsDuCas(cas, ligneDuCas(c, cas)?.ligne.voyant, c.site.voyants) ??
     echec(c.page, `cas « ${cas.titre} » (${cas.place}) : sa ligne n'est pas un voyant de la base, ou « lampes » en nomme un qui n'y est pas ; dire lequel s'allume (« lampes »)`);

@@ -79,12 +79,18 @@ export const lampeSchema = z.union([
 ]);
 export type Lampe = z.infer<typeof lampeSchema>;
 
+/** Organe où l'on sent une panne, dessiné à côté d'une situation sans voyant (page panne ; dessins : src/lib/format3-panne.ts). */
+export const DESSINS_ORGANE = ['volant', 'pedale', 'moteur'] as const;
+export type DessinOrgane = (typeof DESSINS_ORGANE)[number];
+
 export const casSchema = z.strictObject({
   place: z.enum(PLACES_CAS),
   // Ligne de l'encadré que le cas affiche ; absente seulement du cas « correct » de la jauge, qui n'alerte de rien.
   ligne: rangDeLigne.optional(),
   // Un ou deux voyants, quand la situation n'est pas un voyant de la base ou en montre deux ; sinon, celui de sa ligne.
   lampes: z.array(lampeSchema).min(1).max(2).optional(),
+  // Page panne : organe où l'on sent la panne, pour une situation sans voyant.
+  dessin: z.enum(DESSINS_ORGANE).optional(),
   titre: texte,
   // La phrase affichée en grand : ce qu'il faut faire.
   consigne: texte,
@@ -158,7 +164,11 @@ export const format3Schema = z
       signaler(['lecture'], 'la lecture de la jauge a son titre (« lecture ») et ses trois cas, une fois chacun : jauge-bas, jauge-correct, jauge-haut');
     }
     if (f.cas.filter((c) => c.place === 'haut').length > CAS_HAUT_MAX) signaler(['cas'], `${CAS_HAUT_MAX} situations au plus sous le titre (place « haut ») : au-delà, le dessin est à prévoir dans la charte graphique`);
-    if (f.voitures === undefined && f.cas.some((c) => c.place === 'haut')) signaler(['voitures'], 'une page qui s\'ouvre sur un voyant (cas « haut ») donne la consigne de chaque voiture (« voitures »)');
+    // Page panne : une situation sans voyant porte un dessin d'organe ; la page n'a pas alors de choix de la voiture.
+    f.cas.forEach((c, i) => {
+      if (c.dessin !== undefined && (c.lampes !== undefined || c.place !== 'haut')) signaler(['cas', i, 'dessin'], 'un dessin d\'organe va avec une situation de place « haut », sans « lampes »');
+    });
+    if (f.voitures === undefined && !f.cas.some((c) => c.dessin !== undefined) && f.cas.some((c) => c.place === 'haut')) signaler(['voitures'], 'une page qui s\'ouvre sur un voyant (cas « haut ») donne la consigne de chaque voiture (« voitures »)');
     const ids = f.voitures?.liste.map((v) => v.id) ?? [];
     if (new Set(ids).size !== ids.length) signaler(['voitures', 'liste'], 'une voiture n\'est donnée qu\'une fois');
   });

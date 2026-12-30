@@ -66,6 +66,8 @@ body:has(main :focus-visible,footer :focus-visible) :is(.menu[open]>.volets,.nav
 /* Haut d'une page de voyant : la bande prend la couleur du voyant, orange (texte noir) ou rouge (texte blanc) */
 .haut{--bande:var(--orange);--sur-bande:var(--encre);overflow:hidden;isolation:isolate}
 .haut.rouge{--bande:var(--rouge);--sur-bande:#fff}
+/* Page panne : bande sombre, sans couleur d'alerte ; son dessin montre l'organe où l'on sent la panne */
+.haut.neutre{--bande:var(--ecran);--sur-bande:#fff}
 .haut>*{padding-inline:1rem}
 .bande{background:var(--bande);color:var(--sur-bande);position:relative;padding-block:.6rem .85rem}
 .bande :focus-visible{outline-color:var(--sur-bande)}
@@ -90,6 +92,8 @@ body:has(main :focus-visible,footer :focus-visible) :is(.menu[open]>.volets,.nav
 .lampe{display:grid;place-items:center;width:3.5rem;height:3.5rem;border-radius:.35rem;background:var(--ecran);color:var(--lampe-orange)}
 .lampe svg{width:2.5rem;height:2.5rem;filter:drop-shadow(0 0 3px color-mix(in srgb,currentColor 55%,transparent))}
 .lampe.rouge{color:var(--lampe-rouge)}
+.lampe.organe{color:#fff}
+.lampe.organe svg{filter:none}
 @keyframes cligne{0%,49%{opacity:1}50%,100%{opacity:.14}}
 .lampe.cligne svg{animation:cligne 1s steps(1) 5}
 /* Deux voyants allumés ensemble (« ABS et freinage ») : l'un sous l'autre, dans la même colonne */
@@ -137,6 +141,17 @@ body:has(main :focus-visible,footer :focus-visible) :is(.menu[open]>.volets,.nav
 .texte ul,.texte ol{margin:.6rem 0 0;padding-left:1.2rem}
 .texte li{margin:.4rem 0;padding-left:.2rem}
 .texte ol>li::marker{font-weight:600}
+
+/* Arbre de décision d'une page panne : une question par rangée, ses réponses séparées d'un filet, le niveau sur sa propre ligne */
+.texte .arbre ol{list-style:none;margin:.7rem 0 0;padding:0;counter-reset:question}
+.arbre ol>li{counter-increment:question;margin:0;padding:.8rem 0 .2rem;border-top:2px solid var(--encre);font:700 1.375rem/1.15 var(--titre)}
+.arbre ol>li::before{content:counter(question) ". "}
+.arbre ol>li+li{margin-top:.9rem}
+.texte .arbre ul{list-style:none;margin:.5rem 0 0;padding:0;font:400 1.0625rem/1.4 var(--texte)}
+.arbre ul li{margin:0;padding:.55rem 0;border-top:1px solid var(--filet)}
+.arbre .verdict-cite{display:block;margin-top:.15rem;padding-left:1.7rem;position:relative;font-weight:700}
+.arbre .verdict-cite .forme{position:absolute;left:0;top:.1rem;width:1.25rem;height:1.25rem;margin:0}
+.arbre [data-gravite="3"] .forme{color:var(--rouge)}
 .source{color:var(--gris);font-size:.9375rem;line-height:1.4}
 .pannes{width:100%;border-collapse:collapse;margin-top:.7rem;border-top:2px solid var(--encre)}
 .pannes thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -206,6 +221,10 @@ details.sources+details.sources{margin-top:0;border-top:0}
   .vue svg{position:absolute;inset:0;height:100%}
   .vue[data-illustration] img{object-fit:contain;object-position:50% 50%}
   .vue figcaption{position:absolute;inset:auto 0 0 0;background:rgba(11,13,16,.8);padding:.35rem .9rem}
+  /* Page panne : l'illustration entière, sa légende dessous, dans la bande sombre */
+  .haut.neutre .vue{background:var(--bande);display:flex;flex-direction:column;padding:1rem max(2rem,calc(50vw - 34rem)) .6rem 0}
+  .haut.neutre .vue :is(svg,img){position:static;height:14rem;width:auto;align-self:center}
+  .haut.neutre .vue figcaption{position:static;background:none;padding:.5rem 0 0;text-align:center;width:26rem;max-width:100%;align-self:center}
   .haut .signature{padding-block:.8rem 1rem}
   .cas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 2.5rem;padding:0 0 1.9rem}
   .cas li,.cas li:first-child{grid-template-columns:4.25rem minmax(0,1fr);border-top:2px solid var(--encre);padding:1rem 0 0}
@@ -389,7 +408,9 @@ details.sources+details.sources{margin-top:0;border-top:0}
   .consignes>.consigne{display:block!important}
   .lampe.cligne svg{animation:none}
   .haut,.corps,.haut-huile{display:block}
-  .haut.rouge{--sur-bande:#111}
+  .haut.rouge,.haut.neutre{--sur-bande:#111}
+  .lampe.organe,.arbre .verdict-cite .forme{color:#111}
+  .haut.neutre .vue svg{max-height:6cm}
   .bande{min-height:0;padding-block:.5rem}
   .bande::before{content:none}
   .bande h1,.haut-huile h1{font-size:22pt;padding-right:0}

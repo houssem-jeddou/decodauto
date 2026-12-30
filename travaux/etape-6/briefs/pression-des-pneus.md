@@ -6,7 +6,7 @@
 
 - **Type** : pneus ; **thème** : pneus-et-obligations ; **vague** : A.
 - **Adresse** : `/pression-des-pneus/`.
-- **Pages liées dans le plan** (dans un sens ou dans l'autre) : `/loi-montagne/` (vague A) ; `/usure-des-pneus/` (vague C : pas de lien dans le texte avant sa publication) ; `/voyants/pression-pneus/` (vague A).
+- **Pages liées dans le plan** (dans un sens ou dans l'autre) : `/loi-montagne/` (vague A) ; `/usure-des-pneus/` (vague C : pas de lien dans le texte avant sa publication) ; `/voiture-qui-tremble/` (vague B : pas de lien dans le texte avant sa publication) ; `/voyants/pression-pneus/` (vague A).
 - Un lien écrit dans le texte ne mène qu'à la page mère, à une page enfant ou à une page liée ci-dessus (docs/08 §4).
 - **Page publiée** (sa validation est notée au journal) : `src/content/pneus/pression-des-pneus.md`. Le site est indexé : toute modification passe par une pull request, et son adresse, sa date « Mis à jour le », son title et son H1 ne changent pas sans raison.
 

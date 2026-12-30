@@ -61,6 +61,11 @@ export const erreurs = (constats: readonly Constat[]): string[] => enErreur(cons
 /** Conversion minimale du corps Markdown d'une page : titres, paragraphes, listes à puces et numérotées, liens, gras. */
 function enHtml(markdown: string): string {
   const enLigne = (t: string): string => t.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/\s*\n\s*/g, ' ');
+  /** Question d'un arbre de décision, suivie de ses réponses en liste à puces ; sinon, le texte seul. */
+  const avecReponses = (t: string): string => {
+    const [question = '', ...reponses] = t.split(/\n {3}- /);
+    return reponses.length === 0 ? enLigne(t) : `${enLigne(question)}<ul>${reponses.map((r) => `<li>${enLigne(r)}</li>`).join('')}</ul>`;
+  };
   const ancre = (t: string): string => t.toLowerCase().replace(/[^\p{L}\p{N}\s-]/gu, '').trim().replace(/\s+/g, '-');
   return markdown
     .trim()
@@ -70,7 +75,7 @@ function enHtml(markdown: string): string {
       const titre = /^(#{2,3}) (.+)$/.exec(texte);
       if (titre !== null) return `<h${titre[1]?.length} id="${ancre(titre[2] ?? '')}">${titre[2]}</h${titre[1]?.length}>`;
       if (texte.startsWith('- ')) return `<ul>${texte.slice(2).split(/\n- /).map((i) => `<li>${enLigne(i)}</li>`).join('')}</ul>`;
-      if (/^1\. /.test(texte)) return `<ol>${texte.slice(3).split(/\n\d+\. /).map((i) => `<li>${enLigne(i)}</li>`).join('')}</ol>`;
+      if (/^1\. /.test(texte)) return `<ol>${texte.slice(3).split(/\n\d+\. /).map((i) => `<li>${avecReponses(i)}</li>`).join('')}</ol>`;
       assert.doesNotMatch(texte, /^(?:\*(?!\*)|[\d#>|])/, `bloc non pris en charge par la conversion minimale : ${texte.slice(0, 40)}`);
       return `<p>${enLigne(texte)}</p>`;
     })

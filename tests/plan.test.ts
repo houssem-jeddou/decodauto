@@ -51,10 +51,10 @@ describe('plan du site réel (data/plan-du-site.json) et mots-clés du périmèt
     assert.deepEqual(controlerStructurePlan(carte(plan)), []);
   });
 
-  test('le plan compte les 44 pages du périmètre figé (docs/02) : 23 en vague A, 11 en B, 10 en C (page du socle « Réutiliser et citer » ajoutée par la demande n° 47, page « contrôle technique d\'une voiture neuve » par la demande n° 50)', () => {
-    assert.equal(plan.length, 44);
+  test('le plan compte les 45 pages du périmètre figé (docs/02) : 23 en vague A, 12 en B, 10 en C (page du socle « Réutiliser et citer » ajoutée par la demande n° 47, page « contrôle technique d\'une voiture neuve » par la demande n° 50)', () => {
+    assert.equal(plan.length, 45);
     const parVague = (v: string): number => plan.filter((l) => l.vague === v).length;
-    assert.deepEqual([parVague('A'), parVague('B'), parVague('C')], [23, 11, 10]);
+    assert.deepEqual([parVague('A'), parVague('B'), parVague('C')], [23, 12, 10]);
   });
 
   test('les mots-clés servis dans une autre vague que celle de docs/05 sont une information, pas une erreur', () => {

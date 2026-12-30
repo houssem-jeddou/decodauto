@@ -39,6 +39,9 @@ traits clairs, ambre pour « regardez ici »). Brouillon, jamais validé.
   marque (grade SAE en ambre, classe ACEA, symbole API, norme du constructeur) ; à droite, ce que dit chaque partie du
   grade (nombre avant le W : démarrage à froid ; nombre après : viscosité à chaud), selon la notice Toyota Yaris p. 330
   (lue le 17/11/2026 vers 21 h 35), et « Norme : celle de votre notice » (vert). Aucune marque d'huile dessinée.
+- tremble-ou-regarder (page « voiture qui tremble », demande de changement n° 50, lot 3) : où l'on sent le tremblement, et
+  ce qu'il faut regarder. Volant : pneus et roues (notice Seat Ibiza p. 305 et 307). Pédale de frein : ABS (Peugeot 208
+  p. 72, Citroën C3 p. 60). À l'arrêt : moteur (Peugeot 208 p. 93, Seat Ibiza p. 289). Schéma, sans modèle de voiture.
 
 Contraintes de `illustrationEnLigne` : un seul <svg> racine avec viewBox ; ni script, ni foreignObject, ni image, ni
 use, ni lien, ni attribut on*, ni href, ni url(), ni @import ; textes de 24 unités au moins (12 px à 375 px).
@@ -263,6 +266,43 @@ def huile_grade_bidon(froid: str, chaud: str) -> str:
     return "".join(p)
 
 
+def tremble_ou_regarder() -> str:
+    p = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340">', FOND]
+    p.append(texte(320, 60, "Où ça tremble ?", taille=26, poids=700, couleur=DOUX))
+    trait = 'fill="none" stroke-linecap="round" stroke-linejoin="round"'
+
+    def ondes(cx, cy, demi, couleur):
+        # Deux arcs de chaque côté : le tremblement.
+        return "".join(
+            f'<path d="M{cx + s * (demi + d)} {cy - h} Q{cx + s * (demi + d + 7)} {cy} {cx + s * (demi + d)} {cy + h}" stroke="{couleur}" stroke-width="4" {trait}/>'
+            for s in (-1, 1) for d, h in ((9, 14), (20, 22)))
+
+    # Volant : couronne, moyeu, trois branches.
+    cx, cy = 122, 150
+    p.append(f'<circle cx="{cx}" cy="{cy}" r="48" stroke="{TEXTE}" stroke-width="10" {trait}/>')
+    p.append(f'<path d="M{cx - 44} {cy} H{cx + 44} M{cx} {cy} V{cy + 44}" stroke="{TEXTE}" stroke-width="9" {trait}/>')
+    p.append(f'<circle cx="{cx}" cy="{cy}" r="15" fill="#232c37" stroke="{TEXTE}" stroke-width="5"/>')
+    p.append(ondes(cx, cy, 53, AMBRE))
+    # Pédale de frein : bras et patin rainuré.
+    cx = 320
+    p.append(f'<path d="M{cx} 94 V146" stroke="{TEXTE}" stroke-width="10" {trait}/>')
+    p.append(f'<rect x="{cx - 40}" y="146" width="80" height="50" rx="10" fill="#232c37" stroke="{TEXTE}" stroke-width="5"/>')
+    p.append(f'<path d="M{cx - 22} 160 V182 M{cx} 160 V182 M{cx + 22} 160 V182" stroke="{DOUX}" stroke-width="5" {trait}/>')
+    p.append(ondes(cx, 171, 43, VERT))
+    # Moteur : le contour du pictogramme du site.
+    cx = 518
+    p.append(f'<g transform="translate({cx - 53} 96) scale(1.75)" stroke="{TEXTE}" stroke-width="3.4" {trait}><path d="M14 24h6v-6h16v6h8l6 6h4v14h-4l-6 6H26l-6-6h-6z"/><path d="M14 30H8v10h6"/><path d="M24 18h-4M32 18v-4M26 14h12"/></g>')
+    p.append(ondes(cx + 1, 154, 43, AMBRE))
+    p.append(f'<path d="M221 100 V290 M419 100 V290" stroke="#252d37" stroke-width="3" {trait}/>')
+    for x, ou, quoi, suite, couleur in ((122, "Volant", "pneus", "et roues", AMBRE), (320, "Pédale", "freinage", "d'urgence", VERT), (518, "À l'arrêt", "moteur", "", AMBRE)):
+        p.append(texte(x, 244, ou, taille=28, poids=800))
+        p.append(texte(x, 274, quoi, poids=700, couleur=couleur))
+        if suite:
+            p.append(texte(x, 302, suite, poids=700, couleur=couleur))
+    p.append("</svg>")
+    return "".join(p)
+
+
 if __name__ == "__main__":
     for nom, f in (("niveau-huile-jauge", niveau_huile_jauge), ("huile-moteur-choisir", huile_moteur_choisir),
                     ("liquide-refroidissement-vase", liquide_refroidissement_vase),
@@ -270,6 +310,7 @@ if __name__ == "__main__":
                     ("usure-pneu-temoin", usure_pneu_temoin),
                     ("contre-visite-delais", contre_visite_delais),
                     ("controle-technique-dates", controle_technique_dates),
+                    ("tremble-ou-regarder", tremble_ou_regarder),
                     ("huile-5w30-bidon", lambda: huile_grade_bidon("5W", "30")),
                     ("huile-5w40-bidon", lambda: huile_grade_bidon("5W", "40")),
                     ("huile-10w40-bidon", lambda: huile_grade_bidon("10W", "40"))):

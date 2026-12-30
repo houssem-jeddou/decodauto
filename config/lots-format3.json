@@ -12,6 +12,7 @@
     "voyant-airbag",
     "voyant-abs-esp",
     "voyant-pression-pneus",
-    "voyant-direction"
+    "voyant-direction",
+    "voiture-qui-tremble"
   ]
 }
