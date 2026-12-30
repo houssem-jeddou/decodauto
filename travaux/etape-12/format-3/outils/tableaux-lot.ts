@@ -2,7 +2,8 @@
 // voiture face à l'extrait de sa notice, « Une autre voiture », pannes et prix, puis ce qui change dans la base voyants.
 // Lot 2 : aussi la page de tous les voyants (une rangée par voyant), les textes d'une page de code, la question où s'affiche une
 // situation, et les extraits de notice des situations écrites dans la page.
-// Lot 3 : aussi la réponse directe, avant et après, et les données d'une page fluide, pneus ou obligation comparées à l'état d'avant.
+// Lot 3 : aussi la réponse directe, avant et après, et les données d'une page fluide, pneus ou obligation comparées à l'état d'avant ; la
+// situation validée à côté de la situation affichée, pour voir d'un coup d'œil un titre plus étroit ou plus large que ce qui est validé.
 // Usage (depuis le dépôt) : node travaux/etape-12/format-3/outils/tableaux-lot.ts [--avant <révision Git>] <fichier de sortie> <titre> <page> [<page>…]
 // L'état d'avant est celui de la révision donnée (lot précédent quand il n'est pas encore en ligne), sinon celui de origin/main.
 import { execFileSync } from 'node:child_process';
@@ -127,10 +128,11 @@ pages.forEach((id, rang) => {
   }
   if (f.cas.length > 0) out.push('', '**Les situations**', '');
   if (f.cas.length > 0) out.push(tableau(
-    ['Où', 'Situation affichée', 'Niveau validé', 'Action validée, dans les données', 'Consigne affichée en grand', 'Suite affichée'],
+    ['Où', 'Situation affichée', 'Situation validée, dans les données', 'Niveau validé', 'Action validée, dans les données', 'Consigne affichée en grand', 'Suite affichée'],
     f.cas.map((c: any) => rangee(
       place(c, texte),
       c.titre,
+      c.ligne ? (lignes[c.ligne - 1].voyant !== undefined ? lignes[c.ligne - 1].nom : lignes[c.ligne - 1].situation) : '–',
       c.ligne ? niveauVerifie(lignes[c.ligne - 1], a) : '–',
       c.ligne ? actionVerifiee(lignes[c.ligne - 1], a) : '–',
       c.consigne,

@@ -8,6 +8,8 @@
 //  - FORMAT3-PRUDENCE : une situation dont le niveau est « non » dit de s'arrêter ou de ne pas démarrer, dans la phrase affichée
 //    en grand ; de même la réponse directe d'une page dont la première situation est à « non » ; le texte affiché d'une situation
 //    dit chaque geste que demande l'action validée (GESTES), et d'agir sans attendre quand l'urgence validée est immédiate ;
+//  - FORMAT3-NORME : un grade ou une norme (5W30, ACEA C3, DOT 4…) affiché par une situation ou par la réponse directe est écrit dans
+//    les données validées de la page ;
 //  - FORMAT3-LAMPE : un des voyants dessinés à côté d'une situation a la couleur de sa ligne ; une situation saisie dit les siens ;
 //  - FORMAT3-VOITURE : chaque voiture a une consigne par situation, dans l'ordre, avec le libellé de l'état du voyant (fixe,
 //    clignotant, rouge, STOP…) ; elle a un texte si et seulement si sa notice est citée pour cette situation ; une notice qui
@@ -58,6 +60,7 @@ import {
   noticesLues,
   prixDeLaCause,
   releveDeLaVoiture,
+  sansArticleRepete,
   signatureFormat3,
   texteDeLaConsigne,
   textesAutoroute,
@@ -185,9 +188,9 @@ export const GESTES: readonly { geste: string; demande: RegExp; dit: RegExp }[] 
   { geste: 'sans dépasser le maxi', demande: /\bsans le depasser\b/, dit: /\b(?:sans (?:jamais )?le depasser|ne depassez (?:pas|jamais) le maxi?)\b/ },
   { geste: 'n\'ouvrez jamais le bouchon à chaud', demande: /\bn ouvrez jamais le bouchon\b/, dit: /\bn ouvrez jamais (?:\S+ ){0,2}bouchon (?:a chaud|(?:quand le )?moteur (?:est )?chaud)\b/ },
   { geste: 'surveillez le niveau', demande: /\bsurveillant le niveau\b/, dit: /\bsurveillez (?:le niveau|le)\b/ },
-  { geste: 'faites-le remplacer', demande: /\bfaites l(?:e|es) remplacer\b|\bfaites remplacer le pneu\b/, dit: /\b(?:remplacer|changer)\b/ },
-  { geste: 'en cas de baisse anormale, consultez le réseau', demande: /\bconsultez le reseau\b/, dit: /\b(?:reseau|garage de la marque|garage)\b/ },
-  { geste: 'à la norme que demande la notice', demande: /\bsi elle porte aussi la norme\b/, dit: /\bnorme\b/ },
+  { geste: 'faites-le remplacer', demande: /\bfaites l(?:e|es) remplacer\b|\bfaites remplacer le pneu\b/, dit: /\bfaites (?:l(?:e|a|es) )?(?:remplacer|changer)\b/ },
+  { geste: 'en cas de baisse anormale, consultez le réseau', demande: /\bconsultez le reseau\b/, dit: /\b(?:montrez|amenez|allez|appelez|consultez)\b.*\b(?:reseau|garage)\b/ },
+  { geste: 'à la norme que demande la notice', demande: /\bsi elle porte aussi la norme\b/, dit: /\bsi (?:elle|le bidon) porte aussi la norme\b/ },
   { geste: 'prenez d\'abord l\'huile prévue', demande: /\bprenez d abord l huile prevue\b/, dit: /\bprenez d abord l huile prevue\b/ },
   { geste: 'jamais par grand froid', demande: /\bjamais s il fait moins de\b/, dit: /\bjamais s il fait moins de\b/ },
   { geste: 'les deux pneus du même essieu', demande: /\bmeme essieu\b/, dit: /\bmeme essieu\b|\bles deux (?:pneus )?(?:avant|de devant)\b/ },
@@ -253,6 +256,7 @@ export function constatsTextesFormat3(page: PageEditoriale, lignes: readonly Lig
     ...enClair,
     ...constatsPrudence(page, format3, lignes, donnees, fichier),
     ...constatsMemeConsigne(page, format3, lignes, donnees, fichier),
+    ...constatsNormes(page, format3, lignes, fichier),
     ...constatsLampes(format3, lignes, donnees.voyants, fichier),
     ...constatsDessins(page, format3, lignes, fichier),
     ...constatsVoitures(format3, lignes, donnees, fichier),
@@ -301,6 +305,26 @@ function constatsMemeConsigne(page: PageEditoriale, format3: Format3, lignes: re
     const reference = voyant === undefined ? undefined : donnees.liste?.casDesVoyants?.get(voyant);
     if (reference === undefined || reference.page === page.id || reference.consigne === cas.consigne) return [];
     return [erreur('FORMAT3-CONSIGNE', `situation « ${cas.titre} » : la consigne de ce voyant est celle de sa page (${reference.page}), mot pour mot : « ${reference.consigne} » ; écrite ici : « ${cas.consigne} »`, fichier)];
+  });
+}
+
+/** Grade ou norme d'une huile ou d'un liquide, comme sur un bidon : « 5W30 », « ACEA C3 », « 9.55535-S2 », « VW 504 00 », « DOT 4 », « G12evo ». */
+const NORMES = /\b\d{1,2}W[- ]?\d{2}\b|\bACEA [A-F]\d(?:\/[A-F]\d)?|\bAPI [A-Z]{2}\b|\bILSAC GF-\d[A-Z]?|\b9\.55535-[A-Z0-9]+|\bWSS-[A-Z0-9-]+|\bVW \d{3} \d{2}\b|\bDOT \d(?:\.\d)?|\bG1[1-3](?:evo|\+{0,2})/g;
+const normesDe = (texte: string): string[] => [...texte.replace(/[\u00a0\u202f]/g, ' ').matchAll(NORMES)].map((m) => m[0].replace(/(\dW)[- ]/, '$1'));
+/** « (5W30, 5W40…) » : une liste d'exemples qui montre à quoi ressemble un grade, pas une huile conseillée. */
+const sansExemples = (texte: string): string => texte.replace(/\([^()]*…\)/g, '');
+
+/**
+ * Une norme fausse abîme un moteur ou des freins : celle qu'affiche une situation ou la réponse directe est écrite dans les données
+ * validées de la page (situations, actions, extraits des notices, champ « normes »). Hors une liste d'exemples entre parenthèses, finie par « … ».
+ */
+function constatsNormes(page: PageEditoriale, format3: Format3, lignes: readonly LigneResolue[], fichier: string): ConstatFormat3[] {
+  const champs = 'normes' in page ? (page.normes ?? []) : [];
+  const validees = new Set(normesDe([...champs, ...lignes.flatMap((l) => [l.situation, l.action, ...l.citations.map((c) => c.extrait)])].join(' ¶ ')));
+  const affiches: [string, string][] = [['réponse directe', page.reponse_directe ?? ''], ...format3.cas.map((c): [string, string] => [`situation « ${c.titre} »`, `${c.titre} ${c.consigne} ${c.suite}`])];
+  return affiches.flatMap(([ou, texteAffiche]) => {
+    const inconnues = [...new Set(normesDe(sansExemples(texteAffiche)))].filter((x) => !validees.has(x));
+    return inconnues.length === 0 ? [] : [erreur('FORMAT3-NORME', `${ou} : ${inconnues.map((x) => `« ${x} »`).join(', ')} n'est ni dans les situations et actions validées de la page, ni dans ses extraits de notices, ni dans son champ « normes »`, fichier)];
   });
 }
 
@@ -668,7 +692,11 @@ export function controlerFormat3(page: PageEditoriale, html: string, fichier: st
     const source = attendus.sources.get(id);
     return source === undefined ? id : nomCourtSource(source);
   };
-  const voulus = groupes.flatMap((g) => g.citations.map((c) => [n(g.titre), c.source, n(`${nom(c.source)}, ${pageCourte(c.emplacement)}`), n(c.extrait)].join('¶')));
+  const nomEtEndroit = (c: { source: string; emplacement: string }): string => {
+    const endroit = sansArticleRepete(nom(c.source), pageCourte(c.emplacement));
+    return endroit === '' ? nom(c.source) : `${nom(c.source)}, ${endroit}`;
+  };
+  const voulus = groupes.flatMap((g) => g.citations.map((c) => [n(g.titre), c.source, n(nomEtEndroit(c)), n(c.extrait)].join('¶')));
   const manquants = voulus.filter((v) => !vus.includes(v));
   const enTrop = vus.filter((v) => !voulus.includes(v));
   const titre = titreDesExtraits(groupes, attendus.sources);

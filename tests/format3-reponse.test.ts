@@ -2,7 +2,8 @@
 // réelles, rendues avec les vraies données, passent tous leurs contrôles ; puis ce que ce lot ajoute est montré à une page fausse, qui
 // doit être refusée : le texte officiel en bref (FORMAT3-LOI), la photo sous les situations et l'illustration dans le texte
 // (FORMAT3-VISUEL, PHOTO-RENDU), le montant daté (FORMAT3-PRIX), le lien vers la page d'un voyant (FORMAT3-CAS), la signature d'une page
-// sans notice (FORMAT3-SIGNATURE), les gestes de chaque action validée (FORMAT3-PRUDENCE). Outils communs : tests/format3-commun.ts.
+// sans notice (FORMAT3-SIGNATURE), les gestes de chaque action validée (FORMAT3-PRUDENCE), une norme absente des données (FORMAT3-NORME).
+// Outils communs : tests/format3-commun.ts.
 // Page « niveau d'huile » : tests/format3.test.ts ; pages du socle et page 404 : tests/format3-socle.test.ts.
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
@@ -15,7 +16,7 @@ import { controlerPage } from '../src/lib/controle.ts';
 import { montantDate } from '../src/lib/cout.ts';
 import type { PageTexte } from '../src/lib/fiche-texte.ts';
 import { horsDessins, rolesDuTableau } from '../src/lib/format2.ts';
-import { FORMAT3, PLACES_PHOTO, adresseDuVoyant, motsUnis, titreDesExtraits, voitureDeLaNotice } from '../src/lib/format3.ts';
+import { FORMAT3, PLACES_PHOTO, adresseDuVoyant, motsUnis, sansArticleRepete, titreDesExtraits, voitureDeLaNotice } from '../src/lib/format3.ts';
 import { DESSINS_ORGANES } from '../src/lib/format3-dessins.ts';
 import { LIRE_LE_TEXTE, lignesDeLaLoi } from '../src/lib/format3-reponse.ts';
 import { pageReponseF3 } from '../src/lib/modeles.ts';
@@ -102,6 +103,21 @@ describe('format 3 : niveaux et fluides, pneus et obligations du lot 3, avec les
     }
   });
 
+  test('une norme affichée vient des données de la page : un grade ou une norme de trop est refusé, dans une situation comme dans la réponse directe (FORMAT3-NORME)', () => {
+    const cinqW40 = page('huile-5w40');
+    const premier = (b: Champs): Champs => b.format3.cas.find((c: Champs) => c.ligne === 1);
+    assert.match(premier(cinqW40.brut as Champs).suite, /ACEA C3 et 9\.55535-S2/);
+    assert.deepEqual(refus(cinqW40, (b) => (premier(b).suite = premier(b).suite.replace('ACEA C3', 'ACEA C2'))), ['FORMAT3-NORME']);
+    assert.deepEqual(refus(cinqW40, (b) => (premier(b).suite = premier(b).suite.replace('9.55535-S2', '9.55535-S1'))), ['FORMAT3-NORME']);
+    assert.deepEqual(refus(page('liquide-de-frein'), (b) => (b.format3.cas[0].suite += ' Prenez du DOT 5.')), ['FORMAT3-NORME']);
+    // Des exemples entre parenthèses, finis par « … », montrent à quoi ressemble un grade ; sans les points de suspension, c'est un conseil.
+    const moteur = page('huile-moteur');
+    assert.match(moteur.page.reponse_directe ?? '', /\(5W30, 5W40…\)/);
+    assert.deepEqual(refus(moteur, (b) => (b.reponse_directe = b.reponse_directe.replace('(5W30, 5W40…)', '(5W30, 5W40)'))), ['FORMAT3-NORME']);
+    // « 5W-30 » de la notice et « 5W30 » du bidon sont le même grade.
+    assert.deepEqual(refus(page('huile-5w30'), (b) => (b.format3.cas[0].suite += ' Grade 5W-30.')), []);
+  });
+
   test('prix : la première colonne dit « Dépense », pas « Panne » : une vidange ou un contrôle n\'en est pas une', () => {
     for (const p of pages) {
       const $ = cheerio.load(p.html);
@@ -130,6 +146,20 @@ describe('format 3 : signature et titre des extraits, selon ce que la page cite'
     };
     assert.deepEqual(echange(loi, 'dans les textes officiels', 'dans les notices'), ['FORMAT3-SIGNATURE']);
     assert.deepEqual(echange(refroidissement, 'dans les notices. Mis', 'dans les textes officiels. Mis'), ['FORMAT3-SIGNATURE']);
+  });
+
+  test('un texte officiel n\'est pas nommé deux fois devant son extrait : « Code de la route, article R323-22, I, 1° »', () => {
+    assert.equal(sansArticleRepete('Code de la route, article R323-22', 'article R323-22, I, 1°'), 'I, 1°');
+    assert.equal(sansArticleRepete('Code de la route, article R323-2', 'article R323-22, I'), 'article R323-22, I');
+    assert.equal(sansArticleRepete('Code de la route, article R323-1', 'article R323-1'), '');
+    assert.equal(sansArticleRepete('Notice Seat Ibiza', 'p. 305'), 'p. 305');
+    for (const p of pages) {
+      cheerio.load(p.html)('[data-tableau-notices] li, [data-extraits] li').each((_, li) => {
+        const texte = lisible(cheerio.load(li).text()).split(' : ')[0] ?? '';
+        const articles = texte.match(/article [A-Z]?[\d-]+/g) ?? [];
+        assert.equal(new Set(articles).size, articles.length, `${p.page.id} : ${texte}`);
+      });
+    }
   });
 
   test('titre des extraits : des notices, des textes, ou les deux', () => {
@@ -193,7 +223,9 @@ describe('format 3 : photo sous les situations, illustration dans le texte (FORM
       assert.ok(figure.is('.photo.dessous') && figure.closest('[data-corps]').length === 0, p.page.id);
       assert.deepEqual([figure.find('img').attr('sizes'), figure.find('img').attr('loading'), figure.find('img').attr('fetchpriority')], [PLACES_PHOTO.dessous.tailles, 'lazy', undefined], p.page.id);
       assert.equal($('figure[data-illustration]').length, 1, p.page.id);
-      assert.equal($('[data-corps] figure[data-illustration]').length, 1, p.page.id);
+      const dansTexte = $('[data-corps] figure[data-illustration]');
+      assert.equal(dansTexte.length, 1, p.page.id);
+      assert.ok(dansTexte.is('.dans-texte'), `${p.page.id} : le dessin garde la largeur du texte`);
     }
   });
 
