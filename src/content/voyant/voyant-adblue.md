@@ -54,7 +54,7 @@ causes:
       - appoint-adblue
     prix: le prix du bidon
   - cause: "Le plein est fait, la voiture ne l'a pas encore vu"
-    explication: "Laissez tourner le moteur 10 secondes à l'arrêt avant de repartir. Sinon, le message peut rester plusieurs dizaines de minutes."
+    explication: "Elle a besoin d'un peu de temps : de 10 secondes à 5 minutes, selon la notice. La marche à suivre est plus bas."
     pieces:
       - fonctionnement-normal
     prix: rien à payer
@@ -111,9 +111,10 @@ format3:
             texte: "Entre 2 400 et 800 km : ajoutez de l'AdBlue. Sous 800 km : faites-le rapidement. Sous 100 km : c'est impératif, sinon la voiture ne redémarre plus."
           - ligne: 2
             libelle: "Défaut"
+            voir: 3
           - ligne: 3
             libelle: "Avec le voyant moteur"
-            texte: "Allez rapidement dans le réseau Peugeot ou un atelier qualifié."
+            texte: "Allez au plus tôt dans le réseau Peugeot ou un atelier qualifié. Avec le message « Défaut antipollution », il vous reste 1 100 km au plus : ensuite, la voiture ne redémarre plus."
           - ligne: 4
             libelle: "À 0 km"
             texte: "Réservoir vide : ajoutez au moins 5 litres d'AdBlue pour redémarrer. Si c'est une panne, appelez le réseau Peugeot ou un atelier qualifié."
@@ -128,9 +129,10 @@ format3:
             texte: "Moteur 1.5 BlueHDi : ajoutez de l'AdBlue dès 2 400 km, rapidement sous 800 km, impérativement sous 100 km. Moteur 1.6 BlueHDi : rapidement dès 2 400 km, impérativement sous 600 km."
           - ligne: 2
             libelle: "Défaut"
+            voir: 3
           - ligne: 3
             libelle: "Avec le voyant moteur"
-            texte: "Allez rapidement dans le réseau Citroën ou un atelier qualifié."
+            texte: "Allez au plus tôt dans le réseau Citroën ou un atelier qualifié. Avec le message « Défaut antipollution », il vous reste 1 100 km au plus : ensuite, la voiture ne redémarre plus."
           - ligne: 4
             libelle: "À 0 km"
             texte: "Réservoir vide : ajoutez au moins 5 litres d'AdBlue pour redémarrer. Si c'est une panne, appelez le réseau Citroën ou un atelier qualifié."

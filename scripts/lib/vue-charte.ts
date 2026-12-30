@@ -32,6 +32,7 @@ export function genererVueCharte(registre: readonly NoticeLue[], base: readonly 
     `| Format 3 : pied de page | Toutes les pages au format 3 | ${cellule(TEXTES_FORMAT3.pied)} |`,
     `| Format 3 : autre modèle | Sous les consignes de chaque voiture | ${cellule(TEXTES_FORMAT3.modele)} |`,
     `| Format 3 : cas absent de la notice | À la place de la consigne d'une voiture, suivi de celle d'« Une autre voiture » pour la même situation | ${cellule(TEXTES_FORMAT3.casNonDecrit)} |`,
+    `| Format 3 : cas décrit avec un autre voyant | À la place de la consigne d'une voiture, suivi du nom de sa ligne qui la donne (« Avec le voyant moteur », par exemple) | ${cellule(TEXTES_FORMAT3.casAvecAutreVoyant)} |`,
   ].join('\n');
   const section = sectionMethode(registre, base);
   const lignes = [`### ${section.titre} (ancre \`#${section.ancre}\`)`, '', section.introduction];

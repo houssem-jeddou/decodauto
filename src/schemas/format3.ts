@@ -94,8 +94,11 @@ export const casSchema = z.strictObject({
 });
 export type Cas = z.infer<typeof casSchema>;
 
-/** Consigne d'une voiture ; sans `texte`, la notice ne décrit pas ce cas et la page affiche la phrase fixe prévue. */
-export const consigneDeVoitureSchema = z.strictObject({ ligne: rangDeLigne, libelle: z.enum(LIBELLES_CONSIGNE), texte: texte.optional() });
+/**
+ * Consigne d'une voiture ; sans `texte`, la notice ne décrit pas ce cas et la page affiche la phrase fixe prévue. `voir` : sa notice
+ * décrit ce cas avec un autre voyant allumé en même temps ; la page envoie à la ligne de cette voiture qui en parle.
+ */
+export const consigneDeVoitureSchema = z.strictObject({ ligne: rangDeLigne, libelle: z.enum(LIBELLES_CONSIGNE), texte: texte.optional(), voir: rangDeLigne.optional() });
 export const voitureSchema = z.strictObject({
   id: identifiant,
   notice: identifiant,

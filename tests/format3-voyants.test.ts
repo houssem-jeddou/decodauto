@@ -62,8 +62,9 @@ describe('format 3 : les dix pages de voyants du lot 1, avec les vraies données
     }
   });
 
-  test('cinq ou six voitures, puis « Une autre voiture » ; là où une notice ne décrit pas le cas, la page le dit et donne la consigne la plus prudente', () => {
+  test('cinq ou six voitures, puis « Une autre voiture » ; là où une notice ne décrit pas le cas, la page le dit et donne la consigne la plus prudente ; si elle le décrit avec un autre voyant, la page envoie à la bonne ligne', () => {
     let nonDecrits = 0;
+    const renvois: string[] = [];
     for (const p of pages) {
       const $ = cheerio.load(p.html);
       const { liste } = format3De(p).voitures ?? assert.fail();
@@ -74,7 +75,10 @@ describe('format 3 : les dix pages de voyants du lot 1, avec les vraies données
         for (const k of v.consignes) {
           const texte = dd(v.id, k.ligne);
           if (k.texte !== undefined) assert.ok(!texte.startsWith(TEXTES_FORMAT3.casNonDecrit), `${p.page.id}, ${v.id}, ligne ${k.ligne}`);
-          else {
+          else if (k.voir !== undefined) {
+            renvois.push(`${p.page.id} ${v.id}`);
+            assert.equal(texte, `${TEXTES_FORMAT3.casAvecAutreVoyant} « ${v.consignes.find((c) => c.ligne === k.voir)?.libelle ?? ''} ».`, `${p.page.id}, ${v.id}, ligne ${k.ligne}`);
+          } else {
             nonDecrits += 1;
             assert.equal(texte, `${TEXTES_FORMAT3.casNonDecrit} ${dd('autre', k.ligne)}`, `${p.page.id}, ${v.id}, ligne ${k.ligne}`);
           }
@@ -82,6 +86,8 @@ describe('format 3 : les dix pages de voyants du lot 1, avec les vraies données
       }
     }
     assert.ok(nonDecrits > 0);
+    // Défaut antipollution d'une 208 ou d'une C3 : leur notice allume le voyant moteur avec le voyant AdBlue.
+    assert.deepEqual(renvois, ['voyant-adblue peugeot', 'voyant-adblue citroen']);
   });
 
   test('visuel : l\'image du fichier servi sur les pages du pilote (demande n° 43), le dessin dans la page ailleurs ; jamais les deux', () => {
@@ -206,6 +212,31 @@ describe('format 3 : ce que l\'extension ajoute, et ce qu\'elle refuse', () => {
     changer(page('voyant-huile'), 'Révision');
     // Une situation saisie se reconnaît à ses mots : « Plaquettes » ne va pas au voyant de frein rouge.
     changer(page('voyant-frein'), 'Plaquettes');
+  });
+
+  test('FORMAT3-VOITURE : un renvoi (« voir ») n\'est admis que vers une consigne de la même notice, là où les deux voyants sont allumés, jamais moins grave', () => {
+    const adblue = page('voyant-adblue');
+    const refuseLeRenvoi = (motif: string, f: (b: Champs, consigne: (voiture: string, ligne: number) => Champs) => void): void => {
+      const constats = erreurs(donnees(adblue, avec(adblue, (b) => f(b, (voiture, ligne) => b['format3'].voitures.liste.find((v: Champs) => v['id'] === voiture).consignes[ligne - 1]))));
+      assert.ok(constats.some((c) => c.startsWith('FORMAT3-VOITURE') && c.includes(motif)), `« ${motif} » attendu ; trouvé : ${constats.join(' // ') || 'rien'}`);
+    };
+    refuseLeRenvoi('la consigne est attendue, pas un renvoi', (_b, consigne) => {
+      delete consigne('seat', 2)['texte'];
+      consigne('seat', 2)['voir'] = 3;
+    });
+    refuseLeRenvoi('la consigne est attendue, pas un renvoi', (_b, consigne) => void (consigne('peugeot', 2)['texte'] = 'Allez au garage au plus tôt.'));
+    refuseLeRenvoi('aucune consigne de sa notice à cette ligne', (_b, consigne) => void (consigne('peugeot', 2)['voir'] = 2));
+    refuseLeRenvoi('aucune consigne de sa notice à cette ligne', (_b, consigne) => void (consigne('peugeot', 2)['voir'] = 5));
+    refuseLeRenvoi('ne montre pas les deux voyants allumés ensemble', (_b, consigne) => void (consigne('peugeot', 2)['voir'] = 4));
+    refuseLeRenvoi('ne montre pas les deux voyants allumés ensemble', (b) => void delete b['format3'].cas[2].lampes);
+    // STOP (« non »), que la notice Seat ne cite pas, renvoyé à la réserve d'AdBlue (« oui avec précautions »).
+    refuseLeRenvoi('situation moins grave', (b, consigne) => {
+      b['situations'][1] = { voyant: 'stop' };
+      b['situations'][2] = { voyant: 'adblue-reserve' };
+      b['format3'].cas[2].lampes = [{ voyant: 'stop' }, { voyant: 'adblue-reserve' }];
+      delete consigne('seat', 2)['texte'];
+      consigne('seat', 2)['voir'] = 3;
+    });
   });
 
   test('schéma (FORMAT3-CHAMP) : quatre situations au plus sous le titre', () => {

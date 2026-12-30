@@ -240,6 +240,7 @@ la réponse.
 | Format 3 : pied de page | Toutes les pages au format 3 | Textes rédigés par une IA, sous la responsabilité de Houssem Jeddou. decodauto ne vend ni pièces, ni diagnostic, ni rendez-vous. Aucun cookie. |
 | Format 3 : autre modèle | Sous les consignes de chaque voiture | Autre modèle ou autre génération ? Votre notice fait foi. |
 | Format 3 : cas absent de la notice | À la place de la consigne d'une voiture, suivi de celle d'« Une autre voiture » pour la même situation | Ce cas n’est pas décrit dans les pages relevées. |
+| Format 3 : cas décrit avec un autre voyant | À la place de la consigne d'une voiture, suivi du nom de sa ligne qui la donne (« Avec le voyant moteur », par exemple) | Sur cette voiture, un autre voyant s’allume en même temps : suivez la ligne |
 <!-- vue-charte:transparence:fin -->
 
 Depuis la demande de changement n° 46 (acceptée le 26/11/2026 par Claude (chat de pilotage) sur la délégation de Houssem du 25/11 à 23 h 58, lot B1 de l'audit n° 2), la ligne de transparence se termine par « Méthode · Signaler une erreur » : le même lien de signalement que le pied de page, pré-rempli avec l'adresse de la page, pour qu'un lecteur qui doute de la décision trouve où le dire sans descendre en bas de page ; le texte de la ligne ne change pas (contrôle SIGNALER-ERREUR-TRANSPARENCE).

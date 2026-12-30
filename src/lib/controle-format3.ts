@@ -256,6 +256,20 @@ function libelleAdmis(libelle: LibelleConsigne | LibelleAutre, ligne: LigneResol
   return (voyants.get(VOYANT_STOP)?.citations ?? []).some((c) => c.source === notice);
 }
 
+/**
+ * Pourquoi le renvoi d'une voiture à une autre de ses lignes (« voir ») est refusé, ou rien s'il est admis. Il vaut quand sa notice
+ * décrit ce cas avec un autre voyant allumé en même temps : la situation visée montre les deux voyants (`lampes`), celui de cette
+ * ligne compris, la notice y donne une consigne, et cette situation n'est jamais moins grave que celle d'où l'on part.
+ */
+function renvoiRefuse(k: Voiture['consignes'][number], v: Voiture, ligne: LigneResolue, visee: LigneResolue | undefined, format3: Format3, citee: boolean): string | undefined {
+  if (citee || k.texte !== undefined) return 'sa notice décrit ce cas, la consigne est attendue, pas un renvoi';
+  if (visee === undefined || k.voir === k.ligne || v.consignes.find((c) => c.ligne === k.voir)?.texte === undefined) return 'aucune consigne de sa notice à cette ligne';
+  const lampes = format3.cas.find((c) => c.ligne === k.voir)?.lampes ?? [];
+  if (lampes.length < 2 || !lampes.some((l) => 'voyant' in l && l.voyant === ligne.voyant)) return 'cette situation ne montre pas les deux voyants allumés ensemble (« lampes »), dont celui de cette ligne';
+  if (rangVerdict(visee.verdict) < rangVerdict(ligne.verdict)) return `situation moins grave (« ${visee.verdict} ») que celle-ci (« ${ligne.verdict} »)`;
+  return undefined;
+}
+
 function constatsVoitures(format3: Format3, lignes: readonly LigneResolue[], donnees: DonneesFormat3, fichier: string): ConstatFormat3[] {
   const { voitures } = format3;
   if (voitures === undefined) return [];
@@ -288,7 +302,10 @@ function constatsVoitures(format3: Format3, lignes: readonly LigneResolue[], don
         pagesCitees.push(...pages);
         if (pages[0] !== undefined) premieres.push(pages[0]);
       }
-      if (citations.length > 0 !== (k.texte !== undefined)) {
+      if (k.voir !== undefined) {
+        const motif = renvoiRefuse(k, v, ligne, lignes[k.voir - 1], format3, citations.length > 0);
+        if (motif !== undefined) e(v, `« ${k.libelle} » envoie à la ligne ${k.voir} (« voir ») : ${motif}`);
+      } else if (citations.length > 0 !== (k.texte !== undefined)) {
         e(v, citations.length > 0 ? `« ${k.libelle} » : sa notice décrit ce cas, la consigne est attendue` : `« ${k.libelle} » : sa notice n'est pas citée pour ce cas ; pas de consigne (la phrase « ${TEXTES_FORMAT3.casNonDecrit} » s'affiche)`);
       }
       const imposeLArret = citations.some((c) => c.verdict !== undefined && rangVerdict(c.verdict) >= rangVerdict('non, arrêt immédiat'));
@@ -582,7 +599,7 @@ function constatsVoituresAffichees(page: PageEditoriale, format3: Format3, ligne
   }
   const texte = (el: Selection): string => n(el.text());
   if (texte(bloc.find('h2')) !== n(voitures.titre) || !texte(bloc).includes(n(voitures.introduction))) e(`titre et introduction : « ${voitures.titre} », « ${voitures.introduction} »`);
-  const consignesDe = (liste: readonly { ligne: number; libelle: string; texte?: string | undefined }[]): string[] => liste.map((k) => `${k.libelle} ${texteDeLaConsigne(k, voitures.autre)}`);
+  const consignesDe = (liste: Parameters<typeof texteDeLaConsigne>[1]): string[] => liste.map((k) => `${k.libelle} ${texteDeLaConsigne(k, liste, voitures.autre)}`);
   const voulues = [
     ...voitures.liste.map((v) => {
       // Notice absente du registre : déjà signalée sur les données de la page.

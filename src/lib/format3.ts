@@ -373,12 +373,20 @@ export function generationDeLaNotice(notice: Notice): string {
 /** Ce qui est écrit sous le nom d'une voiture : la notice lue, génération et édition comprises, ses pages, et pour qui elle vaut. */
 export const releveDeLaVoiture = (v: Pick<Voiture, 'releve'>, notice: Notice): string => `${FORMAT3.releve} ${nomCompletNotice(notice)}, ${v.releve}. ${TEXTES_FORMAT3.modele}`;
 
+type ConsigneAffichee = { ligne: number; libelle: string; texte?: string | undefined; voir?: number | undefined };
+
 /**
- * Texte affiché pour l'état d'un voyant : la consigne de la notice, ou, si elle ne décrit pas ce cas, la phrase qui le dit, puis
- * la consigne la plus prudente de cette situation, celle d'« Une autre voiture » (contrôlée par FORMAT3-AUTRE).
+ * Texte affiché pour l'état d'un voyant. `siennes` : toutes les consignes de la même voiture.
+ *  - la consigne de la notice ;
+ *  - si elle décrit ce cas avec un autre voyant allumé en même temps (« voir »), la phrase qui envoie à la ligne qui en parle ;
+ *  - si elle ne le décrit pas, la phrase qui le dit, puis la consigne la plus prudente de cette situation, celle d'« Une autre
+ *    voiture » (contrôlée par FORMAT3-AUTRE).
  */
-export function texteDeLaConsigne(consigne: { ligne: number; texte?: string | undefined }, autre: AutreVoiture): string {
-  return consigne.texte ?? [TEXTES_FORMAT3.casNonDecrit, ...autre.consignes.filter((a) => a.ligne === consigne.ligne).map((a) => a.texte)].join(' ');
+export function texteDeLaConsigne(consigne: ConsigneAffichee, siennes: readonly ConsigneAffichee[], autre: AutreVoiture): string {
+  if (consigne.texte !== undefined) return consigne.texte;
+  const voir = siennes.find((k) => k.ligne === consigne.voir);
+  if (voir !== undefined) return `${TEXTES_FORMAT3.casAvecAutreVoyant} « ${voir.libelle} ».`;
+  return [TEXTES_FORMAT3.casNonDecrit, ...autre.consignes.filter((a) => a.ligne === consigne.ligne).map((a) => a.texte)].join(' ');
 }
 
 /**
@@ -398,8 +406,8 @@ function voituresHtml(c: Contexte): string {
     bouton('autre', `<b>${texteHtml(FORMAT3.autreVoiture)}</b>`, FORMAT3.autreGeneration),
   ];
   const classe = classeDuNombre(c.lignes.length);
-  const lignes = (consignes: readonly { ligne: number; libelle: string; texte?: string | undefined }[]): string =>
-    `<dl${classe === '' ? '' : ` class="${classe}"`}>${consignes.map((k) => `<div data-consigne-ligne="${k.ligne}"><dt>${texteHtml(k.libelle)}</dt><dd>${texteHtml(texteDeLaConsigne(k, voitures.autre))}</dd></div>`).join('')}</dl>`;
+  const lignes = (consignes: readonly ConsigneAffichee[]): string =>
+    `<dl${classe === '' ? '' : ` class="${classe}"`}>${consignes.map((k) => `<div data-consigne-ligne="${k.ligne}"><dt>${texteHtml(k.libelle)}</dt><dd>${texteHtml(texteDeLaConsigne(k, consignes, voitures.autre))}</dd></div>`).join('')}</dl>`;
   const consignes = voitures.liste.map(
     (v) =>
       `<div class="consigne" data-voiture="${attributHtml(v.id)}" data-notice="${attributHtml(v.notice)}"><h3>${texteHtml(nomVoiture(v))}</h3><p class="page">${texteHtml(releveDeLaVoiture(v, notice(v)))}</p>${lignes(v.consignes)}</div>`,

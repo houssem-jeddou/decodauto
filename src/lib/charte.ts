@@ -92,7 +92,9 @@ export const LIGNE_TRANSPARENCE = {
  *  - `modele` : une consigne ne vaut que pour la voiture de la notice lue, dans sa génération (charte §2.5) ;
  *  - `casNonDecrit` : la notice lue ne décrit pas ce cas. La phrase le dit, sans rien attribuer à la notice ; la consigne la plus
  *    prudente de cette situation, celle d'« Une autre voiture », la suit (demande de changement n° 51 : avant, une seule consigne
- *    d'arrêt servait pour tous les voyants).
+ *    d'arrêt servait pour tous les voyants) ;
+ *  - `casAvecAutreVoyant` : la notice lue décrit ce cas, mais avec un autre voyant allumé en même temps (défaut antipollution d'une
+ *    Peugeot : voyants AdBlue et moteur). La phrase envoie à la ligne de la même voiture qui en parle, nommée après elle.
  */
 export const TEXTES_FORMAT3 = {
   signature: ', qui vérifie les consignes de conduite dans les notices.',
@@ -103,6 +105,7 @@ export const TEXTES_FORMAT3 = {
   pied: `Textes rédigés par une IA, sous la responsabilité de ${RESPONSABLE_EDITORIAL}. decodauto ne vend ni pièces, ni diagnostic, ni rendez-vous. Aucun cookie.`,
   modele: 'Autre modèle ou autre génération ? Votre notice fait foi.',
   casNonDecrit: 'Ce cas n’est pas décrit dans les pages relevées.',
+  casAvecAutreVoyant: 'Sur cette voiture, un autre voyant s’allume en même temps : suivez la ligne',
 } as const;
 
 /** Date affichée (JJ/MM/AAAA), comme les dates des montants (src/lib/cout.ts). */
