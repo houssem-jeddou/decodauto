@@ -54,7 +54,7 @@ precisions_par_marque:
     sources:
       - bulletin-vw-2036110-p0299
   - marque: Buick Encore GX et Chevrolet Trailblazer
-    precision: "À partir de 2020 et de 2021, moteur 1.2 : bruit de ferraille au démarrage à froid. General Motors fait vérifier la commande du turbo, et remplacer le turbo si sa tringlerie est usée."
+    precision: "Encore GX de 2020 à 2023, Trailblazer à partir de 2021, moteur 1.2 : bruit de ferraille au démarrage à froid. General Motors fait vérifier la commande du turbo, et remplacer le turbo si sa tringlerie est usée."
     sources:
       - bulletin-gm-23-na-058-p0299
 cout_probable:
@@ -112,8 +112,8 @@ causes:
     pieces:
       - commande-de-turbo
     prix: selon la panne
-  - cause: Logiciel à mettre à jour
-    explication: "Sur des diesels 2.0 TDI, Volkswagen demande aussi de vérifier la version du logiciel."
+  - cause: Version du logiciel à vérifier
+    explication: "Volkswagen le demande sur des diesels 2.0 TDI vendus aux États-Unis."
     pieces:
       - calculateur
     prix: selon la voiture
@@ -174,18 +174,20 @@ C'est un code défaut générique, « DTC » en anglais : il veut dire la même 
 
 1. Le voyant moteur est allumé ? Suivez d'abord la consigne en haut de la page.
 2. Au garage, demandez de regarder le turbo et sa commande après la lecture des codes ({{cite:hella-commande-turbo|section 5}}), puis de chercher une fuite sur les tuyaux d'air et les durites.
-3. N'acceptez pas un turbo neuf sur la seule foi du code. Sur plusieurs modèles, une vanne, un clip ou une durite a suffi ({{cite:bulletin-audi-2039006-p0299|p. 2}} ; {{cite:bulletin-vw-2026771-p0299|p. 5, 6 et 11}}).
-4. Si le turbo est vraiment cassé, demandez ce qui est prévu pour le circuit d'huile. Sur un modèle, Volkswagen le fait rincer en entier, pour que la panne ne revienne pas ({{cite:bulletin-vw-2036110-p0299|p. 3 à 5}}).
+3. N'acceptez pas un turbo neuf sur la seule foi du code. Sur plusieurs modèles vendus aux États-Unis, une vanne, un clip ou une durite a suffi ({{cite:bulletin-audi-2039006-p0299|p. 2}} ; {{cite:bulletin-vw-2026771-p0299|p. 5, 6 et 11}}).
+4. Si le turbo est vraiment cassé, demandez ce qui est prévu pour le circuit d'huile. Sur un modèle vendu aux États-Unis, Volkswagen le fait rincer en entier, pour que la panne ne revienne pas ({{cite:bulletin-vw-2036110-p0299|p. 3 à 5}}).
 
 ## Vous vous demandez aussi
 
 ### Quels sont les symptômes du code P0299 ?
 
-Le voyant moteur s'allume, et la voiture manque de puissance : elle accélère mal, ou limite sa vitesse d'elle-même. Sur certains modèles, le turbo fait du bruit, ou l'on entend un bruit de ferraille au démarrage à froid ({{cite:hella-commande-turbo|section 3}}).
+Le voyant moteur s'allume, et la voiture manque de puissance : elle accélère mal, ou limite sa vitesse d'elle-même ({{cite:hella-commande-turbo|section 3}}).
+
+Sur une Volkswagen Passat, le turbo peut aussi faire du bruit. Sur les Buick Encore GX et Chevrolet Trailblazer, c'est un bruit de ferraille au démarrage à froid. Ces cas viennent d'Amérique du Nord ({{cite:bulletin-vw-2036110-p0299|p. 1}} ; {{cite:bulletin-gm-23-na-058-p0299|p. 1}}).
 
 ### P0299 ou P029900 : est-ce le même code ?
 
-Oui. Volkswagen écrit P0299, Audi P029900, pour le même défaut et la même marche à suivre ({{cite:bulletin-audi-2039006-p0299|p. 1}}).
+Oui. Un document d'Audi écrit P029900, d'autres P0299 : c'est le même défaut, et la même marche à suivre ({{cite:bulletin-audi-2039006-p0299|p. 1}} ; {{cite:bulletin-audi-2013060-p0299|p. 1}}).
 
 ## P0299 selon la marque
 

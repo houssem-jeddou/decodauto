@@ -86,7 +86,7 @@ causes:
     pieces:
       - lecture-du-code
   - cause: Fuite à l'admission ou à l'échappement
-    explication: "Une durite ou un joint qui fuit peut suffire à déclencher le code. À faire vérifier en premier."
+    explication: "Une durite ou un joint qui fuit peut suffire à déclencher le code. À faire vérifier avant de changer le catalyseur."
     pieces:
       - durites-et-colliers
       - tuyau-ou-joint-d-echappement
@@ -160,7 +160,7 @@ C'est un code défaut générique, « DTC » en anglais : il veut dire la même 
 ## Comment résoudre le code P0420 ?
 
 1. Le voyant moteur est allumé ? Suivez d'abord la consigne en haut de la page.
-2. N'achetez pas un catalyseur tout de suite : le code ne dit pas quelle pièce est en cause. Demandez au garage de chercher une fuite, puis de tester les sondes ({{cite:ross-tech-p0420|rubrique « Possible Solutions »}}).
+2. N'achetez pas un catalyseur tout de suite : le code ne dit pas quelle pièce est en cause. Demandez au garage de vérifier aussi les fuites et les sondes ({{cite:ross-tech-p0420|rubrique « Possible Solutions »}}).
 3. Demandez aussi s'il existe un nouveau logiciel pour votre voiture. Plusieurs constructeurs ont corrigé ce défaut ainsi, seul ou avec un catalyseur neuf ({{cite:ross-tech-p0420|rubrique « Special Notes »}}).
 4. Une fois la réparation faite, un essai sur route confirme que tout est rentré dans l'ordre ({{cite:bulletin-toyota-t-sb-0161-13-p0420|« Repair Procedure »}}).
 
