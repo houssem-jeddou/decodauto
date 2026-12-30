@@ -213,6 +213,7 @@ sur l'AdBlue. Les pages pèsent de 24 à 28 % de moins sur les trois mesurées (
 | Validation simulée dans une copie jetable | 0 erreur, 1 064 tests sur 1 064, 0 problème de lien |
 | `npm run liens` | 43 pages, 5 071 liens internes, 0 problème |
 | Indexation durable, comparée à la version en ligne | 0 erreur : adresses, title et H1 inchangés |
+| Navigation au clavier, au téléphone et sur ordinateur | De 21 à 30 éléments atteints par page, chacun avec un contour visible, aucun caché. La voiture se choisit aux flèches, les parties à déplier s'ouvrent à Entrée |
 | Précisions nouvelles des textes, relues une à une dans les notices | 54 vérifiées ; trois phrases ajustées, dont une vers plus de prudence |
 
 **Les alertes R3-NIVEAU-A-VERIFIER** signalent un extrait dont les mots ne correspondent pas tout seuls au niveau enregistré : elles demandent
