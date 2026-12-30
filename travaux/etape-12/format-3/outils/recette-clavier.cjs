@@ -65,7 +65,7 @@ const DIFFERENCE = `async ([a, b]) => {
   // Boutons des voitures : flèches du clavier ; parties dépliables : Entrée.
   const ctx = await nav.newContext({ viewport: { width: 375, height: 667 }, reducedMotion: 'reduce' });
   const page = await ctx.newPage();
-  await page.goto(`http://127.0.0.1:${port}/voyants/moteur/`, { waitUntil: 'networkidle' });
+  await page.goto(`http://127.0.0.1:${port}${adresses[0]}`, { waitUntil: 'networkidle' });
   const radios = page.locator('input[type=radio]');
   console.log('boutons radio :', await radios.count());
   await radios.first().focus();
