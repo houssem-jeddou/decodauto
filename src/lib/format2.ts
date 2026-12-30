@@ -974,8 +974,8 @@ export function tableauxDuTexteFormat2(html: string): string {
 }
 
 /** Pastille d'un verdict cité dans l'arbre de décision (variante du repère, plus petite ; forme et libellé, jamais la couleur seule). */
-export const pastilleVerdict = (verdict: Verdict): string =>
-  `<span class="verdict-cite" data-verdict-cite data-verdict="${attributHtml(verdict)}" data-gravite="${graviteDuVerdict(verdict)}">${formeGravite(verdict)}${texteHtml(GRILLE_VERDICTS[verdict].libelle)}</span>`;
+export const pastilleVerdict = (verdict: Verdict, voyant?: string): string =>
+  `<span class="verdict-cite" data-verdict-cite${voyant === undefined ? '' : ` data-voyant-cite="${attributHtml(voyant)}"`} data-verdict="${attributHtml(verdict)}" data-gravite="${graviteDuVerdict(verdict)}">${formeGravite(verdict)}${texteHtml(GRILLE_VERDICTS[verdict].libelle)}</span>`;
 
 // ---- Causes ------------------------------------------------------------------------------------------------
 

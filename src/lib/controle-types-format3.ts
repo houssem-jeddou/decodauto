@@ -6,7 +6,9 @@
 //    voyant allumé, au texte exact, après les situations de l'encadré, et chaque cas décrit par marque avec ses sources ;
 //  - FORMAT3-TUTORIEL : un tutoriel du type panne affiche, avant ses étapes, ce qu'il faut, le temps, la difficulté et quand laisser
 //    faire un garage ;
-//  - FORMAT3-HISTORIQUE : un dossier affiche chaque entrée de son journal des modifications, de la plus récente à la plus ancienne.
+//  - FORMAT3-HISTORIQUE : un dossier affiche chaque entrée de son journal des modifications, de la plus récente à la plus ancienne ;
+//  - FORMAT3-ARBRE-VOYANT : dans l'arbre de décision, une réponse qui donne le verdict d'un voyant de la base nomme ce voyant, elle ou sa
+//    question, et ce qui le distingue d'un autre au même dessin (couleur, fixe ou clignotant).
 // Un de ces blocs sur un autre type de page est une erreur. Module testé par tests/format3-types.test.ts.
 // ---------------------------------------------------------------------------------------------
 import type * as cheerio from 'cheerio';
@@ -32,9 +34,39 @@ export function constatsEnClair(page: PageEditoriale, signaler: Signaler): void 
 /** Mots qui disent pour quels moteurs vaut un code (champ « carburant »), attendus dans le texte de la page. */
 const MOTEURS: Readonly<Record<string, readonly string[]>> = { essence: ['essence'], diesel: ['diesel'], 'essence et diesel': ['essence', 'diesel'] };
 
+/**
+ * Comment l'arbre de décision nomme un voyant dont une réponse donne le verdict (« {{verdict:<voyant>}} ») : son nom dans les mots du
+ * lecteur, puis ce qui le distingue d'un autre voyant au même dessin. Textes comparés sans accents ni ponctuation (n). Un voyant qui
+ * n'est pas ici s'y ajoute avant d'être cité dans un arbre.
+ */
+export const VOYANTS_DE_L_ARBRE: Readonly<Record<string, { nom: string; mots: readonly RegExp[] }>> = {
+  'moteur-orange-fixe': { nom: 'voyant moteur orange, sans clignoter', mots: [/voyant moteur/, /orange/, /sans clignoter|fixe/] },
+  'moteur-orange-clignotant': { nom: 'voyant moteur qui clignote', mots: [/voyant moteur/, /(?<!sans )clignot/] },
+  'moteur-rouge': { nom: 'voyant moteur rouge', mots: [/voyant moteur/, /rouge/] },
+  'temperature-rouge': { nom: 'voyant de température rouge', mots: [/voyant de temperature/, /rouge/] },
+  'huile-pression-rouge': { nom: 'voyant d\'huile rouge', mots: [/voyant d huile/, /rouge/] },
+  'batterie-rouge': { nom: 'voyant batterie', mots: [/voyant batterie/] },
+  prechauffage: { nom: 'voyant de préchauffage', mots: [/voyant de prechauffage/] },
+};
+
+/** Sur la page construite : chaque réponse de l'arbre qui donne le verdict d'un voyant le nomme, elle ou sa question. */
+function constatsArbreVoyants($: ReturnType<typeof cheerio.load>, signaler: Signaler): void {
+  $('[data-element-unique="arbre-de-decision"] [data-voyant-cite]').each((_, el) => {
+    const id = $(el).attr('data-voyant-cite') ?? '';
+    const reponse = $(el).closest('li');
+    const question = reponse.parent().closest('li').clone();
+    question.children('ul, ol').remove();
+    const voulu = VOYANTS_DE_L_ARBRE[id];
+    const dit = `${question.text()} ${reponse.text()}`.replace(/\s+/g, ' ').trim();
+    if (voulu === undefined) signaler('FORMAT3-ARBRE-VOYANT', `le voyant « ${id} » est cité dans l'arbre sans que l'on sache comment le nommer : l'ajouter à VOYANTS_DE_L_ARBRE`);
+    else if (!voulu.mots.every((mot) => mot.test(n(dit)))) signaler('FORMAT3-ARBRE-VOYANT', `une réponse de l'arbre donne le verdict d'un voyant que ni elle ni sa question ne nomment (${voulu.nom}) : « ${dit.slice(0, 120)} »`);
+  });
+}
+
 /** Sur la page construite : les blocs du type de la page, au texte exact, et ceux-là seulement. */
 export function constatsBlocsDuType(page: PageEditoriale, $: ReturnType<typeof cheerio.load>, signaler: Signaler): void {
   constatsDuCode(page, $, signaler);
+  constatsArbreVoyants($, signaler);
 
   const fiche = $('[data-fiche-tutoriel]');
   // La page « niveau d'huile » (type fluide) garde l'ouverture propre à son modèle : ce qu'il faut y est dit en tête des gestes.

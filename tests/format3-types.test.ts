@@ -7,6 +7,7 @@ import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
 import * as cheerio from 'cheerio';
 import { resoudreLignes } from '../src/lib/calcul.ts';
+import { VOYANTS_DE_L_ARBRE } from '../src/lib/controle-types-format3.ts';
 import { SANS_VOYANT } from '../src/lib/format3-code.ts';
 import { modeleFicheTutoriel } from '../src/lib/fiche-panne.ts';
 import { pageCodeF3, pagePanneF3 } from '../src/lib/modeles.ts';
@@ -73,6 +74,39 @@ describe('format 3 : un voyant, la même consigne sur toutes les pages (FORMAT3-
     const clignote = (b: Champs): Champs => b.format3.cas.find((c: Champs) => b.situations[c.ligne - 1]?.voyant === 'moteur-orange-clignotant') ?? assert.fail();
     assert.deepEqual(refus(p, (b) => { clignote(b).consigne = 'Levez le pied, puis arrêtez-vous dès que c\'est sans danger.'; }), ['FORMAT3-CONSIGNE']);
     assert.deepEqual(refus(p, (b) => { clignote(b).suite += ' Le pot catalytique chauffe trop.'; }), []);
+  });
+});
+
+describe('format 3 : l\'arbre de décision nomme le voyant dont il donne le verdict (FORMAT3-ARBRE-VOYANT)', () => {
+  const ARBRE = '[data-element-unique="arbre-de-decision"]';
+  const cites = (p: Construite): string[] => cheerio.load(p.html)(`${ARBRE} [data-voyant-cite]`).toArray().map((el) => el.attribs['data-voyant-cite'] ?? '');
+  // La réponse qui donne le verdict de ce voyant, récrite devant sa pastille.
+  const reponseEcrite = (p: Construite, id: string, texte: string): string[] =>
+    refusConstruite(p, ($) => {
+      const reponse = $(`${ARBRE} [data-voyant-cite="${id}"]`).first().closest('li');
+      reponse.html(`${texte} ${$.html(reponse.find('[data-voyant-cite]'))}`);
+    });
+
+  test('les arbres du lot citent des voyants, tous connus ; hors de l\'arbre, aucune pastille ne porte de voyant', () => {
+    const lus = pages.flatMap(cites);
+    assert.ok(lus.length >= 8, `${lus.length} voyants cités`);
+    assert.deepEqual([...new Set(lus)].filter((id) => VOYANTS_DE_L_ARBRE[id] === undefined), []);
+    for (const id of Object.keys(VOYANTS_DE_L_ARBRE)) assert.ok(site.voyants.has(id), `${id} n'est pas dans la base`);
+    for (const p of pages) assert.equal(cheerio.load(p.html)('[data-voyant-cite]').not(`${ARBRE} [data-voyant-cite]`).length, 0, p.page.id);
+  });
+
+  test('« le voyant moteur est-il allumé ? » sans couleur est refusé : un voyant rouge y recevrait la consigne de l\'orange', () => {
+    const p = page('perte-de-puissance');
+    assert.ok(cites(p).includes('moteur-orange-fixe') && cites(p).includes('moteur-rouge'));
+    assert.deepEqual(reponseEcrite(p, 'moteur-orange-fixe', 'Il est orange, sans clignoter.'), []);
+    assert.deepEqual(reponseEcrite(p, 'moteur-orange-fixe', 'Il est allumé, sans clignoter.'), ['FORMAT3-ARBRE-VOYANT']);
+    assert.deepEqual(reponseEcrite(p, 'moteur-orange-clignotant', 'Il est orange, sans clignoter.'), ['FORMAT3-ARBRE-VOYANT']);
+    assert.deepEqual(reponseEcrite(p, 'moteur-rouge', 'Il est allumé.'), ['FORMAT3-ARBRE-VOYANT']);
+  });
+
+  test('un voyant que la table ne connaît pas est refusé, même s\'il est nommé', () => {
+    const p = page('perte-de-puissance');
+    assert.deepEqual(refusConstruite(p, ($) => $(`${ARBRE} [data-voyant-cite]`).first().attr('data-voyant-cite', 'frein-rouge')), ['FORMAT3-ARBRE-VOYANT']);
   });
 });
 

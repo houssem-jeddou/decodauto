@@ -197,20 +197,20 @@ export function texteRedige(
   const avecReferences = avecTableau.replace(REFERENCE, (tout, genre: string, id: string, complement: string | undefined, position: number) => {
     if (genre === 'verdict') {
       if (complement !== undefined) echec(`${tout} : pas de complément après le voyant`);
-      const rendu = (verdict: Verdict): string => (dansLArbre(position) ? pastilleVerdict(verdict) : echapper(GRILLE_VERDICTS[verdict].libelle));
+      const rendu = (verdict: Verdict, voyant?: string): string => (dansLArbre(position) ? pastilleVerdict(verdict, voyant) : echapper(GRILLE_VERDICTS[verdict].libelle));
       const numero = /^ligne-(\d+)$/.exec(id);
       if (numero !== null) {
         const ligne = page.situations[Number(numero[1]) - 1] ?? echec(`${tout} : l'encadré de la page n'a pas de ligne ${numero[1]}`);
         if ('voyant' in ligne && ligne.voyant !== undefined) {
           const voyant = site.voyants.get(ligne.voyant) ?? echec(`${tout} : voyant absent de la base`);
-          return rendu(voyant.verdict);
+          return rendu(voyant.verdict, voyant.id);
         }
         return rendu(ligne.verdict ?? echec(`${tout} : ligne sans verdict`));
       }
       const pageOutil = 'outil' in page && page.outil === true;
       if (!pageOutil && !page.situations.some((ligne) => 'voyant' in ligne && ligne.voyant === id)) echec(`${tout} : le voyant « ${id} » n'est pas une ligne de l'encadré de la page`);
       const voyant = site.voyants.get(id) ?? echec(`${tout} : voyant absent de la base`);
-      return rendu(voyant.verdict);
+      return rendu(voyant.verdict, id);
     }
     if (genre === 'montant') {
       if (complement !== undefined) echec(`${tout} : pas de complément après le montant`);
