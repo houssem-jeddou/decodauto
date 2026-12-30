@@ -217,9 +217,15 @@ Votre voiture n'est pas dans la liste ? Cherchez « batterie » dans sa notice a
 5. Remplacez l'ancienne batterie par la neuve.
 6. Rebranchez d'abord le câble positif (+), puis le câble négatif (-). Ne les inversez jamais : les câbles peuvent prendre feu.
 
-Ces étapes viennent de la notice de la Seat Ibiza, qui conseille pourtant de laisser faire un atelier ({{cite:notice-seat-ibiza|p. 301-303}}). Celle de la Toyota Yaris fait aussi commencer par le câble négatif ({{cite:notice-toyota-yaris|p. 321}}).
+Ces étapes viennent de la notice de la Seat Ibiza, qui conseille pourtant de laisser faire un atelier ({{cite:notice-seat-ibiza|p. 301-303}}).
 
 Ne jetez pas l'ancienne batterie à la poubelle : elle contient de l'acide et du plomb ({{cite:notice-seat-ibiza|p. 303}}).
+
+### Dans quel ordre débrancher et rebrancher les câbles ?
+
+Votre notice vous laisse faire ? Débranchez d'abord le négatif (-), puis le positif (+). Pour rebrancher, c'est l'inverse : le positif (+), puis le négatif (-).
+
+C'est l'ordre de la notice de la Seat Ibiza ({{cite:notice-seat-ibiza|p. 302}}). Celle de la Toyota Yaris fait aussi commencer par le négatif ({{cite:notice-toyota-yaris|p. 321}}).
 
 ### Débrancher la batterie sans la changer
 

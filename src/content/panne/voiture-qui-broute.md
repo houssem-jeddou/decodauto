@@ -154,6 +154,7 @@ sources:
   - notice-renault-clio-5
   - notice-seat-ibiza
   - notice-peugeot-208
+  - notice-citroen-c3
   - notice-fiat-500
   - luk-diagnostic-embrayage-2017
 auteur: houssem-jeddou
@@ -222,6 +223,10 @@ Faites-le contrôler par un garage. Dans le doute, suivez la consigne du haut de
 Sur une Fiat 500, des à-coups sont prévus quand vous accélérez avec la fonction SPORT ({{cite:notice-fiat-500|p. 47}}). Ils continuent sans elle, ou un voyant s'allume ? Suivez la consigne du haut de la page.
 
 La voiture ne broute pas, mais elle manque de reprise ? Voyez plutôt la page [perte de puissance](/perte-de-puissance-voiture/).
+
+### Au ralenti
+
+Juste après un démarrage à froid, le moteur essence d'une Peugeot 208 ou d'une Citroën C3 peut vibrer deux minutes au plus : c'est normal ({{cite:notice-peugeot-208|p. 93}} ; {{cite:notice-citroen-c3|p. 78}}). Ça dure plus longtemps, ou ça broute vraiment ? Suivez la consigne du haut de la page.
 
 ### À bas régime, ou en roulant
 

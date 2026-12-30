@@ -91,8 +91,9 @@ arrière** : retirer les pages du lot de `config/lots-format3.json` et leur rend
 ## 9. Ce que le lot 2 ajoute (préparé le 30/12/2026, jamais validé)
 
 Quinze pages : la liste de tous les voyants, les codes P0420, P0087 et P0299, dix pannes et le dossier PureTech. S'y ajoute la page
-« niveau d'huile », en ligne depuis le 24/12, dont deux consignes changent de mots. La page « voiture qui tremble » (demande n° 50,
-lot 3) est écrite dans le même style ; elle garde sa propre validation.
+« niveau d'huile », en ligne depuis le 24/12, dont deux consignes changent de mots. Deux pages du lot 1 changent d'une phrase, hors de
+leur encadré : le voyant batterie (les cosses) et le voyant de pression des pneus (le message exact de deux voitures). La page « voiture
+qui tremble » (demande n° 50, lot 3) est écrite dans le même style ; elle garde sa propre validation.
 
 | Élément | Aujourd'hui | Avec le lot 2 |
 |---|---|---|
@@ -104,7 +105,7 @@ lot 3) est écrite dans le même style ; elle garde sa propre validation.
 | Structure d'un dossier (`docs/08`) | Pas de champ `causes` | `causes` facultatif : le tableau des prix du dossier PureTech |
 | Base voyants, température rouge | Cinq voitures citées | La Citroën C3 s'ajoute (p. 10) ; même niveau, même consigne |
 | Fourchettes de prix | Celles du lot 1 | S'ajoutent la batterie, le chargeur, l'embrayage et la courroie de distribution à l'échéance ; le catalyseur, la vidange et l'additif du filtre à particules valent sur une page de plus |
-| Registre des sources | 67 sources secondaires | 78 : deux documents techniques (LuK pour l'embrayage, Elring pour le joint de culasse) et neuf relevés de prix |
+| Registre des sources | 64 sources secondaires (lot 1) | 78 : onze pour ce lot (deux documents techniques, LuK pour l'embrayage et Elring pour le joint de culasse, et neuf relevés de prix), trois pour « voiture qui tremble ». S'ajoute, en première main, la fiche de rappel officielle SR/00887/25 |
 
 **À valider de nouveau** : l'encadré des quinze pages et du niveau d'huile, la ligne « température rouge » de la base, et la page
 « liquide de refroidissement », qui la reprend.

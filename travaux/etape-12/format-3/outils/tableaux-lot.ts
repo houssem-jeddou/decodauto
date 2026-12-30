@@ -60,6 +60,14 @@ const donneesListe = {
   libelles: new Map<string, string>(fiches.map((x: any) => [x.id, x.libelle_court ?? x.h1])),
   casDesVoyants: casDesVoyants(fiches as any, voyantsParId),
 };
+/**
+ * Niveau et action d'une ligne, comparés à l'état d'avant : la colonne « inchangé » est vérifiée, jamais supposée. Une ligne de la base se
+ * compare à la base d'avant ; une situation écrite dans la page, aux situations de la page d'avant.
+ */
+const CHANGE = '**[changé : voir la fin de ce document]**';
+const lignesAvant = (l: any, a: any): any[] => (l.voyant !== undefined ? baseAvant.filter((v) => v.id === l.voyant) : (a?.situations ?? []).filter((s: any) => s.voyant === undefined));
+const niveauVerifie = (l: any, a: any): string => (lignesAvant(l, a).some((x) => x.verdict === l.verdict && x.urgence === l.urgence) ? niveau(l) : `${niveau(l)} ${CHANGE}`);
+const actionVerifiee = (l: any, a: any): string => (lignesAvant(l, a).some((x) => x.action === l.action) ? l.action : `${l.action} ${CHANGE}`);
 /** Titre de la partie du texte où `{{cas:n}}` affiche la situation de la ligne n de l'encadré. */
 const questionDuCas = (texte: string, n: number): string => {
   const avantLeRepere = texte.split(`{{cas:${n}}}`);
@@ -76,8 +84,9 @@ const out: string[] = [
   '**Jamais validé** tant que le paquet du lot ne porte pas la réponse de Houssem. Tableaux tirés des données du dépôt par',
   '`travaux/etape-12/format-3/outils/tableaux-lot.ts` : ne pas les corriger ici, corriger la page ou la base, puis relancer l\'outil.',
   '',
-  'Lecture : la première ligne de chaque tableau de situations dit le niveau et l\'action déjà validés, qui ne changent pas ; les deux',
-  'dernières colonnes disent ce que la page affichera. Dans le tableau des voitures, le texte affiché est face à l\'extrait de la notice.',
+  'Lecture : dans les tableaux de situations, les colonnes « Niveau » et « Action validée » sont comparées par l\'outil à l\'état d\'avant ; une',
+  'case qui change porte la mention « changé ». Les deux dernières colonnes disent ce que la page affichera. Dans le tableau des voitures, le',
+  'texte affiché est face à l\'extrait de la notice.',
 ];
 
 pages.forEach((id, rang) => {
@@ -98,22 +107,23 @@ pages.forEach((id, rang) => {
     for (const g of f.liste.groupes) {
       out.push('', `**${g.titre}**`, '');
       out.push(tableau(
-        ['Voyant affiché', 'Ce qu\'il veut dire', 'Niveau (inchangé)', 'Action validée, dans la base (inchangée)', 'Consigne affichée en grand', 'Suite affichée'],
+        ['Voyant affiché', 'Ce qu\'il veut dire', 'Niveau validé', 'Action validée, dans la base', 'Consigne affichée en grand', 'Suite affichée'],
         g.voyants.map((l: any) => {
           const x = rangeeDuVoyant(l, id, donneesListe as any);
-          return rangee(x.titre, x.sens, niveau(x.voyant as any), (x.voyant as any).action, x.consigne, `${x.suite}${x.lien === undefined ? '' : ` [${x.lien.libelle}]`}`);
+          const ligne = { ...(x.voyant as any), voyant: (x.voyant as any).id };
+          return rangee(x.titre, x.sens, niveauVerifie(ligne, a), actionVerifiee(ligne, a), x.consigne, `${x.suite}${x.lien === undefined ? '' : ` [${x.lien.libelle}]`}`);
         }),
       ));
     }
   }
   if (f.cas.length > 0) out.push('', '**Les situations**', '');
   if (f.cas.length > 0) out.push(tableau(
-    ['Où', 'Situation affichée', 'Niveau (inchangé)', 'Action validée, dans les données (inchangée)', 'Consigne affichée en grand', 'Suite affichée'],
+    ['Où', 'Situation affichée', 'Niveau validé', 'Action validée, dans les données', 'Consigne affichée en grand', 'Suite affichée'],
     f.cas.map((c: any) => rangee(
       place(c, texte),
       c.titre,
-      c.ligne ? niveau(lignes[c.ligne - 1]) : '–',
-      c.ligne ? lignes[c.ligne - 1].action : '–',
+      c.ligne ? niveauVerifie(lignes[c.ligne - 1], a) : '–',
+      c.ligne ? actionVerifiee(lignes[c.ligne - 1], a) : '–',
       c.consigne,
       `${c.suite ?? ''}${c.lien ? ` [${c.lien.libelle}]` : ''}`,
     )),
@@ -121,8 +131,11 @@ pages.forEach((id, rang) => {
   if (f.en_clair !== undefined) out.push('', `Puis, sur les trois pages de codes : « ${SANS_VOYANT.titre} » · « ${SANS_VOYANT.consigne} » · « ${SANS_VOYANT.suite} »`);
   const ecrites = lignes.filter((l) => l.voyant === undefined);
   if (ecrites.length > 0) {
-    out.push('', '**Ce que disent les notices pour les situations sans voyant de la base** (citations déjà validées, inchangées)', '');
-    out.push(tableau(['Situation, dans les données', 'Notice', 'Où', 'Extrait, mot pour mot', 'Niveau tiré de cet extrait'], ecrites.flatMap((l) => l.citations.map((c: any, k: number) => rangee(k === 0 ? l.situation : '', nomDeNotice(c.source), c.emplacement, `« ${c.extrait} »`, niveau(c))))));
+    const dejaValidees = new Set<string>((a?.situations ?? []).flatMap((s: any) => (s.citations ?? []).map((c: any) => `${c.source}|${c.emplacement}|${c.extrait}|${c.verdict}|${c.urgence}`)));
+    const estNouvelle = (c: any): boolean => !dejaValidees.has(`${c.source}|${c.emplacement}|${c.extrait}|${c.verdict}|${c.urgence}`);
+    const combien = ecrites.flatMap((l) => l.citations).filter(estNouvelle).length;
+    out.push('', `**Ce que disent les notices pour les situations sans voyant de la base** (${combien === 0 ? 'citations déjà validées, aucune changée' : `${combien} citation(s) nouvelle(s) ou changée(s), signalée(s)`})`, '');
+    out.push(tableau(['Situation, dans les données', 'Notice', 'Où', 'Extrait, mot pour mot', 'Niveau tiré de cet extrait'], ecrites.flatMap((l) => l.citations.map((c: any, k: number) => rangee(k === 0 ? l.situation : '', nomDeNotice(c.source), c.emplacement, `« ${c.extrait} »${estNouvelle(c) ? ' **[nouvelle]**' : ''}`, niveau(c))))));
   }
   if ((p.precisions_par_marque ?? []).length > 0) {
     out.push('', '**Les cas décrits par une marque**', '');

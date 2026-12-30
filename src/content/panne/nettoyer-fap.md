@@ -84,8 +84,8 @@ format3:
       libelle: "Peut-on le faire soi-même ?"
     - vers: "À quelle vitesse, et combien de temps ?"
       libelle: "La vitesse pour votre voiture"
-    - vers: "Nettoyer le filtre en roulant, étape par étape"
-      libelle: "Les étapes"
+    - vers: "La régénération en roulant, étape par étape"
+      libelle: "La régénération, étape par étape"
     - vers: "Quand rouler ne suffit pas"
       libelle: "Quand rouler ne suffit pas"
     - vers: "Les pannes possibles, et ce qu'elles coûtent"
@@ -153,7 +153,7 @@ causes:
 
 ## Peut-on nettoyer un FAP soi-même ?
 
-Oui, en roulant. À bonne allure, l'échappement chauffe et brûle la suie qui bouche le filtre ({{cite:notice-seat-ibiza|p. 289}}).
+Oui, en roulant. À bonne allure, l'échappement chauffe et brûle la suie qui bouche le filtre : c'est la régénération ({{cite:notice-seat-ibiza|p. 289}}).
 
 En conduite normale, il se nettoie même tout seul. Ce sont les petits trajets répétés qui l'encrassent : la suie s'accumule, puis le voyant s'allume ({{cite:notice-seat-ibiza|p. 289}}).
 
@@ -177,7 +177,7 @@ Ces allures viennent des notices ({{cite:notice-peugeot-208|p. 14-15 et 168}} ; 
 
 Votre voiture n'est pas dans la liste ? Cherchez « filtre à particules » dans sa notice.
 
-## Nettoyer le filtre en roulant, étape par étape
+## La régénération en roulant, étape par étape
 
 {{tutoriel}}
 
@@ -193,6 +193,10 @@ Pendant ce trajet, un bruit, une odeur ou un ralenti plus élevé sont normaux (
 
 L'échappement est alors très chaud. Ne vous garez pas sur de l'herbe ou des feuilles sèches ({{cite:notice-renault-clio-5|p. 186}} ; {{cite:notice-dacia-sandero-3|p. 160}}).
 
+### Peut-on faire une régénération à l'arrêt ?
+
+Aucune des cinq notices lues ne le propose : elles demandent toutes de rouler. Sur la Renault Clio 5 et la Dacia Sandero 3, s'arrêter avant que le voyant s'éteigne peut même obliger à recommencer ({{cite:notice-renault-clio-5|p. 187-188}} ; {{cite:notice-dacia-sandero-3|p. 161-162}}).
+
 ## Quand rouler ne suffit pas
 
 ### Le voyant reste allumé
@@ -205,7 +209,7 @@ Sur une Renault Clio 5 ou une Dacia Sandero 3, un filtre saturé allume aussi le
 
 Certains diesels ajoutent un additif au gazole pour nettoyer le filtre. Quand le réservoir d'additif est presque vide, il faut faire l'appoint, dans le réseau de la marque ou un atelier qualifié ({{cite:notice-peugeot-208|p. 15}} ; {{cite:notice-citroen-c3|p. 113-114}}).
 
-### Hydrogène, karcher, sans démontage : ça marche ?
+### Nettoyage sans démontage, hydrogène, karcher : ça marche ?
 
 Aucune des cinq notices lues ne parle de ces nettoyages, ni d'un produit à verser, ni d'un filtre à démonter soi-même. Rien ne permet donc de les recommander ici.
 

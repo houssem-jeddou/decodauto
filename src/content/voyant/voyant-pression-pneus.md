@@ -197,7 +197,7 @@ Le dessin ressemble à un fer à cheval avec un point d'exclamation, en orange o
 La manipulation change d'une voiture à l'autre :
 
 - **Peugeot 208, Citroën C3** : par le menu Conduite / Véhicule de l'écran tactile. Sur une C3 sans écran, c'est par le bouton de la planche de bord ou l'afficheur du compteur ({{cite:notice-peugeot-208|p. 111}} ; {{cite:notice-citroen-c3|p. 88}}).
-- **Renault Clio 5, Dacia Sandero 3** : contact mis, allez avec les commandes au volant jusqu'à « Pression pneus init. », puis appuyez longuement sur OK jusqu'à « Opération terminée ». Avec un écran multimédia, passez par l'écran ({{cite:notice-renault-clio-5|p. 207-208}} ; {{cite:notice-dacia-sandero-3|p. 180}}).
+- **Renault Clio 5, Dacia Sandero 3** : contact mis, allez avec les commandes au volant jusqu'à « Pression pneus init. appui long », puis faites un appui long sur OK, jusqu'à « Opération terminée ». Avec un écran multimédia, passez par l'écran ({{cite:notice-renault-clio-5|p. 207-208}} ; {{cite:notice-dacia-sandero-3|p. 180}}).
 - **Seat Ibiza** : contact mis, par le menu Réglages, puis Pneus. Sans écran, appuyez sur la touche du système jusqu'au signal sonore ({{cite:notice-seat-ibiza|p. 312}}).
 - **Toyota Yaris** : seulement dans certains cas, comme un changement de taille de pneus. Moteur coupé depuis 15 minutes, contact mis, par le menu des réglages ({{cite:notice-toyota-yaris|p. 261-262}}).
 

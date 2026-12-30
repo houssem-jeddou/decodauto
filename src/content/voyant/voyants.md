@@ -210,9 +210,10 @@ S'il est fixe, garez-vous d'abord : la suite dépend de votre voiture. La [page 
 - **Point d'exclamation à côté d'un volant** : la direction assistée, [orange](#da-voyant-direction-orange) ou [rouge](#da-voyant-direction-rouge).
 - **Voiture avec des zigzags** : l'ESP, [fixe](#da-voyant-esp-defaut) ou [qui clignote](#da-voyant-esp-clignotant).
 - **Clé** : la [révision ou la vidange](#da-voyant-entretien-vidange). Sur la Renault Clio 5 et la Dacia Sandero 3, c'est le voyant Service : roulez doucement et allez au garage au plus tôt ({{cite:notice-renault-clio-5|p. 136}}, {{cite:notice-dacia-sandero-3|p. 110}}).
+- **Moteur vu de côté**, qui ressemble à un robinet : le voyant moteur, orange [fixe](#da-voyant-moteur-orange-fixe) ou [qui clignote](#da-voyant-moteur-orange-clignotant), ou [rouge](#da-voyant-moteur-rouge).
 - **Burette d'huile** : la [pression d'huile](#da-voyant-huile-pression-rouge) en rouge, le [niveau d'huile](#da-voyant-huile-niveau) en orange.
 - **STOP** : le [voyant STOP](#da-voyant-stop), rouge. Arrêtez-vous et coupez le moteur.
-- **Spirale** : le [préchauffage](#da-voyant-prechauffage) d'un moteur diesel. Si elle clignote, faites contrôler le moteur sans attendre : c'est ce que demande la notice de la Seat Ibiza ({{cite:notice-seat-ibiza|p. 289}}).
+- **Spirale, comme un ressort** : le [préchauffage](#da-voyant-prechauffage) d'un moteur diesel. Si elle clignote, faites contrôler le moteur sans attendre : c'est ce que demande la notice de la Seat Ibiza ({{cite:notice-seat-ibiza|p. 289}}).
 
 Le **triangle avec un point d'exclamation** annonce un autre problème : lisez le message affiché, il dit lequel. S'il est rouge avec STOP, arrêtez-vous et coupez le moteur.
 

@@ -3,8 +3,9 @@
 **Jamais validé** tant que le paquet du lot ne porte pas la réponse de Houssem. Tableaux tirés des données du dépôt par
 `travaux/etape-12/format-3/outils/tableaux-lot.ts` : ne pas les corriger ici, corriger la page ou la base, puis relancer l'outil.
 
-Lecture : la première ligne de chaque tableau de situations dit le niveau et l'action déjà validés, qui ne changent pas ; les deux
-dernières colonnes disent ce que la page affichera. Dans le tableau des voitures, le texte affiché est face à l'extrait de la notice.
+Lecture : dans les tableaux de situations, les colonnes « Niveau » et « Action validée » sont comparées par l'outil à l'état d'avant ; une
+case qui change porte la mention « changé ». Les deux dernières colonnes disent ce que la page affichera. Dans le tableau des voitures, le
+texte affiché est face à l'extrait de la notice.
 
 ## 1. Voyants du tableau de bord : lequel est allumé, et pouvez-vous rouler ?
 
@@ -16,12 +17,12 @@ Adresse : `/voyants/` · fichier : `src/content/voyant/voyants.md`
 
 **Voyants rouges : signification et quoi faire**
 
-| Voyant affiché | Ce qu'il veut dire | Niveau (inchangé) | Action validée, dans la base (inchangée) | Consigne affichée en grand | Suite affichée |
+| Voyant affiché | Ce qu'il veut dire | Niveau validé | Action validée, dans la base | Consigne affichée en grand | Suite affichée |
 |---|---|---|---|---|---|
 | Voyant STOP | La voiture a détecté un défaut grave. L'autre voyant allumé, ou le message affiché, dit lequel. | Non, arrêtez-vous immédiatement · à faire tout de suite | Arrêtez-vous dès que vous pouvez le faire sans danger, coupez le moteur et ne le redémarrez pas. Faites appel à un garage ou à l'assistance. | Arrêtez-vous dès que c'est sans danger, coupez le moteur, ne redémarrez pas. | Appelez un garage ou l'assistance. Le défaut peut venir du moteur, des freins, de la direction ou du circuit électrique. |
 | Voyant moteur rouge | Le moteur a une panne grave. | Non, arrêtez-vous immédiatement · à faire tout de suite | Arrêtez-vous dès que vous pouvez le faire sans danger, coupez le moteur et ne le redémarrez pas. Faites appel à un garage ou à l'assistance. | Arrêtez-vous dès que c'est sans danger, coupez le moteur, ne redémarrez pas. | Appelez un garage ou l'assistance. Même consigne si la voiture affiche « Risque casse moteur ». [Voyant moteur : causes et prix] |
 | Voyant d'huile rouge | La pression d'huile est trop basse : le moteur n'est plus graissé comme il faut. | Non, arrêtez-vous immédiatement · à faire tout de suite | Arrêtez-vous dès que vous pouvez le faire sans danger et coupez le moteur. Vérifiez le niveau d'huile. Même s'il est correct, ne repartez pas : faites appel à un garage ou à l'assistance. | Arrêtez-vous dès que c'est sans danger et coupez le moteur. | Vérifiez le niveau d'huile. Même s'il est bon, ne repartez pas : appelez un garage ou l'assistance. [Voyant huile moteur : causes et prix] |
-| Voyant de température rouge | Le moteur chauffe trop, ou il manque du liquide de refroidissement. | Non, arrêtez-vous immédiatement · à faire tout de suite | Arrêtez-vous dès que vous pouvez le faire sans danger. Suivez la notice de votre voiture : moteur coupé (Peugeot, Citroën, Seat, Toyota), ou laissé une à deux minutes au ralenti, puis coupé si le voyant ne repasse pas au bleu (Renault, Dacia). Laissez refroidir le moteur avant de vérifier le liquide de refroidissement. Si le voyant reste allumé ou se rallume, ne repartez pas : faites appel à un garage. | Arrêtez-vous dès que c'est sans danger, et laissez refroidir le moteur. | Faut-il le couper tout de suite ? Cela dépend de la voiture. Une fois froid, vérifiez le bocal. Le voyant reste allumé ou se rallume ? Ne repartez pas : appelez un garage ou l'assistance. [Moteur qui surchauffe : causes et prix] |
+| Voyant de température rouge | Le moteur chauffe trop, ou il manque du liquide de refroidissement. | Non, arrêtez-vous immédiatement · à faire tout de suite | Arrêtez-vous dès que vous pouvez le faire sans danger. Suivez la notice de votre voiture : moteur coupé (Peugeot, Citroën, Seat, Toyota), ou laissé une à deux minutes au ralenti, puis coupé si le voyant ne repasse pas au bleu (Renault, Dacia). Laissez refroidir le moteur avant de vérifier le liquide de refroidissement. Si le voyant reste allumé ou se rallume, ne repartez pas : faites appel à un garage. **[changé : voir la fin de ce document]** | Arrêtez-vous dès que c'est sans danger, et laissez refroidir le moteur. | Faut-il le couper tout de suite ? Cela dépend de la voiture. Une fois froid, vérifiez le bocal. Le voyant reste allumé ou se rallume ? Ne repartez pas : appelez un garage ou l'assistance. [Moteur qui surchauffe : causes et prix] |
 | Voyant batterie | Le circuit qui recharge la batterie est en panne : alternateur, courroie ou cosses. | Non, arrêtez-vous immédiatement · à faire tout de suite | Arrêtez-vous dès que vous pouvez le faire sans danger et coupez le contact. Ne repartez pas si la notice de votre voiture l'interdit : faites appel à un garage ou à l'assistance. Si elle permet de rejoindre l'atelier le plus proche (Seat), éteignez les équipements électriques non indispensables. | Arrêtez-vous dès que c'est sans danger et coupez le contact. | La batterie ne se recharge plus. Ne repartez que si votre notice le permet : éteignez alors tout ce qui n'est pas indispensable et allez droit à l'atelier le plus proche. Sinon, appelez un garage ou l'assistance. Sur les six notices lues ici, seule celle de la Seat Ibiza le permet. [Voyant batterie : causes et prix] |
 | Voyant de freinage rouge | Il manque du liquide de frein, ou le circuit de freinage a une panne. | Non, arrêtez-vous immédiatement · à faire tout de suite | Arrêtez-vous dès que vous pouvez le faire sans danger. Ne repartez pas : faites appel à un garage ou à l'assistance. Le niveau de liquide de frein peut être complété avec le liquide préconisé, mais si le voyant reste allumé, le véhicule ne doit pas rouler. | Arrêtez-vous dès que c'est sans danger, et ne repartez pas. | Appelez un garage ou l'assistance. Même si vous rajoutez du liquide de frein, la voiture ne doit pas rouler tant que ce voyant reste allumé. [Voyant de frein : causes et prix] |
 | Voyants ABS et freinage rouge ensemble | Une partie du freinage est en panne. | Non, arrêtez-vous immédiatement · à faire tout de suite | Arrêtez-vous dès que vous pouvez le faire sans danger, en freinant progressivement : le véhicule peut devenir instable au freinage. Ne repartez pas : faites appel à un garage ou à l'assistance. | Arrêtez-vous dès que c'est sans danger, en freinant doucement. | La voiture peut devenir instable au freinage. Ne repartez pas : appelez un garage ou l'assistance. [Voyants ABS et ESP : causes et prix] |
@@ -31,7 +32,7 @@ Adresse : `/voyants/` · fichier : `src/content/voyant/voyants.md`
 
 **Voyants orange : signification et quoi faire**
 
-| Voyant affiché | Ce qu'il veut dire | Niveau (inchangé) | Action validée, dans la base (inchangée) | Consigne affichée en grand | Suite affichée |
+| Voyant affiché | Ce qu'il veut dire | Niveau validé | Action validée, dans la base | Consigne affichée en grand | Suite affichée |
 |---|---|---|---|---|---|
 | Voyant moteur orange, fixe | L'antipollution ou la gestion du moteur a un défaut. | Non, arrêtez-vous immédiatement · à faire tout de suite | Arrêtez-vous dès que vous pouvez le faire sans danger. Ne repartez que si la notice de votre voiture permet de rouler jusqu'au garage, et faites alors contrôler le moteur sans attendre en roulant prudemment ; sinon, faites appel à un garage ou à l'assistance. | Arrêtez-vous dès que c'est sans danger. La suite dépend de votre voiture. | Ne repartez que si votre notice le permet, prudemment et droit au garage ; sinon, appelez un garage ou l'assistance. Sur les six notices lues ici, seule celle de la Toyota Yaris ne le permet pas. [Voyant moteur : causes et prix] |
 | Voyant moteur orange, qui clignote | Le moteur a des ratés : il brûle mal son carburant. | Non, arrêtez-vous immédiatement · à faire tout de suite | Levez le pied, puis arrêtez-vous dès que vous pouvez le faire sans danger. Ne repartez que si la notice de votre voiture le permet, en réduisant le régime moteur et jusqu'au garage le plus proche ; sinon, faites appel à un garage ou à l'assistance. | Levez le pied et arrêtez-vous dès que c'est sans danger. | Le catalyseur peut être détruit. Ne repartez que si votre notice le permet, à bas régime et jusqu'au garage le plus proche ; sinon, appelez un garage ou l'assistance. Sur les six notices lues ici, celles des Renault Clio 5, Dacia Sandero 3 et Seat Ibiza le permettent. [Voyant moteur : causes et prix] |
@@ -60,7 +61,7 @@ Adresse : `/codes-defaut/p0420/` · fichier : `src/content/code-defaut/code-p042
 
 **Les situations**
 
-| Où | Situation affichée | Niveau (inchangé) | Action validée, dans les données (inchangée) | Consigne affichée en grand | Suite affichée |
+| Où | Situation affichée | Niveau validé | Action validée, dans les données | Consigne affichée en grand | Suite affichée |
 |---|---|---|---|---|---|
 | en haut de la page | Voyant moteur orange, fixe | Non, arrêtez-vous immédiatement · à faire tout de suite | Arrêtez-vous dès que vous pouvez le faire sans danger. Ne repartez que si la notice de votre voiture permet de rouler jusqu'au garage, et faites alors contrôler le moteur sans attendre en roulant prudemment ; sinon, faites appel à un garage ou à l'assistance. | Arrêtez-vous dès que c'est sans danger. La suite dépend de votre voiture. | Ne repartez que si votre notice le permet, prudemment et droit au garage ; sinon, appelez un garage ou l'assistance. [Choisir ma voiture] |
 | en haut de la page | Voyant moteur qui clignote | Non, arrêtez-vous immédiatement · à faire tout de suite | Levez le pied, puis arrêtez-vous dès que vous pouvez le faire sans danger. Ne repartez que si la notice de votre voiture le permet, en réduisant le régime moteur et jusqu'au garage le plus proche ; sinon, faites appel à un garage ou à l'assistance. | Levez le pied et arrêtez-vous dès que c'est sans danger. | Le catalyseur peut être détruit. Ne repartez que si votre notice le permet, à bas régime et jusqu'au garage le plus proche ; sinon, appelez un garage ou l'assistance. |
@@ -99,7 +100,7 @@ Adresse : `/codes-defaut/p0087/` · fichier : `src/content/code-defaut/code-p008
 
 **Les situations**
 
-| Où | Situation affichée | Niveau (inchangé) | Action validée, dans les données (inchangée) | Consigne affichée en grand | Suite affichée |
+| Où | Situation affichée | Niveau validé | Action validée, dans les données | Consigne affichée en grand | Suite affichée |
 |---|---|---|---|---|---|
 | en haut de la page | Voyant moteur orange, fixe | Non, arrêtez-vous immédiatement · à faire tout de suite | Arrêtez-vous dès que vous pouvez le faire sans danger. Ne repartez que si la notice de votre voiture permet de rouler jusqu'au garage, et faites alors contrôler le moteur sans attendre en roulant prudemment ; sinon, faites appel à un garage ou à l'assistance. | Arrêtez-vous dès que c'est sans danger. La suite dépend de votre voiture. | Ne repartez que si votre notice le permet, prudemment et droit au garage ; sinon, appelez un garage ou l'assistance. [Choisir ma voiture] |
 | en haut de la page | Voyant moteur qui clignote | Non, arrêtez-vous immédiatement · à faire tout de suite | Levez le pied, puis arrêtez-vous dès que vous pouvez le faire sans danger. Ne repartez que si la notice de votre voiture le permet, en réduisant le régime moteur et jusqu'au garage le plus proche ; sinon, faites appel à un garage ou à l'assistance. | Levez le pied et arrêtez-vous dès que c'est sans danger. | Le catalyseur peut être détruit. Ne repartez que si votre notice le permet, à bas régime et jusqu'au garage le plus proche ; sinon, appelez un garage ou l'assistance. |
@@ -139,7 +140,7 @@ Adresse : `/codes-defaut/p0299/` · fichier : `src/content/code-defaut/code-p029
 
 **Les situations**
 
-| Où | Situation affichée | Niveau (inchangé) | Action validée, dans les données (inchangée) | Consigne affichée en grand | Suite affichée |
+| Où | Situation affichée | Niveau validé | Action validée, dans les données | Consigne affichée en grand | Suite affichée |
 |---|---|---|---|---|---|
 | en haut de la page | Voyant moteur orange, fixe | Non, arrêtez-vous immédiatement · à faire tout de suite | Arrêtez-vous dès que vous pouvez le faire sans danger. Ne repartez que si la notice de votre voiture permet de rouler jusqu'au garage, et faites alors contrôler le moteur sans attendre en roulant prudemment ; sinon, faites appel à un garage ou à l'assistance. | Arrêtez-vous dès que c'est sans danger. La suite dépend de votre voiture. | Ne repartez que si votre notice le permet, prudemment et droit au garage ; sinon, appelez un garage ou l'assistance. [Choisir ma voiture] |
 | en haut de la page | Voyant moteur qui clignote | Non, arrêtez-vous immédiatement · à faire tout de suite | Levez le pied, puis arrêtez-vous dès que vous pouvez le faire sans danger. Ne repartez que si la notice de votre voiture le permet, en réduisant le régime moteur et jusqu'au garage le plus proche ; sinon, faites appel à un garage ou à l'assistance. | Levez le pied et arrêtez-vous dès que c'est sans danger. | Le catalyseur peut être détruit. Ne repartez que si votre notice le permet, à bas régime et jusqu'au garage le plus proche ; sinon, appelez un garage ou l'assistance. |
@@ -179,15 +180,15 @@ Adresse : `/batterie-voiture/` · fichier : `src/content/panne/batterie-voiture.
 
 **Les situations**
 
-| Où | Situation affichée | Niveau (inchangé) | Action validée, dans les données (inchangée) | Consigne affichée en grand | Suite affichée |
+| Où | Situation affichée | Niveau validé | Action validée, dans les données | Consigne affichée en grand | Suite affichée |
 |---|---|---|---|---|---|
-| en haut de la page | Ça ne démarre pas, les voyants faiblissent | Oui, avec précautions · à faire dans les jours qui viennent | Resserrez ou nettoyez les cosses de la batterie, puis démarrez avec une autre batterie (câbles ou booster) en suivant la notice de votre voiture. Sinon, faites contrôler la batterie et le circuit électrique par un garage, qui remplacera la batterie si nécessaire. | Resserrez les cosses, puis démarrez avec une autre batterie. | Nettoyez-les si elles sont oxydées, et suivez votre notice pour brancher les câbles ou le booster. Rien n'y fait ? Faites contrôler la batterie et le circuit électrique par un garage. |
-| en haut de la page | « Batterie faible » s'affiche | Oui, avec précautions · à faire tout de suite | Démarrez le moteur, hors d'un endroit fermé, et laissez-le tourner, ou roulez, jusqu'à ce que le message disparaisse. | Démarrez le moteur et laissez-le tourner, ou roulez. | Faites-le sans attendre, hors d'un endroit fermé, jusqu'à ce que le message disparaisse. [Pourquoi ce message] |
+| en haut de la page | Ça ne démarre pas, les voyants faiblissent | Oui, avec précautions · à faire dans les jours qui viennent | Resserrez ou nettoyez les cosses de la batterie, puis démarrez avec une autre batterie (câbles ou booster) en suivant la notice de votre voiture. Sinon, faites contrôler la batterie et le circuit électrique par un garage, qui remplacera la batterie si nécessaire. | Resserrez les cosses, puis démarrez avec une autre batterie. | Contact coupé et yeux protégés, nettoyez-les si elles sont oxydées. Pour les câbles ou le booster, suivez votre notice. Rien n'y fait ? Faites contrôler la batterie et le circuit électrique par un garage. |
+| en haut de la page | « Mode sauvegarde batterie » ou « Batterie faible » s'affiche | Oui, avec précautions · à faire tout de suite | Démarrez le moteur, hors d'un endroit fermé, et laissez-le tourner, ou roulez, jusqu'à ce que le message disparaisse. | Démarrez le moteur et laissez-le tourner, ou roulez. | Faites-le sans attendre, hors d'un endroit fermé, jusqu'à ce que le message disparaisse. [Pourquoi ce message] |
 | en haut de la page | Elle a gelé | Non, ne poursuivez pas votre trajet · à faire tout de suite | Ne la rechargez pas et ne démarrez pas avec des câbles : risque d'explosion. Faites appel à un garage ou à l'assistance, qui la contrôlera ou la remplacera. | Ne la rechargez pas et ne démarrez pas avec des câbles. | Elle peut exploser. Appelez un garage ou l'assistance pour la faire contrôler ou remplacer. À plat, une batterie peut geler vers 0 °C. |
 | en haut de la page | Le voyant batterie est allumé, moteur en marche | Non, arrêtez-vous immédiatement · à faire tout de suite | Arrêtez-vous dès que vous pouvez le faire sans danger et coupez le contact. Ne repartez pas si la notice de votre voiture l'interdit : faites appel à un garage ou à l'assistance. Si elle permet de rejoindre l'atelier le plus proche (Seat), éteignez les équipements électriques non indispensables. | Arrêtez-vous dès que c'est sans danger et coupez le contact. | La batterie ne se recharge plus. Ne repartez que si votre notice le permet : éteignez alors tout ce qui n'est pas indispensable et allez droit à l'atelier le plus proche. Sinon, appelez un garage ou l'assistance. [Choisir ma voiture] |
 | dans « Le rond de couleur sur la batterie » | Il est jaune clair ou incolore | Oui, avec précautions · à faire dans les jours qui viennent | Faites réviser la batterie par un garage, qui la remplacera si nécessaire. N'ouvrez pas la batterie et n'ajoutez pas de liquide. | Le liquide est trop bas. Faites réviser la batterie par un garage, qui la remplacera si nécessaire. | N'ouvrez pas la batterie et n'ajoutez rien dedans. |
 
-**Ce que disent les notices pour les situations sans voyant de la base** (citations déjà validées, inchangées)
+**Ce que disent les notices pour les situations sans voyant de la base** (citations déjà validées, aucune changée)
 
 | Situation, dans les données | Notice | Où | Extrait, mot pour mot | Niveau tiré de cet extrait |
 |---|---|---|---|---|
@@ -224,14 +225,14 @@ Adresse : `/batterie-voiture/changer/` · fichier : `src/content/panne/batterie-
 
 **Les situations**
 
-| Où | Situation affichée | Niveau (inchangé) | Action validée, dans les données (inchangée) | Consigne affichée en grand | Suite affichée |
+| Où | Situation affichée | Niveau validé | Action validée, dans les données | Consigne affichée en grand | Suite affichée |
 |---|---|---|---|---|---|
 | en haut de la page | Elle est hors d'usage | Oui, avec précautions · à faire dans les jours qui viennent | Faites-la remplacer par un garage, par une batterie équivalente à celle d'origine. Ne la changez vous-même que si la notice de votre voiture le permet. | Faites-la remplacer par un garage. | Demandez une batterie équivalente à celle d'origine. Ne la changez vous-même que si votre notice le permet. [Voir par voiture] |
 | en haut de la page | Elle est abîmée | Non, ne poursuivez pas votre trajet · à faire tout de suite | Ne l'utilisez pas, ni pour démarrer ni pour rouler : faites appel à un garage ou à l'assistance pour la remplacer. | Ne démarrez pas et ne roulez pas avec. | Elle peut exploser. Appelez un garage ou l'assistance pour la faire remplacer. |
 | en haut de la page | Vous venez de la rebrancher | Oui, vous pouvez rouler · aucune action nécessaire | Mettez le contact et attendez 1 minute avant de démarrer, le temps que les systèmes électroniques s'initialisent. | Mettez le contact, puis attendez 1 minute avant de démarrer. | C'est le temps qu'il faut aux systèmes électroniques. Faites pareil après la pose d'une batterie neuve. |
 | dans « Un voyant de direction jaune s'est allumé » | Le Stop & Start ne marche plus après le changement | Oui, vous pouvez rouler · aucune action nécessaire | C'est normal : il redevient disponible après une immobilisation de la voiture, jusqu'à environ 8 heures selon la température et la charge de la batterie. | C'est normal sur le trajet qui suit le premier démarrage. | Il revient après une immobilisation de la voiture, jusqu'à environ 8 heures selon la température et la charge de la batterie. |
 
-**Ce que disent les notices pour les situations sans voyant de la base** (citations déjà validées, inchangées)
+**Ce que disent les notices pour les situations sans voyant de la base** (citations déjà validées, aucune changée)
 
 | Situation, dans les données | Notice | Où | Extrait, mot pour mot | Niveau tiré de cet extrait |
 |---|---|---|---|---|
@@ -264,13 +265,13 @@ Adresse : `/batterie-voiture/recharger/` · fichier : `src/content/panne/batteri
 
 **Les situations**
 
-| Où | Situation affichée | Niveau (inchangé) | Action validée, dans les données (inchangée) | Consigne affichée en grand | Suite affichée |
+| Où | Situation affichée | Niveau validé | Action validée, dans les données | Consigne affichée en grand | Suite affichée |
 |---|---|---|---|---|---|
 | en haut de la page | Elle est à plat, vous avez un chargeur | Oui, avec précautions · à faire dans les jours qui viennent | Utilisez un chargeur prévu pour une batterie au plomb de 12 volts, dans un endroit aéré, en suivant votre notice, ou faites-la recharger par un garage. La notice Seat Ibiza réserve la recharge à un atelier spécialisé. | Rechargez-la avec un chargeur de 12 volts, dans un endroit aéré. | Il doit être prévu pour les batteries au plomb. Suivez votre notice, ou laissez faire un garage : certaines voitures ne se rechargent qu'en atelier. [Voir par voiture] |
 | en haut de la page | Vous avez démarré avec des câbles | Oui, avec précautions · à faire tout de suite | Avant de rouler, laissez tourner le moteur, voiture à l'arrêt, au moins 30 minutes pour recharger la batterie. Faites ensuite vérifier la voiture et la batterie dès que possible par un garage, qui remplacera la batterie si nécessaire. | Laissez tourner le moteur au moins 30 minutes avant de rouler. | Restez à l'arrêt, hors d'un endroit fermé. Faites ensuite vérifier la voiture et la batterie dès que possible par un garage. Même consigne avec un booster. |
 | en haut de la page | Elle a gelé | Non, ne poursuivez pas votre trajet · à faire tout de suite | Ne la rechargez pas et ne démarrez pas avec des câbles : risque d'explosion. Faites appel à un garage ou à l'assistance, qui la contrôlera ou la remplacera. | Ne la rechargez pas et ne démarrez pas avec des câbles. | Elle peut exploser. Appelez un garage ou l'assistance pour la faire contrôler ou remplacer. À plat, une batterie peut geler vers 0 °C. |
 
-**Ce que disent les notices pour les situations sans voyant de la base** (citations déjà validées, inchangées)
+**Ce que disent les notices pour les situations sans voyant de la base** (citations déjà validées, aucune changée)
 
 | Situation, dans les données | Notice | Où | Extrait, mot pour mot | Niveau tiré de cet extrait |
 |---|---|---|---|---|
@@ -303,14 +304,14 @@ Adresse : `/nettoyer-fap/` · fichier : `src/content/panne/nettoyer-fap.md`
 
 **Les situations**
 
-| Où | Situation affichée | Niveau (inchangé) | Action validée, dans les données (inchangée) | Consigne affichée en grand | Suite affichée |
+| Où | Situation affichée | Niveau validé | Action validée, dans les données | Consigne affichée en grand | Suite affichée |
 |---|---|---|---|---|---|
 | en haut de la page | Voyant FAP orange, allumé seul | Oui, avec précautions · à faire tout de suite | Dès que la circulation le permet, roulez une vingtaine de minutes à allure soutenue et régulière (par exemple à plus de 60 km/h sur voie rapide, régime moteur pas trop bas), sans couper le moteur, jusqu'à l'extinction du voyant. S'il ne s'éteint pas, ou s'il s'accompagne du voyant moteur ou Service, allez au garage. | Vous pouvez rouler. Dès que la circulation le permet, faites une vingtaine de minutes à plus de 60 km/h, sans couper le moteur : le filtre se nettoie. | Gardez une allure régulière, régime moteur pas trop bas, jusqu'à ce que le voyant s'éteigne. Il reste allumé, le voyant Service s'allume, ou un message parle d'additif ? Allez au garage. [La vitesse pour ma voiture] |
 | en haut de la page | Un message parle d'additif | Oui, avec précautions · à faire tout de suite | Faites faire l'appoint d'additif par le réseau de la marque ou par un atelier qualifié. | Vous pouvez rouler, mais faites faire l'appoint sans attendre. | Allez dans le réseau de la marque ou un atelier qualifié. Rouler vite n'y changera rien. |
 | en haut de la page | Voyant FAP et voyant moteur ensemble | Non, arrêtez-vous immédiatement · à faire tout de suite | Arrêtez-vous dès que vous pouvez le faire sans danger. Ne repartez que si la notice de votre voiture permet de rouler jusqu'au garage, et faites alors contrôler le moteur sans attendre en roulant prudemment ; sinon, faites appel à un garage ou à l'assistance. | Arrêtez-vous dès que c'est sans danger. La suite dépend de votre voiture. | Ne repartez que si votre notice le permet, prudemment et droit au garage ; sinon, appelez un garage ou l'assistance. [Choisir ma voiture] |
 | en haut de la page | Voyant moteur rouge, ou STOP affiché | Non, arrêtez-vous immédiatement · à faire tout de suite | Arrêtez-vous dès que vous pouvez le faire sans danger, coupez le moteur et ne le redémarrez pas. Faites appel à un garage ou à l'assistance. | Arrêtez-vous dès que c'est sans danger, coupez le moteur, ne redémarrez pas. | Appelez un garage ou l'assistance. Même consigne si la voiture affiche « Risque casse moteur ». |
 
-**Ce que disent les notices pour les situations sans voyant de la base** (citations déjà validées, inchangées)
+**Ce que disent les notices pour les situations sans voyant de la base** (citations déjà validées, aucune changée)
 
 | Situation, dans les données | Notice | Où | Extrait, mot pour mot | Niveau tiré de cet extrait |
 |---|---|---|---|---|
@@ -336,16 +337,16 @@ Adresse : `/moteur-qui-surchauffe/` · fichier : `src/content/panne/surchauffe-m
 
 **Les situations**
 
-| Où | Situation affichée | Niveau (inchangé) | Action validée, dans les données (inchangée) | Consigne affichée en grand | Suite affichée |
+| Où | Situation affichée | Niveau validé | Action validée, dans les données | Consigne affichée en grand | Suite affichée |
 |---|---|---|---|---|---|
-| en haut de la page | Voyant de température rouge, ou aiguille dans le rouge | Non, arrêtez-vous immédiatement · à faire tout de suite | Arrêtez-vous dès que vous pouvez le faire sans danger. Suivez la notice de votre voiture : moteur coupé (Peugeot, Citroën, Seat, Toyota), ou laissé une à deux minutes au ralenti, puis coupé si le voyant ne repasse pas au bleu (Renault, Dacia). Laissez refroidir le moteur avant de vérifier le liquide de refroidissement. Si le voyant reste allumé ou se rallume, ne repartez pas : faites appel à un garage. | Arrêtez-vous dès que c'est sans danger, et laissez refroidir le moteur. | Faut-il le couper tout de suite ? Cela dépend de la voiture. Une fois froid, vérifiez le bocal. Le voyant reste allumé ou se rallume ? Ne repartez pas : appelez un garage ou l'assistance. [Voir pour ma voiture] |
+| en haut de la page | Voyant de température rouge, ou aiguille dans le rouge | Non, arrêtez-vous immédiatement · à faire tout de suite | Arrêtez-vous dès que vous pouvez le faire sans danger. Suivez la notice de votre voiture : moteur coupé (Peugeot, Citroën, Seat, Toyota), ou laissé une à deux minutes au ralenti, puis coupé si le voyant ne repasse pas au bleu (Renault, Dacia). Laissez refroidir le moteur avant de vérifier le liquide de refroidissement. Si le voyant reste allumé ou se rallume, ne repartez pas : faites appel à un garage. **[changé : voir la fin de ce document]** | Arrêtez-vous dès que c'est sans danger, et laissez refroidir le moteur. | Faut-il le couper tout de suite ? Cela dépend de la voiture. Une fois froid, vérifiez le bocal. Le voyant reste allumé ou se rallume ? Ne repartez pas : appelez un garage ou l'assistance. [Voir pour ma voiture] |
 | en haut de la page | De la vapeur ou de la fumée sort du capot | Non, arrêtez-vous immédiatement · à faire tout de suite | Arrêtez-vous dès que vous pouvez le faire sans danger, coupez le contact et éloignez-vous de la voiture. Faites appel à un garage ou à l'assistance. | Arrêtez-vous dès que c'est sans danger, coupez le contact et éloignez-vous de la voiture. | N'ouvrez pas le capot tant que ça fume. Appelez un garage ou l'assistance. |
 | en haut de la page | L'aiguille reste plus haut que d'habitude, sans voyant | Oui, avec précautions · à faire tout de suite | Faites vérifier la voiture dès que possible par un garage. | Faites vérifier la voiture dès que possible par un garage. | En attendant, surveillez-la. Elle entre dans le rouge, ou le voyant s'allume ? Arrêtez-vous dès que c'est sans danger. |
 | dans « Moteur froid : que montre le bocal ? » | Il est vide | Non, arrêtez-vous immédiatement · à faire tout de suite | Ne roulez pas et ne faites pas l'appoint : faites appel à un garage ou à l'assistance pour vous dépanner. | Ne démarrez pas, et n'ajoutez pas de liquide. | Remplir un bocal vide peut abîmer le moteur. Appelez un garage ou l'assistance pour vous dépanner. |
 | dans « Moteur froid : que montre le bocal ? » | Le niveau est bas, mais il reste du liquide | Oui, avec précautions · à faire tout de suite | Faites l'appoint moteur froid, avec le liquide préconisé par votre notice, sans dépasser le repère maxi. | Faites l'appoint sans attendre, moteur froid. | Prenez le liquide que demande votre notice, et ne dépassez pas le repère maxi. |
 | dans « Moteur froid : que montre le bocal ? » | Le liquide bouillonne | Non, arrêtez-vous immédiatement · à faire tout de suite | Arrêtez le moteur. Faites appel à un garage ou à l'assistance. | Arrêtez-vous, coupez le moteur et ne repartez pas. | Le joint de culasse est peut-être abîmé : c'est une grosse panne. Appelez un garage ou l'assistance. |
 
-**Ce que disent les notices pour les situations sans voyant de la base** (citations déjà validées, inchangées)
+**Ce que disent les notices pour les situations sans voyant de la base** (citations déjà validées, aucune changée)
 
 | Situation, dans les données | Notice | Où | Extrait, mot pour mot | Niveau tiré de cet extrait |
 |---|---|---|---|---|
@@ -379,16 +380,16 @@ Adresse : `/voiture-ne-demarre-pas/` · fichier : `src/content/panne/voiture-ne-
 
 **Les situations**
 
-| Où | Situation affichée | Niveau (inchangé) | Action validée, dans les données (inchangée) | Consigne affichée en grand | Suite affichée |
+| Où | Situation affichée | Niveau validé | Action validée, dans les données | Consigne affichée en grand | Suite affichée |
 |---|---|---|---|---|---|
-| en haut de la page | Voyants faibles ou éteints, démarreur muet | Oui, avec précautions · à faire dans les jours qui viennent | Resserrez ou nettoyez les cosses de la batterie, puis démarrez avec une autre batterie (câbles ou booster) en suivant la notice de votre voiture. Sinon, faites contrôler la batterie et le circuit électrique par un garage, qui remplacera la batterie si nécessaire. | Resserrez les cosses, puis démarrez avec une autre batterie. | Nettoyez-les si elles sont oxydées, et suivez votre notice pour brancher les câbles ou le booster. Rien n'y fait ? Faites contrôler la batterie et le circuit électrique par un garage. [Comment faire] |
+| en haut de la page | Voyants faibles ou éteints, démarreur muet | Oui, avec précautions · à faire dans les jours qui viennent | Resserrez ou nettoyez les cosses de la batterie, puis démarrez avec une autre batterie (câbles ou booster) en suivant la notice de votre voiture. Sinon, faites contrôler la batterie et le circuit électrique par un garage, qui remplacera la batterie si nécessaire. | Resserrez les cosses, puis démarrez avec une autre batterie. | Contact coupé et yeux protégés, nettoyez-les si elles sont oxydées. Pour les câbles ou le booster, suivez votre notice. Rien n'y fait ? Faites contrôler la batterie et le circuit électrique par un garage. [Comment faire] |
 | en haut de la page | Le démarreur tourne, le moteur ne part pas | Non, ne poursuivez pas votre trajet · à faire tout de suite | N'insistez pas : coupez le contact entre deux essais et attendez quelques instants. Après quelques essais, faites appel à un garage ou à l'assistance. | Après quelques essais, arrêtez-vous : vous pourriez abîmer le démarreur et le moteur. | Entre deux essais, coupez le contact et attendez quelques instants. Toujours rien ? Appelez un garage ou l'assistance. [Quoi vérifier] |
 | en haut de la page | Diesel : le voyant de préchauffage est allumé | Oui, vous pouvez rouler · aucune action nécessaire | C'est normal : attendez que le voyant s'éteigne avant de démarrer. | C'est normal : attendez qu'il s'éteigne avant de démarrer. | Quelques secondes suffisent. Par grand froid, comptez jusqu'à 30 secondes. |
 | en haut de la page | Elle a démarré, mais le voyant batterie reste allumé | Non, arrêtez-vous immédiatement · à faire tout de suite | Arrêtez-vous dès que vous pouvez le faire sans danger et coupez le contact. Ne repartez pas si la notice de votre voiture l'interdit : faites appel à un garage ou à l'assistance. Si elle permet de rejoindre l'atelier le plus proche (Seat), éteignez les équipements électriques non indispensables. | Arrêtez-vous dès que c'est sans danger et coupez le contact. | La batterie ne se recharge plus. Ne repartez que si votre notice le permet : éteignez alors tout ce qui n'est pas indispensable et allez droit à l'atelier le plus proche. Sinon, appelez un garage ou l'assistance. [Choisir ma voiture] |
 | dans « Voyants faibles ou éteints : pensez à la batterie » | Vous avez démarré avec des câbles | Oui, avec précautions · à faire tout de suite | Avant de rouler, laissez tourner le moteur, voiture à l'arrêt, au moins 30 minutes pour recharger la batterie. Faites ensuite vérifier la voiture et la batterie dès que possible par un garage, qui remplacera la batterie si nécessaire. | Laissez tourner le moteur au moins 30 minutes avant de rouler. | Restez à l'arrêt, hors d'un endroit fermé. Faites ensuite vérifier la voiture et la batterie dès que possible par un garage. Même consigne avec un booster. |
 | dans « Diesel : le moteur se lance, mais ne démarre pas » | Un diesel tombé en panne sèche | Oui, avec précautions · à faire tout de suite | Mettez au moins 5 litres de gazole, puis suivez la procédure de votre notice avant de démarrer : réamorçage du circuit, attente de quelques minutes contact mis, ou lancement plus long selon la voiture. Si le moteur ne démarre toujours pas après plusieurs essais, voyez la ligne précédente. | Mettez au moins 5 litres de gazole, et ne démarrez pas tout de suite. | Suivez d'abord la procédure de votre notice, pour chasser l'air du circuit. Toujours rien après plusieurs essais ? N'insistez pas : appelez un garage ou l'assistance. |
 
-**Ce que disent les notices pour les situations sans voyant de la base** (citations déjà validées, inchangées)
+**Ce que disent les notices pour les situations sans voyant de la base** (citations déjà validées, aucune changée)
 
 | Situation, dans les données | Notice | Où | Extrait, mot pour mot | Niveau tiré de cet extrait |
 |---|---|---|---|---|
@@ -431,17 +432,17 @@ Adresse : `/perte-de-puissance-voiture/` · fichier : `src/content/panne/perte-d
 
 **Les situations**
 
-| Où | Situation affichée | Niveau (inchangé) | Action validée, dans les données (inchangée) | Consigne affichée en grand | Suite affichée |
+| Où | Situation affichée | Niveau validé | Action validée, dans les données | Consigne affichée en grand | Suite affichée |
 |---|---|---|---|---|---|
 | en haut de la page | Le voyant moteur clignote | Non, arrêtez-vous immédiatement · à faire tout de suite | Levez le pied, puis arrêtez-vous dès que vous pouvez le faire sans danger. Ne repartez que si la notice de votre voiture le permet, en réduisant le régime moteur et jusqu'au garage le plus proche ; sinon, faites appel à un garage ou à l'assistance. | Levez le pied et arrêtez-vous dès que c'est sans danger. | Le catalyseur peut être détruit. Ne repartez que si votre notice le permet, à bas régime et jusqu'au garage le plus proche ; sinon, appelez un garage ou l'assistance. [Choisir ma voiture] |
 | en haut de la page | Le voyant moteur est allumé, sans clignoter | Non, arrêtez-vous immédiatement · à faire tout de suite | Arrêtez-vous dès que vous pouvez le faire sans danger. Ne repartez que si la notice de votre voiture permet de rouler jusqu'au garage, et faites alors contrôler le moteur sans attendre en roulant prudemment ; sinon, faites appel à un garage ou à l'assistance. | Arrêtez-vous dès que c'est sans danger. La suite dépend de votre voiture. | Ne repartez que si votre notice le permet, prudemment et droit au garage ; sinon, appelez un garage ou l'assistance. [Choisir ma voiture] |
 | en haut de la page | Essence, sans voyant moteur | Non, ne poursuivez pas votre trajet · à faire tout de suite | Arrêtez-vous dans un endroit sûr et faites contrôler la voiture par un garage avant de reprendre la route : le catalyseur peut être endommagé. | Arrêtez-vous dans un endroit sûr. | Faites contrôler la voiture par un garage avant de reprendre la route : le catalyseur peut s'abîmer. Le réservoir est presque vide ? Dites-le, c'est une cause possible. |
 | en haut de la page | Diesel, sans voyant moteur | Non, ne poursuivez pas votre trajet · à faire tout de suite | Arrêtez-vous dans un endroit sûr et faites contrôler la voiture par un garage avant de reprendre la route : selon la notice Seat Ibiza, le catalyseur risquerait d'être endommagé. | Arrêtez-vous dans un endroit sûr. | Faites contrôler la voiture par un garage avant de reprendre la route : le catalyseur peut s'abîmer, là aussi. |
-| dans « L'aiguille de température est dans le rouge » | Aiguille dans le rouge, ou voyant de température rouge | Non, arrêtez-vous immédiatement · à faire tout de suite | Arrêtez-vous dès que vous pouvez le faire sans danger. Suivez la notice de votre voiture : moteur coupé (Peugeot, Citroën, Seat, Toyota), ou laissé une à deux minutes au ralenti, puis coupé si le voyant ne repasse pas au bleu (Renault, Dacia). Laissez refroidir le moteur avant de vérifier le liquide de refroidissement. Si le voyant reste allumé ou se rallume, ne repartez pas : faites appel à un garage. | Arrêtez-vous dès que c'est sans danger, et laissez refroidir le moteur. | Une fois froid, vérifiez le bocal. Si le voyant reste allumé ou se rallume, ne repartez pas : appelez un garage ou l'assistance. |
+| dans « L'aiguille de température est dans le rouge » | Aiguille dans le rouge, ou voyant de température rouge | Non, arrêtez-vous immédiatement · à faire tout de suite | Arrêtez-vous dès que vous pouvez le faire sans danger. Suivez la notice de votre voiture : moteur coupé (Peugeot, Citroën, Seat, Toyota), ou laissé une à deux minutes au ralenti, puis coupé si le voyant ne repasse pas au bleu (Renault, Dacia). Laissez refroidir le moteur avant de vérifier le liquide de refroidissement. Si le voyant reste allumé ou se rallume, ne repartez pas : faites appel à un garage. **[changé : voir la fin de ce document]** | Arrêtez-vous dès que c'est sans danger, et laissez refroidir le moteur. | Une fois froid, vérifiez le bocal. Si le voyant reste allumé ou se rallume, ne repartez pas : appelez un garage ou l'assistance. |
 | dans « Un voyant est allumé » | Le voyant EPC est allumé, sur une essence | Oui, avec précautions · à faire tout de suite | Faites contrôler le moteur sans attendre par un atelier. Si la voiture perd de la puissance, suivez la ligne « Moteur essence », plus prudente. | Faites contrôler le moteur sans attendre par un atelier. | Elle perd aussi de la puissance ? Arrêtez-vous dans un endroit sûr, et faites-la contrôler avant de reprendre la route. |
 | dans « Vous avez changé d'essence » | La perte est légère, après un plein d'une essence moins bonne | Oui, avec précautions · à faire tout de suite | Roulez à régime moyen, en sollicitant peu le moteur, et rajoutez dès que possible le carburant conseillé par votre notice. | Roulez à régime moyen, sans forcer le moteur. | Rajoutez dès que possible l'essence que conseille votre notice. |
 
-**Ce que disent les notices pour les situations sans voyant de la base** (citations déjà validées, inchangées)
+**Ce que disent les notices pour les situations sans voyant de la base** (citations déjà validées, aucune changée)
 
 | Situation, dans les données | Notice | Où | Extrait, mot pour mot | Niveau tiré de cet extrait |
 |---|---|---|---|---|
@@ -474,14 +475,14 @@ Adresse : `/voiture-qui-broute/` · fichier : `src/content/panne/voiture-qui-bro
 
 **Les situations**
 
-| Où | Situation affichée | Niveau (inchangé) | Action validée, dans les données (inchangée) | Consigne affichée en grand | Suite affichée |
+| Où | Situation affichée | Niveau validé | Action validée, dans les données | Consigne affichée en grand | Suite affichée |
 |---|---|---|---|---|---|
 | en haut de la page | Le voyant moteur clignote | Non, arrêtez-vous immédiatement · à faire tout de suite | Levez le pied, puis arrêtez-vous dès que vous pouvez le faire sans danger. Ne repartez que si la notice de votre voiture le permet, en réduisant le régime moteur et jusqu'au garage le plus proche ; sinon, faites appel à un garage ou à l'assistance. | Levez le pied et arrêtez-vous dès que c'est sans danger. | Le catalyseur peut être détruit. Ne repartez que si votre notice le permet, à bas régime et jusqu'au garage le plus proche ; sinon, appelez un garage ou l'assistance. [Choisir ma voiture] |
 | en haut de la page | Le voyant moteur est allumé, sans clignoter | Non, arrêtez-vous immédiatement · à faire tout de suite | Arrêtez-vous dès que vous pouvez le faire sans danger. Ne repartez que si la notice de votre voiture permet de rouler jusqu'au garage, et faites alors contrôler le moteur sans attendre en roulant prudemment ; sinon, faites appel à un garage ou à l'assistance. | Arrêtez-vous dès que c'est sans danger. La suite dépend de votre voiture. | Ne repartez que si votre notice le permet, prudemment et droit au garage ; sinon, appelez un garage ou l'assistance. [Choisir ma voiture] |
 | en haut de la page | Essence, sans voyant moteur | Non, ne poursuivez pas votre trajet · à faire tout de suite | Arrêtez-vous dans un endroit sûr et faites contrôler la voiture par un garage avant de reprendre la route : le catalyseur peut être endommagé. | Arrêtez-vous dans un endroit sûr. | Faites contrôler la voiture par un garage avant de reprendre la route : le catalyseur peut s'abîmer. Le réservoir est presque vide ? Dites-le, c'est une cause possible. [Pourquoi] |
 | en haut de la page | Diesel, sans voyant moteur | Non, ne poursuivez pas votre trajet · à faire tout de suite | Arrêtez-vous dans un endroit sûr et faites contrôler la voiture par un garage avant de reprendre la route : selon la notice Seat Ibiza, le catalyseur risquerait d'être endommagé. | Arrêtez-vous dans un endroit sûr. | Faites contrôler la voiture par un garage avant de reprendre la route : le catalyseur peut s'abîmer, là aussi. |
 
-**Ce que disent les notices pour les situations sans voyant de la base** (citations déjà validées, inchangées)
+**Ce que disent les notices pour les situations sans voyant de la base** (citations déjà validées, aucune changée)
 
 | Situation, dans les données | Notice | Où | Extrait, mot pour mot | Niveau tiré de cet extrait |
 |---|---|---|---|---|
@@ -510,7 +511,7 @@ Adresse : `/bruit-moteur/` · fichier : `src/content/panne/bruit-moteur.md`
 
 **Les situations**
 
-| Où | Situation affichée | Niveau (inchangé) | Action validée, dans les données (inchangée) | Consigne affichée en grand | Suite affichée |
+| Où | Situation affichée | Niveau validé | Action validée, dans les données | Consigne affichée en grand | Suite affichée |
 |---|---|---|---|---|---|
 | en haut de la page | Un bruit, et le voyant d'huile rouge allumé | Non, arrêtez-vous immédiatement · à faire tout de suite | Arrêtez-vous dès que vous pouvez le faire sans danger et coupez le moteur. Vérifiez le niveau d'huile. Même s'il est correct, ne repartez pas : faites appel à un garage ou à l'assistance. | Arrêtez-vous dès que c'est sans danger et coupez le moteur. | Vérifiez le niveau d'huile. Même s'il est bon, ne repartez pas : appelez un garage ou l'assistance. |
 | en haut de la page | Le bruit de l'échappement change, ou ça sent les gaz à bord | Non, ne poursuivez pas votre trajet · à faire tout de suite | Ouvrez les vitres, puis arrêtez-vous dans un endroit sûr : le bruit peut signaler une fuite dangereuse de monoxyde de carbone. Ne repartez, vitres ouvertes, que jusqu'au garage le plus proche, pour faire vérifier l'échappement immédiatement. | Ouvrez les vitres, puis arrêtez-vous dans un endroit sûr. | Du monoxyde de carbone, un gaz dangereux, fuit peut-être. Ne repartez que jusqu'au garage le plus proche, vitres ouvertes, pour faire vérifier l'échappement immédiatement. |
@@ -519,7 +520,7 @@ Adresse : `/bruit-moteur/` · fichier : `src/content/panne/bruit-moteur.md`
 | dans « Les bruits normaux » | Un léger cliquetis, très bref, en accélérant ou en côte | Oui, vous pouvez rouler · aucune action nécessaire | C'est normal s'ils restent légers et brefs. S'ils durent ou reviennent souvent, voyez la ligne du cliquetis anormal. | C'est normal s'il reste léger et bref. | Il dure, ou revient souvent ? Faites vérifier la voiture dès que possible par un garage. |
 | dans « Les bruits normaux » | Du bruit pendant que le filtre à particules se nettoie | Oui, vous pouvez rouler · aucune action nécessaire | C'est normal pendant la régénération. Si le voyant du filtre à particules est allumé, suivez sa consigne. | C'est normal. | Il peut aussi y avoir une odeur, et un ralenti plus élevé. Le voyant du filtre est allumé ? Suivez sa consigne. |
 
-**Ce que disent les notices pour les situations sans voyant de la base** (citations déjà validées, inchangées)
+**Ce que disent les notices pour les situations sans voyant de la base** (citations déjà validées, aucune changée)
 
 | Situation, dans les données | Notice | Où | Extrait, mot pour mot | Niveau tiré de cet extrait |
 |---|---|---|---|---|
@@ -548,14 +549,14 @@ Adresse : `/fumee-echappement/` · fichier : `src/content/panne/fumee-echappemen
 
 **Les situations**
 
-| Où | Situation affichée | Niveau (inchangé) | Action validée, dans les données (inchangée) | Consigne affichée en grand | Suite affichée |
+| Où | Situation affichée | Niveau validé | Action validée, dans les données | Consigne affichée en grand | Suite affichée |
 |---|---|---|---|---|---|
 | en haut de la page | Fumée blanche à l'échappement, sans voyant allumé | Oui, avec précautions · à faire tout de suite | Réduisez le régime moteur et évitez les accélérations brutales : la fumée doit disparaître peu à peu. Sinon, faites contrôler la voiture. | Baissez le régime et accélérez en douceur : elle doit disparaître peu à peu. | Elle reste ? Faites contrôler la voiture sans attendre. Ce n'est pas toujours une panne : le froid, l'humidité ou le nettoyage du filtre à particules en donnent aussi. [Essence, diesel, au démarrage] |
 | en haut de la page | De la vapeur ou de la fumée sort du capot | Non, arrêtez-vous immédiatement · à faire tout de suite | Arrêtez-vous dès que vous pouvez le faire sans danger, coupez le contact et éloignez-vous de la voiture. Faites appel à un garage ou à l'assistance. | Arrêtez-vous dès que c'est sans danger, coupez le contact et éloignez-vous de la voiture. | N'ouvrez pas le capot tant que ça fume. Appelez un garage ou l'assistance. |
 | en haut de la page | Diesel : de la vapeur d'eau en accélérant, après un long ralenti | Oui, vous pouvez rouler · aucune action nécessaire | Selon les notices Peugeot 208 et Citroën C3, ces émissions sont sans conséquence. | Vous pouvez rouler : c'est sans conséquence. | Les notices des Peugeot 208 et Citroën C3 le disent pour un diesel qui a un filtre à particules. Elle continue ? Suivez la consigne de la fumée blanche. |
 | dans « De la fumée sous la voiture » | Diesel : un peu de fumée sous la voiture, par temps froid | Oui, vous pouvez rouler · aucune action nécessaire | C'est normal sous +5 °C quand le chauffage d'appoint à carburant fonctionne, selon la notice Seat Ibiza. | C'est normal quand le chauffage d'appoint fonctionne. | La notice de la Seat Ibiza le dit pour un diesel, sous 5 °C. Ce chauffage brûle un peu de carburant. |
 
-**Ce que disent les notices pour les situations sans voyant de la base** (citations déjà validées, inchangées)
+**Ce que disent les notices pour les situations sans voyant de la base** (citations déjà validées, aucune changée)
 
 | Situation, dans les données | Notice | Où | Extrait, mot pour mot | Niveau tiré de cet extrait |
 |---|---|---|---|---|
@@ -586,7 +587,7 @@ Adresse : `/moteur-puretech/` · fichier : `src/content/dossier/moteur-puretech.
 
 **Les situations**
 
-| Où | Situation affichée | Niveau (inchangé) | Action validée, dans les données (inchangée) | Consigne affichée en grand | Suite affichée |
+| Où | Situation affichée | Niveau validé | Action validée, dans les données | Consigne affichée en grand | Suite affichée |
 |---|---|---|---|---|---|
 | en haut de la page | Le rappel de la pompe à vide n'est pas fait | Non, ne poursuivez pas votre trajet · à faire tout de suite | Contactez un concessionnaire de la marque, comme le demande la fiche de rappel, et faites réaliser l'opération avant de reprendre la route : la fiche signale un risque de perte d'assistance de freinage. | Ne démarrez pas : appelez un concessionnaire de la marque. | Faites faire la réparation avant de reprendre la route : la voiture peut perdre son assistance de freinage. [Suis-je concerné ?] |
 | en haut de la page | Le voyant d'huile rouge est allumé | Non, arrêtez-vous immédiatement · à faire tout de suite | Arrêtez-vous dès que vous pouvez le faire sans danger et coupez le moteur. Vérifiez le niveau d'huile. Même s'il est correct, ne repartez pas : faites appel à un garage ou à l'assistance. | Arrêtez-vous dès que c'est sans danger et coupez le moteur. | Vérifiez le niveau d'huile. Même s'il est bon, ne repartez pas : appelez un garage ou l'assistance. [Choisir ma voiture] |
@@ -595,7 +596,7 @@ Adresse : `/moteur-puretech/` · fichier : `src/content/dossier/moteur-puretech.
 | dans « Huile : regardez le niveau tous les 5 000 km » | L'huile est sous le repère mini | Non, arrêtez-vous immédiatement · à faire tout de suite | Ne démarrez pas le moteur : complétez d'abord le niveau avec une huile conforme au plan d'entretien, par petites quantités, puis revérifiez à la jauge quelques minutes après. | Ne démarrez pas. Ajoutez d'abord de l'huile. | Versez-en peu à la fois, attendez quelques minutes, puis relisez la jauge. Prenez l'huile que demande votre plan d'entretien. |
 | dans « Huile : regardez le niveau tous les 5 000 km » | L'huile est au-dessus du repère maxi | Non, arrêtez-vous immédiatement · à faire tout de suite | Ne démarrez pas le moteur : faites appel au réseau de la marque ou à un atelier qualifié. | Ne démarrez pas. Appelez un garage. | Le réseau de la marque ou un atelier qualifié, disent les notices des Peugeot 208 et Citroën C3. |
 
-**Ce que disent les notices pour les situations sans voyant de la base** (citations déjà validées, inchangées)
+**Ce que disent les notices pour les situations sans voyant de la base** (citations déjà validées, aucune changée)
 
 | Situation, dans les données | Notice | Où | Extrait, mot pour mot | Niveau tiré de cet extrait |
 |---|---|---|---|---|
@@ -626,7 +627,7 @@ Adresse : `/huile-moteur/verifier-niveau/` · fichier : `src/content/fluide/nive
 
 **Les situations**
 
-| Où | Situation affichée | Niveau (inchangé) | Action validée, dans les données (inchangée) | Consigne affichée en grand | Suite affichée |
+| Où | Situation affichée | Niveau validé | Action validée, dans les données | Consigne affichée en grand | Suite affichée |
 |---|---|---|---|---|---|
 | jauge, bas | Trop bas : sous le MIN | Non, arrêtez-vous immédiatement · à faire tout de suite | Ne démarrez pas le moteur : complétez d'abord le niveau avec une huile conforme au plan d'entretien, par petites quantités, puis revérifiez à la jauge après le temps que donne votre notice. | Ne démarrez pas. Ajoutez d'abord de l'huile. | Versez-en peu à la fois, puis relisez la jauge. Rouler avec trop peu d'huile peut abîmer le moteur. La notice d'une Peugeot 208 ou d'une Citroën C3 interdit de démarrer ; celle d'une Seat Ibiza ou d'une Toyota Yaris demande d'en rajouter. [Comment en rajouter] |
 | jauge, correct | Correct : entre les deux | – | – | C'est bon. | Remettez la jauge jusqu'au fond. |
@@ -635,7 +636,7 @@ Adresse : `/huile-moteur/verifier-niveau/` · fichier : `src/content/fluide/nive
 | jauge, voyant | Voyant d'huile orange | Oui, avec précautions · à faire tout de suite | Vérifiez sans attendre le niveau d'huile à la jauge, voiture à plat et moteur arrêté comme l'indique la notice, et faites l'appoint avec l'huile qu'elle préconise. Si le niveau est correct et que l'alerte reste affichée, faites contrôler la jauge électrique par un garage. | Vérifiez sans attendre le niveau à la jauge, et ajoutez de l'huile s'il en manque. | On peut rouler prudemment, sauf si l'huile est sous le MIN. Si l'alerte reste alors que le niveau est bon, faites contrôler la jauge électrique au garage. |
 | dans « Ma voiture a une jauge électrique » | Pourquoi ma voiture consomme de l'huile ? Est-ce grave ? | Oui, avec précautions · à faire dans les jours qui viennent | Faites vérifier la voiture par le réseau de la marque ou un atelier qualifié ; d'ici là, vérifiez régulièrement le niveau à la jauge et faites l'appoint si nécessaire (sous le repère mini, ne démarrez pas). | Un peu, c'est normal. Mais faites-la voir au-delà d'un demi-litre aux 1 000 km, ou si le niveau baisse sans arrêt. | C'est la limite donnée pour les Renault Clio 5 et Dacia Sandero 3, une fois le rodage passé. Un moteur neuf, une remorque ou beaucoup de bouchons en font consommer davantage, dit la notice de la Toyota Yaris. En attendant le garage, contrôlez le niveau souvent et complétez-le ; sous le MIN, ne démarrez pas. |
 
-**Ce que disent les notices pour les situations sans voyant de la base** (citations déjà validées, inchangées)
+**Ce que disent les notices pour les situations sans voyant de la base** (citations déjà validées, aucune changée)
 
 | Situation, dans les données | Notice | Où | Extrait, mot pour mot | Niveau tiré de cet extrait |
 |---|---|---|---|---|

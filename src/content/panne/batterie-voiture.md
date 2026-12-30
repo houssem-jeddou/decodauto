@@ -112,11 +112,11 @@ format3:
     - place: haut
       ligne: 2
       dessin: batterie
-      titre: "« Batterie faible » s'affiche"
+      titre: "« Mode sauvegarde batterie » ou « Batterie faible » s'affiche"
       consigne: "Démarrez le moteur et laissez-le tourner, ou roulez."
       suite: "Faites-le sans attendre, hors d'un endroit fermé, jusqu'à ce que le message disparaisse."
       lien:
-        vers: "Le message « Batterie faible » s'affiche"
+        vers: "« Mode sauvegarde batterie » ou « Batterie faible » : que veut dire ce message ?"
         libelle: Pourquoi ce message
     - place: haut
       ligne: 4
@@ -143,8 +143,8 @@ format3:
       libelle: Cinq questions pour décider
     - vers: "Combien de volts, et combien d'Ah ?"
       libelle: Volts et ampères-heures
-    - vers: "Le message « Batterie faible » s'affiche"
-      libelle: Le message « Batterie faible »
+    - vers: "« Mode sauvegarde batterie » ou « Batterie faible » : que veut dire ce message ?"
+      libelle: Le message « Mode sauvegarde batterie »
     - vers: Le rond de couleur sur la batterie
       libelle: Le rond de couleur
     - vers: Pourquoi se décharge-t-elle ?
@@ -258,13 +258,13 @@ La bonne capacité dépend de la version de la voiture. Lisez l'étiquette de la
 
 Avec le Stop & Start, il faut une batterie spéciale, aux mêmes caractéristiques que l'ancienne ({{cite:notice-seat-ibiza|p. 303}}). Avant d'en acheter une, regardez [qui peut la changer](/batterie-voiture/changer/) sur votre voiture.
 
-## Le message « Batterie faible » s'affiche
+## « Mode sauvegarde batterie » ou « Batterie faible » : que veut dire ce message ?
 
-La voiture surveille la charge de sa batterie. Quand elle baisse, les Renault Clio 5 et Dacia Sandero 3 affichent « Mode sauvegarde batterie », puis « Batterie faible Démarrer moteur » ({{cite:notice-renault-clio-5|p. 339}} ; {{cite:notice-dacia-sandero-3|p. 301}}).
+La batterie se vide, et la voiture vous le dit. La Renault Clio 5 affiche « Mode sauvegarde batterie », puis « Batterie faible Démarrer moteur » ({{cite:notice-renault-clio-5|p. 339}}). La Dacia Sandero 3 fait pareil, avec « Mode sauvegarde batterie 12V » ({{cite:notice-dacia-sandero-3|p. 301}}).
 
-Sur la Clio 5, le premier message peut venir après 5 à 30 minutes passées à vous servir de la voiture, moteur arrêté ({{cite:notice-renault-clio-5|p. 339}}).
+Démarrez le moteur et laissez-le tourner, ou roulez, jusqu'à ce que le message disparaisse. Jamais dans un endroit fermé : les gaz d'échappement intoxiquent ({{cite:notice-seat-ibiza|p. 213}}).
 
-Ne laissez jamais tourner le moteur dans un endroit fermé : les gaz d'échappement intoxiquent ({{cite:notice-seat-ibiza|p. 213}}).
+Le premier message peut venir après 5 à 30 minutes passées à vous servir de la voiture, moteur arrêté. Il prévient que la radio, l'éclairage intérieur, la navigation, la ventilation ou la prise peuvent se couper tout seuls ({{cite:notice-renault-clio-5|p. 339}} ; {{cite:notice-dacia-sandero-3|p. 301}}).
 
 ## Le rond de couleur sur la batterie
 
