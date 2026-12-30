@@ -200,7 +200,7 @@ La capacité d'une batterie, en ampères-heures (Ah), dépend de la version de l
 
 Sur une voiture équipée du Stop & Start, la batterie est spécifique : la notice Seat Ibiza demande une batterie aux mêmes spécifications, écrites sur le boîtier de la batterie, et les notices Peugeot 208 et Citroën C3 un remplacement dans le réseau ou dans un atelier qualifié ({{cite:notice-seat-ibiza|p. 303}} ; {{cite:notice-peugeot-208|p. 168}} ; {{cite:notice-citroen-c3|p. 114}}). Pour le remplacement, voyez [changer la batterie de sa voiture](/batterie-voiture/changer/).
 
-## Message « Batterie faible Démarrer moteur »
+## Messages « Mode sauvegarde batterie » et « Batterie faible Démarrer moteur »
 
 {{repere:ligne-2}}
 

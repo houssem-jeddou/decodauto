@@ -117,7 +117,7 @@ sources:
   - acea-oil-sequences-2023
 auteur: houssem-jeddou
 date_publication: 2026-11-17
-date_modification: 2026-11-30
+date_modification: 2026-12-30
 date_revue: 2026-11-17
 prochaine_revue: 2027-11-17
 # Encadré de décision (question, réponse directe, lignes, coût probable) validé par Houssem le 17/11/2026 à 15 h 05
@@ -150,7 +150,9 @@ C'est une solution d'urgence, jusqu'à la prochaine vidange : la notice demande 
 
 Ce sont des grades de viscosité SAE. Selon la notice Toyota Yaris (génération 2020, non hybride), le nombre avant le W dit l'aptitude de l'huile au démarrage à froid ; le nombre après le W, sa viscosité à température élevée. Pour son moteur essence, elle recommande « de préférence » la 0W-16, n'admet la 0W-20 que faute de 0W-16, jusqu'à la vidange suivante, et cite aussi la 5W-30 ({{cite:notice-toyota-yaris|p. 330}}).
 
-Les notices Fiat Panda, 500, 500L et Punto citent la 5W-40, la 5W-30 et la 0W-30, chacune pour des moteurs précis : les pages [huile 5W40](/huile-moteur/5w40/) et [huile 5W30](/huile-moteur/5w30/) en donnent le tableau. Les notices Peugeot 208, Citroën C3, Renault Clio 5 et Dacia Sandero 3 ne citent aucun grade ; la notice Seat Ibiza cite seulement la classe ACEA C3 et des normes VW et API. Aucune notice lue ne cite la 10W40, la 15W40, la 20W50, la SAE 30, la 0W40, la 10W50, la 10W60 ni la 85W140 : faute de source, cette page n'en dit pas plus.
+Les notices Fiat Panda, 500, 500L et Punto citent la 5W-40, la 5W-30 et la 0W-30, chacune pour des moteurs précis : les pages [huile 5W40](/huile-moteur/5w40/) et [huile 5W30](/huile-moteur/5w30/) en donnent le tableau. Les notices Peugeot 208, Citroën C3, Renault Clio 5 et Dacia Sandero 3 ne citent aucun grade ; la notice Seat Ibiza cite seulement la classe ACEA C3 et des normes VW et API.
+
+Trois notices Ford n'admettent la 10W40 que pour un appoint, faute de l'huile prévue : voyez la page [huile 10W40](/huile-moteur/10w40/). Aucune notice lue ne cite la 15W40, la 20W50, la SAE 30, la 10W50, la 10W60 ni la 85W140 : faute de source, cette page n'en dit pas plus.
 
 Sur le bidon, cherchez la norme que demande votre plan d'entretien.
 
